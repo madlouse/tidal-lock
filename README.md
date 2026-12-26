@@ -1,6 +1,6 @@
 # 潮汐禁区 · TIDAL LOCK
 
-[进入封锁港](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [UI/UX](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [验证记录](docs/05-validation.md)
+[进入封锁港](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [UI/UX](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [验证记录](docs/05-validation.md)
 
 三分钟一局的中文第一人称 3D 网页游戏。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
 

@@ -4,9 +4,9 @@
 正式站点 12 项浏览器 E2E 全部通过，耗时约 4 分钟。干净目录恢复的 22 项 Node 测试全部通过，无跳过。首局实测带出一件价值 3,950 的声呐阵芯，击倒 2 名守卫，刷新后仓库记录正确，下一局装备重置。两名玩家可使用房间码加入同一局。另一次触屏模拟全程长按搜索、射击、操纵摇杆和停留撤出。
 
 ## 交付基线
-- 生产入口为 https://tidal-lock.vercel.app/ 。Vercel 项目 tidal-lock，游戏源码版本 `8b0df863141d359767d610eb06571606d9af33da`，生产部署 `dpl_8m2XoTYSR2sh7PXrdzZ9AGzuv4Yt`。文档更新不影响应用。
+- [生产入口](https://tidal-lock.vercel.app/) 由 Vercel 项目 tidal-lock 提供。生产部署 `dpl_8m2XoTYSR2sh7PXrdzZ9AGzuv4Yt` 对应的游戏源码见 [06a2c9f](https://github.com/madlouse/tidal-lock/commit/06a2c9feb1b3f6fb6031a059578e6cf1a3355db9)。后续提交更新了文档和离线打包工具。
 - 交付范围是一张港区地图、单兵 AI 行动与两名敌对真人加六名守卫的邀请局。浏览器独立上下文模拟两名真人，未组织异地真人公测。
-- Node 24.22.3、npm 11.19.1、Chromium 156.0.8078.79、Playwright 1.66.1。浏览器连接工具无法启动，返回 `the gaas-browser node_repl sandbox cannot be disabled`。依照项目 E2E 要求使用 Playwright 驱动 Chromium。自动化 WebGL 使用软件渲染，战斗用例从设置页选节能画质。设备性能、原生 GPU、实机触感及实际听音留待现场验证。
+- Node 24.22.3、npm 11.19.1、Chromium 156.0.8078.79、Playwright 1.66.1。Playwright 驱动 Chromium，自动化 WebGL 使用软件渲染，战斗用例从设置页选节能画质。设备性能、原生 GPU、实机触感及实际听音留待现场验证。
 - 发行采用 Vercel 文件部署，游戏静态资源与 API 由同一项目提供。生产主域返回 200。逐文件比较了本地构建和生产返回的 HTML、4 个 JS/CSS、标题字体、海报、标记和 2 个许可文件，共 10 个文件。指定版本归档在新目录中用 npm ci 恢复，构建结果与工作区一致。
 
 ## 规则、空间和网络
@@ -55,4 +55,6 @@
 仓库与战绩为本机浏览器持久化。线上房间保存在同一函数实例内，实例扩容或部署切换可能导致不同实例无法会合，房间码会有限次重试，失败后可重新建房。无断线续局和跨实例迁移。本轮未测试 Safari、Firefox、物理手机、不同地域网络、高并发、长时间稳定性和实际扬声器音质。首屏、战斗和主要交互做了画面检查，无商业级画质或性能达标声明。
 
 ## 工程归档
-TL-01 至 TL-09 见文档、实现和测试。TL-10 的生产发布已完成。GitHub 建仓 API 返回 403 Resource not accessible by integration，仓库 madlouse/tidal-lock 尚未创建，远程推送与 GitHub Issues 未执行。本地保留 Git 历史、10 条工作项与幂等的 Issue 发布脚本，不在其他仓库落代码。回退可在 Vercel 选择上一可用生产版本，前一部署为 `dpl_5McfyMidsjMGfPH4jzdNG2f35jAc`。
+源码、文档及测试已推送到 [madlouse/tidal-lock 的 main 分支](https://github.com/madlouse/tidal-lock/tree/main)。[工作项清单](04-issues.md) 逐条链接到 GitHub Issues #1 至 #10。可运行 `node scripts/issues.mjs` 在本地核对十条标题，默认只读。
+
+如需回退，在 Vercel 的 Deployments 中选择上一可用生产版本并恢复。前一部署为 `dpl_5McfyMidsjMGfPH4jzdNG2f35jAc`。切换部署时，进行中的房间不会迁移。
