@@ -1,7 +1,7 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
 import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
-import { COVER, clear, radius } from './routing.js'
+import { COVER, clear, patrolClear, radius, tuck } from './routing.js'
 import { coordinate, advance, turn, regroup } from './squad.js'
 
 export const EYE = 1.55
@@ -62,7 +62,8 @@ export function abandon(game, index) {
 }
 
 // Separate axes let the player slide along a container. No step is long
-// enough to jump across a collider. Pickup props never block the lane.
+// enough to jump across a collider. Guards keep their legs clear of
+// the cases. Players can still traverse a pickup as on the original map.
 const separation2=(2*radius)**2
 function contact(game,a,x,z) {
   for(const group of [game.bots,game.players])for(const b of group) {
@@ -75,8 +76,9 @@ function move(game, actor, dx, dz) {
   const {x,z} = actor
   actor.moving=false
   if (!dx && !dz) return
-  let nextX=clear(x+dx,z)?x+dx:x
-  let nextZ=clear(nextX,z+dz)?z+dz:z
+  const available=actor.id>=2?patrolClear:clear
+  let nextX=available(x+dx,z)?x+dx:x
+  let nextZ=available(nextX,z+dz)?z+dz:z
   // Steering softens a formation, but it cannot prevent two patrols crossing
   // on a corner. Slide along the other living body within the same step budget.
   const block=contact(game,actor,nextX,nextZ)
@@ -88,7 +90,7 @@ function move(game, actor, dx, dz) {
     const side=nx*dz-nz*dx>EPS?1:-1
     nextX=x-nz*stride*side
     nextZ=z+nx*stride*side
-    if(!clear(nextX,nextZ) || contact(game,actor,nextX,nextZ))return
+    if(!available(nextX,nextZ) || contact(game,actor,nextX,nextZ))return
   }
   actor.x=nextX
   actor.z=nextZ
@@ -317,6 +319,13 @@ function tickBot(game,b,dt) {
   }
   if (!enemy || !enemy.hp || b.reload || game.time<b._fireAt) return
   if (!enemy._advanced && game.time<(enemy._lastShot>0?PVP_GRACE+1.25:15)) return
+  // Don't shoot through the other operator while bringing the muzzle up.
+  // Keep tracking and moving, then reacquire a firing line before resuming.
+  if(tuck(b,game)>.06) {
+    b._follow=false
+    b._fireAt=game.time+.16
+    return
+  }
   const d=dist(enemy,b)
   const yaw=Math.atan2(enemy.x-b.x,b.z-enemy.z)
   // Orders never confer aim. The observer must turn and recheck its own

@@ -69,11 +69,12 @@ export function handWeapon(parts,material,parent) {
   muzzle.position.set(0,-.076,-.552)
   root.add(muzzle)
   const wrists=[vec(),vec()]
-  function update(reload,kick) {
+  function update(reload,kick,carry) {
     const grab=smooth(reload,.025,.215)-smooth(reload,.755,.956)
     const pull=smooth(reload,.245,.43)-smooth(reload,.505,.715)
     const arc=sin(grab*PI)
     mag.position.set(-pull*.04,-pull*.186,-pull*.052)
+    if(carry)mag.position.add(carry)
     left.position.set(-.066*arc-.005*grab,-.136*grab-.045*arc,.125*grab).add(mag.position)
     slide.position.z=kick*.048
     root.updateMatrix()
@@ -98,7 +99,7 @@ export function operator(parts,material,human) {
   const pieces=[...root.children.filter(o=>o.isMesh), ...weapon.pieces]
   for(const mesh of pieces)mesh.castShadow=true
   const start=vec(), end=vec(), pole=vec(), shoulder=vec()
-  const ready=vec(), hip=vec(), stock=vec()
+  const ready=vec(), hip=vec(), stock=vec(), tucked=vec()
   const gait=stride()
   let walk=0, run=0, aim=0, alarm=0, kick=0, hit=0, fall=0
   let dx=0,prevX,prevZ,yaw,follow=0
@@ -107,7 +108,7 @@ export function operator(parts,material,human) {
     for(const mesh of pieces)mesh.geometry=next[mesh.name]
   }
 
-  function update(dt,t,a) {
+  function update(dt,t,a,crowd=0) {
     const alive=a.hp>0
     const distance=prevX==null ? 0 : Math.hypot(a.x-prevX,a.z-prevZ)
     prevX=a.x
@@ -146,16 +147,18 @@ export function operator(parts,material,human) {
     const height=.911-.018*alarm-.024*run-.021*walk-bob-.29*collapse
     root.position.set(a.x+.79*prone*sin(yaw), .297*prone+.019*collapse, a.z-.79*prone*cos(yaw))
     root.rotation.set(angleDown,-yaw,0,'YXZ')
-    hip.set(.027*swing-.053*collapse,height,0)
+    hip.set(.027*swing-.053*collapse,height,.06*crowd)
     belt.position.copy(hip)
     belt.rotation.set(.01,hipTurn+.098*swing,-.038*swing,'YXZ')
     body.position.copy(hip)
-    body.rotation.set(-.056-.099*run-.063*alarm+.18*impact-.07*collapse,
-      -.09-.075*swing+.14*up+.19*hipTurn,-.02*swing-.092*impact+.14*collapse+.046*prone,'YXZ')
+    body.rotation.set(-.056-.099*run-.063*alarm+.19*crowd+.18*impact-.07*collapse,
+      -.13-.046*swing-.141*up+.13*hipTurn-(human?.30*crowd:0),
+      -.02*swing-.092*impact+.14*collapse+.046*prone,'YXZ')
     pack.position.copy(hip)
     pack.rotation.copy(body.rotation)
     pack.position.y+=.012*beat
-    head.position.set(.008+up*.049,.708-.061*up,.008-.061)
+    const cheek=up*(1-crowd)
+    head.position.set(.008+cheek*.04,.708-.061*cheek,-.053-(.021-.008*kick)*cheek+.023*crowd)
       .applyQuaternion(body.quaternion).add(hip)
     const scan=(alive && !human && a.target==null ? .17*sin(1.72*t+a.id)+.07*sin(2.41*t) : 0)
     head.rotation.set(-.052+(a.pitch||0)*.56+.018*breath+.21*impact+.19*collapse,
@@ -167,18 +170,53 @@ export function operator(parts,material,human) {
     const pitch=clamp(a.pitch||0,-1.04,1.07)
     const cant=-.46+.23*alarm-.13*run-.16*low
     gun.rotation.set(lerp(cant,pitch,up)+.035*swing+.012*breath+.125*kick+
-      .19*tilt-.21*impact-.31*prone,
+      .19*tilt-.06*impact-.085*prone,
       lerp(.46-.23*alarm,.008,up)+.04*swing+.18*tilt+.73*prone,
       -.095+.07*up+.04*beat-.86*tilt-.45*prone,'YXZ')
-    ready.set(lerp(.183,.099,up),.491+.033*up+.01*beat-.016*tilt-.089*prone,
-      -.117+.015*up+.037*kick).applyQuaternion(body.quaternion).add(hip)
+    // Keep the butt pad ahead of the carrier. The front pouches require
+    // more clearance when rolling the weapon for a reload or lying down.
+    ready.set(lerp(.179,.091,up),.491+.033*up+.01*beat-.016*tilt-.056*prone,
+      -.221+.018*up+.006*kick-.017*impact-.037*tilt-.087*prone).applyQuaternion(body.quaternion).add(hip)
+    // The guard checks fire and lifts clear of the other pack. Players
+    // retain trigger control. Bring the stock alongside their shoulder,
+    // leaving the bore forward even on the exact tick of a passing shot.
+    if(crowd>0 && human) {
+      gun.rotation.set(lerp(gun.rotation.x,pitch+.023*kick,crowd),lerp(gun.rotation.y,.116,crowd),
+        lerp(gun.rotation.z,.01,crowd),'YXZ')
+      ready.lerp(tucked.set(.306,.68,.279).add(hip),crowd)
+      // Sweep above the shoulder before bringing the stock back.
+      const lift=sin(PI*crowd)
+      ready.x+=.082*lift
+      ready.y+=.147*lift
+      ready.z-=.099*lift
+    } else if(crowd>0) {
+      gun.rotation.set(lerp(gun.rotation.x,1.356,crowd),lerp(gun.rotation.y,.025,crowd),
+        lerp(gun.rotation.z,.36,crowd),'YXZ')
+      ready.lerp(tucked.set(.171,.248,-.264).applyQuaternion(body.quaternion).add(hip),crowd)
+      ready.z-=.005*sin(PI*crowd)
+    }
+    // As the back takes the weight, let the rifle roll across the rig.
+    // The wrists stay on the same two grips throughout the landing.
+    if(fall>0) {
+      const seat=smooth(fall,.24,.94)
+      const bounce=sin(PI*smooth(fall,.78,1))
+      gun.rotation.set(lerp(gun.rotation.x,-0.215,seat)-.045*bounce,
+        lerp(gun.rotation.y,1.614,seat),lerp(gun.rotation.z,0.37,seat),'YXZ')
+      ready.lerp(tucked.set(0.197,0.35,-0.347-.028*bounce).add(hip),seat)
+    }
     stock.set(0,-.109,.259).applyQuaternion(gun.quaternion)
     gun.position.copy(ready).sub(stock)
     weapon.update(reload,kick)
     for(let i=0;i<2;i++) {
       const {s,upper,fore,thigh,shin,shoe}=limbs[i]
       shoulder.set(s*.211,.477,-.034).applyQuaternion(body.quaternion).add(hip)
-      pole.set(s*.62,-1,.56)
+      // The shoulder can glide a few centimetres with the collarbone at
+      // full reach. This keeps both cuffs on the wrists through a turn.
+      const span=shoulder.distanceTo(weapon.wrists[i])
+      if(span>.586)shoulder.lerp(weapon.wrists[i],Math.min(.032,span-.586)/span)
+      pole.set(s*.96,-1,-.57)
+      if(fall>0)pole.lerp(tucked.set(s*1.35,-1,-.28),smooth(fall,.24,.87))
+      if(crowd>0)pole.lerp(human?tucked.set(s*.16,.17,-1):tucked.set(s*.31,-1,.22),crowd)
       solve(upper,fore,shoulder,weapon.wrists[i],pole,.306,.28)
       const foot=gait.feet[i]
       start.set(.098*s,0,0).applyQuaternion(belt.quaternion).add(hip)

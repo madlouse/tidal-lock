@@ -12,7 +12,7 @@
 |---|---|
 | ![回收员侧前方](docs/media/operator.png) | ![守卫侧前方](docs/media/guard.png) |
 
-[11 秒动作预演](docs/media/action.mp4) · [枪械侧面](docs/media/carbine.png) · [Blender 工程](artwork/rig/Tidal-Lock.blend) · [制作与重建](artwork/rig/README.md)
+[11 秒动作预演](docs/media/action.mp4) · [三面合围](docs/media/formation.mp4) · [近身交会与开火](docs/media/passing.mp4) · [枪械侧面](docs/media/carbine.png) · [Blender 工程](artwork/rig/Tidal-Lock.blend) · [制作与重建](artwork/rig/README.md)
 
 ## 第一局怎么打
 
@@ -75,10 +75,21 @@ node scripts/check-pursuit.mjs
 node scripts/check-spacing.mjs
 node scripts/check-kit.mjs
 node scripts/check-gait.mjs
+node scripts/check-cadence.mjs
+node scripts/check-clearance.mjs
+node scripts/check-clearance.mjs --near
 EVIDENCE_DIR=../port node scripts/verify-scene.mjs
 EVIDENCE_DIR=../combat node scripts/verify-scene.mjs --combat
+EVIDENCE_DIR=../passing node scripts/verify-scene.mjs --combat --turn --passing-shot
+EVIDENCE_DIR=../depth node scripts/verify-scene.mjs --backdrop
+node scripts/verify-scene.mjs --audio
+npm run build
+EVIDENCE_DIR=../fallbacks node scripts/check-fallbacks.mjs
 GAME_URL=https://tidal-lock.vercel.app EVIDENCE_DIR=../public-evidence npm run e2e
+GAME_URL=https://tidal-lock.vercel.app node scripts/verify-release.mjs
 ```
+
+发布复核脚本在同一版本构建后执行。它会逐文件校验首页和 dist 的所有资源，然后通过两个 WebSocket 检查开箱、房主退出和另一人带货离场。测试房间只存活于本次运行。验证脚本通过 Web Crypto 读取文件摘要，使用 HTTPS 或本机回环地址。
 
 若要复核本机构建，可在构建后运行 `npm run preview`，另开终端执行 `GAME_URL=http://127.0.0.1:3000 npm run e2e`。Playwright 访问 localhost、127.0.0.1 和 ::1 时直接连接本机，访问公网测试地址时沿用 HTTPS_PROXY 配置。
 

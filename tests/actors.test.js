@@ -159,13 +159,114 @@ test('TL-05: approach keeps pivots and the muzzle, produces footsteps and exclud
   units.update(1/60,g,0,0,[event])
   const origin=muzzle.getWorldPosition(new T.Vector3())
   const flashes=[]
-  scene.traverseVisible(o=>{if(o.isSprite && o.userData.ttl>0)flashes.push(o)})
+  scene.traverseVisible(o=>{if(o.isSprite && o.material.blending===T.AdditiveBlending && o.scale.x>0)flashes.push(o)})
   assert.equal(flashes.length,1)
+  const rays=scene.getObjectByProperty('isInstancedMesh',true)
+  assert.equal(rays.count,6,'five muzzle rays and one tracer, no near-plane impacts')
   assert.ok(flashes[0].position.distanceTo(origin)<1e-5)
   for(let i=0;i<50;i++){
     g.time+=1/30
     assert.equal(units.update(1/30,g,0,0).length,0)
   }
   assert.equal(flashes[0].visible,false)
+  units.update(1/30,g,0,0,[{...event,target:null,damage:0}])
+  assert.equal(rays.count,6,'nearby cover must not fill the lens with sparks')
+  units.update(.3,g,0,0)
+  units.update(.3,g,0,0)
+  units.update(1/30,g,0,0,[{...event,target:1,z:29}])
+  assert.equal(rays.count,16,'impacts remain visible on a distant opponent')
   units.dispose()
+})
+
+test('TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame',async()=>{
+  const scene=new T.Scene(),eye=new T.PerspectiveCamera(70,16/9,.025,480)
+  scene.add(eye)
+  const g=createGame(2)
+  const actors=createActors(scene,eye,{low:true,kits:await load(true)})
+  actors.update(0,g,1,0,[])
+  const muzzle=scene.getObjectByName('Operator').getObjectByName('Muzzle')
+  const flash=()=>scene.getObjectsByProperty('isSprite',true).filter(s=>s.visible && s.material.blending===T.AdditiveBlending)
+  const pos=()=>muzzle.getWorldPosition(new T.Vector3())
+  const shot={type:'shot',who:0,x:0,y:1,z:0}
+  actors.update(1/60,g,1,0,[shot])
+  const origin=pos()
+  assert.equal(flash().length,1)
+  assert.ok(flash()[0].position.distanceTo(origin)<1e-6)
+  g.players[0].x+=.08
+  actors.update(1/60,g,1,0)
+  assert.ok(pos().distanceTo(origin)>.04)
+  assert.ok(flash()[0].position.distanceTo(pos())<1e-6)
+  actors.update(1/60,g,1,0)
+  assert.equal(flash().length,0)
+  actors.update(1/30,g,1,0,[shot])
+  assert.equal(flash().length,1)
+  actors.update(1/30,g,1,0)
+  assert.equal(flash().length,0)
+  actors.dispose()
+})
+
+test('TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy',async()=>{
+  const kits=await load(false)
+  for(const [aspect,parts] of [[16/9,kits.near],[9/16,kits.medium]]){
+    const scene=new T.Scene()
+    const camera=new T.PerspectiveCamera(70,aspect,.025,480)
+    camera.position.set(0,EYE,32)
+    scene.add(camera)
+    const low=parts===kits.medium
+    const game=createGame(1,42)
+    const p=game.players[0]
+    const units=createActors(scene,camera,{low,kits:{...kits,near:parts}})
+    const loaded=camera.getObjectByName('Magazine'),spare=camera.getObjectByName('Spare')
+    const glove=camera.getObjectByName('Cradle')
+    assert.ok(loaded.visible && !spare.visible)
+    assert.equal(loaded.geometry,spare.geometry)
+    assert.equal(spare.children.length,2)
+    const v=new T.Vector3()
+    function belowFrame(mesh) {
+      const points=mesh.geometry.attributes.position
+      for(let i=0;i<points.count;i++){
+        v.fromBufferAttribute(points,i).applyMatrix4(mesh.matrixWorld).project(camera)
+        if(v.y>=-1)return false
+      }
+      return true
+    }
+    for(const incoming of [spare,loaded]){
+      let changes=0
+      for(let frame=0;frame<=96;frame++){
+        const before=loaded.visible
+        p.reload=(96-frame)/60
+        game.time+=1/60
+        units.update(1/60,game,0,0)
+        scene.updateMatrixWorld()
+        assert.notEqual(loaded.visible,spare.visible)
+        if(loaded.visible!==before){
+          changes++
+          assert.ok(incoming.visible)
+          assert.ok(belowFrame(glove) && belowFrame(incoming))
+          assert.equal(units.weaponPose(),'magazine-out')
+        }
+      }
+      assert.equal(changes,1)
+      assert.ok(incoming.visible && incoming.position.length()<1e-6)
+      assert.equal(units.weaponPose(),'ready')
+      camera.fov=46
+      camera.updateProjectionMatrix()
+      units.update(1/60,game,0,1)
+      scene.updateMatrixWorld()
+      checkSight(camera)
+      camera.fov=70
+      camera.updateProjectionMatrix()
+    }
+    p.reload=.6
+    units.update(1/30,game,0,0)
+    assert.ok(spare.visible)
+    units.dispose()
+    assert.equal(camera.children.length,0)
+    const fresh=createActors(scene,camera,{low,kits:{...kits,near:parts}})
+    fresh.update(0,createGame(),0,0)
+    assert.ok(camera.getObjectByName('Magazine').visible)
+    assert.equal(camera.getObjectByName('Spare').visible,false)
+    assert.equal(fresh.weaponPose(),'ready')
+    fresh.dispose()
+  }
 })

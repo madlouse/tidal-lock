@@ -1,6 +1,7 @@
 import * as T from 'three'
 
 const UP = new T.Vector3(0, 1, 0)
+const FLASH_TIME=.024
 
 // The same radial falloff gives the guards contact shadows and the flash
 // its bright core. No external image, canvas or asset server is needed.
@@ -26,7 +27,7 @@ export function effects(world, map) {
     const sprite = new T.Sprite(glowMat)
     world.add(sprite)
     sprite.visible = false
-    return sprite
+    return {sprite,ttl:0}
   })
   const casingMaterial=new T.MeshStandardMaterial({color:0xbf9048,roughness:.41,metalness:.56})
   const brass=new T.CylinderGeometry(.0046,.005,.024,8)
@@ -54,20 +55,22 @@ export function effects(world, map) {
   }))
   const scratch = new T.Object3D(), dir = new T.Vector3(), offset = new T.Vector3()
   let next = 0
-  function line(start, delta, color, size, duration, spark) {
+  function line(start, delta, color, size, duration, spark, streak = false) {
     const entry = records[next++ % records.length]
     entry.start.copy(start)
     entry.delta.copy(delta)
     entry.size = size
     entry.ttl = entry.duration = duration
     entry.spark = spark
+    entry.streak = streak
     entry.color.set(color)
   }
-  function fire(e, muzzle, local, ads) {
+  function fire(e, muzzle, local, ads, hitViewer=false) {
     const flare = flares[e.who]
-    const origin = muzzle.getWorldPosition(flare.position)
-    flare.userData.ttl = .055
-    flare.userData.diameter = local ? .079 - ads * .060 : .43
+    const origin = muzzle.getWorldPosition(flare.sprite.position)
+    flare.mount=muzzle
+    flare.ttl=FLASH_TIME
+    flare.diameter = local ? .079 - ads * .060 : .283
     muzzle.getWorldQuaternion(rotation)
     const shell=cases[nextCase++%cases.length]
     const scale=local?.32:1
@@ -83,7 +86,7 @@ export function effects(world, map) {
       const a=i*Math.PI*.4+Math.random()*.27
       offset.set(Math.cos(a)*.041, Math.sin(a)*.027,-.064-Math.random()*.11)
         .applyQuaternion(rotation).multiplyScalar(scale)
-      line(origin,offset,0xffbf56,(local&&ads>.7?.0038:.008)*scale,.054,false)
+      line(origin,offset,0xffbf56,(local&&ads>.7?.0038:.008)*scale,.012,false)
     }
     const end = new T.Vector3(e.x, e.y, e.z)
     dir.subVectors(end, origin)
@@ -91,9 +94,15 @@ export function effects(world, map) {
     if (length > 1) {
       // Leave the near-camera part of the ray clear of the sight.
       offset.copy(origin).addScaledVector(dir, Math.min(.45, .85 / length))
-      line(offset, dir.subVectors(end, offset), 0xffc25e, local && ads>.7?.004:.009, .056, false)
+      // Only a short moving part of the trajectory catches the light.
+      // Fade the tail before it can pass through the player's near plane.
+      dir.subVectors(end,offset)
+      if(!local)dir.multiplyScalar(Math.max(0,1-1.15/dir.length()))
+      if(dir.lengthSq()>.2)line(offset,dir,0xd69253,local && ads>.7?.0028:.0046,.059,false,true)
     }
-    if (length < 90 && length > .7 && e.y > -.1) {
+    // A hit on the viewer already has a HUD and sound response. Its
+    // contact is inside the first-person near field, not a distant surface.
+    if (!hitViewer && length < 90 && length > .7 && e.y > -.1) {
       for (let i = 0; i < (e.damage ? 10 : 5); i++) {
         dir.set(Math.random() - .5, Math.random() - .25, Math.random() - .5)
         dir.multiplyScalar(.98)
@@ -101,12 +110,15 @@ export function effects(world, map) {
       }
     }
   }
-  function update(dt) {
-    for (const sprite of flares) {
-      const data = sprite.userData
+  function update(dt,eye) {
+    // Smoke and sparks drift in world space, but the incandescent core
+    // belongs on the moving barrel, even during a rapid turn or sprint.
+    for (const data of flares) {
+      const {sprite}=data
       sprite.visible = data.ttl > 0
       if (sprite.visible) {
-        sprite.scale.setScalar(data.diameter * data.ttl / .055)
+        data.mount.getWorldPosition(sprite.position)
+        sprite.scale.setScalar(data.diameter * data.ttl / FLASH_TIME)
         data.ttl -= dt
       }
     }
@@ -130,11 +142,19 @@ export function effects(world, map) {
     let count = 0
     for (const ray of records) {
       if (ray.ttl <= 0) continue
+      // A near miss against cover can also send a splinter into the lens.
+      if(ray.spark && eye && ray.start.distanceToSquared(eye)<1.15**2) {
+        ray.ttl=0
+        continue
+      }
       const t = 1 - ray.ttl / ray.duration, radius = ray.size * (1 - t)
-      scratch.position.copy(ray.start).addScaledVector(ray.delta, ray.spark ? t : .5)
+      const length=ray.delta.length()
+      const fraction=ray.streak?Math.min(.167,1.24/length):ray.spark?.3:1
+      const position=ray.streak?fraction*.5+t*(1-fraction):ray.spark?t:.5
+      scratch.position.copy(ray.start).addScaledVector(ray.delta,position)
       if (ray.spark) scratch.position.y -= t*t * .15
       scratch.quaternion.setFromUnitVectors(UP, dir.copy(ray.delta).normalize())
-      scratch.scale.set(radius, ray.delta.length() * (ray.spark ? .3 : 1), radius)
+      scratch.scale.set(radius,length*fraction,radius)
       scratch.updateMatrix()
       rays.setMatrixAt(count, scratch.matrix)
       rays.setColorAt(count++, ray.color)

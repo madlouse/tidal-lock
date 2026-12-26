@@ -34,7 +34,8 @@ try {
     if(n%fps===0)console.log(new Date().toISOString(),n)
     await route.fulfill({status:200,body:'ok'})
   })
-  await page.goto(server.resolvedUrls.local[0]+'tests/motion.html?'+params,{waitUntil:'domcontentloaded'})
+  const fixture=params.has('formation')?'formation':'motion'
+  await page.goto(server.resolvedUrls.local[0]+'tests/'+fixture+'.html?'+params,{waitUntil:'domcontentloaded'})
   await page.locator('output').filter({hasText:/done|failed/}).waitFor({timeout:3600000})
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('output').textContent(),'done')

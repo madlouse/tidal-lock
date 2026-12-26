@@ -15,7 +15,10 @@ import { createGame, step, EYE } from '../src/sim.js'
 // All movement, AI and hit records come from ordinary simulation ticks.
 // The spectator cameras are solely for checking the turn and encirclement.
 const output=document.querySelector('output')
-const low=new URLSearchParams(location.search).get('quality')==='low'
+const options=new URLSearchParams(location.search)
+const low=options.get('quality')==='low'
+const sequenceOfTurns=options.has('turn')
+const passingShot=options.has('fire')
 const check=(ok,why)=>{if(!ok)throw new Error(why)}
 async function* frames() {
   const scene=new T.Scene(),eye=new T.PerspectiveCamera(70,16/9,.025,480)
@@ -71,7 +74,7 @@ async function* frames() {
     animate(0,0)
     check(eye.getObjectByName('Magazine').position.length()===0,'magazine did not reset')
   }
-  function animate(dt,ads) {
+  function animate(dt,ads,viewer) {
     const p=game.players[id]
     eye.position.set(p.x,EYE,p.z)
     eye.rotation.set(p.pitch,-p.yaw,0,'YXZ')
@@ -80,7 +83,7 @@ async function* frames() {
     level.update(game.time,new Set(game.opened),id)
     const events=game.events.filter(e=>e.id>last)
     if(events.length)last=events.at(-1).id
-    actors.update(dt,game,id,ads,events)
+    actors.update(dt,game,id,ads,events,viewer)
     return events
   }
 
@@ -115,14 +118,26 @@ async function* frames() {
   let previous=first.rotation.y,turn=0,peak=0
   for(let frame=1;frame<=132;frame++){
     const drive=frame<=111?{forward:1,sprint:true}:{}
-    step(game,[drive,drive],1/30)
-    animate(1/30,0)
+    const firing=passingShot && frame===62
+    step(game,[firing?{...drive,fire:true}:drive,drive],1/30)
+    const events=animate(1/30,0,frame<=99?observer.position:undefined)
+    if(frame===62){
+      for(const name of ['Guard','Operator'])
+        check(scene.getObjectByName(name).getObjectByName('Body').geometry===kit.near.Body,'missing close LOD')
+    }
+    if(firing) {
+      const hit=events.find(e=>e.who===0 && e.type==='shot')
+      check(hit?.target===2 && hit?.damage===68,'missing passing shot')
+      const barrel=scene.getObjectByName('Operator').getObjectByName('Muzzle')
+      const dir=new T.Vector3(0,0,-1).applyQuaternion(barrel.getWorldQuaternion(new T.Quaternion()))
+      check(dir.z<-.98 && Math.abs(dir.y)<.05,'raised barrel during a passing shot')
+    }
     const delta=first.rotation.y-previous
     turn+=delta
     peak=Math.max(peak,Math.abs(delta))
     previous=first.rotation.y
-    if([61,66,71,76,81,86].includes(frame))
-      yield render(observer,'turn-'+frame,{heading:previous,turn,peak})
+    if(sequenceOfTurns?frame>=40 && frame<=99:[61,62,66,71,76,81,86].includes(frame))
+      yield render(observer,'turn-'+frame,{heading:previous,turn,peak,firing})
   }
   check(Math.abs(turn)>2.85 && peak<=5.8/30+.0001,'missing or discontinuous half turn')
   const rival=scene.getObjectByName('Operator')
@@ -130,6 +145,39 @@ async function* frames() {
   check(rival.visible && body.geometry===kit.near.Body,'rival not promoted')
   check(first.visible && first.getObjectByName('Body').geometry===kit.near.Body,'sentry not promoted')
   yield render(eye,'both',{turn,peak,memory})
+  memory=clear()
+
+  // Retreat after firing. The reinforcement must see and pursue the
+  // shooter while keeping both boots and the equipment clear of the case.
+  await start(1,0,1)
+  for(let n=1;n<=560;n++){
+    const ads=n>=115 && n<192
+    step(game,[{ads,fire:n===180||n===189,reload:n===372,forward:n>=200 && n<260?-1:0}],1/60)
+    animate(1/60,Number(ads))
+    if([435,477,505,552].includes(n)){
+      const b=game.bots[2]
+      check(b.target===0,'reinforcement lost a visible shooter')
+      yield render(eye,'case-'+n,{x:b.x,z:b.z,intent:b.intent})
+    }
+  }
+  memory=clear()
+
+  // At two presented frames per second the flanker stops between
+  // snapshots. Previously a planted foot remained 1.24 m behind its hip.
+  await start(1,0,1)
+  const flanker=scene.getObjectsByProperty('name','Guard').find(o=>o.userData.id===4)
+  for(let n=1;n<=540;n++) {
+    const ads=n>=115 && n<192
+    step(game,[{ads,fire:n===180||n===189,reload:n===372}],1/60)
+    if(n%30)continue
+    animate(.35,Number(ads))
+    if(n<480)continue
+    let peak=0
+    flanker.traverse(o=>{if(/^(Thigh|Shin)/.test(o.name))peak=Math.max(peak,o.scale.y)})
+    check(peak>=.99 && peak<=1.03,'stretched leg after a slow frame')
+    if(n===510)check(game.bots[2].intent==='hold','did not reproduce the stop')
+    yield render(eye,'stop-'+n,{peak})
+  }
   memory=clear()
 
   await start(1,0,23281)

@@ -19,7 +19,13 @@ function update(){
   $('sound').setAttribute('aria-pressed',String(p.volume))
 }
 update()
-function store(){if(!save())toast('浏览器存储不可用，本次记录仅在当前页面有效')}
+function store(feedback){
+  const saved=save()
+  const warning=$('storageNote')
+  if(warning && $('modal').open)warning.hidden=saved
+  else if(!saved)toast((feedback?feedback+' · ':'')+'浏览器存储不可用，设置仅在当前页面有效')
+  else if(feedback)toast(feedback)
+}
 solo.onclick=()=>mode(false)
 multi.onclick=()=>mode(true)
 $('hall').onclick=()=>{hide();go.focus()}
@@ -29,8 +35,7 @@ $('sound').onclick=()=>{
   unlock()
   if(p.volume)sound('loot')
   update()
-  store()
-  toast(p.volume?'声音已开启':'已静音')
+  store(p.volume?'声音已开启':'已静音')
 }
 $('stash').onclick=$('assets').onclick=()=>{
   const count=p.stock.reduce((a,v)=>a+v.count,0)
@@ -66,7 +71,8 @@ $('settings').onclick=()=>{
   show('行动设置','<label class="line">音效<input id="enableSound" type="checkbox" '+(p.volume?'checked':'')+'></label>'+
     '<label class="line">灵敏度 <output id="pct">'+p.sensitivity+'%</output><input id="sens" type="range" min="30" max="200" value="100"></label>'+
     '<div class="line"><span>画质</span><div class="quality" role="radiogroup" aria-label="画质">'+quality+'</div></div>'+
-    '<p>自动按设备选择画质。精细保留近景细节和动态投影，节能降低渲染分辨率，改用简化投影。</p>'+action('done','完成'))
+    '<p>自动按设备选择画质。精细保留近景细节和动态投影，节能降低渲染分辨率，改用简化投影。</p>'+
+    '<p id="storageNote" role="status" hidden>浏览器存储不可用，设置仅在当前页面有效。</p>'+action('done','完成'))
   $('sens').value=p.sensitivity
   $('sens').oninput=()=>{p.sensitivity=Number($('sens').value);$('pct').value=p.sensitivity+'%';store()}
   $('enableSound').onchange=()=>{p.volume=$('enableSound').checked;update();store();unlock()}

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step, abandon } from '../src/sim.js'
 import { BOTS, CACHES, EXITS } from '../src/map.js'
-import { clear, route } from '../src/routing.js'
+import { clear, patrolClear, patrolRoute, route, tuck } from '../src/routing.js'
 
 test('TL-04: route from every post to every cache and exit clears solid cover', () => {
   for (const from of BOTS) for (const to of [...CACHES,...EXITS]) {
@@ -190,4 +190,88 @@ test('TL-04: a guard near the corner breaks sight during a reload and reappears'
     if(hidden && b.target===0 && !b.reload && shot)returned=true
   }
   assert.ok(hidden && returned)
+})
+
+test('TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again',()=>{
+  const game=createGame(2,92)
+  const [b]=game.bots
+  let last=0,closest=Infinity,tucked=0,refired=false
+  for(let n=1;n<=132;n++){
+    const drive=n<=111?{forward:1,sprint:true}:{}
+    step(game,[drive,drive],1/30)
+    const weight=tuck(b,game)
+    const p=game.players[0]
+    closest=Math.min(closest,Math.hypot(p.x-b.x,p.z-b.z))
+    if(weight>.95)tucked++
+    const shots=game.events.filter(e=>e.id>last && e.who===b.id && e.type==='shot')
+    last=game._seq
+    if(shots.length) {
+      assert.ok(weight<=.06,'guard fired a raised weapon')
+      if(tucked && b.moving && b.target===0 && Math.cos(b.yaw)>.9)refired=true
+    }
+  }
+  assert.ok(closest<.8 && tucked>=10 && refired)
+})
+
+test('TL-04: bodies out of play do not suppress the guard or raise a weapon',()=>{
+  const g=createGame(2)
+  const [p,rival]=g.players
+  Object.assign(rival,{x:p.x,z:p.z-1})
+  assert.equal(tuck(p,g),1)
+  rival.status='escaped'
+  assert.equal(tuck(p,g),0)
+  rival.status='dead'
+  rival.hp=0
+  assert.equal(tuck(rival,g),0)
+  assert.equal(tuck(p,g),0)
+})
+
+test('TL-04: sentries route and slide around low cases without changing player sight or search',()=>{
+  const g=createGame(1,1)
+  const [box]=CACHES
+  assert.ok(clear(box.x,box.z))
+  assert.ok(!patrolClear(box.x,box.z))
+  const start={x:box.x-2.5,z:box.z}
+  const end={x:box.x+2.5,z:box.z}
+  const path=patrolRoute(start,end)
+  assert.ok(path.length>=2)
+  assert.deepEqual(path.at(-1),end)
+  let a=start
+  for(const b of path) {
+    for(let i=0;i<=80;i++)assert.ok(patrolClear(a.x+(b.x-a.x)*i/80,a.z+(b.z-a.z)*i/80))
+    a=b
+  }
+  let closest=Infinity
+  for(let n=1;n<=560;n++) {
+    step(g,[{ads:n>=115 && n<192,fire:n===180||n===189,reload:n===372,forward:n>=200 && n<260?-1:0}],1/60)
+    for(const b of g.bots)assert.ok(patrolClear(b.x,b.z),'guard entered case footprint at tick '+n)
+    const wing=g.bots[2]
+    closest=Math.min(closest,Math.hypot(wing.x-box.x,wing.z-box.z))
+  }
+  assert.equal(g.players[0].kills,1)
+  assert.equal(g.bots[2].target,0)
+  assert.ok(closest>1 && closest<1.5,'the flanker must still reach the cache')
+})
+
+test('TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet',()=>{
+  const g=createGame(1,1)
+  const p=g.players[0]
+  step(g,[],9.9)
+  assert.ok(g.bots.every(b=>b.target==null))
+  assert.equal(p.hp,100)
+  const raid=createGame(1,1)
+  for(let n=1;n<=560;n++){
+    step(raid,[{ads:n>=115 && n<192,fire:n===180||n===189,reload:n===372}],1/60)
+    if(n===189)assert.equal(raid.bots[2].target,null)
+    if(n===300){
+      assert.ok(raid.time-raid.players[0]._lastShot>.7)
+      assert.equal(raid.bots[2].target,0)
+    }
+  }
+  const stationary=raid.players[0]
+  assert.equal(stationary._advanced,false)
+  assert.equal(stationary.kills,1)
+  assert.equal(stationary.near,'cache')
+  assert.equal(raid.bots[2].target,0)
+  assert.ok(stationary.hp<100)
 })

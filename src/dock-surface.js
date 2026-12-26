@@ -48,16 +48,30 @@ const metal=`
   float edge=pow(1.-abs(dot(eyed,normalize(harborNormal))),4.);
   totalEmissiveRadiance+=vec3(.023,.032,.046)*edge*(.4+cloud*.8);
 `
+const foam=`
+  // A dark waterline below the moored hulls, broken reflections and foam.
+  vec2 hull=water*sign(-water.y)+vec2(4.03,49.6);
+  float keel=length((mat2(.951,-.31,.31,.951)*hull)*vec2(.18,.48));
+  diffuseColor.rgb*=.24+.76*smoothstep(.79,1.41,keel+.21*wave);
+  float kelp=texture2D(grainField,water*vec2(.013,.081)).r;
+  float swell=texture2D(grainField,water*vec2(.089,.29)).r;
+  diffuseColor.rgb+=vec3(.24,.3,.34)*smoothstep(.71,.97,swell*.51+kelp*.27+wave*.22);
+`
 const sea=`
   vec2 water=harborPos.xz;
-  float wave=grit(water*vec2(.51,6.));
-  float small=sampleGrain(water*vec2(2.7,26.));
-  vec3 normalW=normalize(vec3(.26*(wave-.5),1.,.21*(small-.5)));
-  vec3 refl=reflect(normalize(harborPos-cameraPosition),normalW);
+  // Cross chop breaks up the long wind streaks when viewed along the quay.
+  vec2 current=mat2(.82,-.57,.57,.82)*water;
+  float wave=.54*grit(water*vec2(2.1,5.6))+.46*grit(current*vec2(4.3,8.9));
+  float small=sampleGrain(water*vec2(13.,23.));
+  vec3 normalW=normalize(vec3(.27*(wave-.5),1.,.31*(small-.5)));
+  vec3 viewDir=normalize(harborPos-cameraPosition);
+  float rim=pow(1.-abs(dot(viewDir,normalW)),4.);
+  vec3 refl=reflect(viewDir,normalW);
   float shine=pow(max(0.,dot(refl,normalize(vec3(-37.,32.,-53.)))),24.);
-  diffuseColor.rgb*=.36+wave*.74+small*.23;
-  totalEmissiveRadiance+=vec3(.091,.149,.185)*smoothstep(.13,.83,wave)
-    +vec3(.95,.71,.45)*shine*wave;
+  diffuseColor.rgb*=.51+wave*.51+small*.28;
+  totalEmissiveRadiance+=vec3(.081,.14,.16)*smoothstep(.1,.89,wave)
+    +vec3(.115,.162,.19)*rim*(.11+.43*small)+vec3(.95,.71,.45)*shine*wave;
+  ${foam}
 `
 
 export function dockMaterial(surface, noise, config, lights) {
@@ -104,8 +118,13 @@ function lightDock(surface,noise,config,[hemi,sun,bounce]) {
     float flatness=1.-smoothstep(0.,.59,normalize(cameraPosition-harborPos).y);
     diffuseColor.rgb+=vec3(.084,.131,.166)*wet*flatness;
   `:`
-    float wave=texture2D(grainField,harborPos.xz*vec2(.007,.091)).r;
-    diffuseColor.rgb*=.61+.78*wave;
+    vec2 water=harborPos.xz;
+    float wave=texture2D(grainField,water*vec2(.014,.091)).r;
+    float fine=texture2D(grainField,water*vec2(.054,.082)).r;
+    float rim=pow(1.-abs(normalize(cameraPosition-harborPos).y),4.);
+    diffuseColor.rgb*=.46+.49*wave+.48*fine;
+    diffuseColor.rgb+=vec3(.074,.105,.12)*rim*(.19+.74*fine+.21*wave);
+    ${foam}
   `
   mat.customProgramCacheKey=()=>surface+'-static'
   mat.onBeforeCompile=s=>{

@@ -40,25 +40,53 @@ GLTFPACK="$out/tools/node_modules/.bin/gltfpack" bash artwork/rig/build.sh "$out
 for level in rig field far; do cmp "src/kit/$level.glb" "$out/$level.glb"; done
 node scripts/check-kit.mjs
 node scripts/check-gait.mjs
+node scripts/check-cadence.mjs
+node scripts/check-clearance.mjs
+node scripts/check-clearance.mjs --near
+blender -b artwork/rig/Tidal-Lock.blend --python-exit-code 1 --python scripts/check-animation.py -- "$out/pose.json"
 ```
 
-Sculta 严格模式下生成一个封闭壳体，308 个顶点、470 个面、三个通孔，无非流形边。导出按米制写回。交接时从新目录独立安装依赖和重建，逐字节比对三份 GLB，另起 Blender 进程打开工程并定位第 89 帧。下表的时间取自本次构建各层的 Blender 脚本日志，不包含进程启动、依赖下载和封装。三角面数按节点实例统计，含两个可替换的盔部附件，每个出场人物只使用其中一种。
+Sculta 严格模式下生成一个封闭壳体，308 个顶点、470 个面、三个通孔，无非流形边。导出按米制写回。交接时从新目录独立安装依赖和重建，逐字节比对三份 GLB，另起 Blender 进程打开原工程，核对每一帧与实时求解器的采样。40 个分件在 193 帧共 7,720 个局部变换矩阵，转换坐标系后单元素最大绝对差约为 5.41 × 10⁻⁷，允许误差小于 10⁻⁵。下表的时间取自本次构建各层的 Blender 脚本日志，不包含进程启动、依赖下载和封装。三角面数按节点实例统计，含两个可替换的盔部附件，每个出场人物只使用其中一种。
 
 | 层级 | 文件字节数 | 三角面 | Blender 用时 | 用途 |
 |---|---:|---:|---:|---|
-| rig | 951,232 | 174,066 | 12.69 秒 | 检视、精细档持枪与近景 |
-| field | 259,036 | 39,460 | 3.31 秒 | 精细档中景、节能档持枪与近景 |
-| far | 95,740 | 10,903 | 1.61 秒 | 远景 |
+| rig | 951,232 | 174,066 | 9.68 秒 | 检视、精细档持枪与近景 |
+| field | 259,036 | 39,460 | 2.70 秒 | 精细档中景、节能档持枪与近景 |
+| far | 95,740 | 10,903 | 1.34 秒 | 远景 |
 
 交接时以 `sha256sum -c artwork/rig/SHA256SUMS` 核对文件。节点有局部枢轴，读取时应用 glTF 量化变换，保留法线、颜色、表面参数和索引。切换距离层级时只替换几何，保留动作相位、关节、枪口与事件。不要重排节点名或移除 UV。两种阵营、武器、动作、程序材质和音效为本项目制作。工具的二进制不打包。运行依赖许可见 [第三方说明](../../public/licenses.txt)。
 
 ## 镜头检查
 
-[回收员近景](../../docs/media/operator.png) · [守卫近景](../../docs/media/guard.png) · [武器侧面](../../docs/media/carbine.png) · [精细档连续动作](../../docs/media/action.mp4)
+[回收员近景](../../docs/media/operator.png) · [守卫近景](../../docs/media/guard.png) · [武器侧面](../../docs/media/carbine.png) · [精细档连续动作](../../docs/media/action.mp4) · [近身交会](../../docs/media/passing.mp4)
 
 原型枪焰和烟雾过大，压低了发光面积、烟团尺寸和抛壳尺度。早期版本的护臂边缘有穿插，调整了衣料和带扣的层次。第一轮连续动作检查发现第 61–62 帧落脚漂移约 20 厘米，第 86–87 帧横移约 10 厘米，急停时累计约 23 厘米。现以世界坐标锁住支撑脚，转向、迈出和收脚都要先抬脚。第一版第 202 帧退镜时边框遮住首哨，现仅在过渡相位平滑混合近眼轮廓，完全开镜以实体通孔为准。
 
 第二轮比较两阵营各 8 张、武器 5 张、两档第一人称各 7 张，共 35 张静帧。精细档 768×432 用 Mesa llvmpipe，节能档 640×360 用 SwiftShader。两段各 264 帧，24 fps、11 秒，0–2.25 秒为回收员转台，2.25–7 秒为守卫接近、横移、射击、受击倒地，7–11 秒为开镜、射击、退镜和换弹。按原速解码后检查连续帧组和原尺寸关键帧。非作者复核确认上述滑步消失，第 182、202 帧能看见首哨。测试时钟固定，片中没有 HUD 和声音。实际行进由模拟驱动，不能由此推断玩家设备帧率或声场。
+
+## 持枪接触与错身
+
+初版在两人对冲时枪械会穿过对方的前臂。最先尝试让双方都抬起枪管，侧拍发现回收员开火时枪口朝上。现由守卫收枪并停火，回收员将枪托经肩外侧收回，握把仍带动手腕。两人错开之后，守卫转身重新抬枪。早期亮焰比枪口多停了一帧，现在 24 毫秒的亮芯跟随枪管，烟留在世界坐标里。
+
+进一步检查发现低姿与转身时枪托会埋进护甲，左前臂会穿进胸挂。为两侧肩膀留出转角，抬肘后让枪托走弧线，锁骨带动肩部最多移动 32 毫米。换弹和倒下时把武器留在前袋外侧。调整后重新生成 193 帧 Blender 时间轴，基础几何未改。
+
+[分件检查](../../scripts/check-clearance.mjs) 读取实际 GLB，用层次包围盒筛选相交候选，再检查双向三角面边线。默认按玩家视距选层，`--near` 按侧拍视距选层。种子 92 两人冲刺的两种输入分别在 24、30、60 Hz 重放。中心相距 3 米内逐件比对两个人物。整个转身段还核对前臂、枪体、枪机、弹匣和手套与自身头部、护甲、背囊、腰带和大腿。另有种子 1 的退守绕箱路线和两种角色各 236 帧的持枪、受击、换弹与倒地序列。验证限于这些采样姿势和部件，不能排除任意姿态的软衣叠压或两帧之间的接触。
+
+第三轮对比两条错身路线、两种观察距离、两档画质与三种更新频率。24 组内上述部件未测出三角面相交。对绕箱增援连续检查 560 步，其中接近首箱的 140 帧均未见鞋、腿或装备穿过闭盖。另用对应视距选层拍摄[开火路线](../../docs/media/passing.mp4)，从第 40 到 99 步连续观察。第 62 步玩家开火，第 63 步枪口已无上一帧亮焰。第 89 和 94 步守卫转身后反击。可在项目根目录用下列命令复核侧拍。每段 60 帧，30 fps。
+
+```bash
+out=$(mktemp -d)
+EVIDENCE_DIR="$out" node scripts/verify-scene.mjs --combat --turn --passing-shot
+for mode in full low; do
+  ffmpeg -framerate 30 -start_number 40 -i "$out/$mode-turn-%02d.png" -frames:v 60 -vcodec libx264 -pix_fmt yuv420p -preset fast -crf 14 -movflags +faststart "$out/$mode.mp4"
+done
+```
+
+### 低帧率停步与换弹
+
+一次实战截图中，增援停下时旧落点仍在 1.24 米外，单腿被拉到原长的 1.778 倍。扩展到后退路线后，最差一次接近两倍。现在每只脚各自检查与髋部的距离。位置发生变化或绘制间隔超过 80 毫秒，且角色已经静止时，超出触及范围的脚会在当前站位重新落地。普通行走继续锁定接地脚。两条路线各 561 次模拟，用 12 种采样间隔和所有起始余数检查三层模型。另外增加了 1 条慢帧复现序列和 128 条不等间隔序列，包含位置不变但步态从移动变成站定的情况。70,062 个姿态中腿长倍率最大约为 1.026。另看守卫停止前、中、后三次采样的画面。极慢设备仍会跳过部分动作。
+
+第一人称卸下弹匣时，左手带着它离开画面下缘，随后从另一侧带回有两条色带的备用弹匣。两者共用网格，分别控制显示。连续两次换弹只在手与弹匣都低于画面时各交换一次。场外检视和第三人称使用单匣动作。倒地时身体压向背包，长枪随双手转向胸前。躯干与地面接触由动画近似，未做布料或全身刚体模拟。
 
 三层模型分别以 24 和 60 Hz 复算接近、带转弯的巡逻和冲刺。18 组中相邻两帧足底同时距地 1 厘米内时，鞋枢轴水平漂移均小于 0.00001 米。另检查枪口和手脚关节、每档 25 条开镜通视射线、倒地最低点和地面支撑。贴地判据只约束连续着地的帧，仍需观察落脚前后、转向和碰撞。可用下列命令另存复核样本。
 
@@ -66,7 +94,7 @@ Sculta 严格模式下生成一个封闭壳体，308 个顶点、470 个面、�
 out=$(mktemp -d)
 OPTIONS='?rig&guard' EVIDENCE_DIR="$out/guard" node scripts/verify-actors.mjs
 OPTIONS='?rig' EVIDENCE_DIR="$out/human" node scripts/verify-actors.mjs
-EVIDENCE_DIR="$out/rifle" node scripts/verify-actors.mjs
+OPTIONS='?bare' EVIDENCE_DIR="$out/rifle" node scripts/verify-actors.mjs
 OPTIONS='?view&guard' EVIDENCE_DIR="$out/detail" node scripts/verify-actors.mjs
 OPTIONS='?view&guard&low' EVIDENCE_DIR="$out/light" node scripts/verify-actors.mjs
 OPTIONS='width=768&fps=24' EVIDENCE_DIR="$out/frames" node scripts/render-motion.mjs

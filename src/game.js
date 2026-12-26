@@ -3,6 +3,7 @@ import { startDisplay, submitter } from './display.js'
 import { step, createGame } from './sim.js'
 import { inventory, fmt, profile } from './profile.js'
 import { controls } from './controls.js'
+import { silence } from './audio.js'
 import { makeHud } from './hud.js'
 import './hud.css'
 
@@ -20,6 +21,7 @@ export async function run(net,finish){
   const input=controls(canvas,state.players[index],pause,backpack)
   function freeze(){
     frozen=true
+    if(!net)silence()
     input.reset()
     if(document.pointerLockElement===canvas)document.exitPointerLock()
     if(net)net.connection.send(input.sample(0))
@@ -69,8 +71,10 @@ export async function run(net,finish){
     const events=state.events.filter(ev=>ev.id>lastEvent)
     if(events.length)lastEvent=events.at(-1).id
     ads+=(Number(player.ads)-ads)*(1-Math.exp(-elapsed*19))
+    // Snap a sub-pixel FOV tail so a resting view stays still.
+    if(Math.abs(Number(player.ads)-ads)<.0005)ads=Number(player.ads)
     submit(state,input.view,ads,events,now)
-    hud(state,events,input.view.yaw,canvas.dataset.weapon==='sighted',display.footfalls())
+    hud(state,events,input.view.yaw,canvas.dataset.weapon==='sighted',display.footfalls(),display.reloading())
   }
   // Do not wait for animation frames to sample input or keep a room alive.
   const background=canvas.dataset.thread==='worker'
@@ -103,6 +107,7 @@ export async function run(net,finish){
     cancelAnimationFrame(frame)
     net?.connection.close()
     input.dispose()
+    silence()
     display.dispose()
   }}
 }

@@ -2,6 +2,7 @@ import { $,icon } from './ui.js'
 import { BLOCKS, EXITS, EXIT_RADIUS, CACHES } from './map.js'
 import { fmt,clock } from './profile.js'
 import { dispatch, spatialCue } from './dispatch.js'
+import { magazineReadout } from './presentation.js'
 import { sound } from './audio.js'
 const set=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v}
 export function makeHud(index,online){
@@ -33,6 +34,7 @@ export function makeHud(index,online){
   const radar=$('radar').getContext('2d',{willReadFrequently:true})
   let noteUntil=-1,injury=-1,hitUntil=-1,stamp=-1,radioUntil=-1
   const comms=dispatch()
+  const magazine=magazineReadout()
   const target=EXITS[index]
   const note=(msg,t,duration=2,color='white')=>{
     set('message',msg)
@@ -59,7 +61,7 @@ export function makeHud(index,online){
     c.fillStyle='white'
     c.beginPath();c.moveTo(0,-4);c.lineTo(2.8,3);c.lineTo(0,2);c.lineTo(-2.8,3);c.fill()
   }
-  return (game,events,yaw,sighted,footfalls=[])=>{
+  return (game,events,yaw,sighted,footfalls=[],cycling=false)=>{
     const me=game.players[index],t=game.time
     const {step,footHint,line}=comms(game,index,yaw,footfalls)
     if(step)sound('step',step.pan,step.proximity)
@@ -100,7 +102,8 @@ export function makeHud(index,online){
     $('hit').hidden=t>hitUntil
     $('crosshair').hidden=sighted
     $('message').hidden=t>noteUntil
-    set('hp',me.hp);set('meds',me.meds);set('ammo',me.mag);set('reserve',me.reserve)
+    const reading=magazine(me,t,cycling)
+    set('hp',me.hp);set('meds',me.meds);set('ammo',reading.mag);set('reserve',reading.reserve)
     $('life').style.width=me.hp+'%'
     $('life').style.background=me.hp<35?'#ff6445':'var(--mint)'
     set('time',clock(Math.ceil(game.left)))
@@ -117,6 +120,7 @@ export function makeHud(index,online){
       progress=me.extract
     }else if(me.heal){hint='治疗中';progress=1-me.heal/2}
     else if(me.reload){hint='更换弹匣';progress=1-me.reload/1.6}
+    else if(reading.seating){hint='更换弹匣 · 已可射击';progress=1}
     else if(me.near){
       hint=me.bag.length>=6?'背包已满':me.search>0?'正在搜索'+prompt:(touch?'长按搜索键 · ':'长按 E 搜索')+prompt
       progress=me.search

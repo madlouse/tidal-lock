@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tidal Lock · software depth reuse</title>
+<link rel="icon" href="data:,">
+<canvas></canvas>
+<div><button>Next</button> <output></output></div>
+<script type="module">
+import * as T from 'three'
+import { createLevel } from '../src/level.js'
+import { backdrop } from '../src/backdrop.js'
+import { createActors } from '../src/actors.js'
+import { loadModels } from '../src/models.js'
+import { createGame, step, EYE } from '../src/sim.js'
+
+const output=document.querySelector('output')
+const low=new URLSearchParams(location.search).get('quality')==='low'
+const check=(ok,why)=>{if(!ok)throw new Error(why)}
+async function* frames() {
+  const canvas=document.querySelector('canvas')
+  const renderer=new T.WebGLRenderer({canvas,antialias:false})
+  const gl=renderer.getContext()
+  renderer.shadowMap.enabled=!low
+  renderer.shadowMap.type=T.PCFSoftShadowMap
+  renderer.setSize(512,288)
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,16/9,.025,480)
+  scene.add(camera)
+  const level=createLevel(scene,low,true)
+  const kits=await loadModels(low)
+  const actors=createActors(scene,camera,{low,software:true,renderer,kits})
+  level.animateShadows()
+  const cache=backdrop(renderer,level,scene,camera)
+  const game=createGame(1,23281),p=game.players[0]
+  const read=()=>{
+    const pixels=new Uint8Array(canvas.width*canvas.height*4)
+    gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+    check(gl.getError()===gl.NO_ERROR,'WebGL read error')
+    return pixels
+  }
+  const compare=(frame,ads=0)=>{
+    camera.position.set(p.x,EYE,p.z)
+    camera.rotation.set(p.pitch,-p.yaw,0,'YXZ')
+    camera.fov=70-24*ads
+    camera.aspect=canvas.width/canvas.height
+    camera.updateProjectionMatrix()
+    actors.update(.1,game,0,ads,[])
+    level.update(game.time,new Set(game.opened),0)
+    // The uncached reference and the composited draw use exactly the same
+    // transforms, shaders and lights. Include lids, weapon and distant bots.
+    camera.layers.enable(1)
+    renderer.render(scene,camera)
+    camera.layers.disable(1)
+    const reference=read()
+    cache.render()
+    const result=read()
+    let delta=0,outliers=0
+    for(let i=0;i<result.length;i++){
+      const d=Math.abs(result[i]-reference[i])
+      delta+=d
+      if(d>12)outliers++
+    }
+    const mean=delta/result.length,frac=outliers/result.length
+    check(mean<1.5 && frac<.01,'color or depth mismatch '+frame+' '+JSON.stringify({mean,frac}))
+    return {frame,mean,frac}
+  }
+  yield compare('spawn')
+  step(game,[{search:true}],1.05)
+  check(game.opened.length===1,'opening')
+  yield compare('opening')
+  step(game,[],.4)
+  yield compare('opened')
+  step(game,[{ads:true}],.35)
+  yield compare('zoom',1)
+  step(game,[{yaw:.71,pitch:-.08,forward:1}],.5)
+  yield compare('turn')
+  renderer.setSize(368,448)
+  yield compare('portrait')
+  step(game,[{yaw:Math.PI}],.18)
+  yield compare('reverse')
+  step(game,[],.85)
+  yield compare('swell')
+  cache.dispose()
+  actors.dispose()
+  level.dispose()
+  const {geometries,textures}=renderer.info.memory
+  check(geometries<=1 && textures===0,'cached GPU allocations remain '+JSON.stringify({geometries,textures}))
+  renderer.dispose()
+  return {geometries,textures}
+}
+const sequence=frames()
+async function next(){
+  output.textContent=''
+  try {
+    const {done,value}=await sequence.next()
+    output.textContent=JSON.stringify({...value,done})
+  }catch(error){output.textContent=JSON.stringify({error:error.message})}
+}
+document.querySelector('button').onclick=next
+next()
+</script>

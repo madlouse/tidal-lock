@@ -1,3 +1,4 @@
+import { headlands, launch, shoreMaterial } from './shore.js'
 import { dockMaterial } from './dock-surface.js'
 import * as T from 'three'
 import { BLOCKS, CACHES, EXITS, EXIT_RADIUS, BOUNDS } from './map.js'
@@ -44,12 +45,13 @@ class Batch {
       return buffer
     }
     const p = attr('position',3), n = attr('normal',3), c = attr('color',3)
+    const stone = material.userData.coast ? attr('stone',1) : null
     const tex = material.map ? attr('uv',2) : null
     const idx = count>65535 ? new Uint32Array(indices) : new Uint16Array(indices)
     const normalMatrix = new T.Matrix3(), v = new T.Vector3()
     let base = 0, next = 0
     for (const [shape, pieces] of this.shapes) {
-      const {position,normal,uv} = shape.attributes
+      const {position,normal,uv,color:tones} = shape.attributes
       for (const {transform,color} of pieces) {
         normalMatrix.getNormalMatrix(transform)
         tint.set(color)
@@ -58,7 +60,9 @@ class Batch {
           p.setXYZ(base+i,v.x,v.y,v.z)
           v.fromBufferAttribute(normal,i).applyNormalMatrix(normalMatrix)
           n.setXYZ(base+i,v.x,v.y,v.z)
-          c.setXYZ(base+i,tint.r,tint.g,tint.b)
+          if(tones)c.setXYZ(base+i,tint.r*tones.getX(i),tint.g*tones.getY(i),tint.b*tones.getZ(i))
+          else c.setXYZ(base+i,tint.r,tint.g,tint.b)
+          if (stone) stone.setX(base+i,shape.userData.rock?1:0)
           if (tex) tex.setXY(base+i,uv.getX(i),uv.getY(i))
         }
         for (const i of shape.index.array) idx[next++] = i+base
@@ -377,27 +381,8 @@ function crane(batch,x,z,yaw,paint) {
 }
 
 function coast(batch,low) {
-  const rand = randomStream(600)
-  const cliff = new T.CylinderGeometry(.31,.6,1,7,1)
-  const lightTower = new T.CylinderGeometry(.36,.5,1,14)
-  for (let i=0; i<70; i++) {
-    const a = TAU*i/70, r = 90+rand()*25
-    const h = 7+rand()*24+8*Math.sin(4*a)
-    batch.add(cliff, i%2?0x485f68:0x537073,Math.cos(a)*r,h/2-4,Math.sin(a)*r,18+rand()*20,h,30)
-  }
+  headlands(batch,low,randomStream(358))
   for (const sign of [1,-1]) {
-    const x=sign*14, z=-sign*65
-    batch.add(cliff,0x606764,x,1,z,24,10,18)
-    for (let i=0; i<16; i++) {
-      const a=TAU*i/16, r=9+rand()*4
-      batch.add(cliff,0x5c6361,x+Math.cos(a)*r,-.5,z+Math.sin(a)*r,7,4+rand()*6,7)
-    }
-    batch.add(lightTower,trim,x,12,z,5,14,5)
-    batch.add(lightTower,0xdd5135,x,13.5,z,4.44,3,4.44)
-    batch.add(pole,iron,x,19,z,5.2,.7,5.2)
-    batch.add(pole,0xffd67a,x,20.35,z,2.95,2.1,2.95)
-    batch.add(lightTower,0xce4633,x,22,z,4.1,1.5,4.1)
-    batch.box(x,23,z,.14,3.2,.14,iron)
     for (let i=-42; i<=42; i+=3) {
       batch.box(42.28*sign,.45,i,.12,.93,.12,iron)
       batch.box(i,.45,42.28*sign,.12,.93,.12,iron)
@@ -415,11 +400,6 @@ function coast(batch,low) {
     }
     crane(batch,-24*sign,-54*sign,sign===1?-.15:PI-.15,0xce5629)
     crane(batch,55*sign,2*sign,sign*PI*.5,0xdc8f27)
-  }
-  for (let i=0; i<(low?95:480); i++) {
-    const a=rand()*TAU, r=44+rand()*65
-    batch.box(Math.cos(a)*r,-1.02,Math.sin(a)*r,1+rand()*5,.02,.2,
-      rand()<.92?0x257799:0xc9e6f2,a)
   }
 }
 
@@ -540,7 +520,7 @@ export function createLevel(scene, low=false, software=false) {
     else for (let i=0; i<Math.round(block.h/3.05); i++) container(cargo,labels,block,i,index,low)
   })
   coast(horizon,low)
-  const plain = new T.MeshLambertMaterial()
+  const plain = shoreMaterial(noise)
   const holds = cargo.mesh(dock('metal',{map:painted(256,weather,low)}))
   holds.castShadow = holds.receiveShadow = true
   const stamps = labels.mesh(new T.MeshLambertMaterial({
@@ -548,6 +528,15 @@ export function createLevel(scene, low=false, software=false) {
   }))
   stamps.receiveShadow = true
   root.add(holds, stamps, horizon.mesh(plain))
+  const ferry=launch(new Batch(),noise)
+  const boats=[ferry,ferry.clone()]
+  for(const [i,boat] of boats.entries()) {
+    const sign=i===0?1:-1
+    boat.position.set(-sign*4.03,-1.05,-sign*49.6)
+    boat.rotation.y=(i===0?0:PI)-.315
+    boat.name='Pilot boat'
+    root.add(boat)
+  }
   const crate=dock('metal')
   const lids = CACHES.map(cache => lootCase(cases,cache,crate))
   const boxes = cases.mesh(crate)
@@ -561,6 +550,13 @@ export function createLevel(scene, low=false, software=false) {
   })
   const opens = lids.map(()=>null)
   return {
+    separateBackdrop(layer) {
+      // Lids and exit beacons still animate even when the camera is steady.
+      for (const child of root.children) {
+        if (child.isLight) child.layers.enable(layer)
+        else if (child.isMesh && !lids.includes(child) && !boats.includes(child)) child.layers.set(layer)
+      }
+    },
     animateShadows() {
       // Software uses the static pier map plus projected character shadows.
       // Hardware renders the moving casters in the sun pass as well.
@@ -568,6 +564,11 @@ export function createLevel(scene, low=false, software=false) {
       sun.shadow.normalBias=.022
     },
     update(seconds, opened, activeExitIndex) {
+      for(const [i,boat] of boats.entries()) {
+        const t=seconds*1.47+i*PI
+        boat.position.y=-1.05+.071*Math.sin(t)
+        boat.rotation.z=.012*Math.sin(t+.56)
+      }
       lids.forEach((lid,i)=>{
         if (opened.has(i)) {
           opens[i] ??= seconds

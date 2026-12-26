@@ -27,6 +27,7 @@ try {
   level.dispose()
   const mat=finishMaterial(fabricMap(),{human,probe,low})
   for (const name of head?['Head',human?'Optics':'Watch']:['Carbine','Slide','Magazine','Trigger','Cradle']) {
+    if (args.has('bare') && (name==='Trigger' || name==='Cradle'))continue
     if (parts[name]) group.add(new T.Mesh(parts[name],mat))
   }
   const person=operator(parts,mat,human)

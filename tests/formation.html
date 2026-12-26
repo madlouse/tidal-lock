@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>TL-04 · Formation replay</title>
+<canvas></canvas><output></output>
+<script type="module">
+import * as T from 'three'
+import {createGame,step,EYE} from '../src/sim.js'
+import {createLevel} from '../src/level.js'
+import {loadModels} from '../src/models.js'
+import {createActors} from '../src/actors.js'
+
+// Watch one end of an ordinary two-player game. Both players wait at their
+// spawn. The second player's own weapon stays on the hidden first-person
+// camera, so the observer can see the first player's whole body.
+const params=new URLSearchParams(location.search)
+const canvas=document.querySelector('canvas'), output=document.querySelector('output')
+const fps=Number(params.get('fps')||24), width=Number(params.get('width')||832)
+const first=Number(params.get('from')||0), end=Number(params.get('to')||11)
+const low=params.has('low')
+
+async function film(){
+  const game=createGame(2,23281)
+  const renderer=new T.WebGLRenderer({canvas,antialias:!low,preserveDrawingBuffer:true})
+  renderer.shadowMap.enabled=!low
+  renderer.shadowMap.type=T.PCFShadowMap
+  renderer.setSize(width,width*9/16)
+  const scene=new T.Scene()
+  const level=createLevel(scene,low)
+  level.update(0,new Set(),0)
+  const view=new T.PerspectiveCamera(70,16/9,.025,480)
+  view.position.set(0,EYE,-32)
+  view.rotation.y=Math.PI
+  view.visible=false
+  scene.add(view)
+  const actors=createActors(scene,view,{low,kits:await loadModels(low),renderer})
+  level.animateShadows()
+  const camera=new T.PerspectiveCamera(52,16/9,.025,480)
+  let last=0
+  for(let n=0;n<end*fps;n++){
+    if(n)step(game,[],1/fps)
+    const events=game.events.filter(e=>e.id>last)
+    if(events.length)last=events.at(-1).id
+    for(const e of events)if(e.type==='radio')console.log('radio',n,e.target)
+    const t=n/fps
+    const crane=T.MathUtils.smoothstep(t,9,17.85)
+    const shoulder=T.MathUtils.smoothstep(t,16.95,19.95)
+    camera.position.set(2.65*shoulder,19-13*crane-4.05*shoulder,44-5.3*crane-1.7*shoulder)
+    camera.lookAt(0,1,24+4*crane+.72*shoulder)
+    camera.fov=51+10*crane
+    camera.updateProjectionMatrix()
+    level.update(game.time,new Set(game.opened),0)
+    actors.update(n?1/fps:0,game,1,0,events,camera.position)
+    const watching=game.bots.filter(b=>b.target===0)
+    if(n%fps===0)console.log('time',t,'observers',watching.length,'hp',game.players[0].hp)
+    if(t===17 && (watching.length<3 || !watching.some(b=>b.x< -4) || !watching.some(b=>b.x>4)))
+      throw Error('missing wings at second 17')
+    if(t<first)continue
+    renderer.render(scene,camera)
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.96))
+    await fetch('/review-frame/'+n,{method:'POST',body:blob})
+    output.textContent=String(n)
+  }
+  actors.dispose()
+  level.dispose()
+  renderer.dispose()
+  output.textContent='done'
+}
+film().catch(e=>{console.error(e.stack);output.textContent='failed'})
+</script>

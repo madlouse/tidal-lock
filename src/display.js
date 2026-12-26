@@ -4,6 +4,7 @@ import { encodedModels, forgetModels } from './models.js'
 import RenderWorker from './render-worker.js?worker'
 
 function presented(canvas,frame) {
+  if(frame.shot)canvas.dataset.shot=frame.shot
   if(canvas.dataset.weapon!==frame.weapon)canvas.dataset.weapon=frame.weapon
   if(canvas.dataset.motion!==frame.motion)canvas.dataset.motion=frame.motion
   return frame.steps
@@ -25,7 +26,7 @@ function offscreen(options,first,lost) {
     canvas.dataset.quality=options.low?'low':'high'
     canvas.dataset.thread='worker'
     let ready=false,started=false,closed=false,timer
-    let steps=[]
+    let steps=[],cycling=false
     const fail=error=>{
       if(closed)return
       clearTimeout(timer)
@@ -41,7 +42,9 @@ function offscreen(options,first,lost) {
     const display={
       canvas,
       ready:()=>ready,
+      reloading:()=>cycling || canvas.dataset.weapon==='magazine-out' || canvas.dataset.weapon==='loading',
       draw(frame){
+        cycling=frame.state.players[frame.index].reload>.02
         ready=false
         worker.postMessage({frame})
       },
@@ -65,6 +68,7 @@ function offscreen(options,first,lost) {
       if(closed)return
       if(data.error)return fail(new Error(data.error))
       clearTimeout(timer)
+      cycling=false
       steps=presented(canvas,data)
       ready=started=true
       resolve(display)
@@ -99,7 +103,7 @@ export async function startDisplay(mode,state,index,lost){
       lost()
     },{once:true})
     return {
-      canvas,ready:view.ready,dispose:view.dispose,
+      canvas,ready:view.ready,dispose:view.dispose,reloading:()=>false,
       draw(frame){steps=presented(canvas,view.draw(frame))},
       footfalls(){const result=steps;steps=[];return result}
     }
@@ -118,10 +122,15 @@ export function submitter(display,index){
   return (state,view,ads,events,now)=>{
     poses.observe(state.players[index],events)
     if(!display.ready())return
-    const dt=Math.max(0,Math.min(.35,(now-previous)*.001))
+    const elapsed=Math.max(0,(now-previous)*.001)
+    const dt=Math.min(.35,elapsed)
     previous=now
-    const {players,shots}=poses.consume(state)
-    const frame=packet(state,index,view,ads,dt,shots)
+    const {players,shots}=poses.consume(state,elapsed)
+    // If a single frame already takes longer than raising the gun,
+    // finish the zoom on this frame. Avoid two expensive re-projections
+    // for the same stationary view just a fraction of a degree apart.
+    const zoom=elapsed>.16?Number(players[index].ads):ads
+    const frame=packet(state,index,view,zoom,dt,shots)
     frame.state.players=players
     display.draw(frame)
   }

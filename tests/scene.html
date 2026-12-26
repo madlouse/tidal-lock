@@ -52,13 +52,22 @@ function* frames() {
     check(calls>0 && calls<=60, 'Environment draw budget exceeded')
     yield {frame:'start-'+p.id, calls, shadowCalls:initial-calls}
   }
-  for (const [x,z,dx,dz] of [[0,0,0,-24],[-29,26,-18,24],[39,-18,70,-39],[0,-34,0,-53]]) {
+  for (const [x,z,dx,dz] of [[0,0,0,-24],[-29,26,-18,24],[39,-18,70,-39],[0,-34,0,-53],[0,34,0,53]]) {
     camera.position.set(x,EYE,z)
     camera.lookAt(dx,1.25,dz)
     level.update(2,closed,0)
     const calls = draw()
     check(calls>0 && calls<=60, 'Environment draw budget exceeded')
     yield {frame:'view-'+x+'-'+z,calls}
+  }
+  const boats=scene.getObjectsByProperty('name','Pilot boat')
+  check(boats.length===2 && boats[0].geometry===boats[1].geometry,'one reused launch per pier')
+  const waterline=boats[0].position.y
+  level.update(2.7,closed,0)
+  check(boats[0].position.y!==waterline,'boat should move with the swell')
+  for(const boat of boats){
+    const b=new T.Box3().setFromObject(boat)
+    check(b.min.z>42 || b.max.z< -42,'launch blocking the route')
   }
   const lids = []
   scene.traverse(o=>{if (o.isMesh && o.rotation.order==='YXZ') lids.push(o)})

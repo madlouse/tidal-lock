@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tidal Lock · stereo mix checks</title>
+<link rel="icon" href="data:,">
+<output></output>
+<script type="module">
+import {audioMixer} from '../src/audio.js'
+import {profile} from '../src/profile.js'
+
+const result=document.querySelector('output')
+const check=(ok,why)=>{if(!ok)throw new Error(why)}
+const rate=44100
+async function render(play){
+  const ctx=new OfflineAudioContext(2,rate*2,rate)
+  const mixer=audioMixer(ctx)
+  profile.volume=true
+  play(mixer)
+  const buffer=await ctx.startRendering()
+  return (start=0,stop=2)=>[0,1].map(channel=>{
+    const data=buffer.getChannelData(channel).subarray(Math.floor(start*rate),Math.floor(stop*rate))
+    let power=0
+    for(const value of data)power+=value*value
+    return +Math.sqrt(power/data.length).toFixed(7)
+  })
+}
+
+try{
+  const stereo={}
+  for(const type of ['step','distant']){
+    const left=(await render(m=>m.sound(type,-1,.85)))()
+    const right=(await render(m=>m.sound(type,1,.85)))()
+    check(left[0]>.0003 && left[1]===0 && right[1]>.0003 && right[0]===0,'pan '+type)
+    const far=(await render(m=>m.sound(type,1,.1)))()
+    check(far[1]>0 && right[1]>far[1]*3,'gain '+type)
+    stereo[type]={left,right,far}
+  }
+  const reload=await render(m=>m.sound('reload'))
+  const clicks=[reload(0,.12),reload(.93,1.15),reload(1.38,1.5)]
+  check(clicks.flat().every(v=>v>.001),'missing reload audio')
+  const muted=(await render(m=>{
+    profile.volume=false
+    for(const key of ['shot','step','heal','loot','radio','reload','distant','hit'])m.sound(key)
+  }))()
+  check(muted.every(v=>v===0),'muted output')
+  const stopped=await render(m=>{
+    m.sound('reload')
+    m.sound('shot')
+    m.stop()
+    m.stop()
+    m.sound('step',-1)
+  })
+  check(stopped()[0]>0 && stopped()[1]===0 && stopped(.4).every(v=>v===0),'old audio after redeploy')
+  result.textContent=JSON.stringify({stereo,clicks,muted,afterStop:stopped(.4),done:true})
+}catch(error){result.textContent=JSON.stringify({error:error.message})}
+</script>

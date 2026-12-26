@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { backdrop } from './backdrop.js'
 import { createLevel } from './level.js'
 import { createActors } from './actors.js'
 import { decodeModels } from './kit/tiers.js'
@@ -20,6 +21,7 @@ export async function createView(canvas,context,{low,software,buffers}){
   const level=createLevel(scene,low,software)
   const actors=createActors(scene,camera,{low,renderer,kits,software})
   level.animateShadows()
+  const plate=software?backdrop(renderer,level,scene,camera):null
   let width,height,scale
   return {
     ready:gate.ready,
@@ -40,12 +42,14 @@ export async function createView(canvas,context,{low,software,buffers}){
       camera.updateProjectionMatrix()
       level.update(state.time,new Set(state.opened),index)
       const footfalls=actors.update(elapsed,state,index,ads,shots)
-      renderer.render(scene,camera)
+      if(plate)plate.render()
+      else renderer.render(scene,camera)
       gate.submitted()
-      return {steps:footfalls.map(({x,z})=>({x,z})),weapon:actors.weaponPose(),
+      return {shot:shots.findLast(e=>e.who===index)?.id,steps:footfalls.map(({x,z})=>({x,z})),weapon:actors.weaponPose(),
         motion:player.moving?'moving':'still'}
     },
     dispose(){
+      plate?.dispose()
       gate.dispose()
       actors.dispose()
       level.dispose()

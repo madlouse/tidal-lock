@@ -1,6 +1,6 @@
 // A guard knows what it can see plus the latest radio report. Assignment
 // and travel use snapshots, never a hidden player's live transform.
-import { clear, route } from './routing.js'
+import { patrolClear, patrolRoute } from './routing.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 const VISION=29, RADIO=39, EARSHOT=23
@@ -10,7 +10,9 @@ function observe(game, guard, visible) {
   for (const p of game.players) {
     if (p.status!=='alive') continue
     const loud=game.time-p._lastShot<.7
-    if (!p._advanced && !loud && game.time<10 && guard.target!==p.id) continue
+    // Firing gives up the quiet start. Reinforcements that arrive after
+    // the sound has faded must still be able to see a stationary shooter.
+    if (!p._advanced && p._lastShot<0 && game.time<10 && guard.target!==p.id) continue
     const d=distance(guard,p)
     if (d>limit) continue
     const facing=(p.x-guard.x)*Math.sin(guard.yaw)-(p.z-guard.z)*Math.cos(guard.yaw)
@@ -131,7 +133,7 @@ function station(b, r, search, visible) {
     const dz=f.z*Math.cos(angle)-f.x*Math.sin(angle)
     for (const range of [reach,reach*.72,reach*1.25]) {
       const point={x:r.x+dx*range,z:r.z+dz*range}
-      if (!clear(point.x,point.z)) continue
+      if (!patrolClear(point.x,point.z)) continue
       const score=6*Math.abs(arc)+Math.abs(range-reach)+.17*distance(b,point)
         +(visible(point,r,range)?0:12)
       if (score<cost) {cost=score;best=point}
@@ -160,8 +162,8 @@ function nearbyShelter(b,r,visible) {
     for(let i=0;i<16;i++) {
       const angle=(i+b.id)*Math.PI/8
       const point={x:b.x+radius*Math.cos(angle),z:b.z+radius*Math.sin(angle)}
-      if(!clear(point.x,point.z) || visible(point,r,distance(point,r)))continue
-      const path=route(b,point)
+      if(!patrolClear(point.x,point.z) || visible(point,r,distance(point,r)))continue
+      const path=patrolRoute(b,point)
       if(!path.length)continue
       let length=0,prev=b
       for(const p of path) {
@@ -194,7 +196,7 @@ export function advance(game,b,dt,visible,move) {
   if(search || b._order!==r.id)b._offset=0
   const plan=shelter?'cover':b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
   if (!b._path || plan!==b._plan || b._order!==r.id || game.time>=b._pathUntil) {
-    b._path=plan==='hold'?[]:route(b,shelter||station(b,r,search,visible))
+    b._path=plan==='hold'?[]:patrolRoute(b,shelter||station(b,r,search,visible))
     b._order=r.id
     b._plan=plan
     b._pathUntil=game.time+.72+b.id*.035

@@ -22,16 +22,23 @@ export function stride() {
       settling=-1
     }
     if(moving)phase=(phase+distance/cycle)%1
-    for(const f of feet) {
+    for(const [i,f] of feet.entries()) {
       const lateral=f.s*spread
       f.restX=a.x+c*lateral-s*f.s*.084
       f.restZ=a.z+s*lateral+c*f.s*.084
       f.restAngle=-yaw-f.s*(.145+.14*alarm)
-      if(!initialized || distance>1.4) {
+      // A slow presentation can skip the entire last step. If this foot
+      // could no longer reach its hip at rest, the missed contact already
+      // happened. Recover each side independently before settling the other.
+      const hx=a.x+f.s*.098*cos(yaw-hipTurn)
+      const hz=a.z+f.s*.098*sin(yaw-hipTurn)
+      const missed=!moving && (distance>.001 || dt>.08) && hypot(f.x-hx,f.z-hz)>.296
+      if(!initialized || distance>1.4 || missed) {
         f.x=f.restX
         f.z=f.restZ
         f.angle=f.restAngle
-        f.rise=f.roll=f.travel=0
+        f.rise=f.roll=f.travel=f.bend=0
+        if(settling===i)settling=-1
       }
       f.error=hypot(f.restX-f.x,f.restZ-f.z)+.15*Math.abs(wrap(f.restAngle-f.angle))
     }
