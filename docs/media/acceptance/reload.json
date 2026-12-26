@@ -1,0 +1,468 @@
+[
+  {
+    "tier": "high",
+    "round": 1,
+    "changes": [
+      {
+        "ms": 5,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 105,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 903,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1419,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1685,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  },
+  {
+    "tier": "high",
+    "round": 2,
+    "changes": [
+      {
+        "ms": 2,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 102,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 774,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1231,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1685,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 88
+      }
+    ]
+  },
+  {
+    "tier": "high",
+    "round": 3,
+    "changes": [
+      {
+        "ms": 2,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 62,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 703,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1141,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1655,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  },
+  {
+    "tier": "high",
+    "round": 4,
+    "changes": [
+      {
+        "ms": 1,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 72,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 772,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1295,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1648,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 88
+      }
+    ]
+  },
+  {
+    "tier": "high",
+    "round": 5,
+    "changes": [
+      {
+        "ms": 1,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 62,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 701,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1468,
+        "pose": "magazine-moving",
+        "hint": "更换弹匣",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1648,
+        "pose": "magazine-moving",
+        "hint": "更换弹匣 · 已可射击",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1881,
+        "pose": "ready",
+        "hint": "更换弹匣 · 已可射击",
+        "ammo": 28,
+        "reserve": 90
+      },
+      {
+        "ms": 1894,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 88
+      }
+    ]
+  },
+  {
+    "tier": "low",
+    "round": 1,
+    "changes": [
+      {
+        "ms": 0,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 69,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 475,
+        "pose": "magazine-moving",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 683,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1263,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1865,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  },
+  {
+    "tier": "low",
+    "round": 2,
+    "changes": [
+      {
+        "ms": 8,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 264,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1383,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1980,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 2015,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  },
+  {
+    "tier": "low",
+    "round": 3,
+    "changes": [
+      {
+        "ms": 1,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 43,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 339,
+        "pose": "loading",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 516,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1105,
+        "pose": "loading",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1335,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1620,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  },
+  {
+    "tier": "low",
+    "round": 4,
+    "changes": [
+      {
+        "ms": 0,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 36,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 409,
+        "pose": "magazine-moving",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 617,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1343,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1625,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  },
+  {
+    "tier": "low",
+    "round": 5,
+    "changes": [
+      {
+        "ms": 1,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 39,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 455,
+        "pose": "magazine-moving",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 650,
+        "pose": "magazine-out",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1330,
+        "pose": "loading",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1599,
+        "pose": "ready",
+        "hint": "更换弹匣",
+        "ammo": 27,
+        "reserve": 90
+      },
+      {
+        "ms": 1640,
+        "pose": "ready",
+        "hint": "长按 E 搜索物资箱",
+        "ammo": 30,
+        "reserve": 87
+      }
+    ]
+  }
+]
