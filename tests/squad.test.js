@@ -148,3 +148,46 @@ test('TL-04: two patrols meeting head-on slide around each other and living play
   }
   assert.ok(a.x>b.x,'patrols should pass one another without getting stuck')
 })
+
+test('TL-04: the lead moves off its previous firing point between volleys',()=>{
+  const g=createGame(1,42)
+  const [b]=g.bots
+  g.bots.length=1
+  step(g,[],14.9)
+  assert.equal(b.intent,'hold')
+  const origin={x:b.x,z:b.z}
+  const distinct=[]
+  let wasMoving=b.moving
+  for(let i=0;i<140;i++){
+    const x=b.x,z=b.z
+    step(g,[],1/30)
+    assert.ok(Math.hypot(b.x-x,b.z-z)<=3.1/30+1e-6)
+    if(wasMoving && !b.moving)distinct.push(b.x)
+    wasMoving=b.moving
+  }
+  assert.ok(distinct.length>=2)
+  assert.ok(Math.abs(distinct[0]-origin.x)>.7)
+  assert.ok((distinct[0]-origin.x)*(distinct[1]-origin.x)<0)
+})
+
+test('TL-04: a guard near the corner breaks sight during a reload and reappears',()=>{
+  const g=createGame(1,42)
+  g.bots.length=1
+  const [b]=g.bots,[p]=g.players
+  Object.assign(b,{x:3.5,z:12,_rounds:2})
+  p.z=20
+  let hidden=false,returned=false,lastShot=0
+  for(let i=0;i<210;i++){
+    const reloading=b.reload>0
+    step(g,[],1/30)
+    assert.ok(clear(b.x,b.z))
+    const shot=g.events.find(e=>e.id>lastShot && e.type==='shot')
+    if(shot) {
+      lastShot=shot.id
+      assert.ok(!reloading && b.target===0)
+    }
+    if(b.intent==='cover' && b.target==null && b.reload)hidden=true
+    if(hidden && b.target===0 && !b.reload && shot)returned=true
+  }
+  assert.ok(hidden && returned)
+})

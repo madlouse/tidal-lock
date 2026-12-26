@@ -126,7 +126,7 @@ function station(b, r, search, visible) {
   const reach=search?1.6:s?7.4:6.8
   let best=r, cost=Infinity
   for (const arc of [0,.48,-.48,.95,-.95]) {
-    const angle=(s?s*1.32:0)+arc
+    const angle=(s?s*1.32:0)+arc+(search?0:b._offset||0)
     const dx=f.x*Math.cos(angle)+f.z*Math.sin(angle)
     const dz=f.z*Math.cos(angle)-f.x*Math.sin(angle)
     for (const range of [reach,reach*.72,reach*1.25]) {
@@ -140,6 +140,40 @@ function station(b, r, search, visible) {
   return best
 }
 
+// At the end of a pair an arrived guard can change the angle of its own
+// station. The squad's axis and assignments stay fixed.
+export function regroup(b) {
+  if (b.intent!=='hold' || b._side==null) return
+  const side=b._offset ? -Math.sign(b._offset) : (b.id%2 ? 1 : -1)
+  // Reuse the already seeded pause, without changing the damage RNG.
+  b._offset=side*(.14+.081*(b._fireAt%1))
+  b._pathUntil=0
+}
+
+// Look only a few steps away, and only relative to a received report. Reject
+// points requiring a detour longer than the reload itself. If no cover exists
+// the active order remains in force, including any change of firing angle.
+function nearbyShelter(b,r,visible) {
+  const timeLeft=b.reload*2.65
+  for (const radius of [1.1,2.1,3.25]) {
+    if(radius>timeLeft)break
+    for(let i=0;i<16;i++) {
+      const angle=(i+b.id)*Math.PI/8
+      const point={x:b.x+radius*Math.cos(angle),z:b.z+radius*Math.sin(angle)}
+      if(!clear(point.x,point.z) || visible(point,r,distance(point,r)))continue
+      const path=route(b,point)
+      if(!path.length)continue
+      let length=0,prev=b
+      for(const p of path) {
+        length+=distance(prev,p)
+        prev=p
+      }
+      if(length<=timeLeft)return point
+    }
+  }
+  return null
+}
+
 export function turn(b,yaw,dt) {
   const angle=Math.atan2(Math.sin(yaw-b.yaw),Math.cos(yaw-b.yaw))
   b.yaw+=Math.max(-dt*5.8,Math.min(dt*5.8,angle))
@@ -147,12 +181,20 @@ export function turn(b,yaw,dt) {
 
 export function advance(game,b,dt,visible,move) {
   const r=game._reports[b._assignment]
-  if (!r) return false
+  if(!r || !b.reload || b._shelter?.id!==r.id)b._shelter=null
+  if (!r) {
+    b._offset=0
+    return false
+  }
+  if(b.reload && !b._shelter && b.target===r.id)
+    b._shelter={id:r.id,point:nearbyShelter(b,r,visible)}
+  const shelter=b._shelter?.point
   const age=game.time-r.at
   const search=age>.65 || !r.visual
-  const plan=b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
+  if(search || b._order!==r.id)b._offset=0
+  const plan=shelter?'cover':b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
   if (!b._path || plan!==b._plan || b._order!==r.id || game.time>=b._pathUntil) {
-    b._path=plan==='hold'?[]:route(b,station(b,r,search,visible))
+    b._path=plan==='hold'?[]:route(b,shelter||station(b,r,search,visible))
     b._order=r.id
     b._plan=plan
     b._pathUntil=game.time+.72+b.id*.035
@@ -165,7 +207,7 @@ export function advance(game,b,dt,visible,move) {
   b.intent=plan
   if (next && !(b.target!=null && game.time-b._spotted<.26)) {
     const len=distance(b,next)
-    const speed=search?2.65:b.target!=null?3.1:4.5
+    const speed=shelter || search?2.65:b.target!=null?3.1:4.5
     let vx=(next.x-b.x)/len, vz=(next.z-b.z)/len
     for (const other of game.bots) {
       if (other===b || !other.hp) continue
@@ -179,8 +221,8 @@ export function advance(game,b,dt,visible,move) {
     move(game,b,vx*scale,vz*scale)
     if (!b.moving) b._pathUntil=0
   }
-  if (b.target!=null || !next) {
-    if (!next && !search) b.intent='hold'
+  if (shelter || b.target!=null || !next) {
+    if (!shelter && !next && !search) b.intent='hold'
     const sweep=search && !next ? .85*Math.sin(game.time*2+b.id) : 0
     turn(b,Math.atan2(r.x-b.x,b.z-r.z)+sweep,dt)
   } else turn(b,Math.atan2(next.x-b.x,b.z-next.z),dt)

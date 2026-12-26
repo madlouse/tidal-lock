@@ -2,7 +2,7 @@
 // Fields starting with _ are simulation details, never required by the view.
 import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
 import { COVER, clear, radius } from './routing.js'
-import { coordinate, advance, turn } from './squad.js'
+import { coordinate, advance, turn, regroup } from './squad.js'
 
 export const EYE = 1.55
 export const PVP_GRACE = 5
@@ -329,6 +329,7 @@ function tickBot(game,b,dt) {
   b._follow=!b._follow
   const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
   shoot(game,b,yaw+offset,b.pitch)
+  if(!b._follow)regroup(b)
   if (--b._rounds===0) {
     b.reload=1.6
     b._follow=false
