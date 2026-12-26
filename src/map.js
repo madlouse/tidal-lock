@@ -1,6 +1,7 @@
 // Coordinates in metres. Obstacles are centered on (x,z) and sit on y=0.
 // Keep this module free of browser dependencies: it is also the server map.
 export const BOUNDS = 42
+export const EXIT_RADIUS = 3
 export const EXITS = [{ x: 0, z: -36 }, { x: 0, z: 36 }]
 
 export const CACHES = [

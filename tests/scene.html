@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tidal Lock · WebGL component checks</title>
+<link rel="icon" href="data:,">
+<canvas></canvas>
+<div><button>Next</button> <output></output></div>
+<script type="module">
+import * as T from 'three'
+import { createLevel } from '../src/level.js'
+import { CACHES, EXITS } from '../src/map.js'
+import { createGame, EYE } from '../src/sim.js'
+
+const output = document.querySelector('output')
+const low = new URLSearchParams(location.search).get('quality') === 'low'
+const check = (ok, why) => { if (!ok) throw new Error(why) }
+function* frames() {
+  const scene = new T.Scene()
+  const level = createLevel(scene, low)
+  for (const [i, exit] of EXITS.entries()) {
+    for (const t of [0, Math.PI/4, Math.PI/2]) {
+      level.update(t, new Set(), i)
+      const rings = []
+      scene.traverseVisible(o=>{if (o.geometry?.type==='RingGeometry') rings.push(o)})
+      check(rings.length===1, 'Exactly one active extraction ring expected')
+      const ring = rings[0]
+      const center = ring.getWorldPosition(new T.Vector3())
+      const radius = ring.getWorldScale(new T.Vector3()).x * ring.geometry.parameters.outerRadius
+      check(center.x===exit.x && center.z===exit.z, 'Incorrect exit location')
+      check(Math.abs(radius-3)<1e-6, 'Exit '+i+' visual radius '+radius+' m, expected 3 m at t='+t)
+    }
+  }
+  // Count environment draws without a weapon, NPCs or HUD. The static shadow
+  // map in full quality updates only on the first render.
+  const renderer = new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:!low})
+  renderer.setSize(800,450)
+  renderer.shadowMap.enabled = !low
+  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.info.autoReset = false
+  const camera = new T.PerspectiveCamera(70, 16/9, .025, 480)
+  const draw = () => {
+    renderer.info.reset()
+    renderer.render(scene,camera)
+    return renderer.info.render.calls
+  }
+  const {players} = createGame(2)
+  const closed = new Set()
+  for (const p of players) {
+    level.update(0,closed,p.id)
+    camera.position.set(p.x,EYE,p.z)
+    camera.rotation.set(0,-p.yaw,0,'YXZ')
+    const initial = draw(), calls = draw()
+    check(calls>0 && calls<=60, 'Environment draw budget exceeded')
+    yield {frame:'start-'+p.id, calls, shadowCalls:initial-calls}
+  }
+  for (const [x,z,dx,dz] of [[0,0,0,-24],[-29,26,-18,24],[39,-18,70,-39],[0,-34,0,-53]]) {
+    camera.position.set(x,EYE,z)
+    camera.lookAt(dx,1.25,dz)
+    level.update(2,closed,0)
+    const calls = draw()
+    check(calls>0 && calls<=60, 'Environment draw budget exceeded')
+    yield {frame:'view-'+x+'-'+z,calls}
+  }
+  const lids = []
+  scene.traverse(o=>{if (o.isMesh && o.rotation.order==='YXZ') lids.push(o)})
+  check(lids.length===CACHES.length, 'Each cache must have its own hinged lid')
+  const cache=CACHES[0]
+  camera.position.set(0,EYE,32)
+  camera.lookAt(cache.x,.5,cache.z)
+  const opened=new Set([0])
+  level.update(3,opened,0)
+  level.update(3.3,opened,0)
+  check(lids[0].rotation.x< -1.5 && lids.slice(1).every(o=>o.rotation.x===0), 'Only searched lid opens')
+  yield {frame:'searched',calls:draw()}
+  level.update(0,closed,1)
+  check(lids.every(o=>o.rotation.x===0), 'Lids must reset')
+  yield {frame:'reset',calls:draw()}
+  level.dispose()
+  const {geometries,textures} = renderer.info.memory
+  check(!scene.children.length && !scene.fog, 'Scene not restored')
+  check(geometries===0 && textures===0, 'Resources still live after disposal: '+geometries+' / '+textures)
+  renderer.dispose()
+  console.log('Released all environment resources')
+}
+
+const sequence = frames()
+function next() {
+  try {
+    const {done, value} = sequence.next()
+    output.textContent = JSON.stringify(done ? {done} : value)
+  } catch (error) {
+    output.textContent = JSON.stringify({error:error.message})
+  }
+}
+document.querySelector('button').onclick = next
+next()
+</script>

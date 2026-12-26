@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { BLOCKS, CACHES, EXITS, BOUNDS } from './map.js'
+import { BLOCKS, CACHES, EXITS, EXIT_RADIUS, BOUNDS } from './map.js'
 
 const PI = Math.PI, TAU = PI * 2
 const up = new T.Vector3(0, 1, 0)
@@ -431,11 +431,11 @@ function lootCase(batch, {x,z}, lidMaterial) {
 function exitBeacon({x,z}) {
   const signal = new T.Group()
   signal.position.set(x,.025,z)
-  const ring = new T.Mesh(new T.RingGeometry(2.79,3,64),
+  const ring = new T.Mesh(new T.RingGeometry(EXIT_RADIUS-.21,EXIT_RADIUS,64),
     new T.MeshBasicMaterial({ color: 0x44ffac, side: T.DoubleSide }))
   ring.rotation.x = -PI/2
   signal.add(ring)
-  const glow = new T.Mesh(new T.CylinderGeometry(3,3,2.35,48,1,true),
+  const glow = new T.Mesh(new T.CylinderGeometry(EXIT_RADIUS,EXIT_RADIUS,2.35,48,1,true),
     new T.ShaderMaterial({
       side: T.DoubleSide, transparent: true, depthWrite: false,
       vertexShader: `
@@ -529,7 +529,8 @@ export function createLevel(scene, low=false) {
       exits.forEach(({signal,arrow,ring},i)=>{
         signal.visible = activeExitIndex==null || i===activeExitIndex
         arrow.position.y = 6.2+.16*Math.sin(seconds*3.5)
-        ring.scale.setScalar(.985+.015*Math.cos(seconds*4))
+        // Pulse the light, never the boundary used by the simulation.
+        ring.material.color.g = .88+.12*Math.cos(seconds*4)
       })
     },
     dispose() {

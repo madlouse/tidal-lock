@@ -1,6 +1,6 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
-import { BLOCKS, BOUNDS, BOTS, CACHES, EXITS } from './map.js'
+import { BLOCKS, BOUNDS, BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
 
 export const EYE = 1.55
 export const PVP_GRACE = 5
@@ -259,7 +259,7 @@ function tickPlayer(game, p, input, dt) {
     p.meds--
     p.heal = 0
   }
-  p.inExit = dist(p, EXITS[p.id]) <= 3+EPS
+  p.inExit = dist(p, EXITS[p.id]) <= EXIT_RADIUS+EPS
   p.extract = p.inExit && p.bag.length ? p.extract + dt/3 : 0
 }
 

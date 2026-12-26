@@ -1,5 +1,5 @@
 import { $,icon } from './ui.js'
-import { BLOCKS, EXITS, CACHES } from './map.js'
+import { BLOCKS, EXITS, EXIT_RADIUS, CACHES } from './map.js'
 import { fmt,clock } from './profile.js'
 import { sound } from './audio.js'
 const set=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v}
@@ -49,7 +49,7 @@ export function makeHud(index,online){
     c.fillStyle='#ffab45'
     CACHES.forEach(({x,z},i)=>{if(!game.opened.includes(i))c.fillRect(x-1.4,z-1.4,2.8,2.8)})
     c.fillStyle='#70ffcb'
-    c.beginPath();c.arc(target.x,target.z,3,0,Math.PI*2);c.fill()
+    c.beginPath();c.arc(target.x,target.z,EXIT_RADIUS,0,Math.PI*2);c.fill()
     c.fillStyle='#ff6543'
     for(const b of game.bots)if(b.target===index&&b.hp)c.fillRect(b.x-1.4,b.z-1.4,2.8,2.8)
     c.translate(p.x,p.z);c.rotate(yaw)
