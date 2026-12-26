@@ -62,6 +62,8 @@ npm run e2e
 GAME_URL=https://tidal-lock.vercel.app EVIDENCE_DIR=../public-evidence npm run e2e
 ```
 
+若要复核本机构建，可在构建后运行 `npm run preview`，另开终端执行 `GAME_URL=http://127.0.0.1:3000 npm run e2e`。Playwright 访问 localhost、127.0.0.1 和 ::1 时直接连接本机，访问公网测试地址时沿用 HTTPS_PROXY 配置。
+
 可用 CHROMIUM_PATH 指定可执行文件，TRACE=1 在失败时留存追踪。SwiftShader 测试主要验证交互，无法由此推断独显帧率。普通机器若遇到指针锁限制，仍可用键盘转向和空格射击。
 
 - [关卡约定](docs/level.md) 说明容器布局、可通行区域、出口和关卡观察点。
