@@ -77,4 +77,3 @@
  [data-input=reload]{bottom:11%;right:calc(4% + 84px)}
 }
 @media(max-height:420px){.touchKeys>*{width:46px;height:46px}#pad{width:92px;height:92px}[data-input=fire]{width:64px;height:64px}[data-input=ads]{bottom:calc(23% + 74px)}}
-

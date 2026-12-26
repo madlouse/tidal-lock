@@ -1,0 +1,63 @@
+# 潮汐禁区 · TIDAL LOCK
+
+[进入封锁港](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [UI/UX](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [验证记录](docs/05-validation.md)
+
+三分钟一局的中文第一人称 3D 网页游戏。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
+
+## 第一局怎么打
+
+1. 选「单人行动」后开始。出生点左下方有一只橙色箱子，原地长按 E 一秒搜索。
+2. 正前方是守卫，瞄准后短点射。沿主路冲过港区最快，侧翼的箱子和守卫身上更容易搜到稀有物资。右上角可以看背包。
+3. 看左上角地图和顶部绿色方向箭头。携带至少一件物品，在对岸绿色圈内停留三秒即可带回仓库。离开圆圈会重新计时。阵亡、超时、掉线或主动放弃都会失去本局未带出的物品。
+4. 选「在线对战」→「进入房间」→「创建房间」，把六位码分享给一位朋友。朋友在相同页面输入房间码加入。可等待 90 秒，满员并完成装载后开始。前五秒真人之间无法互相造成伤害，之后可以互相击倒。任何持码人都可能先加入，请只发给对手。
+
+| 操作 | 键盘鼠标 | 触屏 |
+|---|---|---|
+| 移动与冲刺 | WASD、Shift | 左摇杆，推到边缘冲刺 |
+| 转向 | 点击战场锁定鼠标，也可用方向键或按住拖动 | 右半屏滑动 |
+| 开火、瞄准 | 左键或空格射击，按住右键开镜 | 右侧靶心、瞄具键 |
+| 搜索 | 长按 E | 长按开箱键 |
+| 换弹、治疗 | R、Q | 回转箭头、医疗图标 |
+| 查看背包、菜单 | Tab、Esc | 右上角背包、暂停按钮 |
+
+推荐带 WebGL 2 的桌面浏览器，手机建议横屏。锁定鼠标后浏览器可能先接收 Esc。手机或低性能设备可在设置中开启节能画质。在线菜单不会暂停服务器。仓库、最近 30 场与设置保存在此站点的当前浏览器中，清除站点数据会清空记录。
+
+## 本地运行
+
+需要 Node.js 22.12 或更高版本，验证版本为 24。项目使用 ES Modules，需从 HTTP 服务进入。
+
+```sh
+npm ci
+npm run dev
+```
+
+打开 http://localhost:3000/ 。同一台电脑的两种浏览器或两个独立浏览器上下文可测试双人模式。开发和预览服务器都附带 /api/ws，默认监听 0.0.0.0 的 3000 端口。浏览器存档按来源隔离。
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+预览与开发共用端口，二选一。构建出的 dist 提供单人游戏，联机还需 api/ws.js 和 server/rooms.js。部署时上传源项目并保留 vercel.json，使用 Vite 框架和支持 WebSocket 的 Vercel Fluid Compute。函数配置为 300 秒。Vercel 生产项目为 tidal-lock。当前通过文件部署，未建立 Git 自动发布。部署前保存旧版本 ID，回退时在 Deployments 恢复上一可用生产版本。房间不跨部署迁移。
+
+## 验证与文档
+
+Playwright 默认使用系统 Chromium 或已安装的 Playwright Chromium。缺少时先执行 `npx playwright install chromium`。本地 E2E 能自动启动开发服务器。仅对获授权的自有服务执行带 GAME_URL 的完整公网测试。它会创建短期房间，改变隔离浏览器的本机存档。
+
+```sh
+npm run e2e
+GAME_URL=https://tidal-lock.vercel.app EVIDENCE_DIR=../public-evidence npm run e2e
+```
+
+可用 CHROMIUM_PATH 指定可执行文件，TRACE=1 在失败时留存追踪。SwiftShader 测试主要验证交互，无法由此推断独显帧率。普通机器若遇到指针锁限制，仍可用键盘转向和空格射击。
+
+- [关卡约定](docs/level.md) 说明容器布局、可通行区域、出口和关卡观察点。
+- src/map.js、src/sim.js 是客户端与服务端共用的几何和玩法规则，src/level.js、src/actors.js、src/models.js 提供建模与动画。
+- src/main.js、src/ui.js、src/profile.js 负责大厅、设置、结算和浏览器存储。src/game.js 管理一局的输入、渲染和资源释放。
+- src/network.js、server/rooms.js 和 api/ws.js 实现在线房间。房间数据驻留单个实例，适合短局好友邀请。不同实例可能找不到同一个房号，重试失败可重新建房。没有断线恢复、排位、全局匹配和跨设备同步。
+- scripts/issues.mjs 从工作项表读取 10 项任务。默认仅列出，指定 --apply 才在目标仓库存在且授权可写时创建缺少的 GitHub Issues。
+
+## 素材
+
+原始无字海报和生成说明保存在 artwork，网页只加载 public/port.webp。可从原图用 ImageMagick 的 `convert artwork/port.png -quality 89 public/port.webp` 恢复。标记和地图为项目内绘制。标题字体为 Noto Sans SC 900 四字子集，授权见 public/Noto-OFL.txt。图标来自 Lucide，三维几何、程序纹理和 Web Audio 音效可在源码中继续编辑。没有背景音乐或外部音频依赖。
