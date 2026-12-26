@@ -1,6 +1,6 @@
 # 潮汐禁区 · TIDAL LOCK
 
-[进入封锁港](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [验证记录](docs/05-validation.md)
+[进入封锁港](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [本轮验收](docs/07-verification.md) · [首版记录](docs/05-validation.md)
 
 三分钟一局的中文第一人称 3D 网页游戏。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
 
@@ -36,7 +36,7 @@
 
 ## 单文件离线版
 
-下载 Tidal-Lock.html，用支持 WebGL 2 的浏览器打开。单人行动可断网运行，在线对战会提供正式站点的链接。本地文件与 https 站点的存档相互独立，浏览器可能限制本地文件存储。需要重新打包时在源码根目录执行以下命令。
+本地浏览器允许打开 HTML 文件时，可用支持 WebGL 2 的浏览器打开 Tidal-Lock.html。单人行动可断网运行，在线对战会提供正式站点的链接。本地文件与 https 站点的存档相互独立，浏览器可能限制本地文件存储。需要重新打包时在源码根目录执行以下命令。
 
 ```sh
 npm ci
@@ -44,7 +44,16 @@ node scripts/standalone.mjs
 node scripts/verify-offline.mjs
 ```
 
-生成文件位于 dist-offline/Tidal-Lock.html。验证脚本需要下文所述的 Chromium，使用断网的独立浏览器上下文。
+生成文件位于 `dist-offline/Tidal-Lock.html`。验证脚本需要下文所述的 Chromium，使用断网的独立浏览器上下文。
+
+浏览器限制直接打开 HTML 时，可把 [本机启动脚本](scripts/serve-offline.mjs) 放到单文件旁边。已解压离线包的用户可在该目录直接运行 `node serve-offline.mjs`。从源码打包时，在项目根目录执行以下命令。
+
+```sh
+cp scripts/serve-offline.mjs dist-offline/
+node dist-offline/serve-offline.mjs
+```
+
+在同一台电脑上访问 http://127.0.0.1:37658/ 即可进入单人版。无需互联网或额外依赖，脚本只提供同目录的游戏 HTML。按 Ctrl+C 结束服务。端口冲突时可在命令末尾添加 `0`，再打开终端打印的地址。浏览器按地址和端口分别保存进度。
 
 ## 本地运行
 

@@ -1,4 +1,7 @@
 # v1 可执行工作项
+
+[本轮实测与截图](07-verification.md) · [首版记录](05-validation.md)
+
 每行对应一条 [GitHub Issue](https://github.com/madlouse/tidal-lock/issues)。TL 编号用于标记依赖，最后一列链接到复核方法、实现与测试。
 
 | ID | 标题 | 范围与验收标准 | 依赖 | GitHub |
