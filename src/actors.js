@@ -20,10 +20,13 @@ function radialMap() {
   return texture
 }
 
-function viewWeapon(camera) {
-  const material = new T.MeshPhongMaterial({
+function viewWeapon(camera, low) {
+  const material = low ? new T.MeshLambertMaterial({
+    vertexColors: true, fog: false,
+  }) : new T.MeshPhongMaterial({
     vertexColors: true, specular: 0x555b60, shininess: 32, fog: false,
   })
+  material.userData.low = low
   const gun = rifle(material)
   // A short, proportionally scaled viewmodel avoids poking through cover
   // at the player's .36 m collision limit. The sight itself is open.
@@ -37,9 +40,19 @@ function viewWeapon(camera) {
   }))
   glass.position.set(0, 126, 10)
   gun.root.add(glass)
-  const dot = new T.Mesh(new T.CircleGeometry(.00039, 12), new T.MeshBasicMaterial({
-    color: 0xff3923, depthTest: false, fog: false, transparent: true,
-  }))
+  const dotMaterial = new T.MeshBasicMaterial({
+    vertexColors: true, depthTest: false, depthWrite: false, fog: false, transparent: true,
+  })
+  const dotShape = new T.CircleGeometry(.00059, 16)
+  const colors = new Float32Array(dotShape.attributes.position.count * 3)
+  colors.set([1, .64, .23])
+  for (let i = 1; i < colors.length / 3; i++) colors.set([.31, .002, 0], i * 3)
+  dotShape.setAttribute('color', new T.BufferAttribute(colors, 3))
+  const dot = new T.Mesh(dotShape, dotMaterial)
+  const rim = new T.Mesh(new T.RingGeometry(.00039, .00059, 16),
+    new T.MeshBasicMaterial({color: 0x180908, depthTest: false, depthWrite: false, fog: false, transparent: true}))
+  rim.renderOrder = 11
+  dot.add(rim)
   dot.renderOrder = 10
   dot.position.z = -.074
   camera.add(dot)
@@ -217,13 +230,14 @@ function effects(world, map) {
   return { update, fire }
 }
 
-export function createActors(scene, camera) {
+export function createActors(scene, camera, { low = false } = {}) {
   const world = new T.Group()
   scene.add(world)
-  const gun = viewWeapon(camera)
+  const gun = viewWeapon(camera, low)
   const map = radialMap()
   const fx = effects(world, map)
   const fabric = new T.MeshLambertMaterial({ vertexColors: true })
+  fabric.userData.low = low
   const shadow = new T.MeshBasicMaterial({
     color: 0x0d1820, transparent: true, map, depthWrite: false, opacity: .65,
   })

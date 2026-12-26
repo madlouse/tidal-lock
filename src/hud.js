@@ -106,7 +106,7 @@ export function makeHud(index,online){
     $('meter').style.width=(progress*100)+'%'
     set('hint',hint)
     if(online && t<5 && t>noteUntil){
-      set('message','玩家交火保护 · '+Math.ceil(5-t)+'s')
+      set('message',t?'玩家交火保护 · '+Math.ceil(5-t)+'s':'等待双方就绪')
       $('message').hidden=false
     }
   }

@@ -31,7 +31,7 @@ export function controls(canvas,player,menu,bag){
   }
   on(window,'keydown',e=>{
     if($('modal').open)return
-    if(['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()
+    if(['Tab','Escape','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()
     if(e.repeat)return
     if(e.code==='Escape')return menu()
     if(e.code==='Tab')return bag()
@@ -44,11 +44,20 @@ export function controls(canvas,player,menu,bag){
       try {canvas.requestPointerLock?.()?.catch(()=>{})}catch{}
     }
   }
-  on(canvas,'pointerdown',e=>{
-    if(e.pointerType==='mouse'){
+  on(canvas,'mousedown',e=>{
+    if(!e.sourceCapabilities?.firesTouchEvents){
       if(e.button===2)keys.add('ads')
       if(e.button===0){press('fire');lock()}
     }
+  })
+  on(window,'mouseup',e=>keys.delete(e.button===2?'ads':'fire'))
+  let locked=false
+  on(document,'pointerlockchange',()=>{
+    const hadLock=locked
+    locked=document.pointerLockElement===canvas
+    if(hadLock&&!locked&&!$('modal').open)menu()
+  })
+  on(canvas,'pointerdown',e=>{
     if(!document.pointerLockElement && !drag)drag={id:e.pointerId,x:e.clientX,y:e.clientY}
   })
   on(document,'mousemove',e=>{
@@ -68,7 +77,6 @@ export function controls(canvas,player,menu,bag){
     }
   })
   for(const name of ['pointerup','pointercancel'])on(window,name,e=>{
-    if(e.pointerType==='mouse')keys.delete(e.button===2?'ads':'fire')
     if(e.pointerId===drag?.id)drag=null
     if(e.pointerId===stick?.id){
       stick=null

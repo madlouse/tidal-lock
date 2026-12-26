@@ -29,17 +29,36 @@ export function attachRooms(server) {
     clearTimeout(room.wait)
     const game = room.game = createGame(2,randomInt(1,2147483647))
     const {clients,inputs} = room
+    room.pending=[{},{}]
     clients.forEach((s,i)=>send(s,{type:'start',index:i,game}))
-    const epoch = performance.now()
+    // Start the clock only once both browsers have drawn their first frame.
+    // A stalled loader cannot hold its opponent indefinitely.
+    const joined = performance.now()
+    let epoch
     let ticks = 0
     room.timer = setInterval(()=>{
       const now = performance.now()
+      if(!epoch){
+        if(room.seen.some((value,i)=>!value && clients[i].readyState===1)){
+          if(now-joined < 20000){
+            clients.forEach(s=>send(s,{type:'state',game}))
+            return
+          }
+          clients.forEach((s,i)=>{if(!room.seen[i]) s.terminate()})
+        }
+        epoch=now
+      }
       for(let i=0;i<2;i++) {
         if (now-room.seen[i]>600) inputs[i]={yaw:game.players[i].yaw,pitch:game.players[i].pitch}
         if (now-room.seen[i]>12000 && clients[i].readyState===1) clients[i].terminate()
       }
       const count = Math.min(ticks+15, Math.floor((now-epoch)*.03))
-      while(ticks<count) {step(game,inputs,1/30); ticks++}
+      while(ticks<count) {
+        const samples=inputs.map((input,i)=>({...input,...room.pending[i]}))
+        room.pending=[{},{}]
+        step(game,samples,1/30)
+        ticks++
+      }
       clients.forEach((s,i)=>{
         if(s.readyState!==1) return
         const over=game.players[i].status!=='alive'
@@ -61,6 +80,9 @@ export function attachRooms(server) {
       if (room) {
         if(msg.type==='input' && room.game) {
           room.inputs[index]=input(msg)
+          for (const key of ['fire','reload','heal']) {
+            if(room.inputs[index][key]) room.pending[index][key]=true
+          }
           room.seen[index]=performance.now()
         } else if(msg.type==='leave') ws.close(1000)
         return
@@ -81,7 +103,7 @@ export function attachRooms(server) {
         room=found
         index=1
         room.clients.push(ws)
-        room.seen=[performance.now(),performance.now()]
+        room.seen=[0,0]
         start(room)
       } else error('invalid')
     })

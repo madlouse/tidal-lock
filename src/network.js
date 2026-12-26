@@ -19,7 +19,10 @@ export function connect(code,callbacks){
       if(done || ws!==client)return
       clearTimeout(timer)
       const msg=JSON.parse(e.data)
-      if(msg.type==='waiting')callbacks.waiting(msg.code)
+      if(msg.type==='waiting'){
+        timer=setTimeout(()=>fail('等待超时，请重新建房。'),95000)
+        callbacks.waiting(msg.code)
+      }
       if(msg.type==='error'){
         if(msg.reason==='missing' && retries++<2){
           client.onclose=null

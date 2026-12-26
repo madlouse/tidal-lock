@@ -3,12 +3,13 @@ import { BLOCKS, CACHES, EXITS, BOUNDS } from './map.js'
 
 const PI = Math.PI, TAU = PI * 2
 const up = new T.Vector3(0, 1, 0)
+const sunDirection = new T.Vector3(-35,54,28)
 const unitBox = new T.BoxGeometry(), plane = new T.PlaneGeometry()
 const pole = new T.CylinderGeometry(.5, .5, 1, 10)
 const iron = 0x273944, trim = 0xdce1ce, safety = 0xffac27
 
-// One GPU draw per combination of shape and material. Only the transform
-// and paint color are unique to each rib, corner fitting or crane truss.
+// One indexed draw per material. Baking fixed transforms once avoids thousands
+// of tiny instance transforms on drivers with limited instancing support.
 class Batch {
   shapes = new Map()
 
@@ -30,16 +31,42 @@ class Batch {
   }
 
   mesh(material) {
-    const meshes = []
-    for (const [shape, pieces] of this.shapes) {
-      const mesh = new T.InstancedMesh(shape, material, pieces.length)
-      pieces.forEach(({ transform, color }, i) => {
-        mesh.setMatrixAt(i,transform)
-        mesh.setColorAt(i,tint.set(color))
-      })
-      meshes.push(mesh)
+    let count = 0, indices = 0
+    for (const [g,pieces] of this.shapes) {
+      count += g.attributes.position.count*pieces.length
+      indices += g.index.count*pieces.length
     }
-    return meshes.length===1 ? meshes[0] : new T.Group().add(...meshes)
+    const g = new T.BufferGeometry()
+    const attr = (name,n) => {
+      const buffer = new T.BufferAttribute(new Float32Array(count*n),n)
+      g.setAttribute(name,buffer)
+      return buffer
+    }
+    const p = attr('position',3), n = attr('normal',3), c = attr('color',3)
+    const tex = material.map ? attr('uv',2) : null
+    const idx = count>65535 ? new Uint32Array(indices) : new Uint16Array(indices)
+    const normalMatrix = new T.Matrix3(), v = new T.Vector3()
+    let base = 0, next = 0
+    for (const [shape, pieces] of this.shapes) {
+      const {position,normal,uv} = shape.attributes
+      for (const {transform,color} of pieces) {
+        normalMatrix.getNormalMatrix(transform)
+        tint.set(color)
+        for (let i=0; i<position.count; i++) {
+          v.fromBufferAttribute(position,i).applyMatrix4(transform)
+          p.setXYZ(base+i,v.x,v.y,v.z)
+          v.fromBufferAttribute(normal,i).applyNormalMatrix(normalMatrix)
+          n.setXYZ(base+i,v.x,v.y,v.z)
+          c.setXYZ(base+i,tint.r,tint.g,tint.b)
+          if (tex) tex.setXY(base+i,uv.getX(i),uv.getY(i))
+        }
+        for (const i of shape.index.array) idx[next++] = i+base
+        base+=position.count
+      }
+    }
+    material.vertexColors=true
+    g.setIndex(new T.BufferAttribute(idx,1))
+    return new T.Mesh(g,material)
   }
 }
 
@@ -53,13 +80,13 @@ function randomStream(seed) {
   }
 }
 
-function painted(size, draw) {
+function painted(size, draw, low) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
-  draw(canvas.getContext('2d'), size, randomStream(83))
+  draw(canvas.getContext('2d'), size, randomStream(83), low)
   const map = new T.CanvasTexture(canvas)
   map.colorSpace = T.SRGBColorSpace
-  map.anisotropy = 4
+  map.anisotropy = low ? 1 : 2
   return map
 }
 
@@ -90,7 +117,7 @@ function freightLabel(c, s, rand) {
   for (let i=0; i<2700; i++) c.clearRect(rand()*s, rand()*s, rand()*9, rand()*4)
 }
 
-function pavement(c, size, rand) {
+function pavement(c, size, rand, low) {
   // The full apron is a single map. Contact shading lives in this texture,
   // so even devices without a shadow buffer keep the base of each stack legible.
   c.fillStyle = '#999994'
@@ -161,7 +188,26 @@ function pavement(c, size, rand) {
     c.fillRect(x-1,z-1,2,.24); c.fillRect(x-1,z+.76,2,.24)
     c.fillRect(x-.12,z-1,.24,2)
   }
-  for (const {x,z,w,d} of [...BLOCKS, ...CACHES.map(a=>({...a,w:1.18,d:.78}))]) {
+  const footprints = [...BLOCKS,...CACHES.map(a=>({...a,w:1.25,d:.8,h:.76}))]
+  if (low) {
+    // Project each prism along the sunlight onto the pavement. A single fill
+    // prevents overlapping silhouettes from darkening a shared patch twice.
+    c.beginPath()
+    for (const {x,z,w,d,h} of footprints) {
+      const dx=-h*sunDirection.x/sunDirection.y, dz=-h*sunDirection.z/sunDirection.y
+      const left=x-w/2, right=x+w/2, near=z+d/2, far=z-d/2
+      c.moveTo(left,near)
+      c.lineTo(left,far)
+      c.lineTo(left+dx,far+dz)
+      c.lineTo(right+dx,far+dz)
+      c.lineTo(right+dx,near+dz)
+      c.lineTo(right,near)
+      c.closePath()
+    }
+    c.fillStyle = '#10233a62'
+    c.fill()
+  }
+  for (const {x,z,w,d} of footprints) {
     for (let i=1; i<=7; i++) {
       const t=.014*i*i
       c.fillStyle = '#13131829'
@@ -183,7 +229,7 @@ function pavement(c, size, rand) {
   c.fillRect(0,0,size,size)
 }
 
-function container(batch, labels, block, tier, index) {
+function container(batch, labels, block, tier, index, low) {
   const {x,z,w,d} = block
   const yaw = w>d ? PI/2 : 0
   const length = Math.max(w,d)
@@ -195,14 +241,14 @@ function container(batch, labels, block, tier, index) {
   box(0,1.525,0,2.84,3.01,length-.16,color)
   for (const side of [-1,1]) {
     for (const height of [.095,2.95]) box(side*1.44,height,0,.11,.17,length,deep)
-    for (let i=.45; i<length-.25; i+=.44) box(side*1.439,1.52,i-length/2,.065,2.72,.205,light)
+    for (let i=.45; i<length-.25; i+=low?.68:.44) box(side*1.439,1.52,i-length/2,.065,2.72,low?.33:.205,light)
     const depth = (length/2-.075)*side
     for (const a of [-1.4,1.4]) box(a,1.52,depth,.19,3.04,.16,deep)
     for (const height of [.085,2.96]) box(0,height,depth,2.82,.16,.16,deep)
     box(0,1.52,depth,.04,2.8,.1,iron)
     for (const a of [-1.18,-.22,.22,1.18]) {
       box(a,1.52,depth+.05*side,.047,2.75,.075,0x9ba3a1)
-      for (const h of [.37,1.35,2.64]) box(a,h,depth+.083*side,.12,.07,.056,iron)
+      if (!low) for (const h of [.37,1.35,2.64]) box(a,h,depth+.083*side,.12,.07,.056,iron)
     }
     for (const a of [-.39,.39]) box(a,1.25,depth+.092*side,.39,.06,.048,trim)
     box(.86*side,.79,depth+.045*side,.41,.24,.03,safety)
@@ -305,7 +351,7 @@ function crane(batch,x,z,yaw,paint) {
   box(21.3,8,0,.96,.3,.32,iron)
 }
 
-function coast(batch) {
+function coast(batch,low) {
   const rand = randomStream(600)
   const cliff = new T.CylinderGeometry(.31,.6,1,7,1)
   const lightTower = new T.CylinderGeometry(.36,.5,1,14)
@@ -345,7 +391,7 @@ function coast(batch) {
     crane(batch,-24*sign,-54*sign,sign===1?-.15:PI-.15,0xce5629)
     crane(batch,55*sign,2*sign,sign*PI*.5,0xdc8f27)
   }
-  for (let i=0; i<1000; i++) {
+  for (let i=0; i<(low?95:480); i++) {
     const a=rand()*TAU, r=44+rand()*65
     batch.box(Math.cos(a)*r,-1.02,Math.sin(a)*r,1+rand()*5,.02,.2,
       rand()<.92?0x257799:0xc9e6f2,a)
@@ -418,7 +464,7 @@ function exitBeacon({x,z}) {
   return { signal, arrow, ring }
 }
 
-export function createLevel(scene) {
+export function createLevel(scene, low=false) {
   const root = new T.Group()
   const previousFog = scene.fog
   const {dome,noise} = sky()
@@ -426,7 +472,7 @@ export function createLevel(scene) {
   scene.add(root)
   scene.fog = new T.Fog(0xcbe1ef,25,135)
   const sun = new T.DirectionalLight(0xffedce,2.18)
-  sun.position.set(-35,54,28)
+  sun.position.copy(sunDirection)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left:-61, right:61, top:61, bottom:-61, near:1, far:147 })
   sun.shadow.camera.updateProjectionMatrix()
@@ -438,7 +484,7 @@ export function createLevel(scene) {
   root.add(new T.HemisphereLight(0xd7ebff,0xdacdbb,1.83),sun)
 
   const floor = new T.Mesh(new T.PlaneGeometry(84,84),
-    new T.MeshLambertMaterial({map:painted(2048,pavement)}))
+    new T.MeshLambertMaterial({map:painted(low ? 1024 : 2048,pavement,low)}))
   floor.rotation.x = -PI/2
   floor.receiveShadow = true
   const sea = new T.Mesh(new T.PlaneGeometry(350,350),new T.MeshLambertMaterial({color:0x236681}))
@@ -449,14 +495,14 @@ export function createLevel(scene) {
   const cargo = new Batch(), labels = new Batch(), horizon = new Batch(), cases = new Batch()
   BLOCKS.forEach((block,index)=>{
     if (block.type==='wall') barricade(cargo,block)
-    else for (let i=0; i<Math.round(block.h/3.05); i++) container(cargo,labels,block,i,index)
+    else for (let i=0; i<Math.round(block.h/3.05); i++) container(cargo,labels,block,i,index,low)
   })
-  coast(horizon)
+  coast(horizon,low)
   const plain = new T.MeshLambertMaterial()
-  const holds = cargo.mesh(new T.MeshLambertMaterial({map:painted(256,weather)}))
+  const holds = cargo.mesh(new T.MeshLambertMaterial({map:painted(256,weather,low)}))
   holds.castShadow = holds.receiveShadow = true
   const stamps = labels.mesh(new T.MeshLambertMaterial({
-    map:painted(512,freightLabel),alphaTest:.42
+    map:painted(512,freightLabel,low),alphaTest:.42
   }))
   stamps.receiveShadow = true
   root.add(holds, stamps, horizon.mesh(plain))
@@ -482,7 +528,7 @@ export function createLevel(scene) {
       })
       exits.forEach(({signal,arrow,ring},i)=>{
         signal.visible = activeExitIndex==null || i===activeExitIndex
-        arrow.position.y = 3.7+.16*Math.sin(seconds*3.5)
+        arrow.position.y = 6.2+.16*Math.sin(seconds*3.5)
         ring.scale.setScalar(.985+.015*Math.cos(seconds*4))
       })
     },
@@ -491,7 +537,6 @@ export function createLevel(scene) {
       scene.fog = previousFog
       const materials = new Set(), geometries = new Set()
       root.traverse(obj=>{
-        if (obj.isInstancedMesh) obj.dispose()
         if (obj.geometry) geometries.add(obj.geometry)
         if (obj.material) materials.add(obj.material)
       })

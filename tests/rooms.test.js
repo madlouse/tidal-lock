@@ -61,6 +61,8 @@ async function pair(connect) {
   assert.equal(guest.index, 1)
   assert.deepEqual(host.game, guest.game)
   assert.ok(!JSON.stringify(host.game).includes('"_'))
+  a.send({type:'input',yaw:0})
+  b.send({type:'input',yaw:Math.PI})
   return {a,b,code:waiting.code}
 }
 

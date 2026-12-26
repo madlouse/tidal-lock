@@ -11,26 +11,32 @@ import './hud.css'
 export function run(net,finish){
   const index=net?.index??0
   let state=net?.game??createGame(1,Math.floor(Math.random()*4294967296))
-  const renderer=new THREE.WebGLRenderer({antialias:profile.quality!=='low',powerPreference:'high-performance'})
-  renderer.shadowMap.enabled=profile.quality!=='low'
+  const canvas=document.createElement('canvas')
+  // Prefer GPU acceleration. Fall back to the light scene on software WebGL.
+  const accelerated=profile.quality!=='low' && canvas.getContext('webgl2',{
+    antialias:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true
+  })
+  const low=!accelerated
+  const context=accelerated||canvas.getContext('webgl2',{antialias:false})
+  if(!context)throw new Error('WebGL 2 unavailable')
+  const renderer=new THREE.WebGLRenderer({canvas,context})
+  renderer.shadowMap.enabled=!low
   renderer.shadowMap.type=THREE.PCFShadowMap
   const scene=new THREE.Scene()
   const camera=new THREE.PerspectiveCamera(70,1,.025,480)
   scene.add(camera)
-  const low=profile.quality==="low"
   const level=createLevel(scene,low)
   const actors=createActors(scene,camera,{low})
   const field=$('field')
-  const canvas=renderer.domElement
   canvas.id='world'
   field.append(canvas)
   const hud=makeHud(index,!!net)
-  let frozen=false,ended=false,frame,lastEvent=0,previous,ads=0,lastSent=0
+  let frozen=false,ended=false,frame,lastEvent=0,previous,ads=0,interval
   const input=controls(canvas,state.players[index],pause,backpack)
   function resize(){
     camera.aspect=innerWidth/innerHeight
     camera.updateProjectionMatrix()
-    const cap=profile.quality==='low'?640:1600
+    const cap=low?640:1600
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,cap/Math.max(innerWidth,innerHeight)))
     renderer.setSize(innerWidth,innerHeight)
   }
@@ -93,21 +99,30 @@ export function run(net,finish){
     hud(state,events,input.view.yaw,ads)
     renderer.render(scene,camera)
   }
-  function tick(now){
+  // Input sampling and network heartbeats continue between slow GPU frames.
+  function simulate(){
     if(ended)return
+    const now=performance.now()
     const dt=Math.max(0,Math.min(.35,(now-previous)/1000))
     previous=now
-    if(net){
+    if(net) {
       const connection=net.connection
       state=connection.state||state
       if(connection.lost && state.players[index].status==='alive')return end('lost')
-      if(now-lastSent>=30){
-        connection.send(input.sample((now-lastSent)/1000))
-        lastSent=now
-      }
-    }else if(!frozen && dt)step(state,[input.sample(dt)],dt)
+      connection.send(input.sample(dt))
+    } else if(!frozen && dt)step(state,[input.sample(dt)],dt)
+    if(state.players[index].status!=='alive')end()
+  }
+  let lastDraw=0
+  function tick(now){
+    if(ended)return
+    const dt=Math.max(0,Math.min(.35,(now-lastDraw)/1000))
+    lastDraw=now
+    if(!interval){
+      previous=now
+      interval=setInterval(simulate,net?33:16)
+    }
     if(!frozen||net)draw(dt)
-    if(state.players[index].status!=='alive')return end()
     frame=requestAnimationFrame(tick)
   }
   canvas.addEventListener('webglcontextlost',e=>{
@@ -115,10 +130,11 @@ export function run(net,finish){
     if(!ended)end('lost')
   },{once:true})
   draw(0)
-  previous=lastSent=performance.now()
+  previous=lastDraw=performance.now()
   frame=requestAnimationFrame(tick)
   return {dispose(){
     ended=true
+    clearInterval(interval)
     cancelAnimationFrame(frame)
     net?.connection.close()
     window.removeEventListener('resize',resize)
