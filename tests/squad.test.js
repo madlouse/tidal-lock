@@ -131,3 +131,20 @@ test('TL-04: a pair stops when sight is broken, reloading is visible and prevent
   step(g,[],.5)
   assert.ok(b._rounds<30)
 })
+
+test('TL-04: two patrols meeting head-on slide around each other and living players',()=>{
+  const game=createGame(1,7)
+  const [a,b]=game.bots=game.bots.slice(2,4)
+  for(const [i,bot] of [a,b].entries()) {
+    const sign=i===0?1:-1
+    Object.assign(bot,{x:-sign,z:34,yaw:sign*Math.PI/2,_patrolYaw:sign*Math.PI/2,_turnAt:6})
+  }
+  const [p]=game.players
+  for(let frame=0;frame<60;frame++){
+    step(game,[{forward:frame<12?-1:1}],1/30)
+    for(const [u,v] of [[a,b],[p,a],[p,b]]) {
+      assert.ok(Math.hypot(u.x-v.x,u.z-v.z)>=.72-1e-7,'body footprints overlap')
+    }
+  }
+  assert.ok(a.x>b.x,'patrols should pass one another without getting stuck')
+})

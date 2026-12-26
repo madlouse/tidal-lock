@@ -1,7 +1,7 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
 import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
-import { COVER, clear } from './routing.js'
+import { COVER, clear, radius } from './routing.js'
 import { coordinate, advance, turn } from './squad.js'
 
 export const EYE = 1.55
@@ -63,13 +63,37 @@ export function abandon(game, index) {
 
 // Separate axes let the player slide along a container. No step is long
 // enough to jump across a collider. Pickup props never block the lane.
-function move(actor, dx, dz) {
+const separation2=(2*radius)**2
+function contact(game,a,x,z) {
+  for(const group of [game.bots,game.players])for(const b of group) {
+    if (a===b || !b.hp || (b.status && b.status!=='alive')) continue
+    if ((x-b.x)**2+(z-b.z)**2<separation2-EPS) return b
+  }
+}
+
+function move(game, actor, dx, dz) {
   const {x,z} = actor
-  if (clear(x+dx, z)) actor.x += dx
-  if (clear(actor.x, z+dz)) actor.z += dz
-  const traveled = dist(actor, {x,z})
-  actor.moving = traveled > EPS
-  if (actor.moving) actor.heading = Math.atan2(actor.x-x,z-actor.z)
+  actor.moving=false
+  if (!dx && !dz) return
+  let nextX=clear(x+dx,z)?x+dx:x
+  let nextZ=clear(nextX,z+dz)?z+dz:z
+  // Steering softens a formation, but it cannot prevent two patrols crossing
+  // on a corner. Slide along the other living body within the same step budget.
+  const block=contact(game,actor,nextX,nextZ)
+  if (block) {
+    const nx=x-block.x, nz=z-block.z
+    const length=Math.hypot(nx,nz)
+    if (length<EPS) return
+    const stride=Math.hypot(nextX-x,nextZ-z)/length
+    const side=nx*dz-nz*dx>EPS?1:-1
+    nextX=x-nz*stride*side
+    nextZ=z+nx*stride*side
+    if(!clear(nextX,nextZ) || contact(game,actor,nextX,nextZ))return
+  }
+  actor.x=nextX
+  actor.z=nextZ
+  actor.moving = Math.hypot(nextX-x,nextZ-z)>EPS
+  if (actor.moving) actor.heading = Math.atan2(nextX-x,z-nextZ)
 }
 
 // Slab intersection in horizontal metres. The vertical slope handles
@@ -232,7 +256,7 @@ function tickPlayer(game, p, input, dt) {
   const speed = p.heal ? 2 : p.ads ? 3 : p.sprint ? 8 : 5
   const scale = dt * speed / Math.max(1, Math.hypot(forward, right))
   const sin = Math.sin(p.yaw), cos = Math.cos(p.yaw)
-  move(p, (sin*forward + cos*right)*scale, (-cos*forward + sin*right)*scale)
+  move(game,p, (sin*forward + cos*right)*scale, (-cos*forward + sin*right)*scale)
   if (Math.hypot(p.x, p.z-(p.id ? -32 : 32)) > 4) p._advanced = true
 
   if (free && input.fire && p._cooldown <= EPS && p.mag > 0) {
@@ -280,7 +304,7 @@ function tickBot(game,b,dt) {
       b._turnAt=game.time+2+random(game)*3
     }
     turn(b,b._patrolYaw,dt)
-    move(b,Math.sin(b.yaw)*1.35*dt,-Math.cos(b.yaw)*1.35*dt)
+    move(game,b,Math.sin(b.yaw)*1.35*dt,-Math.cos(b.yaw)*1.35*dt)
     return
   }
   if (b.target==null) return

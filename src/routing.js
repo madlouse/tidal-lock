@@ -2,7 +2,7 @@
 // walkable points. It never grants sight or permission to fire.
 import { BLOCKS, BOUNDS } from './map.js'
 
-const radius = .36
+export const radius = .36
 export const COVER = BLOCKS.map(({x, z, w, d, h}) => ({
   x0:x-w/2, x1:x+w/2, z0:z-d/2, z1:z+d/2, h,
 }))

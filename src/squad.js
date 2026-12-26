@@ -176,7 +176,7 @@ export function advance(game,b,dt,visible,move) {
       }
     }
     const scale=Math.min(len,dt*speed)/Math.max(1,Math.hypot(vx,vz))
-    move(b,vx*scale,vz*scale)
+    move(game,b,vx*scale,vz*scale)
     if (!b.moving) b._pathUntil=0
   }
   if (b.target!=null || !next) {
