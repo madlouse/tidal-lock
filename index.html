@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1519">
+<meta name="description" content="进入封锁港，拿到物资并突围撤离。第一人称 3D 搜打撤，支持单人 AI 与双人在线对战。">
+<title>潮汐禁区 · TIDAL LOCK</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/title.ttf" as="font" crossorigin>
+<link rel="preload" href="/port.webp" as="image">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <img src="/mark.svg" alt="潮汐禁区" width="56" height="46">
+    <nav>
+      <button id="hall" class="current"><i data-icon="Crosshair"></i>行动大厅</button>
+      <button id="stash"><i data-icon="Warehouse"></i>仓库</button>
+      <button id="history"><i data-icon="ChartNoAxesColumn"></i>战绩</button>
+    </nav>
+    <div class="tools">
+      <button id="assets" aria-label="仓库总价值"><i data-icon="Hexagon"></i><b id="balance">0</b></button>
+      <button id="sound" title="声音" aria-label="声音"></button>
+      <button id="help" title="操作指南" aria-label="操作指南"><i data-icon="CircleHelp"></i></button>
+      <button id="settings" title="设置" aria-label="设置"><i data-icon="Settings"></i></button>
+    </div>
+  </header>
+  <section class="brand">
+    <div class="eyebrow"><span></span>TIDAL LOCK</div>
+    <h1>潮汐禁区</h1>
+    <p>搜索物资<span>/</span>突破封锁<span>/</span>安全撤离</p>
+  </section>
+  <section class="deploy">
+    <div class="modes" role="group" aria-label="行动模式">
+      <button id="solo" aria-pressed="true"><i data-icon="UserRound"></i>单人行动</button>
+      <button id="multi" aria-pressed="false"><i data-icon="UsersRound"></i>在线对战</button>
+    </div>
+    <button class="cta" id="go"><span>开始行动</span><i data-icon="ChevronsRight"></i></button>
+  </section>
+  <button class="brief" id="brief" aria-label="封锁港行动简报">
+    <canvas id="chart" width="560" height="208"></canvas>
+    <small><i data-icon="MapPin"></i>行动区域</small>
+    <strong>封锁港</strong><span class="brief-arrow"><i data-icon="ChevronRight"></i></span>
+  </button>
+</main>
+<main id="field" hidden></main>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="sheet"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

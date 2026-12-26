@@ -1,0 +1,47 @@
+import {profile} from './profile.js'
+let ctx, noise
+export function unlock(){
+  if(!profile.volume || !window.AudioContext) return
+  try{
+    if(!ctx){
+      ctx=new AudioContext()
+      noise=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate)
+      const samples=noise.getChannelData(0)
+      for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1
+    }
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  } catch {}
+}
+function play(tone,volume,length,delay=0,grit=false){
+  if(!profile.volume || !ctx || !noise)return
+  const t=ctx.currentTime+delay, gain=ctx.createGain()
+  let src
+  if(grit){
+    src=ctx.createBufferSource()
+    src.buffer=noise
+    const filter=ctx.createBiquadFilter()
+    filter.frequency.value=tone
+    src.connect(filter).connect(gain)
+  }else{
+    src=ctx.createOscillator()
+    src.frequency.setValueAtTime(tone,t)
+    src.frequency.exponentialRampToValueAtTime(tone*.32,t+length)
+    src.connect(gain)
+  }
+  gain.gain.setValueAtTime(volume,t)
+  gain.gain.exponentialRampToValueAtTime(.0001,t+length)
+  gain.connect(ctx.destination)
+  src.start(t)
+  src.stop(t+length)
+}
+export function sound(type){
+  switch(type){
+    case 'shot': play(4200,.42,.14,0,true);play(175,.33,.25);play(900,.25,.38,.016,true);break
+    case 'distant':play(1100,.17,.27,0,true);play(130,.08,.15);break
+    case 'hit':play(160,.25,.35);play(520,.45,.35,0,true);break
+    case 'reload':play(3200,.24,.11,0,true);play(5500,.2,.21,.93,true);play(1600,.25,.09,1.38,true);break
+    case 'loot':play(1700,.065,.2);play(4400,.18,.2,.05,true);break
+    case 'heal':play(750,.28,.38,0,true);break
+    default:play(2400,.13,.08,0,true)
+  }
+}
