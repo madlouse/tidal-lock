@@ -1,0 +1,103 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createGame, step, abandon } from '../src/sim.js'
+import { BOTS, CACHES, EXITS } from '../src/map.js'
+import { clear, route } from '../src/routing.js'
+
+test('TL-04: route from every post to every cache and exit clears solid cover', () => {
+  for (const from of BOTS) for (const to of [...CACHES,...EXITS]) {
+    const path=route(from,to)
+    assert.deepEqual(path.at(-1),to)
+    let a=from
+    for (const b of path) {
+      const n=Math.ceil(20*Math.hypot(b.x-a.x,b.z-a.z))
+      for (let i=1;i<=n;i++) {
+        assert.ok(clear(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n))
+      }
+      a=b
+    }
+  }
+  assert.ok(route({x:6,z:28},{x:6,z:11}).length>1)
+})
+
+test('TL-04: a sentry recruits both wings, closes distance and takes two sight lines', () => {
+  const g=createGame(1,42)
+  step(g,[],10.1)
+  const squad=g.bots.filter(b=>b._assignment===0)
+  assert.deepEqual(squad.map(b=>b.intent).sort(),['left','push','right'])
+  assert.equal(g.events.filter(e=>e.type==='radio').length,1)
+  const primary=squad.find(b=>b.intent==='push')
+  const positions=squad.map(b=>[b.x,b.z])
+  for (let i=0;i<80;i++) {
+    step(g,[],.1)
+    for (const [index,b] of squad.entries()) {
+      const [x,z]=positions[index]
+      assert.ok(clear(b.x,b.z))
+      assert.ok(Math.hypot(b.x-x,b.z-z)<=.451,'no teleport')
+      positions[index]=[b.x,b.z]
+    }
+  }
+  const p=g.players[0]
+  assert.ok(Math.hypot(primary.x-p.x, primary.z-p.z)<8)
+  assert.ok(squad.some(b=>b.x<-5 && b.target===0))
+  assert.ok(squad.some(b=>b.x>5 && b.target===0))
+  assert.ok(p.hp>0 && p.hp<100)
+})
+
+test('TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking', () => {
+  const g=createGame(1,423)
+  g.bots.length=1
+  const bot=g.bots[0], p=g.players[0]
+  Object.assign(p,{x:6,z:28})
+  Object.assign(bot,{x:6,z:11})
+  step(g,[{fire:true}],1/30)
+  assert.equal(bot.intent,'search')
+  assert.equal(bot.target,null)
+  assert.deepEqual([g._reports[0].x,g._reports[0].z],[6,28])
+  const twin=structuredClone(g)
+  twin.players[0].x=9
+  for (const match of [g,twin]) {
+    step(match,[],1.2)
+    assert.equal(match.bots[0].target,null)
+    assert.equal(match.players[0].hp,100)
+    assert.ok(!match.events.some(e=>e.who===bot.id && e.type==='shot'))
+  }
+  assert.deepEqual(g.bots,twin.bots,'silent movement behind a container must not affect the search')
+  Object.assign(p,{x:-40,z:39})
+  step(g,[],5)
+  assert.equal(g._reports[0],null)
+  assert.equal(bot.intent,'patrol')
+})
+
+test('TL-04: two opponents generate distinct reports and departure cancels the right one', () => {
+  const g=createGame(2,42)
+  step(g,[],10.2)
+  for (const p of g.players) {
+    assert.ok(g.bots.filter(b=>b._assignment===p.id).length>=2)
+    assert.equal(g._reports[p.id].z,p.z)
+  }
+  abandon(g,0)
+  step(g,[],.2)
+  assert.equal(g._reports[0],null)
+  assert.ok(g.bots.every(b=>b._assignment!==0 && b.target!==0))
+  assert.ok(g.bots.some(b=>b.target===1))
+})
+
+test('TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall', () => {
+  const g=createGame(1,42)
+  step(g,[],10.2)
+  const [p]=g.players
+  const lead=g.bots.find(b=>b.intent==='push')
+  Object.assign(p,{x:14,z:18})
+  step(g,[],.1)
+  assert.equal(lead.target,null)
+  assert.notEqual(g._reports[0].z,18)
+  Object.assign(p,{x:0,z:27})
+  step(g,[],.2)
+  assert.equal(lead.target,0)
+  assert.equal(g._reports[0].z,27)
+  step(g,[{fire:true}],.2)
+  assert.equal(lead.hp,0)
+  step(g,[],1)
+  assert.ok(g.bots.some(b=>b.hp && b._assignment===0 && b._side===0))
+})

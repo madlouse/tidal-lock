@@ -1,14 +1,13 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
-import { BLOCKS, BOUNDS, BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
+import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
+import { COVER, clear } from './routing.js'
+import { coordinate, advance, turn } from './squad.js'
 
 export const EYE = 1.55
 export const PVP_GRACE = 5
 const DURATION = 180
 const EPS = 1e-8
-const COVER = BLOCKS.map(({x, z, w, d, h}) => ({
-  x0: x-w/2, x1: x+w/2, z0: z-d/2, z1: z+d/2, h,
-}))
 const LOOT = [
   ['common', [['防水胶带', 380], ['合金零件', 560], ['应急电池', 720]]],
   ['rare', [['航海罗盘', 1480], ['光纤模块', 1660], ['测深仪', 2030]]],
@@ -35,15 +34,15 @@ export function createGame(count = 1, seed = 1) {
     hp: 100, status: 'alive', moving: false, sprint: false, ads: false,
     mag: 30, reserve: 90, meds: 2, reload: 0, heal: 0, kills: 0,
     bag: [], value: 0, near: null, search: 0, extract: 0, inExit: false,
-    _cooldown: 0, _searchId: null, _advanced: false,
+    _cooldown: 0, _searchId: null, _advanced: false, _lastShot: -30, _shotPending:false,
   }))
   const bots = BOTS.map(({x,z}, i) => ({
     id: i+2, x, z, yaw: i % 2 ? 0 : Math.PI, pitch: 0,
     hp: 100, moving: false, target: null, looted: false,
-    _fireAt: 0, _lastSeen: null, _turnAt: 0, _strafe: i % 2 ? -1 : 1,
+    intent: 'patrol', _fireAt: 0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
   }))
   const game = { time: 0, left: DURATION, players, bots, opened: [], events: [],
-    _seed: seed >>> 0, _seq: 0 }
+    _seed: seed >>> 0, _seq: 0, _reports:players.map(()=>null), _planAt:0 }
   for (const p of players) p.near = nearby(game, p)?.kind ?? null
   return game
 }
@@ -64,19 +63,13 @@ export function abandon(game, index) {
 
 // Separate axes let the player slide along a container. No step is long
 // enough to jump across a collider. Pickup props never block the lane.
-function clear(x, z, radius = .36) {
-  if (Math.max(Math.abs(x), Math.abs(z)) + radius > BOUNDS) return false
-  for (const b of COVER) {
-    if (x > b.x0-radius && x < b.x1+radius && z > b.z0-radius && z < b.z1+radius) return false
-  }
-  return true
-}
-
 function move(actor, dx, dz) {
   const {x,z} = actor
   if (clear(x+dx, z)) actor.x += dx
   if (clear(actor.x, z+dz)) actor.z += dz
-  actor.moving = dist(actor, {x,z}) > EPS
+  const traveled = dist(actor, {x,z})
+  actor.moving = traveled > EPS
+  if (actor.moving) actor.heading = Math.atan2(actor.x-x,z-actor.z)
 }
 
 // Slab intersection in horizontal metres. The vertical slope handles
@@ -245,6 +238,8 @@ function tickPlayer(game, p, input, dt) {
   if (free && input.fire && p._cooldown <= EPS && p.mag > 0) {
     p._cooldown = .1
     p.mag--
+    p._lastShot=game.time
+    p._shotPending=true
     shoot(game, p, p.yaw, p.pitch)
   }
   interact(game, p, free && input.search && !input.fire, dt)
@@ -263,67 +258,40 @@ function tickPlayer(game, p, input, dt) {
   p.extract = p.inExit && p.bag.length ? p.extract + dt/3 : 0
 }
 
-function acquire(game, bot) {
-  let best = null, closest = 29
-  for (const p of game.players) {
-    if (p.status !== 'alive' || (!p._advanced && game.time < 10)) continue
-    const distance = dist(bot, p)
-    if (distance > closest) continue
-    const facing = (p.x-bot.x)*Math.sin(bot.yaw) - (p.z-bot.z)*Math.cos(bot.yaw)
-    if (distance > 12 && facing < .32*distance && !p._cooldown && p.id !== bot.target) continue
-    if (!visible(bot, p, distance)) continue
-    best = p
-    closest = distance
-  }
-  return best
-}
-
-function tickBot(game, b, dt) {
+function tickBot(game,b,dt) {
   if (!b.hp) return
-  const enemy = acquire(game, b)
-  const sentry = b.id <= 3 && game.time < 10
-  if (!enemy) {
-    b.target = null
-    b.pitch = 0
-    if (sentry) return
-    // Check the last visible position briefly, then resume patrol.
-    const last = b._lastSeen
-    if (last && last.until > game.time && dist(b,last) > 1) {
-      b.yaw = Math.atan2(last.x-b.x, b.z-last.z)
-    } else if (b._turnAt <= game.time || !b.moving) {
-      b.yaw = random(game)*Math.PI*2
-      b._turnAt = game.time + 2 + random(game)*3
+  if (!advance(game,b,dt,visible,move)) {
+    b.intent='patrol'
+    b.pitch=0
+    b._path=null
+    if (b.id<=3 && game.time<10) {b.moving=false;return}
+    if (b._turnAt<=game.time || b._patrolYaw==null ||
+        (!b.moving && Math.cos(b.yaw-b._patrolYaw)>.95)) {
+      b._patrolYaw=random(game)*Math.PI*2
+      b._turnAt=game.time+2+random(game)*3
     }
-    move(b, Math.sin(b.yaw)*1.35*dt, -Math.cos(b.yaw)*1.35*dt)
+    turn(b,b._patrolYaw,dt)
+    move(b,Math.sin(b.yaw)*1.35*dt,-Math.cos(b.yaw)*1.35*dt)
     return
   }
-
-  if (b.target !== enemy.id) {
-    b.target = enemy.id
-    b._fireAt = game.time + 1.25 + random(game)*.5
-    emit(game, b.id, 'alert', {target: enemy.id})
+  if (b.target==null) return
+  const enemy=game.players[b.target]
+  if (b._spotted===game.time) {
+    // An operator still at spawn gets a visible wind-up after the initial
+    // shield. Advancing into the port surrenders that extra time.
+    b._fireAt=game.time+1.25+random(game)*.5
   }
-  b._lastSeen = {x: enemy.x, z: enemy.z, until: game.time + 2.2}
-  const distance = dist(enemy, b)
-  const yaw = Math.atan2(enemy.x-b.x, b.z-enemy.z)
-  if (!sentry) {
-    if (b._turnAt <= game.time) {
-      b._strafe *= -1
-      b._turnAt = game.time + 1.1 + random(game)*1.9
-    }
-    const forward = distance > 12 ? 2.4 : distance < 5 ? -1.8 : 0
-    const side = b._strafe * (distance > 12 ? .6 : 1.3)
-    move(b, (Math.sin(yaw)*forward + Math.cos(yaw)*side)*dt,
-      (-Math.cos(yaw)*forward + Math.sin(yaw)*side)*dt)
-  }
-  b.yaw = Math.atan2(enemy.x-b.x, b.z-enemy.z)
-  b.pitch = Math.atan2(-.38, Math.max(1,dist(enemy,b)))
-  if (game.time < b._fireAt || (!enemy._advanced && game.time < 15)) return
-  b._fireAt = game.time + 1.25 + random(game)*.7
-  // Deliberate misses are real rays. Cover and other players still matter.
-  const error = random(game) < .68 ? .16 : 1.25
-  const offset = (random(game) < .5 ? -1 : 1) * Math.atan2(error, Math.max(1,distance))
-  shoot(game, b, b.yaw + offset, b.pitch)
+  if (!enemy || !enemy.hp || game.time<b._fireAt) return
+  if (!enemy._advanced && game.time<(enemy._lastShot>0?PVP_GRACE+1.25:15)) return
+  const d=dist(enemy,b)
+  const yaw=Math.atan2(enemy.x-b.x,b.z-enemy.z)
+  // Orders never confer aim. The observer must turn and recheck its own
+  // line of sight from the position reached this tick before each shot.
+  if (Math.cos(yaw-b.yaw)<.986 || !visible(b,enemy,d)) return
+  b._fireAt=game.time+1.28+random(game)*.72
+  const error=random(game)<.68 ? .16 : 1.25
+  const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
+  shoot(game,b,yaw+offset,b.pitch)
 }
 
 function tick(game, inputs, dt) {
@@ -337,6 +305,7 @@ function tick(game, inputs, dt) {
   }
   while (game.events.length && game.events[0].t < game.time-1) game.events.shift()
   for (const p of game.players) tickPlayer(game, p, inputs[p.id] ?? {}, dt)
+  coordinate(game,visible,emit)
   for (const bot of game.bots) tickBot(game, bot, dt)
   for (const p of game.players) {
     if (p.status === 'alive' && p.extract >= 1-EPS) {

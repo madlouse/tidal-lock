@@ -300,7 +300,9 @@ test('Seeded replays match, events have increasing IDs and expire', () => {
   const ids = g.events.map(e => e.id)
   assert.deepEqual(ids, ids.map((_,i) => i+1))
   step(g, [], 1.1)
-  assert.deepEqual(g.events, [])
+  // Responding guards can acquire sight while the first shots age out.
+  // No entry from the initial sequence may survive its one-second lifetime.
+  assert.ok(g.events.every(e=>e.id>ids.at(-1) && e.t>=g.time-1))
   step(g, [{reload:true}])
   assert.ok(g.events.at(-1).id > ids.at(-1))
 })

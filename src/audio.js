@@ -12,7 +12,7 @@ export function unlock(){
     if(ctx.state==='suspended')ctx.resume().catch(()=>{})
   } catch {}
 }
-function play(tone,volume,length,delay=0,grit=false){
+function play(tone,volume,length,delay=0,grit=false,pan=0){
   if(!profile.volume || !ctx || !noise)return
   const t=ctx.currentTime+delay, gain=ctx.createGain()
   let src
@@ -30,17 +30,23 @@ function play(tone,volume,length,delay=0,grit=false){
   }
   gain.gain.setValueAtTime(volume,t)
   gain.gain.exponentialRampToValueAtTime(.0001,t+length)
-  gain.connect(ctx.destination)
+  if (pan && ctx.createStereoPanner) {
+    const stereo=ctx.createStereoPanner()
+    stereo.pan.value=Math.max(-1,Math.min(1,pan))
+    gain.connect(stereo).connect(ctx.destination)
+  } else gain.connect(ctx.destination)
   src.start(t)
   src.stop(t+length)
 }
-export function sound(type){
+export function sound(type,pan=0,proximity=1){
   switch(type){
     case 'shot': play(4200,.42,.14,0,true);play(175,.33,.25);play(900,.25,.38,.016,true);break
     case 'distant':play(1100,.17,.27,0,true);play(130,.08,.15);break
     case 'hit':play(160,.25,.35);play(520,.45,.35,0,true);break
     case 'reload':play(3200,.24,.11,0,true);play(5500,.2,.21,.93,true);play(1600,.25,.09,1.38,true);break
     case 'loot':play(1700,.065,.2);play(4400,.18,.2,.05,true);break
+    case 'radio':play(1600,.09,.13,0,true);play(840,.048,.11,.055);play(2600,.056,.15,.2,true);break
+    case 'step':play(310,.16*proximity,.15,0,true,pan);play(135,.045*proximity,.11,.035,false,pan);break
     case 'heal':play(750,.28,.38,0,true);break
     default:play(2400,.13,.08,0,true)
   }

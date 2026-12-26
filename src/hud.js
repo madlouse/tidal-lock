@@ -10,7 +10,7 @@ export function makeHud(index,online){
       <aside><canvas id="radar" width="320" height="320"></canvas><div class="maplabel">封锁港 <span> / ${online?'双人':'单人'}</span></div></aside>
       <div id="watch">${icon('Timer')}<b id="time"></b></div>
       <div id="heading"><span id="needle">↑</span> <span id="distance"></span></div>
-      <div id="message"></div>
+      <div id="message"></div><div id="contact" hidden></div>
       <div class="topButtons">
         <button id="bagBtn" aria-label="背包">${icon('Backpack')}<span><b id="bagCount">0</b>/6</span><strong id="value">0</strong><kbd>Tab</kbd></button>
         <button id="pause" aria-label="行动菜单">${icon('Pause')}<kbd>Esc</kbd></button>
@@ -30,7 +30,7 @@ export function makeHud(index,online){
       </div>
     </div>`)
   const radar=$('radar').getContext('2d')
-  let noteUntil=-1,injury=-1,hitUntil=-1,stamp=-1
+  let noteUntil=-1,injury=-1,hitUntil=-1,stamp=-1,radioUntil=-1,nextFootfall=0
   const target=EXITS[index]
   const note=(msg,t,duration=2,color='white')=>{
     set('message',msg)
@@ -68,13 +68,35 @@ export function makeHud(index,online){
           $('hit').style.color=e.kill?'#ff613f':'white'
           if(e.kill)note((e.head?'爆头 · ':'')+'击倒'+(e.target<2?'玩家':'守卫')+'  × '+me.kills,t,1.8,'#ffbd65')
         }
+      }else if(e.type==='radio' && e.target===index){
+        radioUntil=t+3.6
+        sound('radio')
       }else if(e.who===index){
         sound(e.type)
         if(e.type==='loot')note('+ '+e.item.name+'　⬡ '+fmt(e.item.value)+(e.meds?'　药包 +1':e.ammo?'　弹药 +'+e.ammo:''),t,2.2,'#ffce80')
-      }else if(e.type==='alert' && e.target===index && t>noteUntil)note('被守卫发现',t,1,'#ff966d')
+      }else if(e.type==='alert' && e.target===index && t>noteUntil && t>radioUntil)note('被守卫发现',t,1,'#ff966d')
       else if(e.type==='end' && e.status!=='dead')note(e.status==='escaped'?'对手已撤离':'对手已离开',t)
     }
     if(t-stamp>.045){map(game,me,yaw);stamp=t}
+    const threats=game.bots.filter(b=>b.hp && b.target===index)
+    const contact=$('contact')
+    contact.hidden=t>radioUntil && !threats.length
+    if (!contact.hidden) {
+      set('contact', t<=radioUntil ? '守卫呼援 · 警戒侧翼' :
+        threats.length>1 ? '多向交火 · 注意掩护' : '守卫锁定')
+    }
+    if (t>=nextFootfall) {
+      let closest=14, pan=0
+      for (const b of game.bots) {
+        if (!b.hp || !b.moving) continue
+        const dx=b.x-me.x,dz=b.z-me.z,d=Math.hypot(dx,dz)
+        if (d>=closest) continue
+        closest=d
+        pan=(dx*Math.cos(yaw)+dz*Math.sin(yaw))/Math.max(d,.1)
+      }
+      if (closest<14) sound('step',pan,1-closest/14)
+      nextFootfall=t+(closest<14 ? .32 : .12)
+    }
     $('damage').style.opacity=Math.max(0,1-(t-injury)*2.6)
     $('hit').hidden=t>hitUntil
     $('crosshair').hidden=ads>.88

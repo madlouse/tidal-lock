@@ -1,0 +1,5 @@
+# TIDAL LOCK / Cinder sight hood. Local origin on the viewing axis.
+outer = fillet2d([(-32,-30),(32,-30),(32,17),(21,29),(-21,29),(-32,17)], r=4.5, segs=6)
+window = fillet2d([(-25,-14),(-18,-21),(18,-21),(25,-14),(25,14),(17,22),(-17,22),(-25,14)], r=5, segs=5)
+sight = extrude2d(outer,-19,19, holes=[window,circle2d(2.2,at=(-26,-24)),circle2d(2.2,at=(26,-24))],plane="xz")
+  | mat("Ceramic",color=(0.15,0.18,0.21),metallic=0.55,roughness=0.42)
