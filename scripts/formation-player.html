@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>潮汐禁区 · 南岸合围复盘</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#ecf2f2;--muted:#a6b7c1;--mint:#71e2cd;--amber:#ffbb54;--edge:#2a3c45;--paper:#111f28}
+body{margin:0;color:var(--ink);background:#081218;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:0 auto;max-width:1320px;padding:clamp(16px,2.5vw,34px)}
+header,.info,.transport,.row,.score,.caption,footer{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:20px}
+.brand{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--amber)}
+.brand:before{content:"";display:inline-block;width:22px;height:10px;background:repeating-linear-gradient(90deg,var(--amber) 0 5px,transparent 5px 8px);transform:skew(-25deg);margin-right:10px}
+h1{font-size:clamp(24px,2.65vw,37px);line-height:1.3;margin:6px 0 0;letter-spacing:1px}
+h2{font-size:17px;margin:0}
+.info{border-left:1px solid var(--edge);padding-left:16px;gap:18px}
+.score{gap:7px;color:var(--muted);font-size:14px}
+.score b{font:700 26px ui-monospace,monospace;color:var(--mint)}
+.layout{display:grid;grid-template-columns:1.89fr 1fr;gap:22px;align-items:start}
+.stage{position:relative;line-height:0;background:#091b24}
+video{width:100%;aspect-ratio:16/9;display:block;cursor:pointer;object-fit:contain}
+.stage span{position:absolute;pointer-events:none;top:12px;left:12px;padding:5px 10px;background:#081218dc;color:white;line-height:1.55;font:600 13px/1.6 ui-monospace,monospace;border-left:3px solid var(--amber)}
+aside{min-width:0}
+.caption{justify-content:space-between;margin:0 0 8px}
+small,footer{color:var(--muted);font-size:13px}
+.map{width:100%;display:block;background:#10212b;aspect-ratio:64/34;border:1px solid var(--edge)}
+.key{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0 10px;gap:3px 10px;color:var(--muted);font-size:12px}
+.key span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--c)}
+.row{padding:8px 0;border-top:1px solid var(--edge);font-size:14px;line-height:1.4;gap:8px}
+.row strong{font-size:14px;font-weight:600}
+.badge{font:700 13px/22px ui-monospace,monospace;display:inline-block;border-radius:50%;width:22px;text-align:center;background:var(--t);color:#0b141b}
+.row output{margin-left:auto;color:var(--t)}
+.row .rounds{color:var(--muted);text-align:right;min-width:41px}.row .dist{text-align:right;color:var(--muted);min-width:57px}
+.transport{background:var(--paper);padding:12px;gap:7px}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation}
+button{font-weight:600;border:1px solid #37505b;color:#eaf4f4;background:transparent;min-height:38px;padding:5px 10px;white-space:nowrap}
+button:hover{background:#26414b}
+#play{background:var(--amber);color:#11212a;border-color:var(--amber);min-width:76px}
+#play:hover{background:#ffcd7f}
+#seek{flex:1;min-width:70px;accent-color:var(--mint);height:26px;margin:0 3px}
+#stamp{font:500 13px/1.45 ui-monospace,monospace;color:var(--mint);min-width:8ch}
+button:focus-visible,input:focus-visible,video:focus-visible{outline:2px solid white;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+nav button{text-align:left;padding:9px 14px;border:0;border-top:2px solid #35505d;background:#10202a;font-size:15px}
+nav b{font:500 13px/1.4 ui-monospace,monospace;display:block;color:var(--muted);margin-bottom:2px}
+nav button[aria-current=true]{border-color:var(--amber);color:var(--amber);background:#29251f}
+nav button[aria-current=true] b{color:var(--amber)}
+#story{margin:14px 0;font-size:16px;min-height:2.85em;max-width:80ch}
+footer{border-top:1px solid var(--edge);padding:13px 0;justify-content:space-between}
+footer p{margin:0}
+footer span{white-space:nowrap;letter-spacing:.6px}
+#failure{color:#ffc86d}
+@media(max-width:1000px){
+  .layout{grid-template-columns:1.52fr 1fr;gap:14px}
+  .row{padding:6px 0}
+  .transport{padding:8px;gap:5px}
+  .transport button{padding:4px 8px}
+}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  aside{display:grid;grid-template-columns:1.12fr 1fr;gap:0 14px;align-items:center}
+  .caption,.key{grid-column:1/-1}
+  .key{grid-row:3}
+  .row strong{font-size:13px}
+  header{flex-wrap:wrap;margin-bottom:14px}
+  .info{padding-left:0;border:0}
+  nav{gap:4px;margin-top:8px}
+  nav button{padding:8px;font-size:13px}
+  footer{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:580px){
+  body{font-size:14px}
+  h1{font-size:22px}
+  .info{gap:12px}
+  .score{font-size:12px;gap:5px;display:grid;text-align:center}
+  .score b{font-size:20px}
+  .brand{font-size:10px}
+  .layout{gap:12px}
+  aside{display:block}
+  .key{padding-bottom:7px}
+  .row{min-height:34px}
+  .transport{flex-wrap:wrap;justify-content:space-between;padding:6px 8px 9px;gap:5px}
+  .transport button{min-height:37px;padding:4px 10px}
+  #play{min-width:64px}
+  #seek{flex:0 0 100%;order:-1;margin:0}
+  #stamp{font-size:12px;min-width:7ch}
+  nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:12px;text-align:center;white-space:normal;padding:7px 1px}
+  nav b{font-size:11px}
+  #story{font-size:14px}
+}
+@media(max-width:360px){.transport button{padding:4px 6px}.brand{letter-spacing:1px}.row{font-size:13px}.key{font-size:11px}}
+</style>
+<body>
+<main>
+  <header>
+    <div><div class="brand">TIDAL LOCK　 /　断潮行动</div><h1>南岸合围复盘</h1></div>
+    <div class="info">
+      <div class="score">接令<b id="orders">3</b></div><div class="score">目击<b id="eyes">3</b></div><div class="score">生命<b id="life">77</b></div>
+    </div>
+  </header>
+  <div class="layout">
+    <div>
+      <div class="stage">
+        <video id="film" muted playsinline preload="auto" poster="POSTER_SOURCE" src="FILM_SOURCE" tabindex="0" aria-label="南岸第 9 至 20 秒，点击或按空格播放或暂停"></video>
+        <span id="clock">17.00 s</span>
+      </div>
+      <div class="transport">
+        <button id="play">播放</button><button id="restart">从头</button>
+        <input type="range" id="seek" min="270" max="599" step="1" value="510" aria-label="按模拟步选择时刻">
+        <output id="stamp">241 / 330</output>
+        <button id="prev" aria-label="上一帧" title="上一帧">‹</button><button id="next" aria-label="下一帧" title="下一帧">›</button>
+        <button id="rate" aria-label="切换播放速度">1×</button>
+      </div>
+      <p id="failure" role="alert" hidden>浏览器未能播放内嵌视频。仍可拖动时间轴，查看每一帧的模拟记录。</p>
+    </div>
+    <aside>
+      <div class="caption"><h2>守卫行动</h2><small>南岸局部图 · 上方为北</small></div>
+      <svg id="map" class="map" viewBox="-32 4 64 34" role="img" aria-label="守卫位置、朝向、移动轨迹和直接目击连线">
+        <defs><pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 4V0H4" fill="none" stroke="#243a44" stroke-width=".15"/></pattern>
+        </defs>
+        <path fill="url(#grid)" d="M-32 4h64v34h-64z"/>
+        <path d="M0 4v31" stroke="#6e7b7c" stroke-dasharray="1 1.3" stroke-width=".22"/>
+        <g id="port"></g><g id="lines"></g><g id="units"></g>
+      </svg>
+      <div class="key"><span style="--c:var(--mint)">回收员</span><span style="--c:var(--amber)">已接令</span><span style="--c:#ff8375">已目击 · 虚线</span><span style="--c:#b0c3ca">巡逻</span></div>
+      <div id="rows"></div>
+    </aside>
+  </div>
+  <nav aria-label="跳到事件"></nav>
+  <p id="story"></p>
+  <footer><p>两名玩家留在各自出生点，镜头跟随南岸。按空格暂停，左右键逐帧。距离为守卫到南岸玩家的直线距离。虚线仅表示目击。</p><span>种子 23281　/　30 帧每秒　/　无声</span></footer>
+</main>
+<script>
+const trace=/*TRACE*/null
+const $=id=>document.getElementById(id)
+const {frames,first,last,fps,player}=trace, film=$('film')
+const names=['正面','西侧','东侧']
+const events=[
+  [301,'首次呼援','正面守卫率先发现回收员。两名队友已经接令，只有正面守卫能直接看见目标。'],
+  [308,'西侧目击','西侧守卫沿箱角移动，刚获得视野。东侧守卫仍在绕过货柜，正面守卫沿主路压近。'],
+  [437,'东侧目击','东侧守卫绕过遮挡，第三条目击连线出现。三名守卫都能看到南岸的回收员，第一轮交火即将开始。'],
+  [451,'首次开火','正面与西侧同时点射，正面第一发落空，西侧击中回收员，生命由 100 降至 93。'],
+  [510,'三面合围','正面守卫已从 17 米外压到约 7 米。两翼分处主路两侧，在第 17 秒，回收员已失去 23 点生命。'],
+  [572,'错开换弹','正面守卫打空首匣，开始换弹。此时西侧和东侧分别剩 4 发和 6 发，东侧在第 19.73 秒继续开火。']
+]
+const nav=document.querySelector('nav')
+for(const [frame,label] of events){
+  const btn=document.createElement('button')
+  btn.innerHTML='<b>'+(frame/fps).toFixed(2)+' s</b>'+label
+  btn.onclick=()=>jump(frame)
+  nav.append(btn)
+}
+function svg(parent,type,attrs) {
+  const el=document.createElementNS('http://www.w3.org/2000/svg',type)
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  parent.append(el)
+  return el
+}
+for(const b of trace.blocks){
+  svg($('port'),'rect',{x:b.x-b.w/2,y:b.z-b.d/2,width:b.w,height:b.d,
+    rx:.22,fill:b.type==='wall'?'#536169':'#263f4d',stroke:'#4c6471','stroke-width':.13})
+  if(b.type==='container')for(let i=1;i<7;i++){
+    const h=b.w>b.d
+    const x=b.x-b.w/2+(h?b.w*i/7:0),z=b.z-b.d/2+(h?0:b.d*i/7)
+    svg($('port'),'line',{x1:x,y1:z,x2:x+(h?0:b.w),y2:z+(h?b.d:0),stroke:'#355461','stroke-width':.12})
+  }
+}
+for(const c of trace.caches)
+  svg($('port'),'rect',{x:c.x-.7,y:c.z-.46,width:1.4,height:.92,rx:.1,fill:'#aa8044'})
+const units=names.map((name,i)=>{
+  const row=document.createElement('div')
+  row.className='row'
+  row.innerHTML='<span class="badge">'+(i+1)+'</span><strong>'+name+'</strong><output></output><span class="rounds"></span><span class="dist"></span>'
+  $('rows').append(row)
+  const trail=svg($('lines'),'polyline',{fill:'none','stroke-width':.35,opacity:.62})
+  const los=svg($('lines'),'line',{x2:player.x,y2:player.z,stroke:'#ff8375','stroke-width':.24,'stroke-dasharray':'.7 .55'})
+  const group=svg($('units'),'g',{})
+  const arrow=svg(group,'path',{d:'M-.83 -1.86L0 -2.85L.83 -1.86Z'})
+  const flash=svg(group,'circle',{r:1.99,stroke:'#ffe4aa','stroke-width':.31,fill:'none'})
+  svg(group,'circle',{r:1.48,stroke:'#0c1b23','stroke-width':.17})
+  svg(group,'text',{x:0,y:.67,'text-anchor':'middle',fill:'#07151d','font-weight':800,'font-size':1.9}).textContent=i+1
+  const path=frames.map(f=>f.guards[i].x+','+f.guards[i].z)
+  return {row,trail,los,group,arrow,flash,path}
+})
+svg($('units'),'circle',{cx:player.x,cy:player.z,r:1.55,fill:'#0d2e31',stroke:'#71e2cd','stroke-width':.25})
+svg($('units'),'path',{d:'M0 -1.04L.85 .82L0 .4L-.85 .82Z',fill:'#71e2cd',transform:'translate('+player.x+' '+player.z+')'})
+const clamp=n=>Math.max(first,Math.min(last,n))
+let n=first-1
+function show(frame) {
+  const next=clamp(frame)
+  if(next===n)return
+  n=next
+  const index=n-first, {guards,hp}=frames[index]
+  const time=(n/fps).toFixed(2)
+  $('clock').textContent=time+' s'
+  $('stamp').textContent=(index+1)+' / '+frames.length
+  $('seek').value=n
+  $('seek').setAttribute('aria-valuetext',time+' 秒')
+  $('orders').textContent=guards.filter(b=>b.linked).length
+  $('eyes').textContent=guards.filter(b=>b.seen).length
+  $('life').textContent=hp
+  guards.forEach((b,i)=>{
+    const {row,trail,los,group,arrow,flash,path}=units[i]
+    const tint=b.seen?'#ff8375':b.linked?'#ffbb54':'#b0c3ca'
+    const status=b.reload?'换弹':b.fire<3?'开火':b.seen?(b.move?'目击 · 移动':'目击 · 架枪'):b.linked?'接令 · 接近':'巡逻'
+    row.style.setProperty('--t',tint)
+    row.querySelector('output').textContent=status
+    row.querySelector('.rounds').textContent=b.rounds+' 发'
+    row.querySelector('.dist').textContent=b.distance.toFixed(1)+' 米'
+    trail.setAttribute('points',path.slice(0,index+1).join(' '))
+    trail.setAttribute('stroke',tint)
+    los.setAttribute('x1',b.x)
+    los.setAttribute('y1',b.z)
+    los.style.display=b.seen?'':'none'
+    group.setAttribute('transform','translate('+b.x+' '+b.z+')')
+    group.setAttribute('fill',tint)
+    arrow.setAttribute('transform','rotate('+(b.yaw*180/Math.PI)+')')
+    flash.style.display=b.fire<3?'':'none'
+  })
+  const which=events.findLastIndex(([f])=>f<=n)
+  Array.from(nav.children).forEach((btn,i)=>btn.setAttribute('aria-current',String(i===which)))
+  $('story').textContent=which<0?'两名玩家都停在出生点。南岸回收员没有开火和移动，暂时没有守卫发现回收员。':events[which][2]
+}
+function jump(frame) {
+  film.pause()
+  show(frame)
+  if(film.readyState>=1)film.currentTime=(n-first+.2)/fps
+}
+function play(){
+  if(n>=last || film.ended)jump(first)
+  film.play().catch(err=>{if(err.name!=='AbortError')$('failure').hidden=false})
+}
+function toggle(){if(film.paused)play();else film.pause()}
+$('play').onclick=film.onclick=toggle
+$('restart').onclick=()=>{jump(first);play()}
+$('seek').oninput=e=>jump(+e.target.value)
+$('next').onclick=()=>jump(n+1)
+$('prev').onclick=()=>jump(n-1)
+$('rate').onclick=()=>{
+  film.playbackRate=film.playbackRate===1 ? .5 : film.playbackRate===.5 ? .25 : 1
+  $('rate').textContent=film.playbackRate+'×'
+}
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    jump(n+(e.key==='ArrowLeft'?-1:1))
+  }else if(e.code==='Space' && e.target.tagName!=='BUTTON'){
+    e.preventDefault()
+    toggle()
+  }
+})
+film.onplay=()=>{$('play').textContent='暂停'}
+film.onpause=()=>{$('play').textContent='播放'}
+film.onended=()=>{show(last);$('play').textContent='重播'}
+film.onerror=()=>{$('failure').hidden=false}
+show(510)
+if(film.readyState>=1)jump(n)
+else film.addEventListener('loadedmetadata',()=>jump(n),{once:true})
+if('requestVideoFrameCallback' in film){
+  const sync=(_,info)=>{
+    if(!film.paused)show(first+Math.round(info.mediaTime*fps))
+    film.requestVideoFrameCallback(sync)
+  }
+  film.requestVideoFrameCallback(sync)
+}else{
+  const sync=()=>{
+    if(!film.paused)show(first+Math.floor(film.currentTime*fps))
+    requestAnimationFrame(sync)
+  }
+  requestAnimationFrame(sync)
+}
+</script>
+</body>
+</html>

@@ -1,8 +1,10 @@
 # 潮汐禁区 · TIDAL LOCK
 
-[进入封锁港](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [本轮验收](docs/07-verification.md) · [首版记录](docs/05-validation.md)
+[正式站点](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [本轮验收](docs/07-verification.md) · [首版记录](docs/05-validation.md)
 
 三分钟一局的中文第一人称 3D 网页游戏。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
+
+主分支与正式站点分别发布。体验本轮的三维装备和守卫合围，可按下文在本机运行。正式站点的版本见[本轮记录](docs/07-verification.md)。
 
 ## 看装备，认出对手
 
@@ -12,7 +14,7 @@
 |---|---|
 | ![回收员侧前方](docs/media/operator.png) | ![守卫侧前方](docs/media/guard.png) |
 
-[11 秒动作预演](docs/media/action.mp4) · [三面合围](docs/media/formation.mp4) · [近身交会与开火](docs/media/passing.mp4) · [枪械侧面](docs/media/carbine.png) · [Blender 工程](artwork/rig/Tidal-Lock.blend) · [制作与重建](artwork/rig/README.md)
+[11 秒动作预演](docs/media/action.mp4) · [三面合围](docs/media/formation.mp4) · [逐帧复盘](docs/06-encounter.md#拖动录像检查六个时刻) · [近身交会与开火](docs/media/passing.mp4) · [枪械侧面](docs/media/carbine.png) · [Blender 工程](artwork/rig/Tidal-Lock.blend) · [制作与重建](artwork/rig/README.md)
 
 ## 第一局怎么打
 
