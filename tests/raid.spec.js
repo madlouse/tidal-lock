@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {join} from 'node:path'
+import {watchReload} from './reload-observer.js'
 
 async function deploy(page){
   await page.goto('/')
@@ -150,11 +151,12 @@ test('J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵�
   await expect(page.locator('#ammo')).not.toHaveText('30')
   await expect(page.locator('#crosshair')).toBeVisible()
   await expect(page.locator('#contact')).toContainText('守卫呼援')
+  const reload=await watchReload(page)
   await page.keyboard.press('r')
   await expect(page.locator('#hint')).toContainText('更换弹匣')
-  await expect(page.locator('#world')).toHaveAttribute('data-weapon','magazine-out')
+  await reload.withdrawn()
   await capture(page,'guard-call-reload')
-  await expect(page.locator('#ammo')).toHaveText('30')
+  await reload.inserted()
   await page.keyboard.down('ArrowDown')
   await page.waitForTimeout(450)
   await page.keyboard.up('ArrowDown')

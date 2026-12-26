@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step } from '../src/sim.js'
-import { magazineReadout, presentation } from '../src/presentation.js'
+import { magazineReadout, presentation, reloadPhase } from '../src/presentation.js'
 
 function testReload(period,offset=0){
   const game=createGame(1)
@@ -106,5 +106,59 @@ test('TL-05: firing, sprint, ADS, healing, searching or entering the exit always
     const after={reload:0,mag:30,reserve:88,hp:55,...changed}
     assert.deepEqual(now(after,.52,true),{mag:after.mag,reserve:after.reserve,seating:false})
     assert.equal(now({mag:30,reserve:88,hp:55},.53,true).seating,false)
+  }
+})
+
+// Regression: on a software adapter the worker may still be drawing the
+// detached magazine when the old 450 ms handoff expires. A later event
+// must not show a full magazine before the hand has seated it.
+test('TL-07: a late withdrawal keeps both counters together until insertion',()=>{
+  assert.equal(reloadPhase('ready',.91),'pending')
+  assert.equal(reloadPhase('magazine-out',0),'magazine-out')
+  assert.equal(reloadPhase('magazine-out',.91),'pending')
+  assert.equal(reloadPhase('loading',.91),'pending')
+  assert.equal(reloadPhase('loading',0),'loading')
+  assert.equal(reloadPhase('ready',0),false)
+  assert.equal(reloadPhase('magazine-moving',0),'magazine-out')
+  assert.equal(reloadPhase('magazine-out',.35),'magazine-out')
+  assert.equal(reloadPhase('loading',.35),'loading')
+  assert.equal(reloadPhase('loading',.55),'pending')
+  for(const [mag,reserve] of [[27,90],[0,18]]) {
+    const read=magazineReadout()
+    const before=Object.freeze({mag,reserve,hp:86,reload:.32})
+    const fill=Math.min(30-mag,reserve)
+    const live=Object.freeze({mag:mag+fill,reserve:reserve-fill,hp:59,reload:0})
+    const expected={mag,reserve,seating:true}
+    assert.equal(read(before,10,'loading').seating,false)
+    assert.deepEqual(read(live,10.43,'pending'),expected)
+    assert.deepEqual(read(live,10.82,'pending'),expected)
+    assert.deepEqual(read(live,10.91,'magazine-out'),expected)
+    assert.deepEqual(read(live,11.12,'magazine-out'),expected)
+    const full={mag:live.mag,reserve:live.reserve,seating:false}
+    assert.deepEqual(read(live,11.13,'loading'),full)
+    assert.deepEqual(read(live,11.14,false),full)
+    assert.deepEqual(read(live,11.15,'magazine-out'),full)
+  }
+})
+
+test('TL-07: a stalled reload frame cannot hold the HUD over a new action or forever',()=>{
+  const late=magazineReadout()
+  late({mag:27,reserve:90,hp:99,reload:.1},10,'pending')
+  const loaded={mag:30,reserve:87,hp:65,reload:0}
+  assert.equal(late(loaded,11.15,'pending').seating,true)
+  assert.equal(late(loaded,11.24,'magazine-out').seating,true)
+  assert.equal(late(loaded,12.80,'magazine-out').seating,true)
+  assert.equal(late(loaded,12.85,'magazine-out').seating,false)
+  for(const phase of ['magazine-out','pending']){
+    for(const delta of [{mag:29},{reserve:99},{ads:true},{sprint:true},{heal:2},{search:.1},{inExit:true},{hp:0},{}]){
+      const read=magazineReadout()
+      read({mag:27,reserve:90,hp:99,reload:.15},10,phase)
+      const full={mag:30,reserve:87,hp:82,reload:0}
+      assert.equal(read(full,10.96,phase).seating,true)
+      const acting={...full,...delta}
+      const time=Object.keys(delta).length?11:11.76
+      assert.deepEqual(read(acting,time,phase),{mag:acting.mag,reserve:acting.reserve,seating:false})
+      assert.equal(read(full,time+.02,phase).seating,false)
+    }
   }
 })

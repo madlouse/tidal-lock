@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { join } from 'node:path'
+import {watchReload} from './reload-observer.js'
 
 const capture=async(page,name)=>{
   if(process.env.EVIDENCE_DIR)await page.screenshot({path:join(process.env.EVIDENCE_DIR,name+'.png')})
@@ -99,40 +100,13 @@ test('J3 · 精细画质实战开镜、击倒与换弹',async({page})=>{
   await page.mouse.up({button:'right'})
   await expect(page.locator('#crosshair')).toBeVisible()
   await capture(page,'full-shot')
-  // Polling the DOM at long intervals can miss a complete rendered frame.
-  // Observe every change to the pose acknowledged by the WebGL renderer
-  // with the ammunition and the hint on the very same browser turn.
-  const timeline=await page.evaluateHandle(()=>{
-    const records=[]
-    const nodes=['#world','#hint','#ammo','#reserve'].map(x=>document.querySelector(x))
-    const observe=new MutationObserver(()=>{
-      const [world,hint,ammo,reserve]=nodes
-      const entry={pose:world.dataset.weapon,hint:hint.textContent,ammo:+ammo.textContent,reserve:+reserve.textContent}
-      if(JSON.stringify(records.at(-1))!==JSON.stringify(entry))records.push(entry)
-    })
-    for(const el of nodes)observe.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['data-weapon']})
-    return records
-  })
-  const before=Number(await page.locator('#ammo').textContent())
+  const reload=await watchReload(page)
   await page.keyboard.press('r')
   await expect(page.locator('#hint')).toContainText('更换弹匣')
-  await page.waitForFunction(log=>log.some(x=>x.pose==='magazine-out'),timeline,{polling:16,timeout:6000})
+  await reload.withdrawn()
   const suffix=test.info().repeatEachIndex
   await capture(page,'magazine-'+suffix+'-out')
-  await expect(page.locator('#ammo')).toHaveText('30')
-  await expect(page.locator('#reserve')).toHaveText(String(90-(30-before)))
-  await expect(page.locator('#world')).toHaveAttribute('data-weapon','ready')
-  await expect(page.locator('#hint')).not.toContainText('更换弹匣')
-  const records=await timeline.jsonValue()
-  await test.info().attach('reload-poses',{body:JSON.stringify(records),contentType:'application/json'})
-  const out=records.filter(x=>x.pose==='magazine-out')
-  expect(out.length).toBeGreaterThan(0)
-  for(const entry of out){
-    expect(entry.ammo).toBe(before)
-    expect(entry.ammo).toBeLessThan(30)
-    expect(entry.reserve).toBe(90)
-    expect(entry.hint).toContain('更换弹匣')
-  }
+  await reload.inserted()
   await capture(page,'magazine-'+suffix+'-complete')
   await page.keyboard.press('Escape')
   await expect(page.locator('#modalTitle')).toHaveText('行动暂停')

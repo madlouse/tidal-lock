@@ -1,4 +1,4 @@
-import { presentation } from './presentation.js'
+import { presentation, reloadPhase } from './presentation.js'
 import { graphics } from './quality.js'
 import { encodedModels, forgetModels } from './models.js'
 import RenderWorker from './render-worker.js?worker'
@@ -26,7 +26,7 @@ function offscreen(options,first,lost) {
     canvas.dataset.quality=options.low?'low':'high'
     canvas.dataset.thread='worker'
     let ready=false,started=false,closed=false,timer
-    let steps=[],cycling=false
+    let steps=[],pendingReload=0
     const fail=error=>{
       if(closed)return
       clearTimeout(timer)
@@ -42,9 +42,9 @@ function offscreen(options,first,lost) {
     const display={
       canvas,
       ready:()=>ready,
-      reloading:()=>cycling || canvas.dataset.weapon==='magazine-out' || canvas.dataset.weapon==='loading',
+      reloadPhase:()=>reloadPhase(canvas.dataset.weapon,pendingReload),
       draw(frame){
-        cycling=frame.state.players[frame.index].reload>.02
+        pendingReload=frame.state.players[frame.index].reload
         ready=false
         worker.postMessage({frame})
       },
@@ -68,7 +68,7 @@ function offscreen(options,first,lost) {
       if(closed)return
       if(data.error)return fail(new Error(data.error))
       clearTimeout(timer)
-      cycling=false
+      pendingReload=0
       steps=presented(canvas,data)
       ready=started=true
       resolve(display)
@@ -103,7 +103,7 @@ export async function startDisplay(mode,state,index,lost){
       lost()
     },{once:true})
     return {
-      canvas,ready:view.ready,dispose:view.dispose,reloading:()=>false,
+      canvas,ready:view.ready,dispose:view.dispose,reloadPhase:()=>reloadPhase(canvas.dataset.weapon),
       draw(frame){steps=presented(canvas,view.draw(frame))},
       footfalls(){const result=steps;steps=[];return result}
     }

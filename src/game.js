@@ -74,7 +74,7 @@ export async function run(net,finish){
     // Snap a sub-pixel FOV tail so a resting view stays still.
     if(Math.abs(Number(player.ads)-ads)<.0005)ads=Number(player.ads)
     submit(state,input.view,ads,events,now)
-    hud(state,events,input.view.yaw,canvas.dataset.weapon==='sighted',display.footfalls(),display.reloading())
+    hud(state,events,input.view.yaw,canvas.dataset.weapon==='sighted',display.footfalls(),display.reloadPhase())
   }
   // Do not wait for animation frames to sample input or keep a room alive.
   const background=canvas.dataset.thread==='worker'

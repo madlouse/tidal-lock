@@ -61,7 +61,7 @@ export function makeHud(index,online){
     c.fillStyle='white'
     c.beginPath();c.moveTo(0,-4);c.lineTo(2.8,3);c.lineTo(0,2);c.lineTo(-2.8,3);c.fill()
   }
-  return (game,events,yaw,sighted,footfalls=[],cycling=false)=>{
+  return (game,events,yaw,sighted,footfalls=[],reloadPhase=false)=>{
     const me=game.players[index],t=game.time
     const {step,footHint,line}=comms(game,index,yaw,footfalls)
     if(step)sound('step',step.pan,step.proximity)
@@ -102,7 +102,7 @@ export function makeHud(index,online){
     $('hit').hidden=t>hitUntil
     $('crosshair').hidden=sighted
     $('message').hidden=t>noteUntil
-    const reading=magazine(me,t,cycling)
+    const reading=magazine(me,t,reloadPhase)
     set('hp',me.hp);set('meds',me.meds);set('ammo',reading.mag);set('reserve',reading.reserve)
     $('life').style.width=me.hp+'%'
     $('life').style.background=me.hp<35?'#ff6445':'var(--mint)'

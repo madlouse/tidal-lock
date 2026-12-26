@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { readKit } from '../src/kit/read.js'
 import * as T from 'three'
+import {presentation,magazineReadout,reloadPhase} from '../src/presentation.js'
 import { createActors } from '../src/actors.js'
 import { createGame, EYE, step } from '../src/sim.js'
 
@@ -268,5 +269,109 @@ test('TL-05: pocket the first magazine below the frame, seat a spare and restore
     assert.equal(camera.getObjectByName('Spare').visible,false)
     assert.equal(fresh.weaponPose(),'ready')
     fresh.dispose()
+  }
+})
+
+// Sample actual rig poses at irregular worker intervals. The first part
+// of this test caches the visual classification only. Clocks, in-flight
+// draws and the HUD are new for every replay.
+test('TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill',async()=>{
+  for(const low of [true,false]){
+    const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,16/9,.025,480)
+    scene.add(camera)
+    const actors=createActors(scene,camera,{low,kits:await load(low),software:true})
+    const actor=createGame(1,1).players[0]
+    const cache=new Map()
+    const visiblePose=reload=>{
+      if(!cache.has(reload)){
+        const view={time:1.6-reload,bots:[],players:[{...actor,reload}]}
+        actors.update(1/60,view,0,0)
+        cache.set(reload,{pose:actors.weaponPose(),y:camera.getObjectByName('Magazine').position.y})
+      }
+      return cache.get(reload).pose
+    }
+    // The last slow draw may show a seated magazine with the glove
+    // still returning. Simulate n=0,3,..,75 then 144 at 60 Hz. After
+    // n=96 the completed load must not wait on that glove beyond 450 ms.
+    const readSeated=magazineReadout()
+    const posesSeated=presentation(0)
+    const user={mag:28,reserve:90,hp:91}
+    let visible='ready',nextPose='ready',remaining=0
+    for(let n=0;n<=144;n++){
+      const t=n/60
+      user.reload=Math.max(0,1.6-t)
+      if(n>=96){user.mag=30;user.reserve=88}
+      posesSeated.observe(user,n===0?[{type:'reload',who:0}]:[])
+      if((n<=75 && n%3===0)||n===144){
+        visible=nextPose
+        remaining=posesSeated.consume({players:[user]},n===144?1.15:.05).players[0].reload
+        nextPose=visiblePose(remaining)
+        if(n>=69 && n<=75){
+          assert.equal(nextPose,'loading')
+          assert.equal(cache.get(remaining).y,0)
+        }
+      }
+      const counters=readSeated(user,t,reloadPhase(visible,remaining))
+      if(n>=124)assert.deepEqual(counters,{mag:30,reserve:88,seating:false})
+    }
+    // n=63 has just 35.5 mm left to travel, under the visual
+    // "magazine-out" threshold. The HUD must still wait for insertion.
+    const waiting=magazineReadout()
+    const almost=visiblePose(.55)
+    assert.equal(almost,'magazine-moving')
+    assert.ok(Math.abs(cache.get(.55).y+.0355)<.0002)
+    waiting({mag:28,reserve:90,reload:.55,hp:86},1.05,reloadPhase('magazine-out',.55))
+    const finished={mag:30,reserve:88,reload:0,hp:80}
+    assert.deepEqual(waiting(finished,2.15,reloadPhase(almost)),{mag:28,reserve:90,seating:true})
+    assert.deepEqual(waiting(finished,2.25,reloadPhase('ready')),{mag:30,reserve:88,seating:false})
+    let random=71296
+    const unit=()=>{random=(Math.imul(random,1664525)+1013904223)>>>0;return random/4294967296}
+    let trials=0,late=0
+    for(const ceiling of [36,48,54,60,66,72])for(let k=0;k<768;k++){
+      const advance=()=>2+Math.floor(unit()*(ceiling-1))
+      const poses=presentation(0),read=magazineReadout()
+      const player={mag:27,reserve:90,hp:92}
+      const state={players:[player]}
+      const period=advance()
+      let next=1+Math.floor(unit()*period),previous=next-period
+      let shown='ready',drawing='ready',pending=0,withdrawn=false,complete=false,slow=false
+      for(let n=0;n<300;n++){
+        const t=n/60
+        player.reload=Math.max(0,1.6-t)
+        if(n>=96){player.mag=30;player.reserve=87}
+        poses.observe(player,n===0?[{type:'reload',who:0}]:[])
+        if(n===next){
+          shown=drawing
+          const sample=poses.consume(state,(n-previous)/60).players[0].reload
+          drawing=visiblePose(sample)
+          pending=sample
+          previous=n
+          next+=advance()
+        }
+        const reading=read(player,t,reloadPhase(shown,pending))
+        if(shown==='magazine-out'||shown==='magazine-moving'){
+          if(shown==='magazine-out'){
+            withdrawn=true
+            if(t>2.05)slow=true
+          }
+          assert.equal(reading.mag,27)
+          assert.equal(reading.reserve,90)
+          if(n>=96)assert.equal(reading.seating,true)
+        }
+        if(n>=96 && shown==='ready' && !pending){
+          assert.equal(reading.mag,30)
+          assert.equal(reading.reserve,87)
+          assert.equal(reading.seating,false)
+          complete=true
+          break
+        }
+      }
+      assert.ok(withdrawn && complete,'missing phase '+[low,ceiling,k])
+      trials++
+      if(slow)late++
+    }
+    assert.ok(late>0)
+    console.log('TL-07',low?'low':'full',trials,'reload schedules,',late,'withdrawals visible beyond 450 ms')
+    actors.dispose()
   }
 })

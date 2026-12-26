@@ -21,7 +21,7 @@ export function presentation(index) {
         let remaining=Math.min(last,Math.max(.001,player.reload-lead))
         // Preserve one legible withdrawal pose on very slow adapters.
         // Once we have shown it, never return to it after insertion.
-        if(last>1.11 && remaining<.91 && player.reload>.32)remaining=.91
+        if(last>1.11 && remaining<.91)remaining=.91
         if(last<=1.11 && lead>.24 && remaining<.38)remaining=.001
         last=remaining
         if(remaining!==player.reload) {
@@ -34,17 +34,38 @@ export function presentation(index) {
   }
 }
 
+// One draw may still be in flight even when the simulation has finished
+// reloading. Only a finished draw can prove the magazine is back in place.
+export function reloadPhase(visible,submitted=0){
+  // Only the pull stroke in kit/pose.js can displace the magazine.
+  // Anticipate it for an unfinished frame. On receipt, use the actual
+  // position, including the last few millimetres of insertion.
+  const r=1-submitted/1.6
+  if(r>.245 && r<.715)return 'pending'
+  if(visible==='magazine-out'||visible==='magazine-moving')return 'magazine-out'
+  return visible==='loading'||submitted>.02?'loading':false
+}
+
 // Match just the ammunition readout to the magazine still on screen.
 // A new action, any other inventory change or a stalled worker takes
 // precedence. No simulation, input or network clock depends on this.
 export function magazineReadout(){
   let previous
-  return (p,now,cycling)=>{
+  return (p,now,phase)=>{
     const {mag,reserve}=p
-    if(p.reload)previous={mag,reserve,until:now+p.reload+.45}
+    if(p.reload)previous={mag,reserve,finish:now+p.reload,pending:phase==='pending'}
     else if(previous){
       const loaded=Math.min(30-previous.mag,previous.reserve)
-      if(cycling && now<=previous.until && p.hp>0 && !p.heal && !p.ads && !p.sprint &&
+      // A submitted withdrawal and the following insertion are two
+      // different draws. Start the insertion watchdog exactly once when
+      // the first one arrives late. Repeated HUD ticks cannot extend it.
+      if(phase==='pending')previous.pending=true
+      if(phase==='magazine-out' && previous.pending && now<=previous.finish+1.6)
+        previous.withdrawnAt??=now
+      let until=previous.finish+.45
+      if(phase==='pending')until=previous.finish+1.6
+      if(phase==='magazine-out')until=(previous.withdrawnAt??previous.finish)+1.6
+      if(phase && now<=until && p.hp>0 && !p.heal && !p.ads && !p.sprint &&
         !p.search && !p.inExit && mag===previous.mag+loaded && reserve===previous.reserve-loaded)
         return {mag:previous.mag,reserve:previous.reserve,seating:true}
       previous=null

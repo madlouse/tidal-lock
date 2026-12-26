@@ -107,6 +107,6 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   // Aiming and magazine withdrawal are visible poses. Do not replace the
   // crosshair until the actual collimator is on screen.
   const weaponPose=()=>gun.dot.visible?'sighted':magazine.position.y<-.045?'magazine-out':
-    gun.reloading()?'loading':'ready'
+    magazine.position.y<0?'magazine-moving':gun.reloading()?'loading':'ready'
   return {update,dispose,weaponPose}
 }
