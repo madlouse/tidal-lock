@@ -39,7 +39,7 @@ export function createGame(count = 1, seed = 1) {
   const bots = BOTS.map(({x,z}, i) => ({
     id: i+2, x, z, yaw: i % 2 ? 0 : Math.PI, pitch: 0,
     hp: 100, moving: false, target: null, looted: false,
-    intent: 'patrol', _fireAt: 0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
+    intent: 'patrol', reload:0, _rounds:6+2*(i%3), _follow:false, _fireAt:0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
   }))
   const game = { time: 0, left: DURATION, players, bots, opened: [], events: [],
     _seed: seed >>> 0, _seq: 0, _reports:players.map(()=>null), _planAt:0 }
@@ -199,7 +199,7 @@ function shoot(game, actor, yaw, pitch) {
     if (!target.hp) {
       if (!ai) actor.kills++
       target.moving = false
-      if (target.id >= 2) target.target = null
+      if (target.id >= 2) { target.target = null; target.reload=0 }
     }
   }
   emit(game, actor.id, 'shot', {
@@ -260,6 +260,15 @@ function tickPlayer(game, p, input, dt) {
 
 function tickBot(game,b,dt) {
   if (!b.hp) return
+  if (b.reload) {
+    b.reload=Math.max(0,b.reload-dt)
+    if (b.reload<EPS) {
+      b.reload=0
+      b._rounds=30
+      b._fireAt=Math.max(b._fireAt,game.time+.36)
+    }
+  }
+  if (b.target==null) b._follow=false
   if (!advance(game,b,dt,visible,move)) {
     b.intent='patrol'
     b.pitch=0
@@ -279,19 +288,28 @@ function tickBot(game,b,dt) {
   if (b._spotted===game.time) {
     // An operator still at spawn gets a visible wind-up after the initial
     // shield. Advancing into the port surrenders that extra time.
+    b._follow=false
     b._fireAt=game.time+1.25+random(game)*.5
   }
-  if (!enemy || !enemy.hp || game.time<b._fireAt) return
+  if (!enemy || !enemy.hp || b.reload || game.time<b._fireAt) return
   if (!enemy._advanced && game.time<(enemy._lastShot>0?PVP_GRACE+1.25:15)) return
   const d=dist(enemy,b)
   const yaw=Math.atan2(enemy.x-b.x,b.z-enemy.z)
   // Orders never confer aim. The observer must turn and recheck its own
   // line of sight from the position reached this tick before each shot.
   if (Math.cos(yaw-b.yaw)<.986 || !visible(b,enemy,d)) return
-  b._fireAt=game.time+1.28+random(game)*.72
-  const error=random(game)<.68 ? .16 : 1.25
+  // Short pairs separated by a readable break. The second round is still a
+  // distinct observation and ray, so stepping behind cover cancels the pair.
+  b._fireAt=game.time+(b._follow?1.19+random(game)*.72:.16)
+  const error=random(game)<(b._follow?.42:.36) ? .16 : 1.25
+  b._follow=!b._follow
   const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
   shoot(game,b,yaw+offset,b.pitch)
+  if (--b._rounds===0) {
+    b.reload=1.6
+    b._follow=false
+    emit(game,b.id,'reload')
+  }
 }
 
 function tick(game, inputs, dt) {

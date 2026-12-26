@@ -101,3 +101,33 @@ test('TL-04: sight breaks behind a wall, a fresh sighting changes the order, the
   step(g,[],1)
   assert.ok(g.bots.some(b=>b.hp && b._assignment===0 && b._side===0))
 })
+
+test('TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting',()=>{
+  const g=createGame(1,83)
+  g.bots.length=1
+  const [b]=g.bots, [p]=g.players
+  p.z=27
+  b._rounds=2
+  for(let i=0;i<65 && !b._follow;i++)step(g,[],1/30)
+  assert.equal(b._follow,true)
+  assert.equal(b._rounds,1)
+  const twin=structuredClone(g)
+  Object.assign(twin.players[0],{x:12,z:19})
+  step(twin,[],.31)
+  assert.equal(twin.bots[0].target,null)
+  assert.equal(twin.bots[0]._rounds,1)
+  assert.equal(twin.bots[0]._follow,false)
+  step(g,[],.2)
+  assert.equal(b._rounds,0)
+  assert.deepEqual(g.events.filter(e=>e.who===b.id).map(e=>e.type),['shot','shot','reload'])
+  assert.ok(b.reload>1.5)
+  const hp=p.hp
+  step(g,[],1.47)
+  assert.equal(p.hp,hp)
+  assert.ok(b.reload>0)
+  step(g,[],.18)
+  assert.equal(b.reload,0)
+  assert.equal(b._rounds,30)
+  step(g,[],.5)
+  assert.ok(b._rounds<30)
+})
