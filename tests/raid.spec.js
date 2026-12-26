@@ -137,3 +137,37 @@ test.describe('触屏',()=>{
     await expect(page.locator('#modalTitle')).toHaveText('行动暂停')
   })
 })
+
+test.describe('完整触屏行动',()=>{
+  test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
+  test('J6 · 长按搜箱和射击，摇杆冲刺后撤离',async({page})=>{
+    // Playwright's tap() cannot express a held finger. Route contacts through
+    // Chromium's touch input interface with positions from the visible controls.
+    const session=await page.context().newCDPSession(page)
+    const contact=(type,point)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]})
+    async function hold(selector) {
+      const box=await page.locator(selector).boundingBox()
+      const center={x:box.x+box.width/2,y:box.y+box.height/2,id:7}
+      await contact('touchStart',center)
+      return center
+    }
+    await deploy(page)
+    await hold('[data-input=search]')
+    await expect(page.locator('#bagCount')).toHaveText('1')
+    await contact('touchEnd')
+    await hold('[data-input=fire]')
+    await expect(page.locator('#message')).toContainText('击倒')
+    await contact('touchEnd')
+    const center=await hold('#pad')
+    await contact('touchMove',{...center,y:center.y-44})
+    await expect(page.locator('#distance')).toHaveText(/· (1[0-5]|[0-9]) m/,{timeout:24000})
+    await contact('touchMove',{...center,y:center.y-26})
+    await expect(page.locator('#distance')).toHaveText(/· [0-2] m/,{timeout:10000})
+    await contact('touchEnd')
+    await expect(page.locator('#hint')).toContainText('撤离中')
+    await expect(page.locator('#modalTitle')).toHaveText('撤离成功')
+    await page.locator('#back').tap()
+    await expect(page.locator('#balance')).not.toHaveText('0')
+    await session.detach()
+  })
+})

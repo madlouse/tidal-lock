@@ -1,4 +1,4 @@
-import { $ } from './ui.js'
+import { $, toast } from './ui.js'
 import { profile } from './profile.js'
 
 export function controls(canvas,player,menu,bag){
@@ -39,9 +39,17 @@ export function controls(canvas,player,menu,bag){
   })
   on(window,'keyup',e=>keys.delete(keymap[e.code]||e.code))
   on(canvas,'contextmenu',e=>e.preventDefault())
+  let explained=false
+  function fallback(){
+    if(explained||abort.signal.aborted)return
+    explained=true
+    toast('鼠标未锁定，可按住拖动或用方向键转向')
+  }
+  on(document,'pointerlockerror',fallback)
   function lock(){
     if(!touch && !document.pointerLockElement){
-      try {canvas.requestPointerLock?.()?.catch(()=>{})}catch{}
+      if(!canvas.requestPointerLock)return fallback()
+      try {canvas.requestPointerLock()?.catch(fallback)}catch{fallback()}
     }
   }
   on(canvas,'mousedown',e=>{
