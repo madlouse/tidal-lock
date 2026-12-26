@@ -22,6 +22,18 @@
 
 推荐带 WebGL 2 的桌面浏览器，手机建议横屏。锁定鼠标后浏览器可能先接收 Esc。手机或低性能设备可在设置中开启节能画质。在线菜单不会暂停服务器。仓库、最近 30 场与设置保存在此站点的当前浏览器中，清除站点数据会清空记录。
 
+## 单文件离线版
+
+下载 Tidal-Lock.html，用支持 WebGL 2 的浏览器打开。单人行动可断网运行，在线对战会提供正式站点的链接。本地文件与 https 站点的存档相互独立，浏览器可能限制本地文件存储。需要重新打包时在源码根目录执行以下命令。
+
+```sh
+npm ci
+node scripts/standalone.mjs
+node scripts/verify-offline.mjs
+```
+
+生成文件位于 dist-offline/Tidal-Lock.html。验证脚本需要下文所述的 Chromium，使用断网的独立浏览器上下文。
+
 ## 本地运行
 
 需要 Node.js 22.12 或更高版本，验证版本为 24。项目使用 ES Modules，需从 HTTP 服务进入。
