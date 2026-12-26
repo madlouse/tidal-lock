@@ -1,12 +1,13 @@
+import { dockMaterial } from './dock-surface.js'
 import * as T from 'three'
 import { BLOCKS, CACHES, EXITS, EXIT_RADIUS, BOUNDS } from './map.js'
 
 const PI = Math.PI, TAU = PI * 2
 const up = new T.Vector3(0, 1, 0)
-const sunDirection = new T.Vector3(-35,54,28)
+export const SUN = new T.Vector3(-37,32,-53)
 const unitBox = new T.BoxGeometry(), plane = new T.PlaneGeometry()
 const pole = new T.CylinderGeometry(.5, .5, 1, 10)
-const iron = 0x273944, trim = 0xdce1ce, safety = 0xffac27
+const iron = 0x273944, trim = 0xc8c6b5, safety = 0xeea538
 
 // One indexed draw per material. Baking fixed transforms once avoids thousands
 // of tiny instance transforms on drivers with limited instancing support.
@@ -86,7 +87,7 @@ function painted(size, draw, low) {
   draw(canvas.getContext('2d'), size, randomStream(83), low)
   const map = new T.CanvasTexture(canvas)
   map.colorSpace = T.SRGBColorSpace
-  map.anisotropy = low ? 1 : 2
+  map.anisotropy = low ? 1 : 5
   return map
 }
 
@@ -120,7 +121,7 @@ function freightLabel(c, s, rand) {
 function pavement(c, size, rand, low) {
   // The full apron is a single map. Contact shading lives in this texture,
   // so even devices without a shadow buffer keep the base of each stack legible.
-  c.fillStyle = '#999994'
+  c.fillStyle = '#778081'
   c.fillRect(0, 0, size, size)
   const m = size / (BOUNDS*2)
   c.translate(size/2, size/2)
@@ -145,7 +146,7 @@ function pavement(c, size, rand, low) {
       for (const side of [-1,1]) c.fillRect(x+offset+side*1.25,z,.19,length)
     }
   }
-  const white = '#fffde9e3', gold = '#ffbc39'
+  const white = '#fffbddd1', gold = '#e2a13b'
   for (const side of [-1,1]) {
     c.save()
     if (side < 0) c.rotate(PI)
@@ -194,8 +195,8 @@ function pavement(c, size, rand, low) {
     // prevents overlapping silhouettes from darkening a shared patch twice.
     c.beginPath()
     for (const {x,z,w,d,h} of footprints) {
-      const dx=-h*sunDirection.x/sunDirection.y, dz=-h*sunDirection.z/sunDirection.y
-      const left=x-w/2, right=x+w/2, near=z+d/2, far=z-d/2
+      const dx=-h*SUN.x/SUN.y, dz=-h*SUN.z/SUN.y
+      const left=x-w/2, right=x+w/2, near=z-d/2, far=z+d/2
       c.moveTo(left,near)
       c.lineTo(left,far)
       c.lineTo(left+dx,far+dz)
@@ -204,7 +205,7 @@ function pavement(c, size, rand, low) {
       c.lineTo(right,near)
       c.closePath()
     }
-    c.fillStyle = '#10233a62'
+    c.fillStyle = '#061a2b7e'
     c.fill()
   }
   for (const {x,z,w,d} of footprints) {
@@ -234,21 +235,32 @@ function container(batch, labels, block, tier, index, low) {
   const yaw = w>d ? PI/2 : 0
   const length = Math.max(w,d)
   const top = tier*3.05
-  const color = tier ? [0xe49b3b,0x28697c,0xc04826,0xc9c2aa][index%4] : block.color
-  const deep = new T.Color(color).multiplyScalar(.63)
-  const light = new T.Color(color).multiplyScalar(1.22)
+  const base = tier ? [0xd09848,0x34667a,0x96482d,0xb8b7a9][index%4] : block.color
+  const color = new T.Color(base).lerp(new T.Color(0x49606a),.19).multiplyScalar(.74)
+  const deep = new T.Color(color).multiplyScalar(.49)
+  const light = new T.Color(color).multiplyScalar(1.14)
   const box = (a,b,c,s,t,u,tone) => batch.box(x+(yaw?c:a), top+b, z+(yaw?-a:c),s,t,u,tone,yaw)
   box(0,1.525,0,2.84,3.01,length-.16,color)
   for (const side of [-1,1]) {
     for (const height of [.095,2.95]) box(side*1.44,height,0,.11,.17,length,deep)
     for (let i=.45; i<length-.25; i+=low?.68:.44) box(side*1.439,1.52,i-length/2,.065,2.72,low?.33:.205,light)
     const depth = (length/2-.075)*side
+    if(!low)for(const u of [-.72,.72]) {
+      box(u,1.52,depth+.013*side,1.33,2.76,.036,color)
+      for(const h of [.51,1.18,1.87,2.54])
+        box(u,h,depth+.033*side,1.19,.44,.045,light)
+    }
+    for (const a of [-1.4,1.4]) for(const h of [.12,2.93]) {
+      box(a,h,depth,.19,.22,.18,0x344047)
+      if(!low)box(a,h,depth+.094*side,.097,.072,.009,0x101818)
+      if(!low)box(a+Math.sign(a)*.099,h,depth,.012,.078,.084,0x101818)
+    }
     for (const a of [-1.4,1.4]) box(a,1.52,depth,.19,3.04,.16,deep)
     for (const height of [.085,2.96]) box(0,height,depth,2.82,.16,.16,deep)
     box(0,1.52,depth,.04,2.8,.1,iron)
     for (const a of [-1.18,-.22,.22,1.18]) {
       box(a,1.52,depth+.05*side,.047,2.75,.075,0x9ba3a1)
-      if (!low) for (const h of [.37,1.35,2.64]) box(a,h,depth+.083*side,.12,.07,.056,iron)
+      for (const h of low?[1.35]:[.37,1.35,2.64]) box(a,h,depth+.083*side,.12,.07,.056,iron)
     }
     for (const a of [-.39,.39]) box(a,1.25,depth+.092*side,.39,.06,.048,trim)
     box(.86*side,.79,depth+.045*side,.41,.24,.03,safety)
@@ -256,7 +268,7 @@ function container(batch, labels, block, tier, index, low) {
     const angle = yaw+side*PI/2
     labels.add(plane,0xffffff,x+Math.sin(angle)*1.487,top+1.76,z+Math.cos(angle)*1.487,
       3.65,2.67,1,turn.setFromAxisAngle(up,angle))
-    labels.add(plane,0xffffff,x+(yaw?depth+.029*side:0),top+2,z+(yaw?0:depth+.029*side),
+    labels.add(plane,0xffffff,x+(yaw?depth+.081*side:0),top+2,z+(yaw?0:depth+.081*side),
       1.04,.96,1,turn.setFromAxisAngle(up,yaw+(side===1?0:PI)))
   }
 }
@@ -277,7 +289,9 @@ function sky() {
   const bytes = Uint8Array.from({ length: 256*256 }, () => random()*256)
   const noise = new T.DataTexture(bytes,256,256,T.RedFormat)
   noise.wrapS = noise.wrapT = T.RepeatWrapping
-  noise.magFilter = noise.minFilter = T.LinearFilter
+  noise.magFilter = T.LinearFilter
+  noise.minFilter = T.LinearMipmapLinearFilter
+  noise.generateMipmaps = true
   noise.needsUpdate = true
   const material = new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false,
@@ -294,15 +308,22 @@ function sky() {
       uniform sampler2D clouds;
       void main() {
         vec3 d=normalize(dir);
-        vec3 horizon=vec3(.74,.87,.94);
-        vec3 col=mix(horizon,vec3(.065,.34,.69),smoothstep(-.07,.59,d.y));
-        vec2 p=d.xz*.023/max(.025,d.y);
-        float f=texture2D(clouds,p).r*.5+texture2D(clouds,p*2.1).r*.25
-          +texture2D(clouds,p*4.3).r*.15+texture2D(clouds,p*9.1).r*.1;
-        float density=smoothstep(.47,.77,f)*smoothstep(.0,.12,d.y);
-        col=mix(col,vec3(.99,.975,.925),density);
-        float sun=max(0.,dot(d,normalize(vec3(-35.,54.,28.))));
-        col+=vec3(1.,.87,.7)*(.25*pow(sun,12.)+.8*pow(sun,180.)+step(.9996,sun));
+        vec3 sunDir=normalize(vec3(-37.,32.,-53.));
+        float sun=max(0.,dot(d,sunDir));
+        float above=smoothstep(-.09,.74,d.y);
+        vec3 horizon=vec3(.65,.739,.76)+vec3(.18,.09,.014)*sun;
+        vec3 col=mix(horizon,vec3(.034,.162,.281),above);
+        vec2 p=d.xz*.024/max(.031,d.y+.013);
+        float f=texture2D(clouds,p).r*.47+texture2D(clouds,p*2.1).r*.24
+          +texture2D(clouds,p*4.3).r*.15+texture2D(clouds,p*8.7).r*.09
+          +texture2D(clouds,p*17.1).r*.05;
+        float height=smoothstep(.035,.17,d.y);
+        float density=smoothstep(.39,.68,f)*height;
+        vec3 cloud=mix(vec3(.91,.93,.95),vec3(.225,.295,.325),smoothstep(.51,.8,f));
+        cloud+=vec3(.5,.203,.06)*pow(sun,11.)*(1.-f);
+        col=mix(col,cloud,density);
+        col+=vec3(1.,.675,.337)*(.28*pow(sun,9.)+.77*pow(sun,77.)
+           +1.36*pow(sun,659.)+step(.99974,sun))*(1.-density*.75);
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }
@@ -406,6 +427,17 @@ function lootCase(batch, {x,z}, lidMaterial) {
   batch.box(x,.13,z,1.32,.16,.82,iron)
   for (const sign of [-1,1]) {
     batch.box(x+sign*.55,.34,z,.14,.57,.84,0x192226)
+    for(const dir of [-1,1]) {
+      for (const h of [.086,.515]) {
+        batch.box(x+sign*.565,h,z+dir*.365,.21,.145,.13,0x344149)
+        batch.box(x+sign*.568,h,z+dir*.436,.053,.047,.023,0x91958c)
+      }
+      batch.box(x+dir*.347,.334,z+sign*.387,.095,.348,.043,0x213135)
+      batch.box(x+dir*.347,.433,z+sign*.421,.111,.127,.045,0x777b76)
+      batch.box(x+dir*.347,.419,z+sign*.455,.059,.078,.037,0x28363a)
+      lid.box(dir*.34,.054,.398+sign*.411,.115,.07,.04,0x222a30)
+      lid.box(dir*.31,.197,.389+sign*.19,.26,.021,.06,0xd36c1e)
+    }
     batch.box(x,.37,z+sign*.391,.36,.12,.038,0x151a1e)
     batch.box(x,.37,z+sign*.412,.26,.07,.025,0xc6bda8)
     batch.box(x,.53,z+sign*.392,1.08,.07,.03,0xf18c16)
@@ -464,30 +496,36 @@ function exitBeacon({x,z}) {
   return { signal, arrow, ring }
 }
 
-export function createLevel(scene, low=false) {
+export function createLevel(scene, low=false, software=false) {
   const root = new T.Group()
   const previousFog = scene.fog
   const {dome,noise} = sky()
   root.add(dome)
   scene.add(root)
-  scene.fog = new T.Fog(0xcbe1ef,25,135)
-  const sun = new T.DirectionalLight(0xffedce,2.18)
-  sun.position.copy(sunDirection)
+  scene.fog = new T.Fog(0xa9bec4,19,140)
+  const sun = new T.DirectionalLight(0xffd6ac,3.22)
+  sun.position.copy(SUN)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left:-61, right:61, top:61, bottom:-61, near:1, far:147 })
   sun.shadow.camera.updateProjectionMatrix()
-  sun.shadow.mapSize.set(2048,2048)
+  sun.shadow.mapSize.setScalar(software?1024:2048)
   sun.shadow.normalBias = .035
   sun.shadow.bias = -.00028
   sun.shadow.autoUpdate = false
   sun.shadow.needsUpdate = true
-  root.add(new T.HemisphereLight(0xd7ebff,0xdacdbb,1.83),sun)
+  const bounce=new T.DirectionalLight(0xc4e9ff,.89)
+  bounce.position.set(18,21,32)
+  const hemi=new T.HemisphereLight(0xbddbec,0xa4a39c,1.38)
+  root.add(hemi,bounce,sun)
 
+  // The static light rig lets the light renderer shade flat dock panels at
+  // their vertices. High quality also accounts for the static shadow map.
+  const dock=(surface,config)=>dockMaterial(surface,noise,config,low?[hemi,sun,bounce]:null)
   const floor = new T.Mesh(new T.PlaneGeometry(84,84),
-    new T.MeshLambertMaterial({map:painted(low ? 1024 : 2048,pavement,low)}))
+    dock('road',{map:painted(low ? 1024 : 2048,pavement,low)}))
   floor.rotation.x = -PI/2
   floor.receiveShadow = true
-  const sea = new T.Mesh(new T.PlaneGeometry(350,350),new T.MeshLambertMaterial({color:0x236681}))
+  const sea = new T.Mesh(new T.PlaneGeometry(350,350),dock('sea',{color:0x254b5c}))
   sea.rotation.x = -PI/2
   sea.position.y = -1.05
   root.add(floor,sea)
@@ -499,22 +537,32 @@ export function createLevel(scene, low=false) {
   })
   coast(horizon,low)
   const plain = new T.MeshLambertMaterial()
-  const holds = cargo.mesh(new T.MeshLambertMaterial({map:painted(256,weather,low)}))
+  const holds = cargo.mesh(dock('metal',{map:painted(256,weather,low)}))
   holds.castShadow = holds.receiveShadow = true
   const stamps = labels.mesh(new T.MeshLambertMaterial({
     map:painted(512,freightLabel,low),alphaTest:.42
   }))
   stamps.receiveShadow = true
   root.add(holds, stamps, horizon.mesh(plain))
-  const lids = CACHES.map(cache => lootCase(cases,cache,plain))
-  const boxes = cases.mesh(plain)
+  const crate=dock('metal')
+  const lids = CACHES.map(cache => lootCase(cases,cache,crate))
+  const boxes = cases.mesh(crate)
   boxes.castShadow = boxes.receiveShadow = true
   root.add(boxes,...lids)
   const exits = EXITS.map(exitBeacon)
   for (const exit of exits) root.add(exit.signal)
 
+  if(software)root.traverse(o=>{
+    if(o.material?.map)o.material.map.anisotropy=1
+  })
   const opens = lids.map(()=>null)
   return {
+    animateShadows() {
+      // Software uses the static pier map plus projected character shadows.
+      // Hardware renders the moving casters in the sun pass as well.
+      sun.shadow.autoUpdate=!low && !software
+      sun.shadow.normalBias=.022
+    },
     update(seconds, opened, activeExitIndex) {
       lids.forEach((lid,i)=>{
         if (opened.has(i)) {

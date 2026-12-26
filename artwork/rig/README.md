@@ -21,3 +21,56 @@
 真实游戏为 Y 向上，前向 −Z，单位米。作者文件为 Blender 的 Z 向上、前向 +Y。眼高 1.55 米，瞄准按模拟射线，枪焰随可见枪口。材质使用线性色彩运算，按 [Three.js 的金属度和粗糙度工作流](https://threejs.org/docs/pages/MeshStandardMaterial.html) 区分材料。动画只消费模拟状态和事件，不在模型端重新决定伤害。
 
 工具范围为本机 [Sculta](https://github.com/wrong-nebula/sculta/releases/tag/v0.5.1) 0.5.1、Blender 4.3.2 和 gltfpack 1.3，交付可编辑源和 Web 运行资产。不依赖付费云生成器。硬表面首件为瞄具外罩，先核对光轴和真实通孔，再验整枪与角色。先做封锁港一套装备，按两种阵营和角色用途变化。每次导出记录阶段与耗时，任何部件、通视或文件恢复失败即停在对应环节。评审使用同一版几何、连续动作和游戏镜头，实机流畅度与实际听音需另测。
+
+## 源文件与导出
+
+可直接用 Blender 4.3 打开 [Tidal-Lock.blend](Tidal-Lock.blend)，画面左、右各有一个人物。两个独立集合包含 42 个对象，其中 40 个刚性分件有可编辑的位移、四元数和缩放关键帧，另有两个根节点。时间轴为 24 fps，1–193 帧。标记 1、25、49、89、109、157 依次对应观察、移动、举枪、开火、换弹和恢复。动作保留在原地，可单独移动根节点。顶点色预览便于检查轮廓、层次与间隙，浏览器里的织物、镜片和码头反射由实时材质计算。
+
+可重复构建以脚本为准。人物在 [operator_rig.py](operator_rig.py)，步枪与持握在 [cinder.py](cinder.py)，截面、倒角、接缝和配色在 [forms.py](forms.py)。[sight.sculta](sight.sculta) 定义瞄具窗和两个小孔，保留了 [毫米制 OBJ](sight.obj)。动画从 [实时求解器](../../src/kit/pose.js) 采样，由 [editor.py](editor.py) 写入原生工程。直接修改 .blend 后请另存，重新生成不会反向读取这些手工改动。Blender 工程和中间文件无需部署。
+
+依赖 Node.js 22.12+、[Sculta 0.5.1](https://github.com/wrong-nebula/sculta/releases/tag/v0.5.1)、Blender 4.3.2 和 [gltfpack 1.3.0](https://www.npmjs.com/package/gltfpack/v/1.3.0)。Sculta 是 Rust 写的独立建模工具。项目介绍中的 1.2 MB 与本次 Linux 可执行文件大小不同，实际文件为 7,346,184 字节。本次 Linux 压缩包 SHA-256 为 `21dab1a66b001a521b266c1b82877d50501f5e684f0ff15185d5ae989104d10d`。OBJ 文件头的 sculta-core 0.4 是导出器写入的字符串。命令行版本以 `sculta --version` 为准。
+
+在仓库根目录运行，工具不在 PATH 时可设置 SCULTA、BLENDER 和 GLTFPACK 的绝对路径。游戏本身只需 npm 依赖和已提交的三个 GLB。
+
+```bash
+npm ci
+out=$(mktemp -d)
+npm install --prefix "$out/tools" --no-save gltfpack@1.3.0
+GLTFPACK="$out/tools/node_modules/.bin/gltfpack" bash artwork/rig/build.sh "$out"
+for level in rig field far; do cmp "src/kit/$level.glb" "$out/$level.glb"; done
+node scripts/check-kit.mjs
+node scripts/check-gait.mjs
+```
+
+Sculta 严格模式下生成一个封闭壳体，308 个顶点、470 个面、三个通孔，无非流形边。导出按米制写回。交接时从新目录独立安装依赖和重建，逐字节比对三份 GLB，另起 Blender 进程打开工程并定位第 89 帧。下表的时间取自本次构建各层的 Blender 脚本日志，不包含进程启动、依赖下载和封装。三角面数按节点实例统计，含两个可替换的盔部附件，每个出场人物只使用其中一种。
+
+| 层级 | 文件字节数 | 三角面 | Blender 用时 | 用途 |
+|---|---:|---:|---:|---|
+| rig | 951,232 | 174,066 | 12.69 秒 | 检视、精细档持枪与近景 |
+| field | 259,036 | 39,460 | 3.31 秒 | 精细档中景、节能档持枪与近景 |
+| far | 95,740 | 10,903 | 1.61 秒 | 远景 |
+
+交接时以 `sha256sum -c artwork/rig/SHA256SUMS` 核对文件。节点有局部枢轴，读取时应用 glTF 量化变换，保留法线、颜色、表面参数和索引。切换距离层级时只替换几何，保留动作相位、关节、枪口与事件。不要重排节点名或移除 UV。两种阵营、武器、动作、程序材质和音效为本项目制作。工具的二进制不打包。运行依赖许可见 [第三方说明](../../public/licenses.txt)。
+
+## 镜头检查
+
+[回收员近景](../../docs/media/operator.png) · [守卫近景](../../docs/media/guard.png) · [武器侧面](../../docs/media/carbine.png) · [精细档连续动作](../../docs/media/action.mp4)
+
+原型枪焰和烟雾过大，压低了发光面积、烟团尺寸和抛壳尺度。早期版本的护臂边缘有穿插，调整了衣料和带扣的层次。第一轮连续动作检查发现第 61–62 帧落脚漂移约 20 厘米，第 86–87 帧横移约 10 厘米，急停时累计约 23 厘米。现以世界坐标锁住支撑脚，转向、迈出和收脚都要先抬脚。第一版第 202 帧退镜时边框遮住首哨，现仅在过渡相位平滑混合近眼轮廓，完全开镜以实体通孔为准。
+
+第二轮比较两阵营各 8 张、武器 5 张、两档第一人称各 7 张，共 35 张静帧。精细档 768×432 用 Mesa llvmpipe，节能档 640×360 用 SwiftShader。两段各 264 帧，24 fps、11 秒，0–2.25 秒为回收员转台，2.25–7 秒为守卫接近、横移、射击、受击倒地，7–11 秒为开镜、射击、退镜和换弹。按原速解码后检查连续帧组和原尺寸关键帧。非作者复核确认上述滑步消失，第 182、202 帧能看见首哨。测试时钟固定，片中没有 HUD 和声音。实际行进由模拟驱动，不能由此推断玩家设备帧率或声场。
+
+三层模型分别以 24 和 60 Hz 复算接近、带转弯的巡逻和冲刺。18 组中相邻两帧足底同时距地 1 厘米内时，鞋枢轴水平漂移均小于 0.00001 米。另检查枪口和手脚关节、每档 25 条开镜通视射线、倒地最低点和地面支撑。贴地判据只约束连续着地的帧，仍需观察落脚前后、转向和碰撞。可用下列命令另存复核样本。
+
+```bash
+out=$(mktemp -d)
+OPTIONS='?rig&guard' EVIDENCE_DIR="$out/guard" node scripts/verify-actors.mjs
+OPTIONS='?rig' EVIDENCE_DIR="$out/human" node scripts/verify-actors.mjs
+EVIDENCE_DIR="$out/rifle" node scripts/verify-actors.mjs
+OPTIONS='?view&guard' EVIDENCE_DIR="$out/detail" node scripts/verify-actors.mjs
+OPTIONS='?view&guard&low' EVIDENCE_DIR="$out/light" node scripts/verify-actors.mjs
+OPTIONS='width=768&fps=24' EVIDENCE_DIR="$out/frames" node scripts/render-motion.mjs
+ffmpeg -framerate 24 -i "$out/frames/%05d.jpg" -vcodec libx264 -pix_fmt yuv420p -preset fast -crf 16 -movflags +faststart "$out/detail.mp4"
+```
+
+Linux 无头 Mesa 可加 `TIDAL_MESA=1`。节能档把 OPTIONS 改为 `width=640&fps=24&low`。可指定 CHROMIUM_PATH。对局的验收还需真实按键、触控模拟、同步、切换距离与重新部署。

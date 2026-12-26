@@ -1,0 +1,262 @@
+"""Surface construction for the Tidal Lock characters. Model space is Z up, +Y forward."""
+import math
+from math import pi, cos, sin, atan2, sqrt, radians
+from contextlib import contextmanager
+from mathutils import Vector as V, Matrix, Euler
+import bmesh
+
+# Runtime surface swatches, matched by src/kit/surface.js.
+CLOTH, WEB, RUBBER, PAINT, STEEL, LENS, BAND, SHELL, SCARF, CAMO, LIGHT, IRIS, LEATHER = range(13)
+
+
+def swatch(rgb, surface):
+    return tuple(int(rgb[i:i+2], 16)/255 for i in (0, 2, 4)) + (surface,)
+
+
+def shade(m, amount):
+    return tuple(min(c*amount, 1) for c in m[:3]) + m[3:]
+
+
+def rotate(degrees):
+    return Euler([radians(n) for n in degrees]).to_matrix()
+
+
+def angles(n):
+    return (i*2*pi/n for i in range(n))
+
+
+def supercos(t, power):
+    return math.copysign(abs(cos(t))**power, cos(t))
+
+
+def ring(profile, n, power, offset=0):
+    z, w, d, *rest = profile
+    cy, cx = (rest+[0, 0])[:2]
+    return [(cx+w*supercos(t+offset, power), cy+d*supercos(t+offset-pi/2, power), z)
+            for t in angles(n)]
+
+
+class Part:
+    def __init__(self, name, quality):
+        self.name = name
+        self.fine = quality == 'full'
+        self.mid = quality != 'far'
+        self.vertices, self.faces, self.swatches, self.normals = [], [], [], []
+        self.origin = V((0, 0, 0))
+        self.axes = Matrix.Identity(3)
+
+    @contextmanager
+    def place(self, offset, orientation=(0, 0, 0)):
+        pos, axes = self.origin, self.axes
+        self.origin = pos+axes@V(offset)
+        self.axes = axes@(orientation if isinstance(orientation, Matrix) else rotate(orientation))
+        try:
+            yield
+        finally:
+            self.origin, self.axes = pos, axes
+
+    def detail(self, n):
+        if self.fine:
+            return n
+        return min(n, max(5, round(n*(.64 if self.mid else .38))))
+
+    def vertex(self, p, mat, normal=None, edge=0):
+        self.vertices.append(self.origin+self.axes@V(p))
+        self.normals.append(self.axes@V(normal) if normal else V((0, 0, 0)))
+        self.swatches.append((*mat, edge))
+        return len(self.vertices)-1
+
+    def surface(self, rows, sealed=True, cap=True):
+        for lower, upper in zip(rows, rows[1:]):
+            for i in range(0 if sealed else 1, len(lower)):
+                self.faces.append((lower[i-1], lower[i], upper[i], upper[i-1]))
+        if cap:
+            self.faces.extend([tuple(reversed(rows[0])), tuple(rows[-1])])
+
+    def loft(self, mat, profiles, n=24, power=1, deform=None, cap=True):
+        n = self.detail(n)
+        rows = []
+        for k, profile in enumerate(profiles):
+            row = []
+            for j, point in enumerate(ring(profile, n, power)):
+                if deform:
+                    point, factor = deform(point, 2*pi*j/n, k)
+                    row.append(self.vertex(point, shade(mat, factor)))
+                else:
+                    row.append(self.vertex(point, mat))
+            rows.append(row)
+        self.surface(rows, cap=cap)
+
+    def padded(self, mat, profiles, n=28, power=.83, crumple=1, seed=0, cap=True):
+        # Breaks and ridges are tied to the garment, never to the camera.
+        sleeve = mat[3] == CAMO and self.name.startswith(('Upper','Fore','Thigh'))
+        if sleeve and self.fine:
+            # Enough cross sections to pull diagonal folds across the loose
+            # shell between the fixed cuffs, pads and webbing.
+            dense = []
+            for left, right in zip(profiles,profiles[1:]):
+                a, b = (tuple(v)+(0,)*(5-len(v)) for v in (left,right))
+                count = max(1,round((b[0]-a[0])/6))
+                dense.extend(tuple(x+(y-x)*i/count for x,y in zip(a,b)) for i in range(count))
+            profiles = [*dense, profiles[-1]]
+            n = max(n,42)
+        def fabric(p, t, k):
+            x, y, z = p
+            a = t + seed
+            wave = .42*sin(6*a+.033*z)+.32*sin(9*t+.02*z+seed)+.26*cos(4*t-.048*z)
+            tuck = sin(3*t+.036*z+seed)+.38*cos(t*5.3+seed)
+            d = crumple*wave
+            value = 1+.06*wave
+            if sleeve:
+                # Compression makes narrow, dark troughs on one side and
+                # wider, lower ridges on the other side of a gathered sleeve.
+                roll = .107*z+3.2*sin(t*2+seed+.018*z)+.7*sin(4*t-.02*z)
+                tension = .42+.58*sin(1.5*a+.014*z)**2
+                crease = ((1+cos(roll))*.5)**4*tension
+                ridge = .5*sin(roll-1.4)+.5*sin(roll*1.15+seed)
+                d += 2.5*ridge-5.3*crease
+                value *= 1-.184*crease+.045*ridge
+                if self.name.startswith('Upper'):
+                    pressure = max(0,min(1,(z+220)/20,(-95-z)/20))
+                    d = d*(1-.72*pressure)-4*pressure
+                    tuck *= 1-.75*pressure
+            return (x+d*cos(t), y+d*sin(t), z+crumple*tuck), value
+        self.loft(mat, profiles, n, power, fabric, cap)
+        if sleeve and self.name.startswith('Fore') and self.mid:
+            # Follow the cut edge of the bent panels even where a tuck runs
+            # under the next ridge. A second, fine stitch catches the light.
+            count = self.detail(n)
+            j = round(count*(.568 if seed<0 else .932))
+            t = j*2*pi/count
+            seam=[]
+            for k,profile in enumerate(profiles):
+                if -219<profile[0]<-18:
+                    p,_=fabric(ring(profile,count,power)[j],t,k)
+                    seam.append(V(p))
+            self.tube(shade(mat,.67),seam,2.6,6)
+            if self.fine:
+                self.tube(swatch('88816e',WEB),[p+V((cos(t),sin(t),0))*2.56 for p in seam],.75,5)
+
+    def box(self, mat, center, size, bevel=0, rotation=None, steps=2):
+        # Flat panels with true rolled edges. Corners carry an abrasion weight.
+        a, b, h = (s*.5 for s in size)
+        r = min(bevel, min(a,b,h)*.94)
+        with self.place(center, rotation or (0, 0, 0)):
+            if not r or (not self.fine and r < (1.1 if self.mid else 4)):
+                rows = []
+                for z in (-h,h):
+                    rows.append([self.vertex((u*a,v*b,z),mat) for u,v in
+                                 ((1,1),(-1,1),(-1,-1),(1,-1))])
+                self.surface(rows)
+                return
+            # Support the flat faces with explicit normals at the tangencies.
+            steps = steps if self.fine else 1
+            ends = [(-1, -pi/2), (-1, 0), (1, 0), (1, pi/2)]
+            if steps > 1 and r > 3:
+                ends = [(-1,-pi/2),(-1,-pi/4),(-1,0),(1,0),(1,pi/4),(1,pi/2)]
+            rows = []
+            for sign, slope in ends:
+                row = []
+                for side, (sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+                    for i in range(steps+1):
+                        t = (side+i/steps)*pi/2
+                        nr = V((cos(t)*cos(slope),sin(t)*cos(slope),sin(slope)))
+                        mid = V((sx*(a-r),sy*(b-r),sign*(h-r)))
+                        # Tiny inset keeps caps non-degenerate while preserving their normals.
+                        rad = r if abs(slope) < 1.56 else r*.015
+                        p = mid + V((cos(t)*rad*cos(slope*.99),sin(t)*rad*cos(slope*.99),sin(slope)*r))
+                        row.append(self.vertex(p,mat,nr, .55 if slope==0 else .22))
+                rows.append(row)
+            self.surface(rows)
+
+    def oval(self, mat, center, radii, n=16, steps=9, rotation=None, power=1):
+        with self.place(center, rotation or (0,0,0)):
+            steps = self.detail(steps)
+            r = radii
+            slices = []
+            for i in range(steps+1):
+                a = (i/steps-.5)*(pi-.07)
+                slices.append((r[2]*math.copysign(abs(sin(a))**power, a),
+                               r[0]*cos(a)**power,r[1]*cos(a)**power))
+            self.loft(mat, slices, n, power)
+
+    def revolve(self, mat, start, end, profile, n=16, caps=True):
+        axis = V(end)-V(start)
+        length = axis.length
+        with self.place(start, axis.to_track_quat('Z','Y').to_matrix()):
+            n = self.detail(n)
+            rows = []
+            for j, (u,r) in enumerate(profile):
+                # Supply normals to preserve the round sides of capped cylinders.
+                da = max(0,j-1)
+                db = min(j+1,len(profile)-1)
+                dz = (profile[db][0]-profile[da][0])*length
+                dr = profile[db][1]-profile[da][1]
+                row = []
+                for a in angles(n):
+                    nr = V((cos(a)*dz,sin(a)*dz,-dr)).normalized()
+                    row.append(self.vertex((r*cos(a),r*sin(a),length*u),mat,nr,
+                                           .6 if abs(dr)>1 else .07))
+                rows.append(row)
+            self.surface(rows, cap=caps)
+
+    def rod(self, mat, a, b, radius, n=12, r2=None, rim=0):
+        r2 = radius if r2 is None else r2
+        if rim and self.mid:
+            d = min(rim/(V(a)-V(b)).length,.3)
+            profile = [(0,radius-rim),(d,radius),(1-d,r2),(1,r2-rim)]
+        else:
+            profile = [(0,radius),(1,r2)]
+        self.revolve(mat,a,b,profile,n)
+
+    def tube(self, mat, points, radii, n=8, width=None):
+        n = self.detail(n)
+        rows, prev = [], None
+        points = list(map(V,points))
+        for i,p in enumerate(points):
+            direction = (points[min(i+1,len(points)-1)]-points[max(i-1,0)]).normalized()
+            if prev is None:
+                prev = V(width) if width else direction.orthogonal().normalized()
+            v = direction.cross(prev).normalized()
+            u = v.cross(direction).normalized()
+            prev = u
+            r = radii[i] if isinstance(radii,list) else radii
+            a,b = r if isinstance(r,tuple) else (r,r)
+            rows.append([self.vertex(p+u*(a*cos(t))+v*(b*sin(t)), mat) for t in angles(n)])
+        self.surface(rows)
+
+    def side(self, mat, path, thickness, x=0):
+        # Extruded silhouette in the Y/Z plane.
+        outline = list(path)
+        if sum(y0*z1-y1*z0 for (y0,z0),(y1,z1) in zip(path,path[1:]+path[:1])) < 0:
+            outline.reverse()
+        rows = [[self.vertex((x+d,y,z),mat) for (y,z) in outline] for d in (-thickness/2,thickness/2)]
+        self.surface(rows)
+
+    def sculta(self, filename, mat):
+        # Import the actual triangulated holes and hard edges from Sculta.
+        bm = bmesh.new()
+        vertices = []
+        with open(filename, encoding='utf-8') as f:
+            for line in f:
+                fields = line.split()
+                if not fields:
+                    continue
+                if fields[0] == 'v':
+                    vertices.append(bm.verts.new(tuple(map(float,fields[1:]))))
+                if fields[0] == 'f':
+                    bm.faces.new([vertices[int(t.split('/')[0])-1] for t in fields[1:]])
+        bm.normal_update()
+        if self.mid:
+            bmesh.ops.dissolve_limit(bm, angle_limit=.0001, verts=bm.verts[:], edges=bm.edges[:])
+            bm.normal_update()
+            edges = [e for e in bm.edges if e.calc_face_angle(0)>1.4]
+            bmesh.ops.bevel(bm, geom=edges, offset=.52, segments=2 if self.fine else 1, clamp_overlap=True)
+            bm.normal_update()
+        def hood_normal(p):
+            if abs(p.co.y) > 18.98:
+                return (0,math.copysign(1,p.co.y),0)
+            return p.normal
+        indices = {p:self.vertex(p.co, mat, hood_normal(p), .52) for p in bm.verts}
+        self.faces.extend(tuple(indices[p] for p in face.verts) for face in bm.faces)
+        bm.free()

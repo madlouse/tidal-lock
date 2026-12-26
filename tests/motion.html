@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
+<title>TL-05 · Equipment motion review</title>
+<canvas></canvas><output></output>
+<script type="module">
+import { approach } from './approach.js'
+import * as T from 'three'
+import { footfall } from '/src/kit/shadow.js'
+import { readKit } from '/src/kit/read.js'
+import { createLevel } from '/src/level.js'
+import { operator } from '/src/kit/pose.js'
+import { viewWeapon } from '/src/kit/view.js'
+import { fabricMap, finishMaterial, capturePort } from '/src/kit/surface.js'
+import { radialMap, effects } from '/src/kit/effects.js'
+
+// Authoring review. Fixed clocks make contact and recovery visible on slower
+// machines. Gameplay, line of sight and damage are tested separately.
+const params=new URLSearchParams(location.search)
+const fps=Number(params.get('fps')||24), width=Number(params.get('width')||768)
+const low=params.has('low'), first=Number(params.get('from')||0), last=Number(params.get('to')||11)
+const canvas=document.querySelector('canvas'), output=document.querySelector('output')
+async function film() {
+  const data=await (await fetch('/src/kit/'+(low?'field':'rig')+'.glb')).arrayBuffer()
+  const parts=await readKit(data)
+  const renderer=new T.WebGLRenderer({canvas,antialias:!low,preserveDrawingBuffer:true})
+  const ctx=renderer.getContext(), ext=ctx.getExtension('WEBGL_debug_renderer_info')
+  console.log('WebGL 2',ext?ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL):'default adapter',width+'x'+(width*9/16),fps+'fps')
+  renderer.shadowMap.enabled=!low
+  renderer.shadowMap.type=T.PCFShadowMap
+  renderer.setSize(width,width*9/16)
+  const scene=new T.Scene()
+  const level=createLevel(scene,low)
+  level.update(1,new Set(),0)
+  const probe=capturePort(renderer,scene,low)
+  level.animateShadows()
+  const cam=new T.PerspectiveCamera(42,16/9,.025,480)
+  const map=fabricMap(), soft=radialMap(), fx=effects(scene,soft)
+  const human=operator(parts,finishMaterial(map,{human:true,probe,low}),true)
+  const guard=operator(parts,finishMaterial(map,{probe,low}),false)
+  const gun=viewWeapon(cam,parts,finishMaterial(map,{human:true,view:true,probe,low}))
+  const shadow=footfall(guard,soft,low)
+  const contact=footfall(human,soft,low)
+  scene.add(human.root,guard.root,cam,shadow.group,contact.group)
+  const smooth=T.MathUtils.smoothstep
+  const at=(n,t)=>n===Math.round(t*fps)
+  const actor={id:2,x:0,z:19,yaw:Math.PI,pitch:0,hp:100,target:null,intent:'patrol'}
+  const me={id:0,x:0,z:19,yaw:Math.PI,pitch:0,hp:100,reload:0}
+  const dt=1/fps
+  for(let n=0;n<last*fps;n++){
+    const t=n*dt
+    human.root.visible=t<2.25
+    guard.root.visible=t>=2.25
+    gun.mount.visible=t>=7
+    gun.dot.visible=false
+    contact.group.visible=t<2.25
+    shadow.group.visible=t>=2.25
+    let fall=0
+    if(t<2.25) {
+      const theta=-1.13+.8*t
+      human.update(dt,t,me)
+      cam.fov=38
+      cam.position.set(Math.sin(theta)*1.46,1.45+.078*Math.sin(t),19+Math.cos(theta)*1.46)
+      cam.lookAt(0,1.378,19.09)
+      contact.update(me,0,1.46)
+    } else if(t<7) {
+      approach(actor,n,fps)
+      const shoot=at(n,4.33)||at(n,4.5)
+      if(shoot)guard.fire()
+      if(at(n,5.12)||at(n,5.68))guard.impact()
+      fall=guard.update(dt,t,actor)
+      if(shoot)fx.fire({x:actor.x+.38,y:1.38,z:actor.z+13,who:2},guard.weapon.muzzle,false,0)
+      const theta=.87-.48*(t-2.25)
+      const k=smooth(fall,0,1)
+      cam.fov=44
+      cam.position.set(actor.x+Math.sin(theta)*2.92,1.25+.62*k,actor.z+Math.cos(theta)*2.92)
+      cam.lookAt(actor.x,.91-.54*k,actor.z)
+      shadow.update(actor,fall,2.92)
+    } else {
+      const ads=smooth(t,7.4,7.67)-smooth(t,8.35,8.6)
+      const shoot=at(n,7.95)||at(n,8.08)
+      const reload=t>=8.72 && t<10.32?10.32-t:0
+      Object.assign(actor,{x:0,z:15,hp:100,target:null,intent:'patrol',moving:false})
+      guard.update(dt,t,actor)
+      shadow.update(actor,0,17)
+      cam.fov=70-24*ads
+      cam.position.set(0,1.55,32)
+      cam.rotation.set(0,0,0)
+      gun.update(dt,t,{...me,reload},ads,shoot)
+      if(shoot)fx.fire({x:0,y:1.55,z:15.2,damage:34,who:0},gun.muzzle,true,ads)
+    }
+    fx.update(dt)
+    if(n<first*fps)continue
+    cam.updateProjectionMatrix()
+    renderer.render(scene,cam)
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.955))
+    await fetch('/review-frame/'+n,{method:'POST',body:blob})
+    output.textContent=String(n)
+  }
+  output.textContent='done'
+}
+film().catch(e=>{console.error(e.stack);output.textContent='failed'})
+</script>
