@@ -5,7 +5,7 @@ import { SUN } from '../level.js'
 // project the pose along the sun into a small reusable ground mask instead
 // of running a second scene render and a shadow lookup on every pixel.
 function projection(person) {
-  const canvas=document.createElement('canvas')
+  const canvas=typeof document!=='undefined'?document.createElement('canvas'):new OffscreenCanvas(128,128)
   canvas.width=canvas.height=128
   const ctx=canvas.getContext('2d')
   const map=new T.CanvasTexture(canvas)
@@ -57,7 +57,7 @@ export function footfall(person,soft,low) {
   }
   const blur=patch(soft,.58)
   const soles=[patch(soft,.79),patch(soft,.79)]
-  const mask=low && typeof document!=='undefined' ? projection(person) : null
+  const mask=low && (typeof document!=='undefined' || typeof OffscreenCanvas!=='undefined') ? projection(person) : null
   const cast=mask && patch(mask.map,.39)
   const dir=new T.Vector3()
   function update(actor,fall,distance) {

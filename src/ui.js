@@ -1,6 +1,6 @@
-import {createElement,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen} from 'lucide'
+import {createElement,Box,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen} from 'lucide'
 export const $=id=>document.getElementById(id)
-const icons={Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen}
+const icons={Box,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen}
 export function icon(name) {
   const el=createElement(icons[name])
   el.setAttribute('aria-hidden','true')

@@ -81,11 +81,12 @@ test('J6 · 静音与画质、灵敏度可修改，刷新后仍保留', async ({
   await settings.click()
   const slider = page.getByRole('slider')
   const audio = page.getByRole('checkbox',{name:'音效'})
-  const low = page.getByRole('checkbox',{name:'节能画质'})
+  const low = page.getByRole('radio',{name:'节能画质'})
   await expect(audio).not.toBeChecked()
   await expect(slider).toHaveValue('100')
   await slider.press('ArrowRight')
   await expect(page.locator('#pct')).toHaveText('101%')
+  await expect(page.locator('#auto')).toBeChecked()
   await low.check()
   await page.getByRole('button',{name:'完成'}).click()
   await page.reload()
@@ -104,7 +105,7 @@ test.describe('触屏大厅', () => {
   test('J6 · 竖屏和横屏主操作均可触达，指南可滚动关闭', async ({page}) => {
     for (const [variant,width,height] of [['mobile',390,844],['landscape',844,390]]) {
       await page.setViewportSize({width,height})
-      for (const id of ['help','settings','sound','stash','history','go','solo','multi','brief']) {
+      for (const id of ['help','settings','sound','stash','history','inspect','go','solo','multi','brief']) {
         await expect(page.locator('#'+id)).toBeInViewport({ratio:.95})
       }
       await capture(page,variant)

@@ -81,8 +81,12 @@ function randomStream(seed) {
   }
 }
 
+function paintSurface() {
+  return typeof document!=='undefined' ? document.createElement('canvas') : new OffscreenCanvas(1,1)
+}
+
 function painted(size, draw, low) {
-  const canvas = document.createElement('canvas')
+  const canvas = paintSurface()
   canvas.width = canvas.height = size
   draw(canvas.getContext('2d'), size, randomStream(83), low)
   const map = new T.CanvasTexture(canvas)
@@ -216,7 +220,7 @@ function pavement(c, size, rand, low) {
     }
   }
   // A tiled grain layer avoids reading the entire 2048px apron back from GPU.
-  const grain = document.createElement('canvas')
+  const grain = paintSurface()
   grain.width = grain.height = 256
   const paint = grain.getContext('2d')
   const pixels = paint.createImageData(256,256)

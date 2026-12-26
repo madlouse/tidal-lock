@@ -38,6 +38,18 @@ $('stash').onclick=$('assets').onclick=()=>{
     (count?inventory([...p.stock].sort((a,b)=>b.value-a.value)):'<p>仓库暂时为空。在封锁港搜索物资，成功撤离后即可带回仓库。</p>')+
     '<p>仅保存在此浏览器中。</p>')
 }
+$('inspect').onclick=async()=>{
+  const opener=$('inspect')
+  if(opener.disabled)return
+  opener.disabled=true
+  try {
+    const {inspect}=await import('./kit/inspect.js')
+    opener.disabled=false
+    if(!busy && !$('modal').open){opener.focus();await inspect()}
+  } catch {
+    toast('装备加载失败，请重试')
+  } finally {opener.disabled=false}
+}
 $('history').onclick=()=>{
   show('行动战绩','<div class="stats">'+stat('行动次数',p.matches)+stat('撤离率',p.matches?Math.round(100*p.wins/p.matches)+'%':'—')+stat('累计击倒',p.kills)+'</div>'+
     (p.matches?'<section><p>最近 30 次行动</p>'+p.history.map(m=>'<div class="entry"><span class="'+(m.status==='escaped'?'ok':'')+'">'+(labels[m.status]||'行动结束')+'<small>'+new Date(m.date).toLocaleDateString('zh-CN')+' · '+(m.online?'在线':'单人')+'</small></span><span>'+clock(m.time)+'<small>'+fmt(m.kills)+' 击倒</small></span><b>+ '+fmt(m.value)+'</b></div>').join('')+'</section>':'<p>还没有行动记录。完成第一局后，在这里查看带出价值和战斗表现。</p>'))
@@ -47,11 +59,18 @@ $('help').onclick=()=>show('操作指南',
   '<p>点击画面锁定鼠标，或按住并拖动转向。手机建议横屏，左侧摇杆移动，推到底冲刺，右侧滑动瞄准。</p><p>找到橙色物资箱并长按搜索，也可搜索倒下的守卫。带上至少一件物品，在绿色撤离圈内坚持 3 秒。阵亡或超时将失去背包内物品。</p>'+action('understood','明白了'))
 document.addEventListener('click',e=>{if(e.target.id==='understood')hide()})
 $('settings').onclick=()=>{
-  show('行动设置','<label class="line">音效<input id="enableSound" type="checkbox" '+(p.volume?'checked':'')+'></label><label class="line">灵敏度 <output id="pct">'+p.sensitivity+'%</output><input id="sens" type="range" min="30" max="200" value="100"></label><label class="line">节能画质<input id="low" type="checkbox" '+(p.quality==='low'?'checked':'')+'></label><p>节能画质降低渲染分辨率并关闭动态阴影，适用于低性能设备。</p>'+action('done','完成'))
+  const options=[['auto','自动'],['high','精细'],['low','节能']]
+  const quality=options.map(([id,title])=>
+    '<label><input type="radio" name="quality" id="'+id+'" value="'+id+'" aria-label="'+title+'画质" '+
+    (p.quality===id?'checked':'')+'>'+title+'</label>').join('')
+  show('行动设置','<label class="line">音效<input id="enableSound" type="checkbox" '+(p.volume?'checked':'')+'></label>'+
+    '<label class="line">灵敏度 <output id="pct">'+p.sensitivity+'%</output><input id="sens" type="range" min="30" max="200" value="100"></label>'+
+    '<div class="line"><span>画质</span><div class="quality" role="radiogroup" aria-label="画质">'+quality+'</div></div>'+
+    '<p>自动按设备选择画质。精细保留近景细节和动态投影，节能降低渲染分辨率，改用简化投影。</p>'+action('done','完成'))
   $('sens').value=p.sensitivity
   $('sens').oninput=()=>{p.sensitivity=Number($('sens').value);$('pct').value=p.sensitivity+'%';store()}
   $('enableSound').onchange=()=>{p.volume=$('enableSound').checked;update();store();unlock()}
-  $('low').onchange=()=>{p.quality=$('low').checked?'low':'auto';store()}
+  for(const [id] of options)$(id).onchange=()=>{p.quality=id;store()}
   $('done').onclick=hide
 }
 $('brief').onclick=()=>show('封锁港 · 行动简报',
@@ -115,10 +134,10 @@ async function launch(net=null){
   show('部署中','<p>正在装载港区与装备…</p>',null)
   try{
     const {run}=await import('./game.js')
+    active=await run(net,complete)
     hide()
     $('field').hidden=false
     $('home').hidden=true
-    active=run(net,complete)
   } catch(e){
     net?.connection.close()
     home()

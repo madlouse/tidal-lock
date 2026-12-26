@@ -1,47 +1,23 @@
-import * as THREE from 'three'
 import { $, action, stat, show, hide } from './ui.js'
-import { createLevel } from './level.js'
-import { createActors } from './actors.js'
-import { step, createGame, EYE } from './sim.js'
+import { startDisplay, submitter } from './display.js'
+import { step, createGame } from './sim.js'
 import { inventory, fmt, profile } from './profile.js'
 import { controls } from './controls.js'
 import { makeHud } from './hud.js'
 import './hud.css'
 
-export function run(net,finish){
+export async function run(net,finish){
   const index=net?.index??0
   let state=net?.game??createGame(1,Math.floor(Math.random()*4294967296))
-  const canvas=document.createElement('canvas')
-  // Prefer GPU acceleration. Fall back to the light scene on software WebGL.
-  const accelerated=profile.quality!=='low' && canvas.getContext('webgl2',{
-    antialias:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true
-  })
-  const low=!accelerated
-  const context=accelerated||canvas.getContext('webgl2',{antialias:false})
-  if(!context)throw new Error('WebGL 2 unavailable')
-  const renderer=new THREE.WebGLRenderer({canvas,context})
-  renderer.shadowMap.enabled=!low
-  renderer.shadowMap.type=THREE.PCFShadowMap
-  const scene=new THREE.Scene()
-  const camera=new THREE.PerspectiveCamera(70,1,.025,480)
-  scene.add(camera)
-  const level=createLevel(scene,low)
-  const actors=createActors(scene,camera,{low})
+  let frozen=false,ended=false,frame,lastEvent=0,previous,ads=0
+  const display=await startDisplay(profile.quality,state,index,()=>end('lost'))
+  const {canvas}=display
+  const submit=submitter(display,index)
   const field=$('field')
   canvas.id='world'
   field.append(canvas)
   const hud=makeHud(index,!!net)
-  let frozen=false,ended=false,frame,lastEvent=0,previous,ads=0,interval
   const input=controls(canvas,state.players[index],pause,backpack)
-  function resize(){
-    camera.aspect=innerWidth/innerHeight
-    camera.updateProjectionMatrix()
-    const cap=low?640:1600
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,cap/Math.max(innerWidth,innerHeight)))
-    renderer.setSize(innerWidth,innerHeight)
-  }
-  resize()
-  window.addEventListener('resize',resize)
   function freeze(){
     frozen=true
     input.reset()
@@ -85,21 +61,19 @@ export function run(net,finish){
     if($('modal').open)hide()
     finish(state,index,!!net)
   }
-  function draw(dt){
+  let lastDraw=0
+  function draw(now){
+    const elapsed=Math.max(0,Math.min(.35,(now-lastDraw)/1000))
+    lastDraw=now
     const player=state.players[index]
     const events=state.events.filter(ev=>ev.id>lastEvent)
     if(events.length)lastEvent=events.at(-1).id
-    ads+=(Number(player.ads)-ads)*(1-Math.exp(-dt*19))
-    camera.position.set(player.x,EYE,player.z)
-    camera.rotation.set(input.view.pitch,-input.view.yaw,0,'YXZ')
-    camera.fov=70-24*ads
-    camera.updateProjectionMatrix()
-    level.update(state.time,new Set(state.opened),index)
-    actors.update(dt,state,index,ads,events)
-    hud(state,events,input.view.yaw,ads)
-    renderer.render(scene,camera)
+    ads+=(Number(player.ads)-ads)*(1-Math.exp(-elapsed*19))
+    submit(state,input.view,ads,events,now)
+    hud(state,events,input.view.yaw,canvas.dataset.weapon==='sighted',display.footfalls())
   }
-  // Input sampling and network heartbeats continue between slow GPU frames.
+  // Do not wait for animation frames to sample input or keep a room alive.
+  const background=canvas.dataset.thread==='worker'
   function simulate(){
     if(ended)return
     const now=performance.now()
@@ -111,37 +85,24 @@ export function run(net,finish){
       if(connection.lost && state.players[index].status==='alive')return end('lost')
       connection.send(input.sample(dt))
     } else if(!frozen && dt)step(state,[input.sample(dt)],dt)
-    if(state.players[index].status!=='alive')end()
+    if(state.players[index].status!=='alive')return end()
+    if(background && (!frozen||net))draw(now)
   }
-  let lastDraw=0
   function tick(now){
     if(ended)return
-    const dt=Math.max(0,Math.min(.35,(now-lastDraw)/1000))
-    lastDraw=now
-    if(!interval){
-      previous=now
-      interval=setInterval(simulate,net?33:16)
-    }
-    if(!frozen||net)draw(dt)
+    if(!frozen||net)draw(now)
     frame=requestAnimationFrame(tick)
   }
-  canvas.addEventListener('webglcontextlost',e=>{
-    e.preventDefault()
-    if(!ended)end('lost')
-  },{once:true})
-  draw(0)
+  hud(state,[],input.view.yaw,false)
   previous=lastDraw=performance.now()
-  frame=requestAnimationFrame(tick)
+  const interval=setInterval(simulate,net?33:16)
+  if(!background)frame=requestAnimationFrame(tick)
   return {dispose(){
     ended=true
     clearInterval(interval)
     cancelAnimationFrame(frame)
     net?.connection.close()
-    window.removeEventListener('resize',resize)
     input.dispose()
-    actors.dispose()
-    level.dispose()
-    renderer.dispose()
-    renderer.forceContextLoss()
+    display.dispose()
   }}
 }

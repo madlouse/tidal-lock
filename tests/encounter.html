@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tidal Lock · combat component checks</title>
+<link rel="icon" href="data:,">
+<canvas></canvas>
+<div><button>Next</button> <output></output></div>
+<script type="module">
+import * as T from 'three'
+import { createLevel } from '../src/level.js'
+import { createActors } from '../src/actors.js'
+import { loadModels } from '../src/models.js'
+import { capturePort } from '../src/kit/surface.js'
+import { createGame, step, EYE } from '../src/sim.js'
+
+// All movement, AI and hit records come from ordinary simulation ticks.
+// The spectator cameras are solely for checking the turn and encirclement.
+const output=document.querySelector('output')
+const low=new URLSearchParams(location.search).get('quality')==='low'
+const check=(ok,why)=>{if(!ok)throw new Error(why)}
+async function* frames() {
+  const scene=new T.Scene(),eye=new T.PerspectiveCamera(70,16/9,.025,480)
+  const observer=new T.PerspectiveCamera(46,16/9,.025,480)
+  const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:!low})
+  renderer.shadowMap.enabled=!low
+  renderer.shadowMap.type=T.PCFShadowMap
+  renderer.setSize(low?640:832,low?360:468)
+  scene.add(eye)
+  const level=createLevel(scene,low)
+  level.update(0,new Set(),0)
+  const render=(camera,frame,info={})=>{
+    eye.visible=camera===eye
+    renderer.render(scene,camera)
+    eye.visible=true
+    const {calls,triangles}=renderer.info.render
+    return {frame,calls,triangles,...info}
+  }
+  // Sprites use an engine-owned shared quad. Establish a baseline that
+  // includes that quad, so it cannot hide leaks across deployments.
+  // Warm all six faces and both exits. A single view frustum misses lids
+  // and rings which are first uploaded while capturing the harbor.
+  level.update(0,new Set(),null)
+  capturePort(renderer,scene,true).dispose()
+  const marker=new T.Sprite(new T.SpriteMaterial())
+  marker.position.set(0,EYE,31)
+  eye.position.set(0,EYE,32)
+  scene.add(marker)
+  render(eye,'warm')
+  eye.position.set(0,EYE,-32)
+  eye.rotation.y=Math.PI
+  render(eye,'other')
+  marker.removeFromParent()
+  marker.material.dispose()
+  const baseline={...renderer.info.memory}
+  const clear=()=>{
+    actors.dispose()
+    check(eye.children.length===0,'old weapon at redeploy')
+    check(!scene.getObjectByName('Guard') && !scene.getObjectByName('Operator'),'old actor at redeploy')
+    const {geometries,textures}=renderer.info.memory
+    check(geometries===baseline.geometries && textures===baseline.textures,
+      'actor resources after disposal '+JSON.stringify({geometries,textures,baseline}))
+    return {geometries,textures}
+  }
+  let actors,game,id,last,kit
+  const start=async(players,index,seed)=>{
+    id=index
+    game=createGame(players,seed)
+    last=0
+    kit=await loadModels(low)
+    actors=createActors(scene,eye,{low,kits:kit,renderer})
+    level.animateShadows()
+    animate(0,0)
+    check(eye.getObjectByName('Magazine').position.length()===0,'magazine did not reset')
+  }
+  function animate(dt,ads) {
+    const p=game.players[id]
+    eye.position.set(p.x,EYE,p.z)
+    eye.rotation.set(p.pitch,-p.yaw,0,'YXZ')
+    eye.fov=70-24*ads
+    eye.updateProjectionMatrix()
+    level.update(game.time,new Set(game.opened),id)
+    const events=game.events.filter(e=>e.id>last)
+    if(events.length)last=events.at(-1).id
+    actors.update(dt,game,id,ads,events)
+    return events
+  }
+
+  await start(1,0,23281)
+  const guard=scene.getObjectByName('Guard')
+  const muzzle=guard.getObjectByName('Muzzle')
+  check(guard.getObjectByName('Body').geometry===(low?kit.far:kit.medium).Body,'initial tier')
+  yield render(eye,'start')
+  step(game,[{ads:true}],.4)
+  animate(.4,1)
+  check(guard.getObjectByName('Body').geometry===kit.near.Body,'no ADS promotion')
+  check(guard.getObjectByName('Muzzle')===muzzle,'muzzle identity changed')
+  const aimed=render(eye,'promoted')
+  const ray=new T.Raycaster()
+  ray.setFromCamera({x:0,y:0},eye)
+  check(ray.intersectObject(guard).length>0,'reticle misses promoted guard')
+  yield aimed
+  step(game,[{ads:true,fire:true}],1/30)
+  const shot=animate(1/30,1).find(e=>e.type==='shot' && e.who===0)
+  check(shot?.target===2 && shot.damage===68 && shot.head,'mismatch between sight and shot')
+  const point=new T.Vector3(shot.x,shot.y,shot.z).project(eye)
+  check(Math.hypot(point.x,point.y)<1e-5,'shot projects off center')
+  yield render(eye,'hit',{target:shot.target,damage:shot.damage})
+  let memory=clear()
+
+  // Both players sprint past their first sentry. Follow the north encounter
+  // from the side and then return to the actual player's view of the rival.
+  await start(2,1,92)
+  observer.position.set(-3.89,1.22,15.5)
+  observer.lookAt(0,1.02,14)
+  const first=scene.getObjectByName('Guard')
+  let previous=first.rotation.y,turn=0,peak=0
+  for(let frame=1;frame<=132;frame++){
+    const drive=frame<=111?{forward:1,sprint:true}:{}
+    step(game,[drive,drive],1/30)
+    animate(1/30,0)
+    const delta=first.rotation.y-previous
+    turn+=delta
+    peak=Math.max(peak,Math.abs(delta))
+    previous=first.rotation.y
+    if([61,66,71,76,81,86].includes(frame))
+      yield render(observer,'turn-'+frame,{heading:previous,turn,peak})
+  }
+  check(Math.abs(turn)>2.85 && peak<=5.8/30+.0001,'missing or discontinuous half turn')
+  const rival=scene.getObjectByName('Operator')
+  const body=rival.getObjectByName('Body')
+  check(rival.visible && body.geometry===kit.near.Body,'rival not promoted')
+  check(first.visible && first.getObjectByName('Body').geometry===kit.near.Body,'sentry not promoted')
+  yield render(eye,'both',{turn,peak,memory})
+  memory=clear()
+
+  await start(1,0,23281)
+  for(let i=0;i<510;i++){
+    step(game,[],1/30)
+    animate(1/30,0)
+  }
+  const visible=game.bots.filter(b=>b.target===0)
+  check(visible.length>=3 && visible.some(b=>b.x>4) && visible.some(b=>b.x< -4),'missing wings')
+  yield render(eye,'pressure',{observers:visible.length,memory})
+  observer.fov=58
+  observer.position.set(0,9,41)
+  observer.lookAt(0,0,29)
+  observer.updateProjectionMatrix()
+  yield render(observer,'encirclement')
+  clear()
+  level.dispose()
+  const {geometries,textures}=renderer.info.memory
+  check(geometries===1 && textures===0,'only the shared sprite should remain '+geometries+' / '+textures)
+  check(scene.children.length===1 && scene.children[0]===eye && !scene.fog,'scene not restored')
+  renderer.dispose()
+  return {baseline,geometries,textures}
+}
+const sequence=frames()
+async function next(){
+  output.textContent=''
+  try {
+    const {done,value}=await sequence.next()
+    output.textContent=JSON.stringify({...value,done})
+  }catch(error){output.textContent=JSON.stringify({error:error.message})}
+}
+document.querySelector('button').onclick=next
+next()
+</script>

@@ -41,7 +41,7 @@ function play(tone,volume,length,delay=0,grit=false,pan=0){
 export function sound(type,pan=0,proximity=1){
   switch(type){
     case 'shot': play(4200,.42,.14,0,true);play(175,.33,.25);play(900,.25,.38,.016,true);break
-    case 'distant':play(1100,.17,.27,0,true);play(130,.08,.15);break
+    case 'distant':play(1100,.17*proximity,.27,0,true,pan);play(130,.08*proximity,.15,0,false,pan);break
     case 'hit':play(160,.25,.35);play(520,.45,.35,0,true);break
     case 'reload':play(3200,.24,.11,0,true);play(5500,.2,.21,.93,true);play(1600,.25,.09,1.38,true);break
     case 'loot':play(1700,.065,.2);play(4400,.18,.2,.05,true);break

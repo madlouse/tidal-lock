@@ -7,12 +7,14 @@ const directory=resolve(process.argv[2]||'dist-offline')
 const {output}=await build({
   configFile:false, publicDir:false,
   build:{
-    write:false, cssCodeSplit:false, modulePreload:false, chunkSizeWarningLimit:800,
+    write:false, assetsInlineLimit:4*1024*1024, cssCodeSplit:false, modulePreload:false, chunkSizeWarningLimit:800,
     rolldownOptions:{input:'src/main.js',output:{codeSplitting:false}}
   },
   plugins:[{
     name:'single-file-online-handoff',
     transform(source,id){
+      if(id.endsWith('/src/display.js'))
+        return source.replace('./render-worker.js?worker','./render-worker.js?worker&inline')
       if(!id.endsWith('/src/main.js'))return
       return source.replace('function room(){',`function room(){
         {

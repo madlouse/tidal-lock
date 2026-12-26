@@ -1,6 +1,7 @@
 import { $,icon } from './ui.js'
 import { BLOCKS, EXITS, EXIT_RADIUS, CACHES } from './map.js'
 import { fmt,clock } from './profile.js'
+import { dispatch, spatialCue } from './dispatch.js'
 import { sound } from './audio.js'
 const set=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v}
 export function makeHud(index,online){
@@ -29,8 +30,9 @@ export function makeHud(index,online){
         <button data-input="search" aria-label="搜索">${icon('PackageOpen')}</button>
       </div>
     </div>`)
-  const radar=$('radar').getContext('2d')
-  let noteUntil=-1,injury=-1,hitUntil=-1,stamp=-1,radioUntil=-1,nextFootfall=0
+  const radar=$('radar').getContext('2d',{willReadFrequently:true})
+  let noteUntil=-1,injury=-1,hitUntil=-1,stamp=-1,radioUntil=-1
+  const comms=dispatch()
   const target=EXITS[index]
   const note=(msg,t,duration=2,color='white')=>{
     set('message',msg)
@@ -57,11 +59,19 @@ export function makeHud(index,online){
     c.fillStyle='white'
     c.beginPath();c.moveTo(0,-4);c.lineTo(2.8,3);c.lineTo(0,2);c.lineTo(-2.8,3);c.fill()
   }
-  return (game,events,yaw,ads)=>{
+  return (game,events,yaw,sighted,footfalls=[])=>{
     const me=game.players[index],t=game.time
+    const {step,footHint,line}=comms(game,index,yaw,footfalls)
+    if(step)sound('step',step.pan,step.proximity)
+    if(line && t>noteUntil && t>radioUntil)note(line,t,2,'#a3ffdf')
     for(const e of events){
       if(e.type==='shot'){
-        sound(e.who===index?'shot':'distant')
+        if(e.who===index)sound('shot')
+        else {
+          const source=e.who<2?game.players[e.who]:game.bots.find(b=>b.id===e.who)
+          const cue=spatialCue(me,source,yaw,67)
+          if(cue)sound('distant',cue.pan,.21+.79*cue.proximity)
+        }
         if(e.target===index){injury=t;sound('hit')}
         if(e.who===index && e.target!==null){
           hitUntil=t+.18
@@ -80,26 +90,15 @@ export function makeHud(index,online){
     if(t-stamp>.045){map(game,me,yaw);stamp=t}
     const threats=game.bots.filter(b=>b.hp && b.target===index)
     const contact=$('contact')
-    contact.hidden=t>radioUntil && !threats.length
-    if (!contact.hidden) {
-      set('contact', t<=radioUntil ? '守卫呼援 · 警戒侧翼' :
-        threats.length>1 ? '多向交火 · 注意掩护' : '守卫锁定')
-    }
-    if (t>=nextFootfall) {
-      let closest=14, pan=0
-      for (const b of game.bots) {
-        if (!b.hp || !b.moving) continue
-        const dx=b.x-me.x,dz=b.z-me.z,d=Math.hypot(dx,dz)
-        if (d>=closest) continue
-        closest=d
-        pan=(dx*Math.cos(yaw)+dz*Math.sin(yaw))/Math.max(d,.1)
-      }
-      if (closest<14) sound('step',pan,1-closest/14)
-      nextFootfall=t+(closest<14 ? .32 : .12)
-    }
+    const warning=t<=radioUntil?'守卫呼援 · 警戒侧翼':
+      threats.length>1?'多名守卫锁定':threats.length?'守卫锁定':''
+    // Never cover a hit, item value, healing timer or extraction progress.
+    // Footstep direction is available even when the user has muted sound.
+    contact.hidden=!warning && !footHint
+    if(!contact.hidden)set('contact',[warning,footHint].filter(Boolean).join('  /  '))
     $('damage').style.opacity=Math.max(0,1-(t-injury)*2.6)
     $('hit').hidden=t>hitUntil
-    $('crosshair').hidden=ads>.88
+    $('crosshair').hidden=sighted
     $('message').hidden=t>noteUntil
     set('hp',me.hp);set('meds',me.meds);set('ammo',me.mag);set('reserve',me.reserve)
     $('life').style.width=me.hp+'%'

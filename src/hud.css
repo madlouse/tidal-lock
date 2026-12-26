@@ -1,5 +1,5 @@
 #field{background:#122328;touch-action:none}
-#world{display:block;outline:none;cursor:crosshair}
+#world{display:block;width:100%;height:100%;outline:none;cursor:crosshair}
 .hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 4px #000b;font-weight:600;--pad:clamp(16px,2.2vw,45px);font:600 clamp(14px,1.05vw,21px)/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 .hud>*{position:absolute}
 .hud button,.touchKeys>*{pointer-events:auto;touch-action:none}
@@ -67,7 +67,7 @@
  .hud{font-size:11px;--pad:9px}
  #value,.hud kbd{display:none}
  .topButtons{gap:4px}
- #contact{top:calc(var(--pad) + 43px);font-size:10px;padding:.25em .35em}
+ #contact{top:calc(var(--pad) + 43px);max-width:calc(50% - 69px);text-align:right;font-size:10px;padding:.25em .35em}
  .topButtons button{height:38px;padding:0 .4em}
  .maplabel{display:none}
  #task{bottom:34%}

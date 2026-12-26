@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { chromium } from '@playwright/test'
 import { createServer } from 'vite'
 
+const fixture = process.argv.includes('--combat') ? 'encounter' : 'scene'
 const out = process.env.EVIDENCE_DIR
 if (out) mkdirSync(out, {recursive:true})
 const server = await createServer({
@@ -19,10 +20,11 @@ try {
   })
   for (const quality of ['low', 'full']) {
     const page = await browser.newPage({viewport:{width:880,height:560}})
+    page.setDefaultTimeout(90000)
     const errors = []
     page.on('pageerror', e=>errors.push(e.message))
     page.on('console', m=>{if (m.type()==='error') errors.push(m.text())})
-    await page.goto(server.resolvedUrls.local[0]+'tests/scene.html?quality='+quality)
+    await page.goto(server.resolvedUrls.local[0]+'tests/'+fixture+'.html?quality='+quality)
     const output = page.locator('output')
     for (;;) {
       await page.locator('output:not(:empty)').waitFor({state:'attached'})
