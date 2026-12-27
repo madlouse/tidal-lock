@@ -23,21 +23,23 @@ export function tuck(actor,game) {
   return t*t*(3-2*t)
 }
 
-export const COVER = BLOCKS.map(({x, z, w, d, h}) => ({
-  x0:x-w/2, x1:x+w/2, z0:z-d/2, z1:z+d/2, h,
+export const COVER = BLOCKS.map(({x, z, w, d, h, type}) => ({
+  x0:x-w/2, x1:x+w/2, z0:z-d/2, z1:z+d/2, h, type,
 }))
 
 // The closed case and its open lid need foot clearance during a stride.
-// A low case does not afford full-height cover or obstruct the player.
-const PATROL=[...COVER,...CACHES.map(({x,z})=>({
-  x0:x-.85,x1:x+.85,z0:z-.66,z1:z+.66
-}))]
+// Both teams use this walking footprint. Shots and visibility use the
+// physical height, so standing behind a low case leaves the head exposed.
+const cases=CACHES.map(({x,z})=>({x,z,x0:x-.85,x1:x+.85,z0:z-.66,z1:z+.66}))
+const PATROL=[...COVER,...cases]
+const inside=(b,x,z)=>x>b.x0-radius && x<b.x1+radius && z>b.z0-radius && z<b.z1+radius
+export function caseAt(x,z){return cases.find(b=>inside(b,x,z))}
 export function patrolClear(x,z){return clear(x,z,PATROL)}
 export function patrolRoute(from,to){return route(from,to,PATROL)}
 
 export function clear(x, z, obstacles=COVER) {
   return Math.max(Math.abs(x),Math.abs(z))+radius <= BOUNDS &&
-    !obstacles.some(b => x>b.x0-radius && x<b.x1+radius && z>b.z0-radius && z<b.z1+radius)
+    !obstacles.some(b=>inside(b,x,z))
 }
 
 // Intersect a walking segment with the obstacle expanded by the actor radius.

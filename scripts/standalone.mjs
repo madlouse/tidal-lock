@@ -29,7 +29,7 @@ if(chunks.length!==1)throw Error('Expected a single JavaScript bundle')
 let html=await readFile('index.html','utf8')
 let css=await readFile('src/style.css','utf8')
 css+='\n'+output.filter(a=>a.fileName.endsWith('.css')).map(a=>a.source).join('\n')
-html=html.replace(/<link rel="preload".*?>\n/g,'')
+html=html.replace(' data-hosted','').replace(/<link rel="preload".*?>\n/g,'')
   .replace('<link rel="stylesheet" href="/src/style.css">',()=>'<style>'+css+'</style>')
   .replace('<script type="module" src="/src/main.js"></script>',()=>'<script type="module">'+chunks[0].code.replaceAll('</script','<\\/script')+'</script>')
 for(const [name,mime] of [['mark.svg','image/svg+xml'],['title.ttf','font/ttf'],['port.webp','image/webp']]){

@@ -2,22 +2,59 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <title>TL-04 · Formation replay</title>
-<canvas></canvas><output></output>
+<canvas></canvas><dialog id="modal"></dialog><div id="field" hidden></div><output></output>
 <script type="module">
+import { loadWeather } from '/src/weather.js'
 import * as T from 'three'
 import {createGame,step,EYE} from '../src/sim.js'
 import {createLevel} from '../src/level.js'
 import {loadModels} from '../src/models.js'
+import {mix} from './mix.js'
+import {makeHud} from '../src/hud.js'
 import {createActors} from '../src/actors.js'
 
-// Watch one end of an ordinary two-player game. Both players wait at their
-// spawn. The second player's own weapon stays on the hidden first-person
-// camera, so the observer can see the first player's whole body.
+// Follow the south operator in a normal idle two-player round. Use the
+// same third-person rig, glint recipient and collision as the local player.
+// The spectator camera alone is scripted. After the last shot let the
+// knockdown finish without advancing the game or issuing another order.
 const params=new URLSearchParams(location.search)
 const canvas=document.querySelector('canvas'), output=document.querySelector('output')
 const fps=Number(params.get('fps')||24), width=Number(params.get('width')||832)
 const first=Number(params.get('from')||0), end=Number(params.get('to')||11)
 const low=params.has('low')
+const samples=params.has('samples')?new Set(params.get('samples').split(',').map(Number)):null
+function position(camera,t){
+  const ease=T.MathUtils.smoothstep
+  let fov
+  if(t<13.34){
+    const k=ease(t,9,13.34)
+    camera.position.set(6+2*k,26-7*k,49-5*k)
+    camera.lookAt(5,.6,21+3*k)
+    fov=48
+  }else if(t<15.35){
+    const k=ease(t,13.34,15.35)
+    camera.position.set(1.94-.65*k,3.27-.81*k,35.97-.31*k)
+    camera.lookAt(-2.1,1.16,28.33)
+    fov=59
+  }else if(t<16.78){
+    const k=ease(t,15.35,16.78)
+    camera.position.set(17.04+.26*k,1.52+.14*k,20.11+.29*k)
+    camera.lookAt(18.85,1.376,19.64)
+    fov=37
+  }else if(t<18.27){
+    const k=ease(t,16.78,18.27)
+    camera.position.set(6.6-2*k,17-3*k,44-.62*k)
+    camera.lookAt(5,.6,25)
+    fov=48
+  }else{
+    const k=ease(t,18.27,21)
+    camera.position.set(1.27+.78*k,1.68+.63*k,34.74+.72*k)
+    camera.lookAt(-.88,.99-.46*k,29.2+2.4*k)
+    fov=57
+  }
+  camera.fov=fov
+  camera.updateProjectionMatrix()
+}
 
 async function film(){
   const game=createGame(2,23281)
@@ -26,40 +63,43 @@ async function film(){
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.setSize(width,width*9/16)
   const scene=new T.Scene()
-  const level=createLevel(scene,low)
+  const level=createLevel(scene,low,false,await loadWeather())
   level.update(0,new Set(),0)
   const view=new T.PerspectiveCamera(70,16/9,.025,480)
-  view.position.set(0,EYE,-32)
-  view.rotation.y=Math.PI
+  view.position.set(0,EYE,32)
   view.visible=false
   scene.add(view)
   const actors=createActors(scene,view,{low,kits:await loadModels(low),renderer})
+  level.reflectActors(actors.instances)
   level.animateShadows()
   const camera=new T.PerspectiveCamera(52,16/9,.025,480)
-  let last=0
+  const track=[]
+  const hud=makeHud(0,true,(type,pan=0,gain=1,id='ar',delay=0)=>track.push([time+delay,type,id,pan,gain]))
+  let last=0,time=0
   for(let n=0;n<end*fps;n++){
     if(n)step(game,[],1/fps)
     const events=game.events.filter(e=>e.id>last)
     if(events.length)last=events.at(-1).id
     for(const e of events)if(e.type==='radio')console.log('radio',n,e.target)
     const t=n/fps
-    const crane=T.MathUtils.smoothstep(t,9,17.85)
-    const shoulder=T.MathUtils.smoothstep(t,16.95,19.95)
-    camera.position.set(2.65*shoulder,19-13*crane-4.05*shoulder,44-5.3*crane-1.7*shoulder)
-    camera.lookAt(0,1,24+4*crane+.72*shoulder)
-    camera.fov=51+10*crane
-    camera.updateProjectionMatrix()
+    position(camera,t)
     level.update(game.time,new Set(game.opened),0)
-    actors.update(n?1/fps:0,game,1,0,events,camera.position)
+    const steps=actors.update(n?1/fps:0,game,0,0,events,camera.position,{external:true})
+    time=t-first
+    if(time>=0 && game.time+1e-5>=t)hud(game,events,game.players[0].yaw,false,steps)
     const watching=game.bots.filter(b=>b.target===0)
     if(n%fps===0)console.log('time',t,'observers',watching.length,'hp',game.players[0].hp)
     if(t===17 && (watching.length<3 || !watching.some(b=>b.x< -4) || !watching.some(b=>b.x>4)))
       throw Error('missing wings at second 17')
-    if(t<first)continue
+    if(t<first || (samples && !samples.has(n)))continue
     renderer.render(scene,camera)
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.96))
     await fetch('/review-frame/'+n,{method:'POST',body:blob})
     output.textContent=String(n)
+  }
+  if(!samples){
+    await fetch('/review-audio/sound.wav',{method:'POST',body:(await mix(track,end-first)).pcm})
+    await fetch('/review-audio/track.json',{method:'POST',body:JSON.stringify(track)})
   }
   actors.dispose()
   level.dispose()

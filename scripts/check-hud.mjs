@@ -1,0 +1,169 @@
+// Test the real HUD at the extremes of a phone, a desktop and a tablet.
+// Search notices, the range, a timed escape and an active sniper stress different areas.
+import { chromium } from '@playwright/test'
+import { createServer } from 'vite'
+import { existsSync, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+import assert from 'node:assert/strict'
+
+const sizes=[[320,568],[320,640],[350,580],[360,640],[370,740],[375,812],[375,667],[390,844],[412,615],[412,915],[428,926],[540,720],[540,960],[541,813],[640,768],[720,960],[760,1080],
+  [558,320],[568,320],[610,344],[640,360],[667,375],[740,360],[844,390],[932,430],[1024,768],
+  [720,720],[762,1024],[768,1024],[800,600],[980,720],[1080,768],[960,540],[980,560],[1024,600],[1152,648],[1170,690],
+  [1280,720],[1440,900],[2560,1440]]
+// CSS pixel insets. Include a one-sided display cutout and a tablet status bar.
+const edges=[[844,390,47,0,21],[932,430,59,0,21],[812,375,44,0,21],[780,360,42,0,21],
+  [740,360,33,0,16,0],[740,360,0,0,16,33],[390,844,0,47,34],[430,932,0,59,34],
+  [375,812,0,44,34],[375,635,0,44,34],[393,650,0,59,34],[390,664,0,0,34],[844,330,47,0,21],
+  [736,320,44,0,21],[812,320,44,0,21],[390,600,0,47,34],[393,610,0,59,34],[390,590,0,47,34],[375,585,0,44,34],[360,618,0,34,24],[1024,768,0,24,20],[1180,820,0,24,20],[820,1180,0,24,20]]
+const out=process.env.EVIDENCE_DIR
+if(out)mkdirSync(out,{recursive:true})
+const server=await createServer({configFile:false,server:{host:'127.0.0.1',port:0,hmr:false}})
+let browser
+try{
+  await server.listen()
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+  const page=await browser.newPage()
+  const failures={},errors=[]
+  let total=0
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(server.resolvedUrls.local[0]+'tests/hud.html')
+  await page.waitForFunction(()=>window.layout!=null)
+  const cdp=await page.context().newCDPSession(page)
+  for(const [width,height,left=0,top=0,bottom=0,right=left] of [...sizes,...edges]){
+    const insets={left,top,right,bottom}
+    await page.setViewportSize({width,height})
+    await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets})
+    const {issues,count}=await page.evaluate(insets=>{
+      const probe=document.createElement('div')
+      probe.style.padding='env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'
+      document.body.append(probe)
+      const css=getComputedStyle(probe)
+      for(const [side,value] of Object.entries(insets))
+        if(parseFloat(css.getPropertyValue('padding-'+side))!==value)throw Error('Inset override failed for '+side)
+      probe.remove()
+      const issues=[]
+      let count=0
+      for(const touch of [true,false]){
+        let priorX
+        for(const label of ['entry','duel','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+          'pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
+          const sounds=window.layout(label,touch)
+          count++
+          const title=(touch?'touch':'keys')+'-'+label
+          if(label.startsWith('pack') || label==='extract'){
+            const pending=['pack','pack-held','pack-search'].includes(label)
+            const ordinary=label==='extract'
+            const triggered=!ordinary && !pending
+            const own=triggered && label!=='pack-other'
+            const warning=document.getElementById('contact')
+            const hint=document.getElementById('hint')
+            if(pending && (hint.parentElement.hidden || !hint.textContent.includes('会报警') ||
+                label==='pack-held' && !hint.textContent.includes('松开') ||
+                label==='pack-search' && !hint.textContent.includes('正在搜索')))
+              issues.push({title,problem:'missing risk before search'})
+            if(warning.textContent.includes('背包报警')!==(triggered && label!=='pack-glint') ||
+                triggered && warning.hidden || label==='pack-glint' && !warning.textContent.includes('狙击'))
+              issues.push({title,problem:'alarm priority'})
+            if(label==='pack-open' && innerWidth<=540){
+              const line=(el,text)=>{
+                const i=el.textContent.indexOf(text)
+                if(i===-1)return -1
+                const range=document.createRange()
+                range.setStart(el.firstChild,i)
+                range.setEnd(el.firstChild,i+text.length)
+                return range.getBoundingClientRect().top
+              }
+              const message=document.getElementById('message')
+              if(line(warning,'报警')!==line(warning,'出口') || line(warning,'脚步')<=line(warning,'出口'))
+                issues.push({title,problem:'alarm and bearing split'})
+              if(line(message,'⬡')!==line(message,'12,600') || line(message,'弹药')!==line(message,'+20'))
+                issues.push({title,problem:'orphan pickup amount'})
+            }
+            for(const [event,expected] of [['seal',triggered],['loot',own],['cache',ordinary]]){
+              if(sounds.filter(x=>x===event).length!==Number(expected))
+                issues.push({title,problem:'unexpected '+event+' sound count'})
+            }
+          }
+          if(label==='treat' || label==='bridge' || label==='dressed'){
+            const treating=label!=='dressed'
+            const expected=label==='bridge'?'100':'70'
+            const treatment=document.getElementById('treatment')
+            const progress=document.getElementById('treatmentBar')
+            if(!document.getElementById('hint').innerText.includes('撤离中') ||
+              Math.abs(parseFloat(document.getElementById('meter').style.width)-78)>.01 ||
+              treatment.hidden===treating || document.getElementById('capacity').hidden!==treating ||
+              treating && (progress.clientWidth<33 || progress.getAttribute('aria-valuenow')!==expected ||
+                progress.style.getPropertyValue('--progress')!==expected+'%'))issues.push({title,problem:'missing parallel timers'})
+          }
+          if(label==='double-lock'){
+            const cue=document.getElementById('contact')
+            if(!cue.textContent.includes('右侧、前方狙击 · 隐蔽') ||
+              !cue.textContent.includes('右侧脚步') || cue.style.getPropertyValue('--lock')!=='83%')
+              issues.push({title,problem:'missing second sniper or incorrect progress'})
+          }
+          if(label==='crossfire'){
+            const hurt=document.getElementById('damage').style
+            const [x,y]=hurt.getPropertyValue('--bearing').split(' ').map(parseFloat)
+            const dx=innerWidth*(x-50),dy=innerHeight*(y-50)
+            const miss=document.getElementById('whiz')
+            if(!(dx>0 && dy<0 && Math.abs(dx+dy)<.02*innerWidth) ||
+               miss.hidden || !miss.style.transform.includes('rotate(-') ||
+               !document.querySelector('.vitals.critical') ||
+               Math.abs(Number(hurt.opacity)-(touch ? .58 : 1))>.01)
+              issues.push({title,problem:'wrong impact bearing, near miss or reduced flash'})
+          }
+          if(label.endsWith('scope')){
+            const x=document.getElementById('rangeValue').getBoundingClientRect().x
+            if(priorX!=null && Math.abs(x-priorX)>.25)issues.push({title,problem:'shifting range'})
+            priorX=x
+          }
+          const r=document.getElementById('crosshair').getBoundingClientRect()
+          const x=r.width?r.x+r.width/2:innerWidth/2
+          const y=r.height?r.y+r.height/2:innerHeight/2
+          const half=Math.max(22,r.width/2)
+          const rectangles=[{id:'aim',left:x-half,top:y-half,right:x+half,bottom:y+half}]
+          for(const node of document.querySelectorAll('.hud aside,#watch,#heading,.hud button,#pad,#identify,#rangeValue,#contact,#message,#task,.keys,.vitals')){
+            const {x,y,width:w,height:h}=node.getBoundingClientRect()
+            if(w<1||h<1)continue
+            const id=node.id||node.dataset.input||node.className||node.localName
+            function warn(reason){issues.push({title,problem:id+' '+reason})}
+            if(x<-.5||y<-.5||x+w>innerWidth+.5||y+h>innerHeight+.5)warn('offscreen')
+            else if(x<insets.left-.5 || y<insets.top-.5 || x+w>innerWidth-insets.right+.5 ||
+              y+h>innerHeight-insets.bottom+.5)warn('outside safe area')
+            if(node.scrollWidth>node.clientWidth+2)warn('overflow')
+            if(touch && node.matches('button,#pad')){
+              if(Math.min(w,h)<44)warn('small')
+              if(!node.contains(document.elementFromPoint(x+w/2,y+h/2)))warn('blocked')
+            }
+            for(const other of rectangles){
+              if(Math.min(x+w,other.right)-Math.max(x,other.left)>1 &&
+                Math.min(y+h,other.bottom)-Math.max(y,other.top)>1)warn('covers '+other.id)
+            }
+            rectangles.push({id,left:x,top:y,right:x+w,bottom:y+h})
+          }
+        }
+      }
+      return {issues,count}
+    },insets)
+    const size=left||right||top||bottom?`${width}x${height}-${left}-${right}`:width
+    total+=count
+    for(const {problem,title} of issues){
+      const record=failures[problem]??={count:0,sizes:new Set(),example:title}
+      record.count++
+      record.sizes.add(size)
+    }
+    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','crossfire','double-lock','extract','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
+      await page.evaluate(label=>window.layout(label,true),view)
+      await page.screenshot({path:join(out,(width===320 && height===640?'320x640':size)+'-'+view+'.png')})
+    }
+  }
+  console.log('checked',total,'HUD layouts')
+  for(const [key,v] of Object.entries(failures)){
+    console.log(key,v.count,[...v.sizes].join(','),v.example)
+  }
+  assert.deepEqual(errors,[])
+  assert.equal(Object.keys(failures).length,0)
+}finally{
+  await browser?.close()
+  await server.close()
+}

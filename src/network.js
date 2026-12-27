@@ -1,7 +1,10 @@
-export function connect(code,callbacks){
+export function connect(code,callbacks,weapon='ar'){
   const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/ws'
   let ws,timer,retries=0,done=false,started=false,heartbeat
   const api={
+    preparing(stage){
+      if(started && ws?.readyState===1)ws.send(JSON.stringify({type:'loading',stage}))
+    },
     send(input){if(ws?.readyState===1 && ws.bufferedAmount<4096)ws.send(JSON.stringify({type:'input',...input}))},
     close(){done=true;clearTimeout(timer);clearTimeout(heartbeat);ws?.close()},
     state:null, lost:false
@@ -33,11 +36,16 @@ export function connect(code,callbacks){
       if(msg.type==='start' || msg.type==='state'){
         api.state=msg.game
         clearTimeout(heartbeat)
-        heartbeat=setTimeout(()=>fail('连接超时'),10000)
+        // A first draw on the main thread can queue several snapshots.
+        // A timeout task may run first when the thread unblocks. While the
+        // server clock is at zero, allow its full 20 s load window and a
+        // little network slack. The active match still fails fast.
+        const silence=msg.game.time===0?21500:10000
+        heartbeat=setTimeout(()=>fail('连接超时'),silence)
         if(!started){started=true;callbacks.start(msg.game,msg.index)}
       }
     }
-    client.onopen=()=>client.send(JSON.stringify(code?{type:'join',code}:{type:'create'}))
+    client.onopen=()=>client.send(JSON.stringify(code?{type:'join',code,weapon}:{type:'create',weapon}))
     client.onclose=()=>{if(ws===client)fail('服务器连接已断开，请检查网络后重试。')}
   }
   attempt()

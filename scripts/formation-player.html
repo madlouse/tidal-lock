@@ -42,17 +42,19 @@ button:hover{background:#26414b}
 #seek{flex:1;min-width:70px;accent-color:var(--mint);height:26px;margin:0 3px}
 #stamp{font:500 13px/1.45 ui-monospace,monospace;color:var(--mint);min-width:8ch}
 button:focus-visible,input:focus-visible,video:focus-visible{outline:2px solid white;outline-offset:3px}
-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:18px}
 nav button{text-align:left;padding:9px 14px;border:0;border-top:2px solid #35505d;background:#10202a;font-size:15px}
 nav b{font:500 13px/1.4 ui-monospace,monospace;display:block;color:var(--muted);margin-bottom:2px}
 nav button[aria-current=true]{border-color:var(--amber);color:var(--amber);background:#29251f}
 nav button[aria-current=true] b{color:var(--amber)}
-#story{margin:14px 0;font-size:16px;min-height:2.85em;max-width:80ch}
+#story{margin:14px 0;font-size:16px;min-height:2.85em;max-width:60em;text-wrap:pretty}
 footer{border-top:1px solid var(--edge);padding:13px 0;justify-content:space-between}
 footer p{margin:0}
 footer span{white-space:nowrap;letter-spacing:.6px}
 #failure{color:#ffc86d}
+#audio{position:absolute;right:10px;top:10px;z-index:2;min-height:32px;font-size:13px;background:#061116db;border-color:#64838a}
 @media(max-width:1000px){
+  nav{grid-template-columns:repeat(4,1fr)}
   .layout{grid-template-columns:1.52fr 1fr;gap:14px}
   .row{padding:6px 0}
   .transport{padding:8px;gap:5px}
@@ -70,7 +72,7 @@ footer span{white-space:nowrap;letter-spacing:.6px}
   nav button{padding:8px;font-size:13px}
   footer{flex-wrap:wrap;gap:6px}
 }
-@media(max-width:580px){
+@media(max-width:650px){
   body{font-size:14px}
   h1{font-size:22px}
   .info{gap:12px}
@@ -86,7 +88,7 @@ footer span{white-space:nowrap;letter-spacing:.6px}
   #play{min-width:64px}
   #seek{flex:0 0 100%;order:-1;margin:0}
   #stamp{font-size:12px;min-width:7ch}
-  nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:12px;text-align:center;white-space:normal;padding:7px 1px}
+  nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:12px;text-align:center;white-space:normal;padding:7px 1px}
   nav b{font-size:11px}
   #story{font-size:14px}
 }
@@ -97,19 +99,20 @@ footer span{white-space:nowrap;letter-spacing:.6px}
   <header>
     <div><div class="brand">TIDAL LOCK　 /　断潮行动</div><h1>南岸合围复盘</h1></div>
     <div class="info">
-      <div class="score">接令<b id="orders">3</b></div><div class="score">目击<b id="eyes">3</b></div><div class="score">生命<b id="life">77</b></div>
+      <div class="score">接令<b id="orders">3</b></div><div class="score">目击<b id="eyes">3</b></div><div class="score">生命<b id="life">28</b></div>
     </div>
   </header>
   <div class="layout">
     <div>
       <div class="stage">
-        <video id="film" muted playsinline preload="auto" poster="POSTER_SOURCE" src="FILM_SOURCE" tabindex="0" aria-label="南岸第 9 至 20 秒，点击或按空格播放或暂停"></video>
+        <video id="film" playsinline preload="auto" poster="POSTER_SOURCE" src="FILM_SOURCE" tabindex="0" aria-label="南岸交火和倒地动作，点击或按空格播放或暂停"></video>
+        <button id="audio" aria-pressed="true" aria-label="播放声音">声音 开</button>
         <span id="clock">17.00 s</span>
       </div>
       <div class="transport">
         <button id="play">播放</button><button id="restart">从头</button>
-        <input type="range" id="seek" min="270" max="599" step="1" value="510" aria-label="按模拟步选择时刻">
-        <output id="stamp">241 / 330</output>
+        <input type="range" id="seek" min="270" max="629" step="1" value="510" aria-label="按模拟步选择时刻">
+        <output id="stamp">241 / 360</output>
         <button id="prev" aria-label="上一帧" title="上一帧">‹</button><button id="next" aria-label="下一帧" title="下一帧">›</button>
         <button id="rate" aria-label="切换播放速度">1×</button>
       </div>
@@ -131,20 +134,22 @@ footer span{white-space:nowrap;letter-spacing:.6px}
   </div>
   <nav aria-label="跳到事件"></nav>
   <p id="story"></p>
-  <footer><p>两名玩家留在各自出生点，镜头跟随南岸。按空格暂停，左右键逐帧。距离为守卫到南岸玩家的直线距离。虚线仅表示目击。</p><span>种子 23281　/　30 帧每秒　/　无声</span></footer>
+  <footer><p>按空格播放或暂停，左右键逐帧。两人均未移动，声音来自南岸回收员视角。虚线代表直接目击，距离为直线距离。</p><span>种子 23281　/　30 帧每秒　/　立体声</span></footer>
 </main>
 <script>
 const trace=/*TRACE*/null
 const $=id=>document.getElementById(id)
 const {frames,first,last,fps,player}=trace, film=$('film')
-const names=['正面','西侧','东侧']
+const names=['巡卫','突击手','狙击手']
 const events=[
-  [301,'首次呼援','正面守卫率先发现回收员。两名队友已经接令，只有正面守卫能直接看见目标。'],
-  [308,'西侧目击','西侧守卫沿箱角移动，刚获得视野。东侧守卫仍在绕过货柜，正面守卫沿主路压近。'],
-  [437,'东侧目击','东侧守卫绕过遮挡，第三条目击连线出现。三名守卫都能看到南岸的回收员，第一轮交火即将开始。'],
-  [451,'首次开火','正面与西侧同时点射，正面第一发落空，西侧击中回收员，生命由 100 降至 93。'],
-  [510,'三面合围','正面守卫已从 17 米外压到约 7 米。两翼分处主路两侧，在第 17 秒，回收员已失去 23 点生命。'],
-  [572,'错开换弹','正面守卫打空首匣，开始换弹。此时西侧和东侧分别剩 4 发和 6 发，东侧在第 19.73 秒继续开火。']
+  [301,'首次呼援','巡卫在主路上发现了回收员。两名队友接到坐标，正往这里赶。只有巡卫能直接看见目标。'],
+  [308,'西侧目击','白盔突击手从西侧绕出箱角，获得第二条视线。东侧狙击手仍受货柜遮挡。'],
+  [390,'东侧就位','狙击手从东侧看到了回收员。三人都有视野，开局交火保护还剩约两秒。'],
+  [451,'镜片反光','枪声响起，巡卫首发打掉 8 点生命，突击手首发落空。东侧镜片开始反光，回收员还有约 1.27 秒可以横移或进入掩体。'],
+  [489,'狙击命中','回收员留在原地，东侧狙击手第一发命中。生命由 86 降至 49。两名近处的守卫已准备再次开火。'],
+  [510,'三面合围','巡卫从 17 米压到 7 米，突击手在西侧，狙击手守住东侧。三人都能看见回收员，回收员只剩 28 点生命。'],
+  [568,'错开换弹','巡卫打空弹匣，开始换弹。突击手还剩 1 发，狙击手第二次瞄准已过半。回收员还有 4 点生命。'],
+  [587,'行动结束','狙击手再次命中，回收员倒地。模拟停在 19.57 秒，余下画面只播放倒地动作。再试时，听见呼援就先离开主路。']
 ]
 const nav=document.querySelector('nav')
 for(const [frame,label] of events){
@@ -194,7 +199,7 @@ function show(frame) {
   if(next===n)return
   n=next
   const index=n-first, {guards,hp}=frames[index]
-  const time=(n/fps).toFixed(2)
+  const time=frames[index].time.toFixed(2)
   $('clock').textContent=time+' s'
   $('stamp').textContent=(index+1)+' / '+frames.length
   $('seek').value=n
@@ -205,7 +210,7 @@ function show(frame) {
   guards.forEach((b,i)=>{
     const {row,trail,los,group,arrow,flash,path}=units[i]
     const tint=b.seen?'#ff8375':b.linked?'#ffbb54':'#b0c3ca'
-    const status=b.reload?'换弹':b.fire<3?'开火':b.seen?(b.move?'目击 · 移动':'目击 · 架枪'):b.linked?'接令 · 接近':'巡逻'
+    const status=b.fire<3?(b.reload&&hp?'末发 · 换弹':'开火'):!hp?'结束':b.reload?'换弹':b.lock?'瞄准 '+Math.round(b.lock*100)+'%':b.seen?(b.move?'目击 · 移动':'目击 · 架枪'):b.linked?'接令 · 接近':'巡逻'
     row.style.setProperty('--t',tint)
     row.querySelector('output').textContent=status
     row.querySelector('.rounds').textContent=b.rounds+' 发'
@@ -224,9 +229,13 @@ function show(frame) {
   Array.from(nav.children).forEach((btn,i)=>btn.setAttribute('aria-current',String(i===which)))
   $('story').textContent=which<0?'两名玩家都停在出生点。南岸回收员没有开火和移动，暂时没有守卫发现回收员。':events[which][2]
 }
+function transportLabel(){
+  $('play').textContent=!film.paused?'暂停':n>=last?'重播':'播放'
+}
 function jump(frame) {
   film.pause()
   show(frame)
+  transportLabel()
   if(film.readyState>=1)film.currentTime=(n-first+.2)/fps
 }
 function play(){
@@ -235,6 +244,11 @@ function play(){
 }
 function toggle(){if(film.paused)play();else film.pause()}
 $('play').onclick=film.onclick=toggle
+$('audio').onclick=()=>{
+  film.muted=!film.muted
+  $('audio').setAttribute('aria-pressed',String(!film.muted))
+  $('audio').textContent=film.muted?'声音 关':'声音 开'
+}
 $('restart').onclick=()=>{jump(first);play()}
 $('seek').oninput=e=>jump(+e.target.value)
 $('next').onclick=()=>jump(n+1)
@@ -253,9 +267,8 @@ window.addEventListener('keydown',e=>{
     toggle()
   }
 })
-film.onplay=()=>{$('play').textContent='暂停'}
-film.onpause=()=>{$('play').textContent='播放'}
-film.onended=()=>{show(last);$('play').textContent='重播'}
+film.onplay=film.onpause=transportLabel
+film.onended=()=>{show(last);transportLabel()}
 film.onerror=()=>{$('failure').hidden=false}
 show(510)
 if(film.readyState>=1)jump(n)

@@ -55,35 +55,78 @@ const finish = `
   if(kind==6.) diffuseColor.rgb*=teamColor;
   if(kind==9. || kind==7.) {
     vec3 dapple=texture2D(fibres,vec2(p.x+p.z*.6,p.y)*.23).rgb;
-    float pattern=.65*smoothstep(.36,.41,dapple.r+tex.r*.23)+.28*smoothstep(.6,.68,tex.r);
-    diffuseColor.rgb*=mix(vec3(.73,.78,.82),vec3(1.4,1.33,1.2),pattern);
-    if(kind==9.) diffuseColor.rgb*=uniformColor;
+    // Stencil boundaries soften as soon as the projected weave
+    // gets too small. Large irregular shapes read at combat distance.
+    float dye=.81*dapple.r+.19*tex.r;
+    float aa=.014+min(.115,.53*fwidth(dye));
+    float under=smoothstep(.363-aa,.363+aa,dye);
+    float over=smoothstep(.562-aa,.562+aa,dye);
+    float pattern=.53*under+.47*over;
+    diffuseColor.rgb*=mix(vec3(.52,.6,.69),vec3(1.43,1.28,1.17),pattern);
+    if(kind==9.) {
+      // Dense, dyed ripstop in the sleeve and trouser panels. Keep the
+      // broken edges wide enough to survive the middle LOD.
+      diffuseColor.rgb*=uniformColor*vec3(.78,.63,.513);
+      float shade=smoothstep(.32,.65,.74*dapple.r+.26*tex.r);
+      diffuseColor.rgb*=mix(vec3(.71,.72,.75),vec3(1.19,1.19,1.16),shade);
+    }
   }
   if(kind==8.) {
     vec2 warp=(localSurface.xy+localSurface.zz*.48)*392.;
     float threads=sin(warp.x+warp.y)*sin(warp.x-warp.y);
-    float fade=1.-smoothstep(.25,1.7,fwidth(threads));
-    diffuseColor.rgb*=1.+.59*threads*fade;
+    float fade=1.-smoothstep(.65,2.88,max(fwidth(warp.x),fwidth(warp.y)));
+    float weft=dot(localSurface,vec3(14.,10.,-8.))+.081*tex.r;
+    float seam=abs(fract(weft)-.5);
+    float taper=1.-smoothstep(.083,.416,fwidth(weft));
+    float braid=(1.-smoothstep(.042,.139,seam))*.32+
+           (1.-smoothstep(.017,.052,abs(seam-.18)))*.19;
+    diffuseColor.rgb*=1.+.284*threads*fade-braid*taper;
+    // The inner fold is occluded by the chin and headset, while
+    // light can still rake the hem over the carrier.
+    float opening=length(localSurface.xz+vec2(0.,.063));
+    float neck=smoothstep(.41,.568,localSurface.y);
+    diffuseColor.rgb*=1.-neck*.69*(1.-smoothstep(.09,.165,opening));
   }
   vec2 cut=(localSurface.xy+localSurface.zy*vec2(.73,.35)+vec2(0.,localSurface.z*.51));
   vec4 micro=texture2D(fibres,cut*10.2);
-  float quilt=woven?.45:.14;
+  // Keep chalk and stitching on the focal plane. The weave is
+  // filtered by the mip chain, the broad construction remains visible.
+  float nearPanel=1.-smoothstep(.009,.056,max(length(dFdx(localSurface)),length(dFdy(localSurface))));
+  float quilt=woven?.31:.115;
   float grain=(tex.b-.5)*.19+(tex.r-.5)*.54+(micro.b-.5)*quilt;
   float scrape=(tex.a-.5)*.81+(tex.r-.5)*.67+(micro.a-.5)*.31;
   float wear=smoothstep(.45,.72,scrape+.39*fabric.y);
   float thread=tex.g-.5;
   if (woven) {
-    diffuseColor.rgb*=1.+grain+thread*.46;
+    diffuseColor.rgb*=1.+grain*.74+thread*.26;
     // The weave darkens in the hollows. Warp and weft catch the grazing light.
     diffuseColor.rgb*=.86+.31*tex.a;
     if (kind==8.) diffuseColor.rgb*=vec3(.66,.68,.72);
-    diffuseColor.rgb+=vec3(.055,.04,.024)*smoothstep(.51,.9,tex.r)*tex.b;
+    float dust=smoothstep(.51,.9,tex.r)*tex.b;
+    diffuseColor.rgb+=vec3(.035,.022,.012)*dust;
+    if(kind==9. || kind==1.){
+      // Two scales of slubs with a few worn yarns left proud. Blend
+      // into the cloth before the spacing approaches a pixel.
+      vec2 seam=vec2(p.x+.56*p.z,p.y-.28*p.z)*9.8;
+      vec2 edge=abs(fract(seam+tex.r*.054)-.5);
+      float grid=1.-smoothstep(.024,.093,min(edge.x,edge.y));
+      float fade=1.-smoothstep(.037,.36,max(fwidth(seam.x),fwidth(seam.y)));
+      diffuseColor.rgb*=1.-.31*grid*fade;
+    }
   } else if (!lens) {
-    diffuseColor.rgb*=1.+grain*.74;
-    diffuseColor.rgb+=vec3(.24,.25,.23)*wear*(alloy?.39:.06);
+    diffuseColor.rgb*=1.+grain*.56;
+    diffuseColor.rgb+=vec3(.22,.235,.21)*wear*(alloy?.223:.047);
+    // Chips in the pale enamel expose dark primer around the lip and
+    // fasteners. They share coordinates with the baked bevel wear.
+    float glaze=smoothstep(.19,.51,diffuseColor.g)*float(kind==3.);
+    float scuff=.48*tex.r+.24*tex.a+.24*micro.a+.11*micro.b;
+    float chipped=smoothstep(.629,.78,scuff+wear*.14);
+    float stain=smoothstep(.42,.76,.73*tex.r+.27*tex.a);
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*(1.-vec3(.13,.19,.264)*stain)*
+      (.804+.087*thread)*(1.-.82*chipped*nearPanel),glaze);
   }
   if(woven && kind!=6.) {
-    float weather=smoothstep(.48,.79,tex.r)*smoothstep(.55,.76,micro.a);
+    float weather=smoothstep(.5,.79,tex.r)*smoothstep(.58,.76,micro.a);
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.28,.21,.12),.23*weather);
   }
   // Dye, grit and hand wear vary with the individual panel. Weave and
@@ -105,13 +148,49 @@ const finish = `
     float grit=smoothstep(.49,.82,.44*micro.b+.35*tex.a+.35*tex.r);
     diffuseColor.rgb*=1.-.34*salt-.33*grit;
     diffuseColor.rgb+=vec3(.10,.061,.026)*pow(threadWear,6.);
-    totalEmissiveRadiance+=diffuseColor.rgb*.14;
+    vec2 warp=vec2(localSurface.y,dot(localSurface.xz,vec2(.743,.567)));
+    float seam=fwidth(warp.x);
+    float bleach=smoothstep(.58,.88,tex.b*.27+tex.r*.45+micro.b*.33);
+    float yarn=sin(warp.x*619.+tex.r*4.)*(1.-smoothstep(.0005,.004,seam));
+    float ink=smoothstep(.565,.73,.55*tex.r+.31*tex.a+.14*micro.b)*nearPanel;
+    // The broadcast colour is left recognisable on distant sentries.
+    float streak=smoothstep(.63,.78,.52*tex.a+.19*micro.a+.35*tex.r)*nearPanel;
+    diffuseColor.rgb*=1.-.14*nearPanel-.53*ink-.116*yarn-.081*bleach;
+    diffuseColor.rgb*=mix(vec3(.89,.72,.75),vec3(.38,.36,.414),streak);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.081,.062,.047),bleach*.45*nearPanel);
+    totalEmissiveRadiance+=diffuseColor.rgb*(.136-.092*nearPanel);
+  }
+  // Black oxide, anodised housings and painted rails lose their coating
+  // on the bevel first. The marks stay local to the part as it cycles.
+  float edgeLoss=0.,nick=0.,tooling=0.;
+  if(alloy || kind==2.) {
+    // A coarse rub along the long axis and shorter, crossed drag marks.
+    vec2 travel=vec2(.385*p.z+.11*p.x+.08*p.y,1.83*p.y-1.21*p.x-.17*p.z);
+    vec4 score=texture2D(fibres,travel);
+    float ridge=smoothstep(.106,.64,fabric.y);
+    float rub=smoothstep(.37,.69,.43*tex.r+.32*tex.a+.26*score.r);
+    float bare=smoothstep(.39,.83,score.a*.66+tex.b*.34);
+    float pass=1.-smoothstep(.0013,.0074,max(length(dFdx(localSurface)),length(dFdy(localSurface))));
+    nick=smoothstep(.674,.842,.59*micro.r+.31*score.a+.21*tex.a)*pass;
+    tooling=(score.a-.5)*pass;
+    edgeLoss=ridge*(.102+.71*rub+.28*bare)*(.59+.41*pass);
+    float fleck=smoothstep(.67,.908,rub*.39+score.a*.64+micro.b*.23)*pass;
+    float scratch=(.2*nick+.3*fleck)*(.25+.75*ridge);
+    // Polished high spots pick up a thin cold line. The centres of the
+    // broad panels keep their dye and the cloudy residue from the grip.
+    diffuseColor.rgb*=.87+.28*rub+.41*tooling;
+    vec3 substrate=kind==2.?vec3(.068,.065,.053):vec3(.31,.319,.294);
+    diffuseColor.rgb=mix(diffuseColor.rgb,substrate,clamp(edgeLoss*.237+scratch,0.,.82)*nearPanel);
   }
   if(kind==10.) totalEmissiveRadiance+=diffuseColor.rgb*1.1;
   if(kind==5.) diffuseColor.rgb*=visorColor;
-  metalnessFactor=lens?.75:kind==4.?.76:alloy?.42:.015;
-  roughnessFactor=lens?.15:clamp((alloy?.4:leather?.56:woven?.77:.66)
-    -grain*.24-wear*.26-(leather?.12:.04)*threadWear,.21,.94);
+  // The painted receiver and shell are much wider lobes than polished
+  // steel. Even scraped edges keep a floor on roughness at grazing angles.
+  metalnessFactor=lens?.75:kind==4.?.65:alloy?.26:.015;
+  if(alloy)metalnessFactor+=edgeLoss*(kind==4.?.15:.36);
+  roughnessFactor=lens?.18:clamp((kind==4.?.49:alloy?.572:leather?.59:woven?.78:.68)
+    -grain*.18-wear*.138-(leather?.10:.034)*threadWear,kind==4.?.367:.411,.94);
+  if(alloy)roughnessFactor=clamp(roughnessFactor-.098*edgeLoss+.116*tooling+.068*nick,.314,.89);
 `
 
 const relief = `
@@ -119,6 +198,7 @@ const relief = `
   // normal response. Fade by projected footprint before it shimmers at range.
   float bump=woven?thread*.56+(tex.r-.5)*.79+(micro.b-.5)*.24:
              (tex.r-.5)*.49+wear*.43+(tex.a-.5)*.13+(micro.b-.5)*.17;
+  if(alloy)bump+=.21*tooling+.29*nick;
   if(leather) bump=.91*(tex.a-.5)+.66*(micro.b-.5);
   if(kind==9. || kind==6. || kind==1.) bump+=.41*threadWear+.33*(tex.g-.5);
   vec3 tx=dFdx(-vViewPosition),ty=dFdy(-vViewPosition);
@@ -126,7 +206,15 @@ const relief = `
   float det=dot(tx,a);
   vec3 grad=sign(det)*(dFdx(bump)*a+dFdy(bump)*b);
   if(!lens && abs(det)>1.e-14) {
-    normal=normalize(abs(det)*normal-(woven?.00027:leather?.00014:.000034)*grad);
+    float strength=woven?.000231:leather?.00014:.000034;
+    #ifdef VIEW_GUN
+      // At grazing angles a single exposed thread can otherwise
+      // alternate between sky and direct sun in adjacent pixels.
+      if(woven)strength=.000116;
+    #endif
+    vec3 relief=grad*(strength/abs(det));
+    if(woven)relief*=inversesqrt(1.+6.75*dot(relief,relief));
+    normal=normalize(normal-relief);
   }
 `
 
@@ -135,77 +223,268 @@ const reflection = `
   vec3 r=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
   float rim=pow(max(0.,1.-clamp(dot(eye,normal),0.,1.)),3.);
   vec3 horizon=mix(vec3(.082,.062,.049),vec3(.52,.72,.9),smoothstep(-.31,.43,r.y));
-  vec3 env=horizon+vec3(1.,.66,.41)*pow(max(dot(r,normalize(vec3(-.65,.31,.68))),0.),21.)*1.6;
+  vec3 env=horizon+vec3(1.,.66,.41)*pow(max(dot(r,normalize(vec3(-37.,21.,-53.))),0.),21.)*1.6*(1.-sunShade);
   if(lens) {
     // A single environment probe taken at the pier, reused by every visor.
     // This is scene radiance, not a texture painted on the eyes.
-    vec3 port=textureLod(harbor,r,.42).rgb;
+    vec3 port=textureLod(harbor,r,1.96).rgb;
     float glint=pow(max(dot(r,normalize(vec3(-.52,.31,-.74))),0.),140.);
     vec3 tint=kind==5.?visorColor:vec3(.054,.127,.18);
-    vec3 reflected=pow(max(port,vec3(.001)),vec3(1.32));
+    vec3 reflected=pow(max(port,vec3(.001)),vec3(1.04));
     vec3 spec=tint*mix(reflected,vec3(dot(reflected,vec3(.32,.55,.13))),.42);
-    outgoingLight=outgoingLight*.32+spec*(.99+rim*.65)+glint*vec3(1.,.75,.43);
-    outgoingLight+=vec3(.52,.7,.93)*rim*.34+spec*grain*.14;
+    float horizonGlow=1.-smoothstep(.04,.46,abs(r.y-.18));
+    // An anti-glare coating leaves a dark, clean vista in the middle.
+    // The reflected highlights and the thin outside roll stay luminous.
+    float bloom=dot(spec,vec3(.31,.54,.15));
+    float film=1.-smoothstep(.55,.78,tex.r*.64+micro.r*.36)*.22;
+    spec*=film*(.72+.28*rim)/(1.+1.29*bloom);
+    outgoingLight=outgoingLight*.215+spec*(1.04+rim*.65+.46*horizonGlow)+glint*vec3(.83,.64,.39);
+    outgoingLight+=vec3(.52,.7,.93)*rim*.26+spec*grain*.11;
+    if(kind==5.){
+      // A smoked wrap has a dim second reflection in the coating. Let
+      // the upper rim catch sky and keep the lower cutout in shadow.
+      vec3 sky=textureLod(harbor,normalize(r+vec3(0.,.19,0.)),3.04).rgb;
+      float top=smoothstep(-.032,.014,localSurface.y);
+      float band=smoothstep(-.005,.019,localSurface.y);
+      float salt=smoothstep(.71,.89,.51*micro.b+.31*tex.r+.28*micro.a);
+      float nick=smoothstep(.71,.85,.65*micro.a+.34*micro.r+.11*tex.a);
+      float speck=(.48*salt+.22*nick)*nearPanel;
+      float shade=(.54+.23*top)*(1.-.62*band);
+      outgoingLight=outgoingLight*shade/(1.+bloom*.86)+
+        sky*tint*(.09+.14*rim+.08*top)+vec3(.41,.38,.3)*speck*(.23+bloom);
+      outgoingLight+=vec3(.78,.854,1.)*rim*.036;
+    }
   } else {
     vec3 soft=textureLod(harbor,r,3.35).rgb;
-    outgoingLight+=env*((alloy?.012:.004)+rim*(woven?.066:.121));
-    outgoingLight+=soft*(alloy?.087:.005)*(.68+wear+rim);
+    outgoingLight+=env*((alloy?.008:.003)+rim*(woven?.055:.096));
+    outgoingLight+=soft*(alloy?.074:.006)*(.47+wear+rim);
     // A warm rim only along the side facing the late afternoon sun.
     vec3 worldNormal=inverseTransformDirection(normal,viewMatrix);
-    vec3 light=normalize(vec3(-37.,32.,-53.));
+    vec3 light=normalize(vec3(-37.,21.,-53.));
     float edge=pow(1.-clamp(dot(eye,normal),0.,1.),2.);
-    float soak=pow(max(.0,dot(light,worldNormal)),1.2);
-    outgoingLight+=vec3(.28,.132,.044)*edge*soak*(woven?.65:1.);
-    if(woven && kind!=6.) outgoingLight*=.73;
-    if(alloy) outgoingLight*=.92;
+    float soak=pow(max(.0,dot(light,worldNormal)),1.2)*(1.-sunShade);
+    float bevel=clamp(.36+fabric.y,0.,1.);
+    vec3 border=vec3(.34,.153,.067)*edge*soak*(woven?.53:1.);
+    #ifdef VIEW_GUN
+      if(woven)border*=.73;
+    #endif
+    outgoingLight+=border;
+    if(alloy)outgoingLight+=(1.-sunShade)*bevel*max(dot(r,light),0.)*vec3(.031,.014,.006);
+    if(woven && kind!=6.)outgoingLight*=.834;
+    if(kind==0. || kind==1.)outgoingLight*=1.-.19*nearPanel;
+    if(alloy) {
+      outgoingLight*=.92-.09*tooling;
+      outgoingLight+=soft*(edgeLoss*.063+nick*.022)+edgeLoss*env*.0098;
+    }
+    #ifdef VIEW_GUN
+      // Soft reflected light from above the quay follows the housing
+      // through a turn. Keep grazing edges well below the reticle.
+      float upper=smoothstep(-.36,.9,worldNormal.y);
+      float band=smoothstep(-.08,.61,r.y);
+      float glaze=pow(max(.0,dot(r,normalize(vec3(.44,.47,.77)))),9.);
+      vec3 cool=vec3(.37,.63,.96);
+      float luma=dot(outgoingLight,vec3(.219,.686,.095));
+      if(alloy){
+        float burnish=.47+edgeLoss*.49+.74*wear+.47*nick;
+        float openSky=.26+.74*upper;
+        float roll=(.003+.041*band+.032*glaze)*openSky;
+        float rubbed=smoothstep(.46,.76,tex.a*.42+micro.r*.14+tex.r*.33+.17*micro.a);
+        float sheen=(.1+.9*rubbed)*(.006+.025*edge)*(.31+upper);
+        outgoingLight*=.683+.38*smoothstep(.006,.144,luma)+.071*upper;
+        outgoingLight+=cool*(roll+.72*sheen)*(.44+.45*sunShade)*burnish;
+        outgoingLight+=vec3(.015,.019,.024)*smoothstep(.48,.81,bevel)*(.13+.76*upper+.47*nick);
+      }else{
+        outgoingLight*=.855+.21*smoothstep(.006,.128,luma);
+        outgoingLight+=cool*edge*(woven?.011:.018)*upper;
+        outgoingLight+=diffuseColor.rgb*vec3(.018,.042,.08)*upper*(.71+sunShade);
+      }
+    #endif
+    #ifndef VIEW_GUN
+      // Skylight returned by the wet concrete and the painted siding.
+      // Base it on each panel's albedo, to retain seams and baked cavities.
+      float wrap=.5+.5*dot(worldNormal,normalize(vec3(.86,.34,.11)));
+      // Cool diffuse fill from open sky falls away underneath the
+      // helmet and plate carrier. Fibres catch steep, low sunlight.
+      float sky=smoothstep(-.51,.81,worldNormal.y);
+      float fromSky=pow(sky,1.4);
+      float velvet=pow(max(dot(light,worldNormal)*.5+.5,0.),2.);
+      float shadowLift=mix(.57,1.22,sky);
+      outgoingLight*=shadowLift;
+      if(kind==9. || kind==1. || kind==8.)outgoingLight*=.755;
+      if(kind==6.)outgoingLight*=1.-.35*nearPanel;
+      if(woven)outgoingLight+=vec3(.13,.056,.017)*velvet*rim*shadowLift;
+      outgoingLight+=diffuseColor.rgb*vec3(.196,.309,.423)*fromSky;
+      float keyEdge=max(.0,dot(worldNormal,normalize(vec3(-.93,.27,-.18))));
+      outgoingLight+=vec3(.26,.123,.053)*edge*keyEdge*keyEdge;
+      float bounce=(.051+.153*wrap)*(1.-.72*soak);
+      outgoingLight+=diffuseColor.rgb*vec3(.84,.955,1.12)*bounce*(kind==6.?.49:1.);
+      if(kind==8.){
+        float rimShadow=smoothstep(.438,.533,localSurface.y)*
+          (1.-smoothstep(.071,.161,length(localSurface.xz+vec2(0.,.063))));
+        outgoingLight*=1.-rimShadow*.443;
+      }
+    #endif
 
   }
 `
+
+// Open sight line down the quay, clear of the large lettering on the
+// nearest container. Shared by the WebGL and software reflection probes.
+export const PORT_EYE=[0,1.72,32]
 
 export function capturePort(renderer,scene,low=false) {
   const target=new T.WebGLCubeRenderTarget(low?64:192,{
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
   })
   const probe=new T.CubeCamera(.15,360,target)
-  probe.position.set(-1,1.72,25)
-  probe.update(renderer,scene)
+  probe.position.set(...PORT_EYE)
+  // Capture only the pier. A navigation marker frozen in the probe
+  // would appear as a second waypoint on moving visors and lenses.
+  const markers=[]
+  scene.traverse(o=>{
+    if(o.userData.navigation && o.visible)markers.push(o)
+  })
+  for(const o of markers)o.visible=false
+  try{probe.update(renderer,scene)}
+  catch(error){target.dispose();throw error}
+  finally{for(const o of markers)o.visible=true}
   return target
 }
 
-export function finishMaterial(map,{human=false,view=false,probe}={}) {
-  const mat=new T.MeshStandardMaterial({vertexColors:true,fog:!view})
+// A software rasterizer runs the full BRDF on the CPU. Use the static
+// port lighting at the vertices and keep textured surfaces, glints,
+// visor reflections and a real exit pupil in the sampled fragments.
+function lightSurface(shader){
+  const vary=interfaceGLSL+`
+    varying vec3 reflected;
+    varying vec3 highlight;
+    varying vec3 viewDirection;
+  `
+  shader.vertexShader=vary+`
+    uniform vec4 flash;
+    uniform float sunShade;
+  `+shader.vertexShader.replace('#include <begin_vertex>',`
+    #include <begin_vertex>
+    float kind=floor(uv.x*16.);
+    bool cloth=kind<1.5 || kind==6. || kind==8. || kind==9.;
+    bool alloy=kind==3. || kind==4. || kind==7.;
+    bool glass=kind==5. || kind==11.;
+    vec3 n=normalize(mat3(modelMatrix)*normal);
+    vec3 p=(modelMatrix*vec4(position,1.)).xyz;
+    vec3 v=normalize(cameraPosition-p);
+    vec3 key=normalize(vec3(-37.,21.,-53.));
+    vec3 fill=normalize(vec3(18.,21.,32.));
+    float direct=max(0.,dot(n,key))*(1.-sunShade);
+    vec3 diffuse=mix(vec3(.165,.16,.15),vec3(.23,.31,.38),n.y*.5+.5)
+      +vec3(1.025,.692,.426)*direct+vec3(.157,.231,.283)*max(0.,dot(n,fill));
+    float shine=pow(max(0.,dot(normalize(v+key),n)),alloy?32.:8.)*(1.-sunShade);
+    float rim=1.-clamp(dot(v,n),0.,1.);
+    rim=rim*rim*rim;
+    if(flash.w>0.){
+      vec3 d=flash.xyz-p;
+      float r=max(.0009,dot(d,d));
+      float glow=max(0.,dot(n,d)*inversesqrt(r))*flash.w/(3.14159*r);
+      diffuse+=vec3(1.,.376,.065)*min(5.,glow);
+    }
+    vColor.rgb*=diffuse*(alloy?.65:cloth && kind!=6.?.948:1.);
+    highlight=vec3(1.,.76,.54)*(shine*(alloy?.169:.012)+rim*direct*.18);
+    highlight+=vec3(.59,.73,.86)*(rim*(cloth?.036:.051)+(alloy?.006:.002));
+    float sunbow=max(0.,dot(reflect(-v,n),key));
+    highlight+=vec3(1.,.72,.42)*(alloy?.177:.083)*pow(sunbow,9.)*(1.-sunShade);
+    highlight+=vec3(1.,.61,.31)*(.029+.14*rim)*direct;
+    if(glass)vColor.rgb=kind==5.?vec3(1.):vec3(.054,.127,.18);
+    reflected=reflect(-v,n);
+    localSurface=position;
+    localNormal=normal;
+    fabric=uv;
+    viewDirection=(modelViewMatrix*vec4(position,1.)).xyz;
+  `)
+  shader.fragmentShader=vary+`
+    uniform vec3 teamColor,uniformColor,visorColor;
+    uniform float focusThrough;
+    uniform vec3 exitPupil;
+    uniform sampler2D fibres;
+    uniform samplerCube harbor;
+  `+shader.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    #ifdef VIEW_GUN
+    vec2 ray=viewDirection.xy/max(.001,-viewDirection.z);
+    if(exitPupil.z>0. && distance(ray,exitPupil.xy)<exitPupil.z)discard;
+    if(focusThrough>0.)diffuseColor.a*=mix(1.,smoothstep(.022,.154,length(ray)),focusThrough);
+    #endif
+    vec3 totalEmissiveRadiance=vec3(0.);
+    float metalnessFactor,roughnessFactor;
+    ${finish}
+    if(lens)diffuseColor.rgb*=textureLod(harbor,reflected,.42).rgb+vec3(.07);
+    else diffuseColor.rgb+=highlight+totalEmissiveRadiance;
+  `)
+}
+
+export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,flash}={}) {
+  const mat=cpu?new T.MeshBasicMaterial({vertexColors:true,fog:!view}):new T.MeshStandardMaterial({vertexColors:true,fog:!view})
   mat.userData.view=view
+  if(cpu){
+    mat.userData.software=view?'held':human?'player':role||'sentry'
+    mat.userData.kit={map,flash,probe}
+  }
   // When shouldering, retain the view from the other eye in the focal area.
   // Use the opaque depth pass so the glass, dot and tracer render afterwards.
-  const focus={value:0}
+  const focus={value:0},sunShade={value:0}
+  const pupil={value:new T.Vector3()}
   if(view) {
     mat.blending=T.CustomBlending
     mat.blendSrc=T.SrcAlphaFactor
     mat.blendDst=T.OneMinusSrcAlphaFactor
     mat.defines={...mat.defines,VIEW_GUN:1}
+    mat.userData.pier=probe?.texture
     mat.userData.focus=focus
+    mat.userData.sunShade=sunShade
+    mat.userData.pupil=pupil
   }
   mat.onBeforeCompile=shader=>{
     shader.uniforms.focusThrough=focus
+    shader.uniforms.sunShade=sunShade
+    shader.uniforms.exitPupil=pupil
     shader.uniforms.harbor={value:probe?.texture||null}
     shader.uniforms.fibres={value:map}
     shader.uniforms.teamColor={value:new T.Color(human?0xff811d:0xff3133)}
-    shader.uniforms.uniformColor={value:human?new T.Vector3(.79,.87,.9):new T.Vector3(1.38,1.3,1.21)}
-    shader.uniforms.visorColor={value:human?new T.Vector3(1,.39,.077):new T.Vector3(.35,.75,.95)}
+    const [cloth,glass]=human ? [[.79,.87,.9],[1,.39,.077]]
+      : role==='raider' ? [[.58,.73,.88],[.18,.8,.78]]
+      : role==='marksman' ? [[2.02,1.47,.72],[1,.23,.085]]
+      : [[1.38,1.3,1.21],[.35,.75,.95]]
+    shader.uniforms.uniformColor={value:new T.Vector3(...cloth)}
+    shader.uniforms.visorColor={value:new T.Vector3(...glass)}
+    if(cpu){
+      shader.uniforms.flash={value:flash}
+      return lightSurface(shader)
+    }
     shader.vertexShader=interfaceGLSL+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       localSurface=position;
       localNormal=normal;
       fabric=uv;
     `)
+    const directional='getDirectionalLightInfo( directionalLight, directLight );'
+    const lights=T.ShaderChunk.lights_fragment_begin.replace(directional,directional+`
+      // Only the setting sun is blocked, not the fill or the firing light.
+      directLight.color*=1.-sunShade*step(.98,dot(inverseTransformDirection(directLight.direction,viewMatrix),
+                                            normalize(vec3(-37.,21.,-53.))));
+    `)
     shader.fragmentShader=interfaceGLSL+`
+      uniform float sunShade;
       uniform float focusThrough;
+      uniform vec3 exitPupil;
       uniform sampler2D fibres;
       uniform samplerCube harbor;
       uniform vec3 teamColor,uniformColor,visorColor;
     `+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
         #include <clipping_planes_fragment>
         #ifdef VIEW_GUN
+          // Trace the magnified scene through the moving rear aperture.
+          // Its housing remains opaque and still writes normal depth.
+          if (exitPupil.z>0. &&
+              distance(-vViewPosition.xy/max(.001,vViewPosition.z),exitPupil.xy)<exitPupil.z)
+            discard;
           if (focusThrough>0.) {
             float offset=length(vViewPosition.xy)/max(.001,abs(vViewPosition.z));
             diffuseColor.a*=mix(1.,smoothstep(.022,.154,offset),focusThrough);
@@ -214,6 +493,18 @@ export function finishMaterial(map,{human=false,view=false,probe}={}) {
       `).replace('#include <metalnessmap_fragment>',
         '#include <metalnessmap_fragment>\n'+finish)
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+relief)
+      .replace('#include <lights_fragment_begin>',view?lights:'#include <lights_fragment_begin>')
+      .replace('#include <lights_fragment_end>',`
+        #include <lights_fragment_end>
+        // Preserve the flash response while compressing the very short
+        // reflections that a flat receiver can sweep through in one frame.
+        if(!lens){
+          vec3 specularLobe=reflectedLight.directSpecular;
+          float peak=max(specularLobe.r,max(specularLobe.g,specularLobe.b));
+          float ceiling=kind==3.||kind==7.?.245:.415;
+          reflectedLight.directSpecular=specularLobe/(1.+peak/ceiling);
+        }
+      `)
       .replace('#include <opaque_fragment>',reflection+'\n#include <opaque_fragment>')
   }
   return mat

@@ -1,11 +1,32 @@
 import { randomInt } from 'node:crypto'
 import { WebSocketServer } from 'ws'
 import { createGame, step, abandon } from '../src/sim.js'
+import { validWeapon, weapon } from '../src/weapons.js'
+import { roomInput, tickCount } from './input.js'
+import { stages } from '../src/loading.js'
+
+// The host function has a 300 s lifetime. Count the time already spent
+// waiting for a guest, and reserve 180 s for the raid plus closing time.
+// Only a new milestone from this browser extends its own initial grace.
+export function loadWindow(created,joined){
+  const limit=Math.min(created+110000,joined+60000)
+  let until=Math.min(limit,joined+20000),step=-1
+  return {
+    advance(stage,now){
+      const next=stages.indexOf(stage)
+      if(next<=step || now>=until)return
+      step=next
+      until=Math.min(limit,now+20000)
+    },
+    expired:now=>now>=until
+  }
+}
 
 function input(msg) {
   const limit = (key, max) => Number.isFinite(msg[key]) ? Math.max(-max, Math.min(max, msg[key])) : 0
   const state = {forward:limit('forward',1),right:limit('right',1),yaw:limit('yaw',Math.PI),pitch:limit('pitch',1.4)}
   for (const key of ['sprint','ads','fire','search','reload','heal']) state[key] = msg[key] === true
+  if(validWeapon(msg.weapon))state.weapon=msg.weapon
   return state
 }
 
@@ -27,35 +48,43 @@ export function attachRooms(server) {
   function start(room) {
     waiting.delete(room.code)
     clearTimeout(room.wait)
-    const game = room.game = createGame(2,randomInt(1,2147483647))
-    const {clients,inputs} = room
-    room.pending=[{},{}]
+    const game = room.game = createGame(2,randomInt(1,2147483647),{loadout:room.loadout})
+    const {clients} = room
+    const inputs=room.inputs=clients.map(roomInput)
     clients.forEach((s,i)=>send(s,{type:'start',index:i,game}))
     // Start the clock only once both browsers have drawn their first frame.
     // A stalled loader cannot hold its opponent indefinitely.
     const joined = performance.now()
-    let epoch
+    room.loading=clients.map(()=>loadWindow(room.created,joined))
+    let epoch,nextSignal=joined
     let ticks = 0
     room.timer = setInterval(()=>{
       const now = performance.now()
-      if(!epoch){
-        if(room.seen.some((value,i)=>!value && clients[i].readyState===1)){
-          if(now-joined < 20000){
+      if(epoch==null){
+        let loading=false
+        clients.forEach((s,i)=>{
+          if(room.seen[i] || s.readyState!==1)return
+          if(room.loading[i].expired(now))s.terminate()
+          else loading=true
+        })
+        if(loading){
+          // The state is frozen. Keep the connection alive without
+          // retransmitting the same complete snapshot on every tick.
+          if(now>=nextSignal){
             clients.forEach(s=>send(s,{type:'state',game}))
-            return
+            nextSignal=now+500
           }
-          clients.forEach((s,i)=>{if(!room.seen[i]) s.terminate()})
+          return
         }
         epoch=now
+        for(const channel of inputs)channel.begin(epoch)
       }
       for(let i=0;i<2;i++) {
-        if (now-room.seen[i]>600) inputs[i]={yaw:game.players[i].yaw,pitch:game.players[i].pitch}
         if (now-room.seen[i]>12000 && clients[i].readyState===1) clients[i].terminate()
       }
-      const count = Math.min(ticks+15, Math.floor((now-epoch)*.03))
+      const count = Math.min(ticks+15, tickCount(now-epoch))
       while(ticks<count) {
-        const samples=inputs.map((input,i)=>({...input,...room.pending[i]}))
-        room.pending=[{},{}]
+        const samples=inputs.map((channel,i)=>channel.take(ticks+1,game.players[i]))
         step(game,samples,1/30)
         ticks++
       }
@@ -78,12 +107,13 @@ export function attachRooms(server) {
       try {msg=JSON.parse(data)} catch {return error('invalid')}
       if (!msg || typeof msg!=='object') return error('invalid')
       if (room) {
+        if(msg.type==='loading' && room.game && !room.seen[index]){
+          room.loading[index].advance(msg.stage,performance.now())
+          return
+        }
         if(msg.type==='input' && room.game) {
-          room.inputs[index]=input(msg)
-          for (const key of ['fire','reload','heal']) {
-            if(room.inputs[index][key]) room.pending[index][key]=true
-          }
-          room.seen[index]=performance.now()
+          const now=room.seen[index]=performance.now()
+          room.inputs[index].receive(now,input(msg),msg.trigger)
         } else if(msg.type==='leave') ws.close(1000)
         return
       }
@@ -93,7 +123,7 @@ export function attachRooms(server) {
         let code
         do { code = String(randomInt(100000,1000000)) } while(waiting.has(code))
         index=0
-        room={code,clients:[ws],inputs:[{yaw:0},{yaw:Math.PI}],seen:[]}
+        room={code,created:performance.now(),clients:[ws],loadout:[weapon(msg.weapon).id],seen:[]}
         waiting.set(code,room)
         room.wait=setTimeout(()=>{waiting.delete(code);error('expired')},90000)
         send(ws,{type:'waiting',code})
@@ -103,6 +133,7 @@ export function attachRooms(server) {
         room=found
         index=1
         room.clients.push(ws)
+        room.loadout.push(weapon(msg.weapon).id)
         room.seen=[0,0]
         start(room)
       } else error('invalid')

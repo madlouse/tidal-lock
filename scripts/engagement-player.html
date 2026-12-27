@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>潮汐禁区 · 逐枪复盘</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eef4f5;--dim:#a8bdc5;--edge:#30424a;--amber:#ffb85b;--mint:#75e2c8;--red:#ff9479;--panel:#111e25;--num:ui-monospace,"Cascadia Mono",monospace}
+body{margin:0;background:#091318;color:var(--ink);font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:clamp(14px,2.3vw,34px)}
+header,.label,.controls,.chapter,.badge,.line,.kit,.result,.actions,.note,footer,.legend{display:flex;align-items:center}
+header,.line,.result,footer{justify-content:space-between}
+header{gap:22px;margin-bottom:20px}
+h1{font-size:clamp(24px,2.3vw,36px);line-height:1.3;letter-spacing:.04em;margin:7px 0 0}
+.label{color:var(--amber);font:700 12px var(--num);letter-spacing:.19em;gap:10px}
+.label:before{content:"";width:27px;height:11px;background:repeating-linear-gradient(90deg,var(--amber) 0 6px,transparent 6px 10px);transform:skew(-20deg)}
+.hint{color:var(--dim);font-size:14px;max-width:30em}
+button,select{cursor:pointer;color:inherit;font:inherit;font-weight:600;background:#152831;min-height:42px;padding:7px 13px;border:1px solid transparent}
+button:hover,select:hover{background:#253e49}
+button:focus-visible,select:focus-visible,input:focus-visible,video:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:0 0 15px}
+.chapter{gap:12px;justify-content:start;text-align:left;padding:14px clamp(9px,1.35vw,20px);background:#0f1e25;border-bottom:2px solid var(--edge)}
+.chapter[aria-current=true]{background:#222c2e;border-color:var(--amber)}
+.index{color:var(--dim);font:700 18px var(--num)}
+.chapter[aria-current=true] .index,.chapter[aria-current=true] b{color:var(--amber)}
+.chapter b,.chapter small{display:block}
+.chapter b{font-size:16px}
+small,footer{color:var(--dim);font-size:13px;font-weight:450}
+.layout{display:grid;grid-template-columns:minmax(0,2.48fr) minmax(312px,1fr);align-items:start;gap:clamp(15px,1.5vw,24px)}
+#stage{overflow:hidden}
+#stage.zoomed{touch-action:none;cursor:grab;user-select:none}
+#stage.zoomed:active{cursor:grabbing}
+#stage.zoomed video{pointer-events:none;transform:scale(2)}
+#zoom[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#panHint{margin:-5px 0 12px;color:var(--mint);font-size:13px}
+video{width:100%;display:block;aspect-ratio:16/9;background:#030708;cursor:pointer}
+.timeline{position:relative;height:29px;margin:4px 8px 0}
+.timeline:before{content:"";position:absolute;inset:12px 0 12px;background:#354751}
+#fill{position:absolute;top:12px;height:5px;background:var(--amber)}
+#rail{position:absolute;inset:0;pointer-events:none}
+#rail i{position:absolute;top:6px;width:2px;height:9px;transform:translateX(-1px);background:#94aab5}
+#rail .cut{background:#091318;width:4px;height:19px;z-index:1}
+#rail .target{background:var(--mint)}
+#rail .kill{top:2px;height:13px;background:var(--red)}
+input{position:absolute;inset:0 -8px;appearance:none;background:none;cursor:pointer;margin:0;width:calc(100% + 16px);z-index:2;accent-color:var(--amber)}
+input::-webkit-slider-thumb{appearance:none;width:15px;height:16px;background:#fff;border:1px solid #162831}
+input::-moz-range-track{background:transparent}
+.controls,.actions{gap:6px;flex-wrap:wrap}
+.controls{margin:6px 0 15px}
+.controls button,.controls select{white-space:nowrap;font-size:14px;padding:6px 11px}
+#play{background:var(--amber);color:#151e23;padding:6px 18px}
+#play:hover{background:#ffcc87}
+#time{font:600 14px var(--num);color:var(--ink);margin-left:auto}
+.note{border-top:1px solid var(--edge);padding-top:14px;gap:16px;align-items:baseline}
+#moment{font-weight:700;color:var(--amber);white-space:nowrap}
+#caption{margin:0;color:#cfdee3;line-height:1.7}
+aside{min-width:0;background:var(--panel);padding:16px 19px}
+.small{color:var(--dim);font:650 12px var(--num);letter-spacing:.09em}
+#frame{color:var(--mint)}
+#gun svg{width:86px;display:block;color:#dce9ed}
+.kit{gap:14px;margin:16px 0 12px}
+#weapon{font:750 22px var(--num)}
+#action{font-size:13px;color:var(--dim)}
+#ammo{margin-left:auto;white-space:nowrap;font:700 20px var(--num)}
+#ammo small{font:500 14px var(--num)}
+.live{display:grid;grid-template-columns:1fr .86fr .8fr;border-block:1px solid var(--edge);padding:10px 0;margin:0 0 12px}
+.live div{display:flex;flex-direction:column;gap:2px}
+.live div+div{border-left:1px solid var(--edge);padding-left:12px}
+.live b{font-size:16px;white-space:nowrap}
+#hp,#fov{font:700 18px var(--num);padding-top:1px}
+#hp{color:var(--mint)}
+.badge{gap:6px}
+.badge span{font-weight:650;font-size:13px;padding:3px 9px;color:#94a9b3;background:#1f3038}
+#hurt.on{color:#ffc2af;background:#6a2d21}
+#whiz.on{color:#ffdc95;background:#503a18}
+.log{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}
+.result{min-height:39px;gap:8px}
+#where{font-weight:700;font-size:17px}
+#power{font:800 24px var(--num);color:var(--amber)}
+#detail{min-height:24px;color:#b4c8d0;font-size:14px}
+.actions{margin-top:12px}
+.actions button{flex:1;white-space:nowrap;border-color:var(--edge)}
+#events{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 10px;min-height:32px}
+#events button{font:700 12px var(--num);padding:0;background:#1f3039;min-height:30px;min-width:31px;color:#bdd0d9;border-bottom:2px solid #82949e}
+#events .target{color:var(--mint);border-color:currentColor}
+#events .kill{color:var(--red);border-color:currentColor}
+#events button[aria-current=true],#events button:hover{outline:1px solid white;background:#365461}
+.legend{gap:12px;color:var(--dim);font-size:12px}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;width:9px;height:4px;margin-right:5px;background:var(--color)}
+footer{gap:14px 32px;flex-wrap:wrap;border-top:1px solid var(--edge);margin-top:18px;padding-top:12px}
+#status{color:var(--red)}
+@media(max-width:1030px){
+ .layout{grid-template-columns:minmax(0,2.1fr) minmax(268px,1fr)}
+ aside{padding:12px}
+ .controls button,.controls select{padding:5px 8px}
+ #gun svg{width:65px}
+ .chapter{gap:8px}
+}
+@media(max-width:865px){
+ .layout{display:block}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;padding:16px}
+ .log{border:0;border-left:1px solid var(--edge);margin:0;padding:0 0 0 16px}
+ .chapter .index{display:none}
+ .chapter{padding:9px}
+ .chapter b{font-size:14px}
+ .hint{font-size:13px;max-width:19em}
+}
+@media(max-width:615px){
+ .hint{display:none}
+ header{margin-bottom:12px}
+ nav{grid-template-columns:repeat(2,1fr);margin-bottom:10px}
+ .chapter{padding:6px 9px}
+ .chapter .index{display:block;font-size:14px}
+ .chapter small{font-size:11px}
+ aside{display:block;padding:11px 13px 13px}
+ .log{border:0;border-top:1px solid var(--edge);margin-top:14px;padding:10px 0 0}
+ .controls{gap:5px;margin-bottom:10px}
+ #play,.controls button,.controls select{font-size:13px;padding:5px 8px}
+ #time{font-size:13px}
+ .note{display:block;padding-top:10px}
+ #caption{font-size:14px;min-height:3.3em}
+ .kit{margin:11px 0}
+ #gun svg{width:76px}
+ #events button{min-width:37px;min-height:35px}
+}
+/* Fit the film and the transport in the same viewport, including phones
+   held sideways. Leave normal page flow intact behind the enlarged film. */
+section{min-width:0;container-type:inline-size}
+#expand[aria-pressed=true]{color:var(--amber);border-color:currentColor}
+@media(max-width:370px){.label{font-size:11px;letter-spacing:.12em;gap:7px}}
+@container(max-width:700px){
+ .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(82px,1.3fr);gap:5px}
+ #play,.controls button,.controls select{padding:5px 3px;min-width:0}
+ #time{text-align:right;white-space:pre-line;font-size:13px;line-height:1.25}
+}
+body.wide{overflow:hidden}
+.wide :is(header,nav,aside,footer){visibility:hidden}
+.wide section{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;background:#030708;padding:0 9px;gap:0}
+.wide #stage{width:min(100%,(100vh - 100px)*16/9);width:min(100%,(100dvh - 100px)*16/9)}
+.wide .timeline{flex:none;width:min(calc(100% - 16px),1200px)}
+.wide .controls{width:min(100%,1216px);margin:5px 0;flex:none}
+.wide #panHint,.wide .note{display:none}
+@media(max-width:718px){
+ .wide #stage{width:min(100%,(100dvh - 147px)*16/9)}
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:520px){
+ .wide section{display:grid;grid-template-columns:minmax(0,1fr) clamp(178px,22vw,220px);
+  grid-template-rows:auto 33px;gap:0 12px;align-content:center;justify-items:center}
+ .wide #stage{width:min(100%,(100dvh - 42px)*16/9)}
+ .wide .timeline{width:min(calc(100% - 16px),(100dvh - 42px)*16/9 - 16px)}
+ .wide .controls{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wide #play,.wide .controls button,.wide .controls select{padding:6px 4px;min-width:0}
+ .wide #time{text-align:right;white-space:pre-line;font-size:13px;line-height:1.25}
+}
+.wide #status:not(:empty){position:absolute;top:0;left:0;padding:12px;background:var(--panel)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="label">TIDAL LOCK &nbsp; / &nbsp; AFTER ACTION</div><h1>潮汐禁区 · 逐枪复盘</h1></div>
+  <div class="hint">选一段交火，按上一枪或下一枪查看弹着。第 3、4 段使用同一个封锁开局，可对照两种打法。</div>
+</header>
+<nav aria-label="切换交火片段"></nav>
+<div class="layout">
+<section aria-label="回放">
+<div id="stage"><video id="film" preload="auto" playsinline poster="POSTER_SOURCE" aria-label="交火录像"></video></div>
+<div class="timeline"><div id="fill"></div><div id="rail"></div><input id="seek" type="range" min="0" step="1" aria-label="跳到录像帧"></div>
+<div class="controls">
+<button id="play">播放</button><button id="back" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<select id="speed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+<button id="sound" aria-pressed="false">静音</button><button id="zoom" aria-pressed="false" aria-controls="stage" aria-keyshortcuts="Z" title="放大 2 倍，拖动平移（Z）">放大</button>
+<button id="expand" aria-pressed="false" aria-controls="stage" aria-keyshortcuts="F" title="大屏观看（F）">大屏</button>
+<output id="time"></output>
+</div>
+<p id="panHint" hidden>局部 2×　拖动或按住 Shift 配合方向键平移，双击居中，按 Z 还原。</p>
+<div class="note"><span id="moment"></span><p id="caption"></p></div>
+<div role="alert" id="status"></div>
+</section>
+<aside>
+<div>
+  <div class="line"><span class="small" id="difficulty"></span><b id="frame"></b></div>
+  <div class="kit"><span id="gun"></span><div><div id="weapon"></div><span id="action"></span></div><div id="ammo"></div></div>
+  <div class="live">
+    <div><small>当前视角</small><b id="pose"></b></div>
+    <div><small>垂直视野</small><b id="fov"></b></div>
+    <div><small>剩余生命</small><b id="hp"></b></div>
+  </div>
+  <div class="badge"><small>方向提示</small><span id="hurt">受击</span><span id="whiz">擦过</span></div>
+</div>
+<div class="log">
+  <div class="line"><b>本段射击记录</b><small id="serial"></small></div>
+  <div class="result"><span id="where"></span><span id="power"></span></div>
+  <div id="detail"></div>
+  <div id="events" aria-label="按发序跳转"></div>
+  <div class="legend"><span style="--color:#82949e">未命中人形</span><span style="--color:var(--mint)">命中</span><span style="--color:var(--red)">击倒</span></div>
+  <div class="actions"><button id="prevShot">上一枪</button><button id="nextShot">下一枪</button></div>
+</div>
+</aside>
+</div>
+<footer><span>四次独立开局 · 固定输入 · 30 帧／秒 · 实际渲染画面 · 立体声</span><span>空格播放或暂停　← → 逐帧　1–4 切段　M 静音　Z 放大　F 大屏</span></footer>
+</main>
+<script id="reel" type="application/octet-stream">FILM_SOURCE</script>
+<script>
+
+'use strict'
+const {fps,chapters,frames,shots,vector,labels}=/*CAPTURE*/null
+const $=id=>document.getElementById(id)
+const film=$('film'),seek=$('seek'),last=frames.length-1
+// Keep a short local URL in the DOM. A 50 MB data URL forces some media
+// engines to decode the source again on each per-round seek.
+function sourceVideo(){
+  const node=$('reel')
+  const raw=node.textContent
+  node.remove()
+  const pieces=[]
+  for(let offset=0;offset<raw.length;offset+=262144){
+    const chunk=raw.slice(offset,offset+262144)
+    if(Uint8Array.fromBase64)pieces.push(Uint8Array.fromBase64(chunk))
+    else{
+      const text=atob(chunk),data=new Uint8Array(text.length)
+      for(let j=0;j<data.length;j++)data[j]=text.charCodeAt(j)
+      pieces.push(data)
+    }
+  }
+  return URL.createObjectURL(new Blob(pieces,{type:'video/mp4'}))
+}
+film.src=sourceVideo()
+const labelsByChapter=[
+  ['越肩压近','SM-36 · 标准'],
+  ['换枪点射','AR-30 → SM-36'],
+  ['直接冲线','封锁 · 近战'],
+  ['先看远哨','封锁 · 狙击']
+]
+const notes=[
+  [
+    [0,'接近','沿车道压近。先看越肩准星的位置，枪口就位后再开火。'],
+    [41,'短连射','前两发击倒巡卫。第 49 帧擦过后排，第 53 帧才命中。看准星和上一发的伤害数字如何分开。'],
+    [73,'换肩','装填时由右肩切到左肩。观察背包、持枪手和道路边缘，准星仍指向实际射线。'],
+    [146,'视角切换','换回第一人称。突击手已经从侧面接近，红弧指向来火方向。'],
+    [193,'回击','红点就位再跟枪。前两发击倒突击手，随后五发都落在他身后的水泥掩体上。']
+  ],
+  [
+    [0,'硬表面','先用步枪打向左侧货柜。留意金属表面的火星和弹着声。'],
+    [40,'低处弹着','第二组短点射朝向近处补给箱。可以逐帧看火星、弹痕和抛壳。'],
+    [70,'压住准星','转回主路举镜。前两发击倒首哨，第 85 帧的第三发打中了更远的巡卫。'],
+    [93,'装填','观察拔匣、入位、复位。弹匣就绪后切到冲锋枪，另一把枪的备弹独立保留。'],
+    [150,'换枪','换上 SM-36 向前走。六发只中一发。第 174 帧命中后，观察余弹落点和装填时的来火方向。']
+  ],
+  [
+    [0,'封锁对照','这一段和下一段共用开局种子。先看越肩冲线时，远哨何时发出瞄准警告。'],
+    [29,'射界重叠','两发击倒近处巡卫，远哨仍有视线。向前推进会缩短躲开侧翼的时间。'],
+    [52,'第一发来弹','远哨击中，生命减少 37 点。后续同时出现远程瞄准和侧面脚步提醒。'],
+    [124,'夹击','外侧红弧标出受击方向。留意第 127 帧身后的两段金弧，这一发擦过，没有扣血。'],
+    [130,'阵亡','最后一发来自突击手。场景保留短暂的倒地过程，战斗已结束。切到下一段查看反制。']
+  ],
+  [
+    [0,'同一开局','换 SR-5 先观察远哨。比较同一条车道提前解决远哨后受到的压力。'],
+    [21,'四倍瞄准','分划出现时核对远哨身份和距离。第一枪瞄准右侧远处的狙击手。'],
+    [33,'单发复进','一发击倒远哨。枪机动作期间倍率降低，完成复进后才可再打下一发。'],
+    [67,'再次瞄准','同一次举镜回到四倍。观察分划压到下一名守卫时的变化。'],
+    [96,'收镜换弹','等弹匣入位，核对备弹读数。与上一段相比，除了枪型，开火顺序和移动时机也变了。']
+  ]
+]
+const buttons=chapters.map(({first},i)=>{
+  const b=document.createElement('button')
+  b.className='chapter'
+  const [title,sub]=labelsByChapter[i]
+  b.innerHTML='<span class="index">0'+(i+1)+'</span><span><b>'+title+'</b><small>'+sub+'</small></span>'
+  b.onclick=()=>jump(first)
+  document.querySelector('nav').append(b)
+  return b
+})
+function kind(s){return s.kill?'kill':s.target?'target':''}
+for(const point of [...shots,...chapters.slice(1).map(c=>({n:c.first,cut:true}))]){
+  const tag=document.createElement('i')
+  tag.className=point.cut?'cut':kind(point)
+  tag.style.left=100*point.n/last+'%'
+  $('rail').append(tag)
+}
+const surfaces={air:'飞出射程',concrete:'水泥掩体',steel:'金属表面',ground:'路面'}
+const hitText=s=>s.target?s.target+' · '+(s.head?'头部':'躯干')+(s.kill?' · 击倒':''):surfaces[s.hit]
+const displayTime=f=>(f/fps).toFixed(2)+' s'
+const set=(key,value)=>{if($(key).textContent!==String(value))$(key).textContent=value}
+let frame=-1,chapter=-1,local=[],shotIndex=-2
+function segment(i){
+  chapter=i
+  const {first,length,seed,level}=chapters[i]
+  buttons.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)))
+  set('difficulty',(level==='standard'?'标准':'封锁')+'　/　种子 '+seed)
+  local=shots.filter(s=>s.n>=first && s.n<first+length)
+  shotIndex=-2
+  $('events').replaceChildren(...local.map((s,j)=>{
+    const b=document.createElement('button')
+    b.className=kind(s)
+    b.textContent=String(j+1).padStart(2,'0')
+    b.title='第 '+(j+1)+' 发　'+hitText(s)
+    b.setAttribute('aria-label',b.title)
+    b.onclick=()=>jump(s.n)
+    return b
+  }))
+}
+function show(n){
+  if(n===frame)return
+  frame=n
+  const i=chapters.findLastIndex(c=>n>=c.first)
+  if(i!==chapter)segment(i)
+  const f=frames[n],k=n-chapters[i].first
+  const [,heading,caption]=notes[i].findLast(([start])=>start<=k)
+  set('moment',heading)
+  set('caption',caption)
+  set('frame','本段帧 '+String(k).padStart(3,'0'))
+  set('time',displayTime(n)+' /\n'+displayTime(last+1))
+  seek.value=n
+  seek.setAttribute('aria-valuetext',labelsByChapter[i][0]+' '+displayTime(k))
+  $('fill').style.width=n*100/last+'%'
+  if($('weapon').textContent!==labels[f.id]){
+    $('gun').innerHTML=vector[f.id]
+    set('weapon',labels[f.id])
+  }
+  set('action',f.verb)
+  $('ammo').innerHTML=f.mag+' <small>/ '+f.reserve+'</small>'
+  set('pose',f.pose)
+  set('fov',f.angle.toFixed(1)+'°')
+  set('hp',f.hp)
+  $('hp').style.color=f.hp<40?'var(--red)':'var(--mint)'
+  $('hurt').classList.toggle('on',f.hurt)
+  $('whiz').classList.toggle('on',f.whiz)
+  $('prevShot').disabled=n<=shots[0].n
+  $('nextShot').disabled=n>=shots.at(-1).n
+  const j=local.findLastIndex(s=>s.n<=n)
+  if(shotIndex===j)return
+  shotIndex=j
+  Array.from($('events').children).forEach((b,index)=>b.setAttribute('aria-current',String(index===j)))
+  const s=local[j]
+  set('serial',s?'最近一发　'+(j+1)+' / '+local.length:'共 '+local.length+' 发')
+  set('where',s?hitText(s):'尚未开火')
+  set('power',s?.damage?s.damage+' 伤害':'')
+  set('detail',s?labels[s.id]+'　'+displayTime(s.n-chapters[i].first)+(s.m==null?'':'　'+s.m.toFixed(1)+' m'):'点选发序，跳转到开火画面')
+}
+
+seek.max=last
+function jump(n){
+  const f=Math.max(0,Math.min(last,n))
+  film.pause()
+  // Seek well inside a frame to avoid rounding down at an exact boundary.
+  film.currentTime=(f+.25)/fps
+  show(f)
+}
+function toggle(){
+  if(film.paused){
+    if(frame===last || film.ended)jump(0)
+    $('status').textContent=''
+    film.play().catch(e=>{if(e.name!=='AbortError')$('status').textContent='浏览器未能播放录像，请使用支持 H.264 和 AAC 的浏览器。'})
+  }else film.pause()
+}
+film.onerror=()=>set('status','无法解码，请使用支持 H.264 和 AAC 的浏览器。')
+film.onplay=()=>set('play','暂停')
+film.onpause=()=>set('play','播放')
+film.onended=()=>{show(last);set('play','重播')}
+$('play').onclick=film.onclick=toggle
+$('back').onclick=()=>jump(frame-1)
+$('next').onclick=()=>jump(frame+1)
+$('prevShot').onclick=()=>jump(shots.findLast(s=>s.n<frame).n)
+$('nextShot').onclick=()=>jump(shots.find(s=>s.n>frame).n)
+$('speed').onchange=e=>{film.playbackRate=+e.currentTarget.value}
+$('sound').onclick=()=>{
+  film.muted=!film.muted
+  $('sound').setAttribute('aria-pressed',String(film.muted))
+  set('sound',film.muted?'开声音':'静音')
+}
+seek.oninput=()=>jump(+seek.value)
+const stage=$('stage'),zoom=$('zoom')
+let closeUp=false,originX=.5,originY=.5,drag=null
+function position(x,y){
+  originX=Math.max(0,Math.min(1,x))
+  originY=Math.max(0,Math.min(1,y))
+  film.style.transformOrigin=originX*100+'% '+originY*100+'%'
+}
+const expand=$('expand')
+expand.onclick=()=>{
+  drag=null
+  const wide=document.body.classList.toggle('wide')
+  expand.setAttribute('aria-pressed',String(wide))
+  set('expand',wide?'缩回':'大屏')
+}
+zoom.onclick=()=>{
+  closeUp=!closeUp
+  drag=null
+  position(.5,.5)
+  stage.classList.toggle('zoomed',closeUp)
+  zoom.setAttribute('aria-pressed',String(closeUp))
+  $('panHint').hidden=!closeUp
+  set('zoom',closeUp?'还原':'放大')
+}
+stage.onpointerdown=e=>{
+  if(!closeUp || !e.isPrimary || e.button!==0)return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:originX,top:originY}
+  stage.setPointerCapture(e.pointerId)
+}
+stage.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return
+  position(drag.left-(e.clientX-drag.x)/stage.clientWidth,
+    drag.top-(e.clientY-drag.y)/stage.clientHeight)
+}
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>{
+  if(drag?.id===e.pointerId)drag=null
+}
+stage.ondblclick=()=>{if(closeUp)position(.5,.5)}
+addEventListener('keydown',e=>{
+  if(e.metaKey || e.altKey || e.ctrlKey || e.target.tagName==='SELECT')return
+  if(closeUp && e.shiftKey && e.key.startsWith('Arrow')){
+    position(originX+.12*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),
+      originY+.12*((e.key==='ArrowDown')-(e.key==='ArrowUp')))
+  }else if(e.key.toLowerCase()==='z' || (closeUp && e.key==='Escape'))zoom.click()
+  else if(e.key.toLowerCase()==='f'||(e.key==='Escape'&&document.body.classList.contains('wide')))expand.click()
+  else if(e.key==='ArrowRight')jump(frame+1)
+  else if(e.key==='ArrowLeft')jump(frame-1)
+  else if(e.code==='Space')toggle()
+  else if(e.key.toLowerCase()==='m')$('sound').click()
+  else if(/^[1-4]$/.test(e.key))jump(chapters[+e.key-1].first)
+  else return
+  e.preventDefault()
+})
+function sync(seconds){
+  if(!film.paused)show(Math.min(last,Math.floor(seconds*fps+.0001)))
+}
+if(film.requestVideoFrameCallback){
+  const presented=(_,info)=>{sync(info.mediaTime);film.requestVideoFrameCallback(presented)}
+  film.requestVideoFrameCallback(presented)
+}else{
+  const paint=()=>{sync(film.currentTime);requestAnimationFrame(paint)}
+  requestAnimationFrame(paint)
+}
+show(0)
+// A chapter name and its local frame keep bookmarks stable across re-encodes.
+// Unrecognized chapters and out-of-bounds frames leave playback unchanged.
+function bookmark(){
+  const match=/^#([a-z]+)\/(\d{1,4})$/.exec(location.hash)
+  if(!match)return
+  const c=chapters.find(ch=>ch.name===match[1])
+  const n=Number(match[2])
+  if(c && n<c.length)jump(c.first+n)
+}
+film.addEventListener('loadedmetadata',bookmark,{once:true})
+addEventListener('hashchange',()=>{
+  if(film.readyState>=1)bookmark()
+})
+if(film.readyState>=1)bookmark()
+</script>
+</body>
+</html>

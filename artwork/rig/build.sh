@@ -13,9 +13,10 @@ echo "Building in $out"
 node "$tool_dir/animation.mjs" "$out/pose.json"
 for name in rig field far; do
   options=()
+  normal_bits=8
   source_args=()
   case "$name" in
-    rig)   tier=full;  rays=12; source_args=(--motion "$out/pose.json") ;;
+    rig)   tier=full;  rays=12; normal_bits=9; source_args=(--motion "$out/pose.json") ;;
     field) tier=light; rays=6; options=(-si 0.43 -sp -se 0.006) ;;
     far)   tier=far;   rays=4; options=(-si 0.23 -sp -se 0.017) ;;
   esac
@@ -23,6 +24,6 @@ for name in rig field far; do
     --python "$tool_dir/build.py" -- --operator "${source_args[@]}" --quality "$tier" --samples "$rays" \
     --sight "$out/sight.obj" --output "$out/$name.raw.glb" 2>&1 | tee "$out/$name.build.log"
   "$GLTFPACK" -i "$out/$name.raw.glb" -o "$out/$name.glb" -cc -ce ext -kn -km \
-    -kv -vp 16 -vn 10 -vtf "${options[@]}" -v 2>&1 | tee "$out/$name.pack.log"
+    -kv -vp 16 -vn "$normal_bits" -vtf "${options[@]}" -v 2>&1 | tee "$out/$name.pack.log"
 done
 sha256sum "$out"/{rig,field,far}.glb

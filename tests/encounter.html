@@ -5,12 +5,15 @@
 <canvas></canvas>
 <div><button>Next</button> <output></output></div>
 <script type="module">
+import { loadWeather } from '/src/weather.js'
 import * as T from 'three'
 import { createLevel } from '../src/level.js'
 import { createActors } from '../src/actors.js'
 import { loadModels } from '../src/models.js'
 import { capturePort } from '../src/kit/surface.js'
-import { createGame, step, EYE } from '../src/sim.js'
+import { combatCamera } from '../src/camera.js'
+import { impactPosition } from '../src/sights.js'
+import { createGame, step, EYE, traceAim } from '../src/sim.js'
 
 // All movement, AI and hit records come from ordinary simulation ticks.
 // The spectator cameras are solely for checking the turn and encirclement.
@@ -28,14 +31,53 @@ async function* frames() {
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.setSize(low?640:832,low?360:468)
   scene.add(eye)
-  const level=createLevel(scene,low)
+  const level=createLevel(scene,low,false,await loadWeather())
   level.update(0,new Set(),0)
+  // A nested water or puddle render resets Three's built-in counter. Count
+  // the complete player frame and also split it by where the work went.
+  // This observer is only installed in the component check.
+  const environment=new Set(scene.children.filter(o=>o!==eye))
+  renderer.info.autoReset=false
+  const submit=renderer.renderBufferDirect.bind(renderer)
+  let passes
+  renderer.renderBufferDirect=(cam,world,geometry,material,object,group)=>{
+    if(!passes)return submit(cam,world,geometry,material,object,group)
+    let root=object
+    while(root.parent && root.parent!==scene)root=root.parent
+    const area=environment.has(root)?'port':root===eye?'gun':'actors'
+    // The PCF shadow renderer passes a null scene for depth draws. The
+    // secondary scenes contain their own geometry, including silhouettes.
+    const bucket=world===null?(area==='port'?'portShadow':'actorShadow'):
+      renderer.getRenderTarget()?'reflections':area
+    const part=passes[bucket],stats=renderer.info.render
+    const {calls,triangles}=stats
+    submit(cam,world,geometry,material,object,group)
+    part.calls+=stats.calls-calls
+    part.triangles+=stats.triangles-triangles
+  }
   const render=(camera,frame,info={})=>{
+    const split=Object.fromEntries(['port','actors','gun','reflections','portShadow','actorShadow']
+      .map(pass=>[pass,{calls:0,triangles:0}]))
     eye.visible=camera===eye
-    renderer.render(scene,camera)
-    eye.visible=true
+    renderer.info.reset()
+    passes=split
+    try{renderer.render(scene,camera)}finally{
+      passes=null
+      eye.visible=true
+    }
     const {calls,triangles}=renderer.info.render
-    return {frame,calls,triangles,...info}
+    for(const key of ['calls','triangles']){
+      const sum=Object.values(split).reduce((n,p)=>n+p[key],0)
+      check(renderer.info.render[key]===sum,frame+' missing '+key)
+    }
+    if(frame==='start'||frame==='promoted'||frame==='pressure'){
+      check(split.port.calls && split.actors.calls && split.gun.calls && split.reflections.calls,
+        frame+' missing visible pass '+JSON.stringify(split))
+      const {portShadow,actorShadow}=split
+      check(low?!(portShadow.calls+actorShadow.calls):portShadow.calls && actorShadow.calls,
+        frame+' wrong shadow passes '+JSON.stringify(split))
+    }
+    return {frame,calls,triangles,split,live:{...renderer.info.memory},...info}
   }
   // Sprites use an engine-owned shared quad. Establish a baseline that
   // includes that quad, so it cannot hide leaks across deployments.
@@ -47,7 +89,19 @@ async function* frames() {
   marker.position.set(0,EYE,31)
   eye.position.set(0,EYE,32)
   scene.add(marker)
-  render(eye,'warm')
+  // Wet pavement owns one instanced silhouette mesh. It uploads only
+  // after receiving the first visible caster and persists for the whole
+  // level. Prime that pass before measuring any removable actor resources.
+  const dummy=new T.Mesh(new T.BoxGeometry(.5,1,.5))
+  dummy.castShadow=true
+  dummy.position.set(0,.5,26)
+  dummy.updateMatrixWorld()
+  level.reflectActors([{root:dummy}])
+  const wet=render(eye,'warm')
+  check(wet.split.reflections.calls>0,'wet surface not sampled')
+  level.reflectActors([])
+  dummy.geometry.dispose()
+  dummy.material.dispose()
   eye.position.set(0,EYE,-32)
   eye.rotation.y=Math.PI
   render(eye,'other')
@@ -55,6 +109,7 @@ async function* frames() {
   marker.material.dispose()
   const baseline={...renderer.info.memory}
   const clear=()=>{
+    level.reflectActors([])
     actors.dispose()
     check(eye.children.length===0,'old weapon at redeploy')
     check(!scene.getObjectByName('Guard') && !scene.getObjectByName('Operator'),'old actor at redeploy')
@@ -63,27 +118,26 @@ async function* frames() {
       'actor resources after disposal '+JSON.stringify({geometries,textures,baseline}))
     return {geometries,textures}
   }
-  let actors,game,id,last,kit
+  let actors,game,id,last,kit,compose,view
   const start=async(players,index,seed)=>{
+    compose=combatCamera(eye)
     id=index
     game=createGame(players,seed)
     last=0
     kit=await loadModels(low)
     actors=createActors(scene,eye,{low,kits:kit,renderer})
+    level.reflectActors(actors.instances)
     level.animateShadows()
     animate(0,0)
     check(eye.getObjectByName('Magazine').position.length()===0,'magazine did not reset')
   }
   function animate(dt,ads,viewer) {
     const p=game.players[id]
-    eye.position.set(p.x,EYE,p.z)
-    eye.rotation.set(p.pitch,-p.yaw,0,'YXZ')
-    eye.fov=70-24*ads
-    eye.updateProjectionMatrix()
+    view=compose(game,id,p,ads,dt)
     level.update(game.time,new Set(game.opened),id)
     const events=game.events.filter(e=>e.id>last)
     if(events.length)last=events.at(-1).id
-    actors.update(dt,game,id,ads,events,viewer)
+    actors.update(dt,game,id,ads,events,viewer,view)
     return events
   }
 
@@ -100,13 +154,24 @@ async function* frames() {
   const ray=new T.Raycaster()
   ray.setFromCamera({x:0,y:0},eye)
   check(ray.intersectObject(guard).length>0,'reticle misses promoted guard')
+  // Check the line through the glass before recoil. A settled AR still
+  // has a small cone. Measure the hit within it, then project the
+  // same point into the next frame as the muzzle rises.
+  const p=game.players[0]
+  const hit=traceAim(game,p,p.yaw,p.pitch)
+  const centre=impactPosition(view,hit,16,9)
+  check(hit.target===2 && centre && Math.hypot(centre.x,centre.y)<1e-6,'optical axis misses guard')
+  const before=view
   yield aimed
   step(game,[{ads:true,fire:true}],1/30)
   const shot=animate(1/30,1).find(e=>e.type==='shot' && e.who===0)
   check(shot?.target===2 && shot.damage===68 && shot.head,'mismatch between sight and shot')
-  const point=new T.Vector3(shot.x,shot.y,shot.z).project(eye)
-  check(Math.hypot(point.x,point.y)<1e-5,'shot projects off center')
-  yield render(eye,'hit',{target:shot.target,damage:shot.damage})
+  const point=impactPosition(before,shot,16,9)
+  const error=Math.hypot(point.x*eye.aspect,point.y)
+  check(error>0 && error<=before.cone+1e-8,'hit outside settled AR cone')
+  const recoil=impactPosition(view,shot,16,9)
+  check(recoil.y<point.y && recoil.x<point.x,'camera did not follow first-shot recoil')
+  yield render(eye,'hit',{target:shot.target,damage:shot.damage,cone:before.cone,errorNDC:error,point,recoil})
   let memory=clear()
 
   // Both players sprint past their first sentry. Follow the north encounter

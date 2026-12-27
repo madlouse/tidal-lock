@@ -5,6 +5,7 @@
 <canvas></canvas>
 <div><button>Next</button> <output></output></div>
 <script type="module">
+import { loadWeather } from '/src/weather.js'
 import * as T from 'three'
 import { createLevel } from '../src/level.js'
 import { backdrop } from '../src/backdrop.js'
@@ -24,11 +25,21 @@ async function* frames() {
   renderer.setSize(512,288)
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,16/9,.025,480)
   scene.add(camera)
-  const level=createLevel(scene,low,true)
+  const level=createLevel(scene,low,true,await loadWeather())
   const kits=await loadModels(low)
   const actors=createActors(scene,camera,{low,software:true,renderer,kits})
+  level.reflectActors(actors.instances)
   level.animateShadows()
   const cache=backdrop(renderer,level,scene,camera)
+  // Keep a separate, complete index buffer for the control image. Even
+  // across camera cuts an old draw range cannot bias the reference.
+  const controls=[]
+  scene.traverse(o=>{
+    const active=o.geometry
+    if(active?.index?.usage===T.DynamicDrawUsage && o.layers.mask===2)
+      controls.push({o,active,all:active.clone()})
+  })
+  check(controls.length===3,'cargo, skyline and cases must be filtered')
   const game=createGame(1,23281),p=game.players[0]
   const read=()=>{
     const pixels=new Uint8Array(canvas.width*canvas.height*4)
@@ -46,21 +57,28 @@ async function* frames() {
     level.update(game.time,new Set(game.opened),0)
     // The uncached reference and the composited draw use exactly the same
     // transforms, shaders and lights. Include lids, weapon and distant bots.
+    for(const {o,all} of controls)o.geometry=all
     camera.layers.enable(1)
     renderer.render(scene,camera)
     camera.layers.disable(1)
     const reference=read()
-    cache.render()
-    const result=read()
-    let delta=0,outliers=0
-    for(let i=0;i<result.length;i++){
-      const d=Math.abs(result[i]-reference[i])
-      delta+=d
-      if(d>12)outliers++
+    for(const {o,active} of controls)o.geometry=active
+    level.prepare(camera)
+    const stats=[]
+    for(const kind of ['fresh','steady','reused']){
+      cache.render()
+      const result=read()
+      let delta=0,outliers=0
+      for(let i=0;i<result.length;i++){
+        const d=Math.abs(result[i]-reference[i])
+        delta+=d
+        if(d>12)outliers++
+      }
+      const mean=delta/result.length,frac=outliers/result.length
+      check(mean<1.5 && frac<.01,'color or depth mismatch '+frame+' '+JSON.stringify({mean,frac}))
+      stats.push({kind,mean,frac})
     }
-    const mean=delta/result.length,frac=outliers/result.length
-    check(mean<1.5 && frac<.01,'color or depth mismatch '+frame+' '+JSON.stringify({mean,frac}))
-    return {frame,mean,frac}
+    return {frame,stats}
   }
   yield compare('spawn')
   step(game,[{search:true}],1.05)
@@ -78,6 +96,7 @@ async function* frames() {
   yield compare('reverse')
   step(game,[],.85)
   yield compare('swell')
+  for(const {all} of controls)all.dispose()
   cache.dispose()
   actors.dispose()
   level.dispose()

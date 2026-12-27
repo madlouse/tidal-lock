@@ -13,8 +13,8 @@ def verify(path):
     scene = bpy.context.scene
     assert scene.frame_start == 1 and scene.frame_end == 193
     assert scene.render.fps == 24
-    assert len(scene.objects) == 42 and len(bpy.data.actions) == 40
-    assert set(samples) == {'operator', 'guard'}
+    assert len(scene.objects) == 46 and len(bpy.data.actions) == 44
+    assert set(samples) in ({'operator', 'guard'}, {'raider', 'marksman'})
     assert all(len(frames) == 193 for frames in samples.values())
     to_game = Matrix(((1,0,0,0), (0,0,1,0), (0,-1,0,0), (0,0,0,1)))
     peak = (0.0, '', 0)
@@ -23,7 +23,7 @@ def verify(path):
         scene.frame_set(frame)
         for name, sequence in samples.items():
             pose = sequence[frame-1]
-            assert len(pose) == 20
+            assert len(pose) == 22
             for part, expected in pose.items():
                 obj = scene.objects[name + '.' + part]
                 assert obj.parent.name == name.title() and obj.animation_data.action

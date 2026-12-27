@@ -1,5 +1,22 @@
 import * as T from 'three'
 import { SUN } from '../level.js'
+import { BLOCKS } from '../map.js'
+
+// The first-person rig sits inside a compressed camera envelope, much
+// smaller than a shadow texel. Project the actual stack silhouettes onto
+// the held height instead. Work in metres of vertical rise toward the sun.
+const xRise=SUN.y/-SUN.x,zRise=SUN.y/-SUN.z
+const casters=BLOCKS.map(({x,z,w,d,h})=>({x0:x-w*.5,x1:x+w*.5,z0:z-d*.5,z1:z+d*.5,h}))
+export function portShade(x,y,z) {
+  let overlap=-.15
+  for(const b of casters){
+    const enters=Math.max(0,(x-b.x1)*xRise,(z-b.z1)*zRise)
+    const leaves=Math.min(b.h-y,(x-b.x0)*xRise,(z-b.z0)*zRise)
+    overlap=Math.max(overlap,leaves-enters)
+    if(overlap>=.15)return 1
+  }
+  return T.MathUtils.smoothstep(overlap,-.15,.15)
+}
 
 // Both renderers keep tight contact under the actual boots. In light mode
 // project the pose along the sun into a small reusable ground mask instead
@@ -56,6 +73,9 @@ export function footfall(person,soft,low) {
     return plane
   }
   const blur=patch(soft,.58)
+  const pack=person.root.getObjectByName('Pack')
+  const carrier=patch(soft,0),shins=[patch(soft,0),patch(soft,0)]
+  const sleeves=[patch(soft,0),patch(soft,0)]
   const soles=[patch(soft,.79),patch(soft,.79)]
   const mask=low && (typeof document!=='undefined' || typeof OffscreenCanvas!=='undefined') ? projection(person) : null
   const cast=mask && patch(mask.map,.39)
@@ -65,13 +85,55 @@ export function footfall(person,soft,low) {
     if(!group.visible)return
     blur.position.set(actor.x,.013,actor.z)
     blur.scale.set(1.21,.9,1.03+1.57*fall)
-    blur.rotation.y=-actor.yaw
+    // Follow the moving pelvis and carrier when the pack meets the
+    // deck. A fixed ellipse at the former standing yaw misses the hip
+    // that rolls out and makes the deck show through below the spine.
+    const rest=T.MathUtils.smoothstep(fall,.55,.937)
+    blur.rotation.y=person.root.rotation.y
     const near=distance<26
+    const weight=rest*(1-T.MathUtils.smoothstep(distance,18,26))
     if(near)person.root.updateMatrixWorld()
+    carrier.visible=weight>0
+    if(carrier.visible){
+      const p=carrier.position.set(0,.236,.158).applyMatrix4(pack.matrixWorld)
+      p.y=.012
+      carrier.rotation.y=blur.rotation.y
+      carrier.scale.set(.914,1,1.52)
+      carrier.material.opacity=weight*.83
+    }
     for(let i=0;i<2;i++) {
       const foot=soles[i], shoe=person.limbs[i].shoe
       foot.visible=near
+      const leg=shins[i]
+      leg.visible=weight>0
+      // Once a cuff drops, its hand and elbow need a small contact
+      // shadow of their own. Track the live forearm so the touch-down
+      // follows each loadout on both render paths.
+      const sleeve=sleeves[i]
+      sleeve.visible=weight>0
+      if(sleeve.visible){
+        const {fore}=person.limbs[i]
+        const a=sleeve.position.setFromMatrixPosition(fore.matrixWorld)
+        dir.set(0,-.28,0).applyMatrix4(fore.matrixWorld).sub(a)
+        a.addScaledVector(dir,.62)
+        const touch=1-T.MathUtils.smoothstep(a.y,.064,.19)
+        sleeve.material.opacity=.72*weight*touch
+        sleeve.visible=touch>.01
+        a.y=.012
+        sleeve.rotation.y=Math.atan2(dir.x,dir.z)
+        sleeve.scale.set(.34,1,.76)
+      }
       if(!near)continue
+      if(leg.visible){
+        const {shin,thigh}=person.limbs[i]
+        const q=leg.position.setFromMatrixPosition(shin.matrixWorld)
+        dir.setFromMatrixPosition(thigh.matrixWorld).sub(q)
+        leg.material.opacity=weight*T.MathUtils.clamp(.94-1.4*q.y,.26,.69)
+        leg.rotation.y=Math.atan2(dir.x,dir.z)
+        q.addScaledVector(dir,.31)
+        q.y=.012
+        leg.scale.set(.53,1,.94)
+      }
       const p=foot.position.set(0,-.046,-.035).applyMatrix4(shoe.matrixWorld)
       foot.material.opacity=T.MathUtils.clamp(.96-2.78*p.y,.14,.78)
       p.y=.014

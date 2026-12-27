@@ -1,0 +1,132 @@
+<!doctype html>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<title>换防 · 浏览器混音核验</title>
+<output></output>
+<script type="module">
+import { reflections } from '../src/dispatch.js'
+import { mix } from './mix.js'
+import { SLOTS,weapon } from '../src/weapons.js'
+const result=document.querySelector('output')
+const check=(ok,why)=>{if(!ok)throw Error(why)}
+try{
+  const rows={}
+  const save=(id,pcm)=>fetch('/review-mix/'+id,{method:'POST',body:pcm})
+  for(const id of SLOTS){
+    const {window,pcm}=await mix([[0,'shot',id]],1.5)
+    const attack=window(0,.038)[0],tail=window(.175,.385)[0],bolt=window(.57,.82)[0]
+    rows[id]={attack,tail,bolt}
+    check(attack.peak>.23 && attack.peak<.94,id+' peak')
+    check(tail.rms>.0001,id+' missing decay')
+    if(id==='sr')check(bolt.rms>.003,'missing handle sounds')
+    const duration=weapon(id).reload
+    const reload=await mix([[0,'reload',id]],duration+.15)
+    const closing=reload.window(duration*.85,duration)[0].peak
+    check(closing>.01,id+' missing release')
+    const switched=await mix([[0,'reload',id],[.15,'switch','smg']],2.7)
+    check(switched.window(.62)[0].peak===0,'late clicks after switch '+id)
+    await save(id,pcm)
+    await save(id+'-reload',reload.pcm)
+    rows[id].reload=closing
+  }
+  check(rows.sr.tail.rms>rows.ar.tail.rms && rows.ar.tail.rms>rows.smg.tail.rms,'action tails')
+  const crowded=await mix(Array.from({length:54},(_,i)=>[.04*i,i%3?'distant':'shot',SLOTS[i%3],i%2?-.8:.6]),3.8)
+  rows.stress=crowded.window()
+  check(rows.stress.every(ch=>ch.peak<.95),'clipping')
+  const walk=Array.from({length:9},(_,i)=>[[0,.233,.477,.72,1.023,1.21,1.407,1.598,1.792][i],'boot','ar',i%2?.115:-.115,i<4?.72:1])
+  for(const [t,x,z,yaw] of [[2.55,0,41.5,0],[4.1,-4,21,0],[5.65,-4,21,Math.PI]]){
+    walk.push([t,'shot','sr'])
+    for(const side of reflections({fromX:x,fromZ:z},yaw))walk.push([t,'bounce','sr',side.pan,1-side.distance/12])
+  }
+  const port=await mix(walk,7.32)
+  await save('quay',port.pcm)
+  rows.quay=port.window()
+  const wash=await mix([[0,'tide','ar',-.29,1],[22.9,'tide','ar',.29,0]],25)
+  const near=wash.window(1,22),quiet=wash.window(24)
+  check(near[0].rms>near[1].rms && near[1].rms>quiet[1].rms*2,'shore balance')
+  const join=wash.window(21.98,22.02)
+  check(join.every(ch=>ch.peak<.10 && ch.rms>.0006),'loop join')
+  rows.surf={near,quiet,join}
+  await save('wash',wash.pcm)
+  const supply=await mix([[0,'cache']],.88)
+  const [release,stop]=[supply.window(0,.096),supply.window(.33,.51)]
+  check(release.every(ch=>ch.peak>.036) && stop.every(ch=>ch.peak>.012),'missing lock or stop')
+  check(supply.window(.63).every(ch=>ch.peak===0),'case rattle after opening')
+  await save('cache',supply.pcm)
+  const seal=await mix([[0,'loot'],[0,'seal'],[.76,'seal']],1.35)
+  // A click or noise burst alone must not pass as the radio carrier.
+  const carrier=channel=>{
+    let a=0,b=0
+    for(let i=0;i<channel.length;i++){
+      const angle=i*2*Math.PI*1370/44100
+      a+=channel[i]*Math.cos(angle)
+      b+=channel[i]*Math.sin(angle)
+    }
+    return 2*Math.hypot(a,b)/channel.length
+  }
+  check(seal.window(0,.07).every(ch=>ch.rms>.001),'missing pack clasp')
+  check(seal.window(.76,.83).every(ch=>ch.peak===0),'clasp heard by the other player')
+  for(const t of [0,.76]){
+    for(const pulse of [.105,.268])
+      check(seal.excerpt(t+pulse,t+pulse+.027).every(ch=>carrier(ch)>.035),'missing pack alarm')
+    check(seal.window(t+.4,t+.56).every(ch=>ch.peak===0),'alarm ringing after the signal')
+  }
+  rows.seal=seal.window()
+  await save('seal',seal.pcm)
+  const watch=[]
+  for(const [i,wait] of [1.12,1.28,1.39,1.64].entries()){
+    const t=i*3.04
+    watch.push([t,'radio',i],[t+wait,'reply',i])
+  }
+  const pairs=await mix(watch,12.16)
+  rows.radio=watch.map(([t])=>pairs.window(t+.19,t+.52))
+  for(const turn of rows.radio)
+    check(turn.every(ch=>ch.rms>.009 && ch.peak<.58),'unclear radio')
+  check(pairs.window(11.67).every(ch=>ch.peak===0),'radio tail')
+  await save('watch',pairs.pcm)
+  // Short listening reel for the two fictional operators. Leave room
+  // around the speech to hear the attack and release of the channel.
+  const net=[[0,'tide','ar',-.18,.58],[.17,'boot','ar',.12,1],[.45,'boot','ar',-.12,.71],
+    [3.61,'distant','ar',-.62,.43],[3.75,'distant','ar',-.62,.4],
+    [6.43,'tide','ar',.19,.26],[6.97,'release','ar',.12,.65],[7.54,'seat','ar',-.09,.66],
+    [10.4,'step','ar',.75,.56],[10.65,'step','ar',.63,.51],[10.9,'step','ar',.62,.65],
+    [11.3,'distant','sr',-.71,.4],[13.4,'tide','ar',-.12,.44],[14.8,'boot','ar',.1,.7]]
+  for(const [t,type,id] of watch)net.push([t+.74+.72*id,type,id])
+  const radio=await mix(net.sort(([a],[b])=>a-b),15.66)
+  await save('radio',radio.pcm)
+  const underFire=[...watch,[0,'tide','ar',-.18,.63],[6.41,'tide','ar',.16,.3],
+    [.24,'shot','ar'],[.34,'shot','ar'],[.99,'step','ar',-.7],
+    [1.54,'lock','sr',.88],[2.3,'distant','sr',.88,.6],
+    ...Array.from({length:9},(_,i)=>[3.44+i/15,'shot','smg']),
+    [4.28,'switch','ar'],[4.77,'distant','ar',-.4,.45],[5.1,'hit'],
+    [6.08,'shot','sr'],[6.08,'down','sr'],[7.55,'steel','sr',-.3],
+    [8.64,'boot','ar',-.2,.5],[8.95,'boot','ar',.2,.5],
+    [9.37,'distant','smg',-1,.51],[9.5,'whiz','smg',-1],[9.58,'distant','smg',-1,.5],
+    [10,'reload','smg'],[11.11,'step','ar',.85]
+  ].sort(([a],[b])=>a-b)
+  const exchange=await mix(underFire,12.16)
+  await save('exchange',exchange.pcm)
+  rows.exchange=exchange.window()
+  check(rows.exchange.every(ch=>ch.peak<.94),'radio mix clipping')
+  // Compare the same spoken phrase to the nine shot burst over it.
+  // This catches a buried voice even when the master stays below peak.
+  const a=pairs.excerpt(3.44,3.98),b=exchange.excerpt(3.44,3.98)
+  let voice=0,combined=0,shared=0
+  for(const ch of [0,1])for(let i=0;i<a[ch].length;i++){
+    const x=a[ch][i],y=b[ch][i]
+    voice+=x*x
+    combined+=y*y
+    shared+=x*y
+  }
+  const similarity=shared/Math.sqrt(voice*combined),rise=10*Math.log10(combined/voice)
+  check(similarity>.54 && rise<5.3,'radio lost under burst')
+  rows.underFire={similarity,rise}
+  const demo=[
+    [0,'shot','ar'],[.1,'shot','ar'],[.2,'shot','ar'],[.32,'steel'],
+    [.95,'switch','smg'],...[0,1,2,3,4,5].map(i=>[1.41+i/15,'shot','smg']),
+    [2.13,'switch','sr'],[2.77,'shot','sr'],[2.77,'down','sr'],[2.77,'radio',2],[3.97,'helmet'],[4.16,'reply',2],[4.3,'reload','sr'],
+    [6.88,'distant','ar',-.8],[7.05,'whiz','ar',-.7],[7.45,'lock','sr',.93],[7.95,'distant','sr',.93],[7.95,'hit'],[7.95,'fall'],
+  ]
+  await save('demo',(await mix(demo,9.5)).pcm)
+  result.textContent=JSON.stringify({done:true,...rows})
+}catch(e){result.textContent=JSON.stringify({error:e.stack})}
+</script>

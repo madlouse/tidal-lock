@@ -2,6 +2,10 @@ import rigUrl from './kit/rig.glb?url'
 import fieldUrl from './kit/field.glb?url'
 import farUrl from './kit/far.glb?url'
 
+import armsUrl from './kit/arms.glb?url'
+import armsFieldUrl from './kit/armsField.glb?url'
+import armsFarUrl from './kit/armsFar.glb?url'
+
 // Only encoded bytes survive a match. A retry must also recover when a proxy
 // returns a truncated file with HTTP 200. Each renderer decodes its own meshes.
 const files=new Map()
@@ -28,7 +32,8 @@ async function read(url) {
 
 export function forgetModels(){files.clear()}
 export function encodedModels(low) {
-  return Promise.all([low?null:read(rigUrl),read(fieldUrl),read(farUrl)])
+  return Promise.all([low?null:read(rigUrl),read(fieldUrl),read(farUrl),
+    low?null:read(armsUrl),read(armsFieldUrl),read(armsFarUrl)])
 }
 
 export async function loadModels(low) {
@@ -39,6 +44,11 @@ export async function loadModels(low) {
 
 export async function loadStudio(){
   const {readKit}=await import('./kit/read.js')
-  try{return await readKit(await read(rigUrl))}
-  catch(error){files.delete(rigUrl);throw error}
+  try{
+    const [base,addon]=await Promise.all([rigUrl,armsUrl].map(async url=>readKit(await read(url))))
+    return Object.assign(base,addon)
+  } catch(error){
+    forgetModels()
+    throw error
+  }
 }

@@ -1,6 +1,6 @@
 # v1 可执行工作项
 
-[本轮实测与截图](07-verification.md) · [首版记录](05-validation.md)
+[换防实测与截图](09-shift.md) · [断潮行动记录](07-verification.md) · [首版记录](05-validation.md)
 
 每行对应一条 [GitHub Issue](https://github.com/madlouse/tidal-lock/issues)。TL 编号用于标记依赖，最后一列链接到复核方法、实现与测试。
 

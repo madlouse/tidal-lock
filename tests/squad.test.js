@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step, abandon } from '../src/sim.js'
 import { BOTS, CACHES, EXITS } from '../src/map.js'
+import { alertBanks, coordinate } from '../src/squad.js'
+import { takes } from './scenarios.js'
 import { clear, patrolClear, patrolRoute, route, tuck } from '../src/routing.js'
 
 test('TL-04: route from every post to every cache and exit clears solid cover', () => {
@@ -274,4 +276,229 @@ test('TL-04: a stationary shooter remains visible to late arrivals after the rep
   assert.equal(stationary.near,'cache')
   assert.equal(raid.bots[2].target,0)
   assert.ok(stationary.hp<100)
+})
+
+test('TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight',()=>{
+  for(const d of [17,24,38]){
+    const g=createGame(1,343)
+    const b=g.bots[d===38?4:0]
+    g.bots=[b]
+    Object.assign(b,{x:0,z:32-d,yaw:0,_post:true})
+    step(g,[{yaw:.31,fire:true}],1/60)
+    assert.equal(b.target,null)
+    assert.equal(b.lock,0)
+    if(d<=23){
+      assert.equal(b.intent,'search')
+      assert.equal(g._reports[0].visual,false)
+      step(g,[],.55)
+      assert.equal(b.target,0)
+      assert.equal(g._reports[0].visual,true)
+    } else {
+      step(g,[],.75)
+      assert.equal(b.intent,'patrol')
+      assert.equal(g._reports[0],null)
+    }
+  }
+})
+
+test('operators slide around both spawn cases while the centre lane stays open',()=>{
+  for(const count of [1,2]){
+    const game=createGame(count,6,{weapon:'sr',difficulty:'scout'})
+    for(let i=1;i<=111;i++){
+      const input=takes.corner.input(i/60)
+      step(game,game.players.map(p=>({...input,yaw:input.yaw+p.id*Math.PI})),1/60)
+      for(const p of game.players)
+        assert.ok(patrolClear(p.x,p.z),'entered case at step '+i+' from bank '+p.id)
+    }
+    for(const p of game.players){
+      assert.ok(Math.abs(p.x)>2.5 && Math.abs(p.z)<30.05)
+    }
+    const straight=createGame(count,13)
+    step(straight,straight.players.map(()=>({search:true})),1.08)
+    assert.equal(straight.opened.length,count)
+    step(straight,straight.players.map(()=>({sprint:true,forward:1})),.78)
+    for(const p of straight.players)assert.ok(Math.abs(p.x)<1e-7 && Math.abs(p.z)<26)
+  }
+})
+
+test('radio requires sight and a second guard. A stale report cannot speak for a new recruit',()=>{
+  const g=createGame(),p=g.players[0]
+  g.time=11
+  g.bots.length=2
+  const [a,b]=g.bots
+  Object.assign(a,{x:0,z:24})
+  Object.assign(b,{x:0,z:-33})
+  const signals=[]
+  const report=(_,who,type,e)=>{if(who===-1)signals.push([type,e.target,e.call])}
+  p._shotPending=true
+  coordinate(g,()=>false,report)
+  assert.deepEqual(signals,[])
+  g.time+=.1
+  coordinate(g,bot=>bot===a,report)
+  assert.deepEqual(signals,[])
+  g.time++
+  b.z=16
+  coordinate(g,()=>false,report)
+  assert.deepEqual(signals,[])
+  g.time++
+  coordinate(g,bot=>bot===a,report)
+  assert.deepEqual(signals,[['radio',0,2]])
+  g.time+=1
+  coordinate(g,()=>true,report)
+  assert.equal(signals.length,1)
+  g.time+=.5
+  coordinate(g,()=>true,report)
+  assert.deepEqual(signals.at(-1),['reply',0,2])
+  g.time+=1
+  coordinate(g,()=>true,report)
+  assert.equal(signals.length,2)
+  g.time+=8.1
+  coordinate(g,bot=>bot===a,report)
+  assert.deepEqual(signals.at(-1),['radio',0,3])
+  b.hp=0
+  g.time+=2
+  coordinate(g,()=>true,report)
+  assert.equal(signals.length,3)
+  assert.equal(g._seed,1)
+})
+
+test('simultaneous radio reports address only their own player. Leaving also cancels pending speech',()=>{
+  const g=createGame(2,42)
+  step(g,[],10.1)
+  const transmissions=Object.fromEntries(g.events.filter(e=>e.type==='radio').map(e=>[e.target,e]))
+  assert.deepEqual(Object.keys(transmissions),['0','1'])
+  abandon(g,0)
+  step(g,[],1.64)
+  const replies=g.events.filter(e=>e.type==='reply')
+  assert.equal(replies.length,1)
+  assert.equal(replies[0].target,1)
+  assert.equal(replies[0].call,transmissions[1].call)
+  assert.ok(replies[0].t>transmissions[1].t+1)
+})
+
+test('a pack seal sounds only on a successful search and never reports a player position',()=>{
+  const g=createGame(),p=g.players[0]
+  const watchers=()=>g.bots.filter(b=>b._watch)
+  const sealed=()=>g.events.filter(e=>e.type==='loot' && e.caseId==null)
+  step(g,[{search:true}],1.05)
+  assert.ok(g.opened.includes(0))
+  assert.equal(watchers().length,0)
+  step(g)
+  Object.assign(g.bots[0],{hp:0,x:1,z:32})
+  step(g,[{search:true}],.95)
+  assert.equal(p.near,'body')
+  assert.ok(p.search>.9)
+  step(g)
+  assert.equal(p.search,0)
+  assert.equal(sealed().length,0)
+  assert.equal(watchers().length,0)
+  const saved=p.bag
+  p.bag=Array(6).fill(p.bag[0])
+  step(g,[{search:true}],1.1)
+  assert.equal(watchers().length,0)
+  assert.equal(g.bots[0].looted,false)
+  p.bag=saved
+  step(g,[{search:true}],1.1)
+  assert.equal(watchers().length,2)
+  assert.equal(sealed().length,1)
+  assert.equal(p.bag.length,2)
+  assert.equal(g.bots[0].looted,true)
+  assert.equal(g._reports[0],null)
+  assert.deepEqual(watchers().map(b=>Math.sign(b._watch.z)).sort(),[-1,1])
+  for(const b of watchers()){
+    const post=b._watch
+    assert.ok(patrolClear(post.x,post.z))
+    assert.ok(EXITS.every(e=>Math.hypot(e.x-post.x,e.z-post.z)>3))
+    assert.ok(patrolRoute(b,post).length)
+    assert.equal(b.intent,'guard')
+    assert.equal(b.target,null)
+    assert.equal(b._assignment,null)
+    assert.equal(b.moving,true)
+  }
+  step(g,[{search:true}],1.3)
+  assert.equal(sealed().length,0)
+  assert.equal(p.bag.length,2)
+  assert.ok(!g.events.some(e=>e.type==='shot'||e.type==='radio'))
+})
+
+test('the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank',()=>{
+  const g=createGame(2,23281)
+  const [near,far]=g.bots
+  near._assignment=0
+  far.target=1
+  alertBanks(g)
+  assert.ok(!near._watch && !far._watch)
+  const relief=g.bots.filter(b=>b._watch)
+  assert.equal(relief.length,2)
+  const [a,b]=relief
+  for(const p of g.players)p._advanced=true
+  const seen=[]
+  const report=(...args)=>seen.push(args)
+  g.time=2
+  alertBanks(g)
+  assert.deepEqual(g.bots.filter(x=>x._watch).map(x=>x.id),relief.map(x=>x.id))
+  const prior={...b._watch}
+  assert.equal(prior.until,14)
+  const guest=g.players[1]
+  Object.assign(guest,{x:a.x,z:a.z-2})
+  coordinate(g,()=>false,report)
+  assert.equal(a.target,null)
+  assert.ok(a._watch)
+  assert.equal(g._reports[1],null)
+  coordinate(g,(who,p)=>who===a && p===guest,report)
+  assert.equal(a.target,1)
+  assert.equal(a._watch,null)
+  assert.equal(a._assignment,1)
+  assert.equal(b._assignment,null)
+  assert.deepEqual(b._watch,prior)
+  g.time=14.1
+  coordinate(g,()=>false,report)
+  assert.equal(b._watch,null)
+  assert.equal(b._assignment,null)
+  const hard=createGame(1,23281,{difficulty:'lockdown'})
+  alertBanks(hard)
+  assert.ok(!hard.bots.find(q=>q._post)._watch)
+})
+
+test('a held crate search cannot open an adjacent guard pack even when the meeting point changes',()=>{
+  const g=createGame(),p=g.players[0],b=g.bots[0]
+  Object.assign(b,{hp:0,x:2.43,z:32})
+  const hold=(dt,more={})=>step(g,[{search:true,...more}],dt)
+  hold(2.3)
+  assert.equal(p.near,'body')
+  assert.equal(p.releaseSearch,true)
+  assert.equal(p.search,0)
+  assert.equal(p.bag.length,1)
+  assert.equal(b.looted,false)
+  hold(.4,{right:-1})
+  assert.equal(p.near,null)
+  hold(.4,{right:1})
+  hold(1.1)
+  assert.equal(p.releaseSearch,true)
+  assert.equal(b.looted,false)
+  step(g)
+  assert.equal(p.releaseSearch,false)
+  hold(.98)
+  assert.equal(b.looted,false)
+  hold(.05)
+  assert.equal(p.bag.length,2)
+  assert.equal(b.looted,true)
+  assert.ok(g.events.some(e=>e.type==='loot' && e.caseId==null))
+})
+
+test('a second operator picking up a contested crate cannot trigger a pack for the other player',()=>{
+  const g=createGame(2),[a,b]=g.players
+  Object.assign(b,{x:a.x,z:a.z})
+  Object.assign(g.bots[0],{hp:0,x:2.43,z:32})
+  const both=[{search:true},{search:true}]
+  step(g,both,2.3)
+  assert.equal(a.bag.length,1)
+  assert.equal(b.bag.length,0)
+  assert.ok(a.releaseSearch && b.releaseSearch)
+  assert.equal(g.bots[0].looted,false)
+  step(g,[both[0],{}])
+  step(g,both,1.1)
+  assert.equal(g.bots[0].looted,true)
+  assert.equal(b.bag.length,1)
+  assert.equal(a.bag.length,1)
 })

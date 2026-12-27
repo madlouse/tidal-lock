@@ -1,0 +1,190 @@
+import * as T from 'three'
+import { PORT_EYE } from '../kit/surface.js'
+import { rasterBuffers } from './buffers.js'
+
+// Keep the native WebGL path for a GPU. With only a software adapter,
+// rasterize the opaque meshes locally. WebGL still receives color and
+// depth for every pixel before it draws the actual effects and glass.
+export async function softwareLayer(renderer,scene,camera){
+  const {wasm,table,alloc,attributes}=await rasterBuffers(refresh)
+  let data,uniforms
+  const N=768
+  const colorMap=new T.DataTexture(null,1,1)
+  const depthMap=new T.DataTexture(null,1,1,T.RedFormat,T.FloatType)
+  function refresh(){
+    data=wasm.memory.buffer
+    uniforms=table(0,64,Float32Array)
+    colorMap.image.data=table(1,4*N*N,Uint8Array)
+    depthMap.image.data=table(2,N*N,Float32Array)
+    colorMap.needsUpdate=depthMap.needsUpdate=true
+  }
+  refresh()
+  const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms:{pixels:{value:colorMap},inverseZ:{value:depthMap},projection:{value:new T.Vector2()}},
+    vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:`
+      uniform sampler2D pixels,inverseZ;
+      uniform vec2 projection;
+      void main(){
+        ivec2 p=ivec2(gl_FragCoord.xy);
+        float r=texelFetch(inverseZ,p,0).r;
+        gl_FragDepth=r>0.?dot(projection,vec2(1.,r)):1.;
+        gl_FragColor=texelFetch(pixels,p,0);
+      }
+    `
+  }))
+  quad.frustumCulled=false
+  const paint=new WeakMap()
+  function texture(map){
+    if(!map)return 0
+    if(paint.has(map))return paint.get(map)
+    const n=map.image.width
+    if(map.image.height!==n || !(n>1 && n<=2048))throw Error('Incompatible paint texture')
+    const ptr=alloc(Math.ceil(4*n*n*4/3))
+    const surface=typeof OffscreenCanvas==='function'?new OffscreenCanvas(n,n):document.createElement('canvas')
+    surface.width=surface.height=n
+    const ctx=surface.getContext('2d',{willReadFrequently:true})
+    let offset=ptr
+    for(let size=n;size>=2;size>>=1){
+      ctx.clearRect(0,0,size,size)
+      ctx.drawImage(map.image,0,0,size,size)
+      new Uint8Array(data,offset,size*size*4).set(ctx.getImageData(0,0,size,size).data)
+      offset+=size*size*4
+    }
+    paint.set(map,ptr)
+    return ptr
+  }
+  const types={enamel:1,metal:2,coast:3,road:4,player:6,sentry:7,raider:8,marksman:9,held:10}
+  const groups=Array.from({length:11},()=>[])
+  const fixed=Array.from({length:6},()=>[])
+  const previous=new T.Matrix4()
+  const skip=[],frustum=new T.Frustum(),view=new T.Matrix4(),size=new T.Vector2()
+  let kit=null,sky=false
+  function collect(o){
+    if(!o.isMesh || !o.material.visible)return
+    const mat=o.material,m=mat.userData
+    if(m.skyNoise){
+      if(!sky){
+        table(5,65536,Uint8Array).set(m.skyNoise.image.data)
+        const canvas=typeof OffscreenCanvas==='function'?new OffscreenCanvas(2048,576):document.createElement('canvas')
+        canvas.width=2048;canvas.height=576
+        const ctx=canvas.getContext('2d')
+        ctx.drawImage(mat.uniforms.overcast.value.image,0,0,2048,576)
+        table(8,2048*576*4,Uint8Array).set(ctx.getImageData(0,0,2048,576).data)
+      }
+      sky=true
+      skip.push(o)
+      return
+    }
+    const id=types[m.software || (m.coast?'coast':'')]
+    if(!id || o.name==='Mooring lines' || m.pilot)return
+    skip.push(o)
+    if(o.frustumCulled && !o.userData.fixed && !frustum.intersectsObject(o))return
+    if(!kit && m.kit){
+      kit=m.kit
+      table(6,4*65536,Uint8Array).set(kit.map.image.data)
+    }
+    if(o.userData.fixed)fixed[id].push(o)
+    else groups[id].push(o)
+  }
+  function draw(id,list=groups[id],keep=false){
+    for(const o of list){
+      const mat=o.material
+      const {ptr,index,v,count}=attributes(o.geometry)
+      const tex=texture(mat.map)
+      o.matrixWorld.toArray(uniforms,32)
+      mat.color.toArray(uniforms,48)
+      if(id===10){
+        uniforms[51]=mat.userData.focus.value
+        mat.userData.pupil.value.toArray(uniforms,52)
+        uniforms[55]=mat.userData.sunShade?.value||0
+      }
+      wasm.draw(id,ptr,v,index,count,tex,mat.map?.image.width||0)
+    }
+    if(!keep)list.length=0
+  }
+  // Reflect the same, empty port as the hardware path into the visors.
+  // Rasterize just its fixed elements, before any characters are added.
+  scene.updateMatrixWorld()
+  scene.fog.color.toArray(uniforms,24)
+  scene.traverseVisible(collect)
+  const booth=new T.CubeCamera(.15,360)
+  booth.position.set(...PORT_EYE)
+  booth.updateMatrixWorld()
+  booth.coordinateSystem=T.WebGLCoordinateSystem
+  booth.updateCoordinateSystem()
+  const faces=[]
+  for(const [i,eye] of booth.children.entries()){
+    eye.matrixWorld.toArray(uniforms)
+    const m=eye.projectionMatrix.elements
+    uniforms[16]=m[0];uniforms[17]=m[5]
+    uniforms[18]=eye.near;uniforms[19]=eye.far
+    scene.fog.color.toArray(uniforms,24)
+    wasm.begin(64,64)
+    for(let j=1;j<=4;j++)draw(j,fixed[j],true)
+    wasm.background()
+    const cube=table(7,6*64*64*4,Uint8Array),srgb=table(4,256,Float32Array)
+    for(let k=0;k<16384;k++)cube[i*16384+k]=Math.round(255*srgb[colorMap.image.data[k]])
+    faces.push(new T.DataTexture(cube.slice(i*16384,(i+1)*16384),64,64))
+  }
+  for(const list of [...groups,...fixed])list.length=0
+  skip.length=0
+  // Preserve the probe on a mid-session fallback, independently of
+  // the growable scratch memory. The actor materials own this texture.
+  const textureCube=new T.CubeTexture(faces)
+  textureCube.needsUpdate=true
+  return {
+    probe:{texture:textureCube,dispose:()=>textureCube.dispose()},
+    render(){
+      scene.updateMatrixWorld()
+      camera.updateMatrixWorld()
+      frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+      scene.traverseVisible(collect)
+      renderer.getDrawingBufferSize(size)
+      const w=size.x,h=size.y
+      const resize=w!==colorMap.image.width || h!==colorMap.image.height
+      const repeat=!resize && view.equals(previous)
+      if(!repeat)previous.copy(view)
+      if(resize){
+        for(const map of [colorMap,depthMap]){
+          map.dispose()
+          map.image.width=w;map.image.height=h
+        }
+      }
+      camera.matrixWorld.toArray(uniforms)
+      const m=camera.projectionMatrix.elements
+      uniforms[16]=m[0];uniforms[17]=m[5]
+      uniforms[18]=camera.near;uniforms[19]=camera.far
+      if(kit?.flash)kit.flash.toArray(uniforms,20)
+      scene.fog.color.toArray(uniforms,24)
+      wasm.begin(w,h)
+      if(wasm.restoreDock(repeat)){
+        for(const list of fixed)list.length=0
+      }else{
+        if(repeat)wasm.expand()
+        for(let i=1;i<=5;i++)draw(i,fixed[i])
+        if(repeat)wasm.storeDock()
+      }
+      for(let i=1;i<=9;i++)draw(i)
+      wasm.skyline()
+      draw(10)
+      wasm.resolveDock()
+      quad.material.uniforms.projection.value.set((1-m[10])*.5,m[14]*.5)
+      colorMap.needsUpdate=depthMap.needsUpdate=true
+      renderer.render(quad,camera)
+      renderer.autoClear=false
+      for(const o of skip)o.layers.disable(0)
+      try{renderer.render(scene,camera)}finally{
+        for(const o of skip)o.layers.enable(0)
+        skip.length=0
+        renderer.autoClear=true
+      }
+    },
+    dispose(){
+      colorMap.dispose()
+      depthMap.dispose()
+      quad.material.dispose()
+      quad.geometry.dispose()
+    }
+  }
+}

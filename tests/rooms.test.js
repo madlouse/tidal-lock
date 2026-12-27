@@ -148,3 +148,114 @@ test('J4: shared loot, host drops, second player fires, crosses the port and ext
     clearInterval(timer)
   }
 })
+
+
+test('J4: both players see the selected weapon, single shot and swap from the same server tick',async t=>{
+  const connect=await fixture(t)
+  const a=await connect()
+  a.send({type:'create',weapon:'sr',difficulty:'scout',mag:100})
+  const {code}=await a.next()
+  const b=await connect()
+  b.send({type:'join',code,weapon:'smg',difficulty:'lockdown',hp:200})
+  const [host,guest]=await Promise.all([a.next(),b.next()])
+  assert.deepEqual(host.game,guest.game)
+  assert.equal(guest.game.difficulty,'standard')
+  assert.deepEqual(guest.game.players.map(p=>[p.weapon,p.mag,p.hp]),[['sr',5,100],['smg',36,100]])
+  // Match held ADS on the client, which keeps sending input while the
+  // scope rises. A single packet may legitimately go stale after 600 ms.
+  const holdAim=()=>a.send({type:'input',ads:true})
+  holdAim()
+  b.send({type:'input',yaw:Math.PI})
+  const held=setInterval(holdAim,70)
+  try{await b.state(g=>g.players[0].steady===1)}
+  finally{clearInterval(held)}
+  a.send({type:'input',fire:true,ads:true,yaw:0,damage:1,rounds:50})
+  const [s1,s2]=await Promise.all([a,b].map(s=>s.state(g=>g.players[0].kills===1)))
+  assert.deepEqual(s1,s2)
+  assert.equal(s1.players[0].mag,4)
+  assert.equal(s1.players[0].rounds,1)
+  assert.equal(s1.players[0].hits,1)
+  assert.equal(s1.players[0].headshots,1)
+  const shots=s1.events.filter(x=>x.type==='shot')
+  assert.equal(shots.length,1)
+  assert.equal(shots[0].damage,150)
+  assert.equal(shots[0].weapon,'sr')
+  b.send({type:'input',weapon:'ar',yaw:Math.PI})
+  b.send({type:'input',weapon:'invalid',yaw:Math.PI,mag:999})
+  const [ready1,ready2]=await Promise.all([a,b].map(s=>s.state(g=>g.players[1].weapon==='ar' && !g.players[1].swap)))
+  assert.deepEqual(ready1,ready2)
+  assert.equal(ready1.players[1].mag,30)
+  assert.ok(ready1.events.some(e=>e.type==='switch' && e.weapon==='ar' && e.who===1))
+  assert.ok(!JSON.stringify(ready1).includes('"_'))
+})
+
+test('a quick tap leaves one pending shot, never a held burst between room packets',async t=>{
+  const connect=await fixture(t)
+  const a=await connect()
+  a.send({type:'create',weapon:'smg'})
+  const {code}=await a.next()
+  const b=await connect()
+  b.send({type:'join',code,weapon:'ar'})
+  await Promise.all([a.next(),b.next()])
+  a.send({type:'input',fire:false,trigger:true})
+  b.send({type:'input',fire:false,trigger:'true',yaw:Math.PI})
+  const samples=await Promise.all([a,b].map(s=>s.state(g=>g.time>=.38)))
+  for(const game of samples){
+    assert.deepEqual(game.players.map(p=>p.mag),[35,30])
+    assert.equal(game.players[0].rounds,1)
+    assert.equal(game.events.filter(e=>e.type==='shot' && e.who===0).length,1)
+  }
+})
+
+test('J4: preparation messages never start the raid or queue an early shot',async t=>{
+  const connect=await fixture(t)
+  const host=await connect()
+  host.send({type:'create'})
+  const {code}=await host.next()
+  const guest=await connect()
+  guest.send({type:'join',code})
+  await Promise.all([host.next(),guest.next()])
+  host.send({type:'input',trigger:true})
+  guest.send({type:'loading',stage:'port',fire:true})
+  const signals=await Promise.all([host,guest].map(s=>s.next()))
+  assert.ok(signals.every(msg=>msg.game.time===0))
+  await new Promise(resolve=>setTimeout(resolve,800))
+  // A fresh selection of the same weapon must not renew the earlier tap.
+  host.send({type:'input',weapon:'ar'})
+  guest.send({type:'loading',stage:'present'})
+  assert.equal((await guest.next()).game.time,0)
+  guest.send({type:'input',yaw:Math.PI})
+  const started=await guest.state(game=>game.time>.15)
+  assert.deepEqual(started.players.map(p=>p.rounds),[0,0])
+  assert.equal(started.players[0].weapon,'ar')
+})
+
+test('J4: opening a guard pack reaches both clients without sending responder orders',async t=>{
+  const {a,b}=await pair(await fixture(t))
+  let input={fire:true}
+  const send=()=>a.send({type:'input',yaw:0,...input})
+  const keep=setInterval(send,80)
+  try {
+    send()
+    await a.state(g=>g.players[0].kills===2)
+    input={forward:1,sprint:true}
+    send()
+    await a.state(g=>g.players[0].near==='body')
+    input={search:true}
+    send()
+    const alarm=g=>g.events.some(e=>e.type==='loot' && e.who===0 && e.caseId==null)
+    const [local,remote]=await Promise.all([a.state(alarm),b.state(alarm)])
+    input={}
+    send()
+    assert.deepEqual(local.players[0].bag,remote.players[0].bag)
+    assert.equal(local.players[0].bag.length,1)
+    assert.equal(remote.players[1].bag.length,0)
+    assert.deepEqual(local.events.filter(e=>e.type==='loot'),remote.events.filter(e=>e.type==='loot'))
+    for(const g of [local,remote]){
+      assert.equal(g.bots.filter(b=>b.looted).length,1)
+      assert.ok(!JSON.stringify(g).includes('"_'))
+    }
+  } finally {
+    clearInterval(keep)
+  }
+})

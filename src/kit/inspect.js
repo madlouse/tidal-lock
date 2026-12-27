@@ -1,24 +1,31 @@
 import * as T from 'three'
 import { $, show, hide, icon } from '../ui.js'
-import { graphics, frameGate } from '../quality.js'
+import { chooseGraphics, frameGate, sceneScale } from '../quality.js'
 import { profile } from '../profile.js'
 import { loadStudio } from '../models.js'
+import { studioLight } from './studio-light.js'
 import { studio } from './studio.js'
 import './inspect.css'
 
-const names=['回收员','港区守卫','AR-30']
+const names=['回收员','港区守卫','AR-30','突击手','狙击手','SM-36','SR-5']
+const order=[0,1,3,4,2,5,6]
 const details=[
   '橙色臂带　/　折叠双目镜　/　琥珀风镜',
   '红色臂带　/　盔前摄像头　/　冷色风镜',
   '自动步枪　/　30 发弹匣　/　反射式瞄具',
+  '轻型防撞盔　/　近身突入　/　SM-36',
+  '伪装披肩　/　远距警戒　/　SR-5',
+  '冲锋枪　/　36 发弹匣　/　快速连射',
+  '狙击枪　/　5 发弹匣　/　4 倍瞄具',
 ]
 
-export async function inspect() {
+export async function inspect(onConfigure) {
   const modal=$('modal')
-  let canceled=false,renderer,stage,frame,observer,gate
+  let canceled=false,renderer,stage,frame,observer,gate,polish
   const clean=()=>{
     canceled=true
     observer?.disconnect()
+    clearTimeout(polish)
     cancelAnimationFrame(frame)
     gate?.dispose()
     stage?.dispose()
@@ -31,20 +38,38 @@ export async function inspect() {
   const close=()=>{clean();hide()}
   show('装备检视','<p>正在准备装备…</p>',close)
   try {
-    const parts=await loadStudio()
-    if(canceled){
+    const [parts,light]=await Promise.all([loadStudio(),studioLight()])
+    const release=()=>{
+      light.painter?.dispose()
+      light.sky?.close()
+      light.probe?.dispose()
       for(const piece of Object.values(parts))piece.dispose()
-      return
     }
-    const {context,canvas,low,software}=graphics(profile.quality)
+    if(canceled)return release()
+    const {context,canvas,low,software:cpu,compat}=await chooseGraphics(profile.quality)
+    if(canceled){
+      context.getExtension('WEBGL_lose_context')?.loseContext()
+      return release()
+    }
+    const software=cpu||compat
+    const fine=!software && !low && profile.quality==='high'
+    const limit=fine?context.getParameter(context.MAX_RENDERBUFFER_SIZE):undefined
     gate=frameGate(context,software)
     renderer=new T.WebGLRenderer({canvas,context})
-    stage=studio(renderer,parts,low)
+    if(software && light.probe){
+      try{
+        const {prepareStudio}=await import('../software/studio.js')
+        if(canceled)return release()
+        light.painter=prepareStudio(parts,light.probe)
+      }catch{ /* Use the original WebGL scene if the adapter cannot start WASM. */ }
+      if(canceled)return release()
+    }
+    stage=studio(renderer,parts,low,profile.weapon,light)
     modal.classList.add('armory')
     show('装备检视',`
       <div id="studio"></div>
       <div class="selection" role="group" aria-label="选择装备">
-        ${names.map((name,i)=>'<button data-model="'+i+'">'+name+'</button>').join('')}
+        ${order.map(i=>'<button data-model="'+i+'">'+names[i]+'</button>').join('')}
       </div>
       <div class="caption"><strong id="unitLabel"></strong><span id="gearNote"></span></div>
       <div class="inspect-bar">
@@ -54,35 +79,59 @@ export async function inspect() {
         <button id="resetView">复位</button>
         <button id="raise" aria-pressed="false">举枪</button>
         <button id="swap">换弹</button>
+        <button id="fitGun" hidden>去配装</button>
       </div>`,close)
-    const host=$('studio'),raise=$('raise')
+    const host=$('studio'),raise=$('raise'),fitGun=$('fitGun')
     canvas.tabIndex=0
     canvas.setAttribute('aria-label','装备模型，方向键旋转，加减键缩放')
     host.append(canvas)
-    let aspect=1,last=0,drag,clock=0
-    let dirty=true,animate=0
+    let aspect=1,last=0,drag,clock=0,equipment,layout
+    let dirty=true,animate=0,painting=false,refine=false
+    function schedule(){
+      if(!frame && !painting && !canceled)frame=requestAnimationFrame(tick)
+    }
     function refresh(duration=0){
+      clearTimeout(polish)
+      refine=false
       dirty=true
       animate=Math.max(animate,duration)
-      if(!frame && !canceled)frame=requestAnimationFrame(tick)
+      schedule()
     }
     const resize=()=>{
       const w=host.clientWidth,h=host.clientHeight
+      if(!w || !h)return
       aspect=w/h
-      renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,(low?920:1750)/Math.max(w,h)))
-      renderer.setSize(w,h)
+      const rect=q=>modal.querySelector(q).getBoundingClientRect()
+      const frame=host.getBoundingClientRect()
+      const upper=Math.max(rect('.selection').bottom,rect('h2').bottom)
+      const lower=Math.min(rect('.caption').top,rect('.inspect-bar').top)
+      const top=(upper-frame.top)/h,bottom=(frame.bottom-lower)/h
+      const cap=software?(profile.quality==='auto'?1056:low?840:1200):low?920:1750
+      const ratio=fine?sceneScale(w,h,devicePixelRatio,{fine},limit):
+        Math.min(devicePixelRatio,1.6,cap/Math.max(w,h))
+      const next=[w,h,ratio,top,bottom]
+      if(next.every((v,i)=>v===layout?.[i]))return
+      stage.fit(top,bottom)
+      if(ratio!==layout?.[2])renderer.setPixelRatio(ratio)
+      if(w!==layout?.[0] || h!==layout?.[1])renderer.setSize(w,h)
+      layout=next
       refresh()
     }
     resize()
     observer=new ResizeObserver(resize)
     observer.observe(host)
+    for(const item of modal.querySelectorAll('.selection,.caption,.inspect-bar'))observer.observe(item)
     const select=i=>{
+      equipment=names[i]
+      host.setAttribute('aria-busy','true')
       for(const b of modal.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',Number(b.dataset.model)===i)
       $('unitLabel').textContent=names[i]
       $('gearNote').textContent=details[i]
-      raise.hidden=i===2
-      raise.setAttribute('aria-pressed',false)
       stage.select(i)
+      raise.hidden=!!stage.weaponId
+      raise.setAttribute('aria-pressed',false)
+      fitGun.hidden=!stage.weaponId || !onConfigure
+      fitGun.setAttribute('aria-label','去配装 · '+names[i])
       animate=0
       refresh()
     }
@@ -96,8 +145,15 @@ export async function inspect() {
       refresh(.8)
       raise.setAttribute('aria-pressed',aiming)
     }
-    $('swap').onclick=()=>{stage.reload();refresh(1.85)}
+    $('swap').onclick=()=>refresh(stage.reload()+.36)
+    fitGun.onclick=()=>{
+      const id=stage.weaponId
+      if(!id || !onConfigure)return
+      close()
+      onConfigure(id)
+    }
     canvas.onpointerdown=e=>{
+      clearTimeout(polish)
       canvas.setPointerCapture(e.pointerId)
       drag={id:e.pointerId,x:e.clientX,y:e.clientY}
     }
@@ -108,7 +164,7 @@ export async function inspect() {
       drag.x=e.clientX
       drag.y=e.clientY
     }
-    canvas.onlostpointercapture=()=>{drag=null}
+    canvas.onlostpointercapture=()=>{drag=null;refresh()}
     canvas.onwheel=e=>{e.preventDefault();stage.magnify(e.deltaY<0?1.09:1/1.09);refresh()}
     canvas.onkeydown=e=>{
       if(e.key==='+' || e.key==='=')stage.magnify(1.15)
@@ -121,21 +177,33 @@ export async function inspect() {
       e.preventDefault()
     }
     select(0)
-    function tick(now){
+    async function tick(now){
       if(canceled)return
       frame=0
-      if(gate.ready()){
-        const dt=last?Math.max(0,Math.min(.21,(now-last)*.001)):0
-        last=now
-        clock+=dt
-        stage.draw(clock,dt,aspect)
+      if(!gate.ready())return schedule()
+      // Render only the newest pose. Allow input to keep changing while
+      // a frame is in flight, and refine that exact pose once it settles.
+      const dt=last && !refine?Math.max(0,Math.min(.21,(now-last)*.001)):0
+      last=now
+      clock+=dt
+      painting=true
+      dirty=false
+      animate=Math.max(0,animate-dt)
+      const pass=!stage.progressive || refine?'still':drag || animate>0?'motion':'preview'
+      const drawn=await stage.draw(clock,dt,aspect,pass)
+      painting=false
+      if(canceled)return
+      if(drawn){
         gate.submitted()
-        dirty=false
-        animate=Math.max(0,animate-dt)
+        if(host.getAttribute('aria-busy')==='true'){
+          canvas.setAttribute('aria-label',equipment+'装备模型，方向键旋转，加减键缩放')
+          host.setAttribute('aria-busy','false')
+        }
       }
-      // On software adapters a still inspection is a still image. Redraw on
-      // every new interaction, and through the end of an action or resize.
-      if(!software || dirty || animate>0)frame=requestAnimationFrame(tick)
+      if(!software || dirty || animate>0)schedule()
+      else if(pass!=='still' && !drag && stage.progressive){
+        polish=setTimeout(()=>{refine=true;schedule()},180)
+      }else last=0
     }
   } catch(error) {
     if(canceled)return

@@ -27,6 +27,109 @@ export function graphics(mode) {
   return {canvas,context,low,software:cpuRenderer(context)}
 }
 
+// Some browsers report a generic GPU even on an unaccelerated display.
+// Before allocating the level, time a small, repeatable patch of lit
+// geometry in the detached WebGL context. Never read pixels or retain
+// an identifier. An unsupported probe keeps the normal WebGL path.
+async function capacity(gl) {
+  const p=gl.createProgram()
+  if(!p)return 'normal'
+  let sync
+  try{
+    const add=(stage,source)=>{
+      const shader=gl.createShader(stage)
+      gl.shaderSource(shader,'#version 300 es\n'+source)
+      gl.compileShader(shader)
+      gl.attachShader(p,shader)
+      gl.deleteShader(shader)
+    }
+    add(gl.VERTEX_SHADER,`
+      out vec3 light;
+      const vec2 offsets[6]=vec2[](vec2(0),vec2(1,0),vec2(0,1),vec2(1,0),vec2(1),vec2(0,1));
+      void main(){
+        int n=gl_VertexID/6;
+        vec2 uv=(vec2(n%96,n/96)+offsets[gl_VertexID%6])/vec2(96.,64.);
+        vec3 l=vec3(uv,float(gl_InstanceID)+1.);
+        light=normalize(vec3(sin(l.x*l.z),cos(l.y*l.z),l.z));
+        gl_Position=vec4(uv*2.-1.,light.x,1.);
+      }`)
+    add(gl.FRAGMENT_SHADER,`
+      precision highp float;
+      in vec3 light;
+      out vec4 colour;
+      void main(){
+        vec3 n=normalize(light);
+        float sun=max(.0,dot(n,vec3(.2,.4,.85)));
+        colour=vec4(n*(.3+.47*sun)+vec3(.5,.4,.2)*pow(sun,32.),1.);
+      }`)
+    gl.linkProgram(p)
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))return 'normal'
+    gl.useProgram(p)
+    async function time(layers){
+      const start=performance.now()
+      gl.drawArraysInstanced(gl.TRIANGLES,0,96*64*6,layers)
+      sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+      gl.flush()
+      if(!sync)throw Error('No WebGL fence')
+      let state
+      do{
+        await new Promise(resolve=>setTimeout(resolve,3))
+        state=gl.clientWaitSync(sync,0,0)
+      }while(state===gl.TIMEOUT_EXPIRED && !document.hidden && performance.now()-start<500)
+      gl.deleteSync(sync)
+      sync=null
+      if(state===gl.WAIT_FAILED || gl.isContextLost() || document.hidden)throw Error('Probe unavailable')
+      return performance.now()-start
+    }
+    // The first draw includes shader compilation. Ignore it. A fast
+    // sample rules out both fallbacks without taking the second sample.
+    await time(1)
+    const first=await time(6)
+    if(first<24)return 'normal'
+    const second=await time(6)
+    return workload(first,second,gl.getContextAttributes()?.antialias)
+  }catch{
+    return 'normal'
+  }finally{
+    if(sync)gl.deleteSync(sync)
+    gl.useProgram(null)
+    gl.deleteProgram(p)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+  }
+}
+
+// Measured time includes event-loop scheduling. Prefer the faster of
+// the two warm draws to avoid dropping detail after a single long task.
+export function workload(a,b,aa) {
+  const best=Math.min(a,b)
+  if(best>=(aa?75:38))return 'compat'
+  return best>=24?'light':'normal'
+}
+
+export async function chooseGraphics(mode){
+  const preset=graphics(mode)
+  if(preset.software || document.hidden || mode==='high')return preset
+  const level=await capacity(preset.context)
+  if(level==='normal' || document.hidden)return preset
+  let result=preset
+  if(!preset.low){
+    preset.context.getExtension('WEBGL_lose_context')?.loseContext()
+    result=graphics('low')
+  }
+  // A slow draw alone cannot tell us which GPU is installed. Mark the
+  // fallback separately from a browser-reported software adapter.
+  result.compat=level==='compat' && !result.software
+  return result
+}
+
+// Only an explicit high preset spends extra pixels on high-density
+// hardware displays. Keep the same area budget for tall and square windows.
+export function sceneScale(w,h,dpr,{low,software,fine},limit){
+  const side=Math.max(w,h)
+  if(!fine || low || software)return Math.min(dpr,1.5,(low?640:software?768:1600)/side)
+  return Math.min(dpr,2,Math.min(2560,limit)/side,Math.sqrt((2560*1440)/(w*h)))
+}
+
 // When rendering on the CPU, do not queue another frame behind a slow one.
 // WebGL's non-blocking fence leaves the UI, input and server clock independent.
 export function frameGate(gl,paced) {

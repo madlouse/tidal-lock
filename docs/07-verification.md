@@ -83,11 +83,11 @@ J1 至 J6 来自多局对照。弹匣退出原图取自精细档换弹专项第 
 - [两档渲染观察](../tests/reload-observer.js) 在页面状态变化时记录姿势、读数和提示。两档各五轮共记录 58 次变化。[十轮原始数据](media/acceptance/reload.json) 按画质和局次列出每次变化。精细档第 5 轮第 1,648 毫秒仍在插入，提示已可射击，弹数为 28/90。第 1,881 毫秒枪械就绪，第 1,894 毫秒读数变为 30/88。时间从浏览器开始记录算起，包含输入和显示延时。
 - [真实模型复测](../tests/actors.test.js) 为两档各重放 4,608 种不规则时序。每档都有 632 种在模拟装填结束 450 毫秒之后仍能看到离枪。另用 [8 项读数测试](../tests/presentation.test.js) 覆盖不足一匣的备弹、新动作、连续换弹和渲染停顿。
 
-## 发布和回退
+## 断潮行动当时的发布状态
 
-- **本次只记录本地验收。** [#10](https://github.com/madlouse/tidal-lock/issues/10) 的生产发布及公网验收仍待完成。[正式站点](https://tidal-lock.vercel.app/) 上次核对时指向 `dpl_8m2XoTYSR2sh7PXrdzZ9AGzuv4Yt`。GitHub 主分支不自动触发部署。
+- 本页记录的是断潮行动本地验收。后续改动见[换防版复核](09-shift.md)，生产部署与公网实测单列在 [#10](https://github.com/madlouse/tidal-lock/issues/10)。断潮行动复核时，[正式站点](https://tidal-lock.vercel.app/) 指向 `dpl_8m2XoTYSR2sh7PXrdzZ9AGzuv4Yt`。GitHub 主分支不自动触发部署。
 - 发布后，在同一份构建上执行 `GAME_URL=https://tidal-lock.vercel.app npm run e2e` 和 `GAME_URL=https://tidal-lock.vercel.app node scripts/verify-release.mjs`。记录部署 ID、源码提交、逐文件校验和双端结算。
-- 在项目的 Deployments 中按 ID 找到上一次验证过的版本 `dpl_8m2XoTYSR2sh7PXrdzZ9AGzuv4Yt`，确认与[上一版记录](05-validation.md)相符。需要回退时，选择该版本并执行 Instant Rollback。确认恢复后，从对应源码版本重建，在正式域名核对主页、双端房码、两箱同步及撤离。回退步骤已记录，本轮未改变历史部署。
+- 在项目的 Deployments 中按 ID 找到上一次验证过的版本 `dpl_8m2XoTYSR2sh7PXrdzZ9AGzuv4Yt`，确认与[上一版记录](05-validation.md)相符。需要回退时，选择该版本并执行 Instant Rollback。确认恢复后，从对应源码版本重建，在正式域名核对主页、双端房码、两箱同步及撤离。以上是当时的回退预案，换防版使用的回退目标以发布记录为准。
 - 进程内房间不会迁移到另一实例或新版本，发布或回退前宜让现有对局结束。跨地域压测、重连恢复、真机 GPU 帧率、屏幕触感和耳机听感均未实测。角色采用分件动画与实时关节求解，未做全身物理、面部表演或实拍动捕。
 
 复现命令见 [README](../README.md)。测试机的浏览器策略拦截直接打开本地 HTML，报错为 `ERR_BLOCKED_BY_ADMINISTRATOR`。离线验证使用只监听 `127.0.0.1` 的临时服务，检查了返回内容与打包的 HTML 逐字节一致。直接双击文件的行为未在本机验证。

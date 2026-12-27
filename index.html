@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-hosted>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1519">
-<meta name="description" content="进入封锁港，拿到物资并突围撤离。第一人称 3D 搜打撤，支持单人 AI 与双人在线对战。">
+<meta name="description" content="进入封锁港，拿到物资并突围撤离。第一人称与越肩 3D 搜打撤，支持单人 AI 与双人在线对战。">
 <title>潮汐禁区 · TIDAL LOCK</title>
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/title.ttf" as="font" crossorigin>
@@ -38,6 +38,7 @@
       <button id="solo" aria-pressed="true"><i data-icon="UserRound"></i>单人行动</button>
       <button id="multi" aria-pressed="false"><i data-icon="UsersRound"></i>在线对战</button>
     </div>
+    <button id="deployPlan" aria-describedby="loadoutText" aria-labelledby="planName"><i data-icon="SlidersHorizontal"></i><b id="planName">出战配置<em id="rangeTag"> · 试射</em></b><span id="loadoutText"></span><i data-icon="ChevronRight"></i></button>
     <button class="cta" id="go"><span>开始行动</span><i data-icon="ChevronsRight"></i></button>
   </section>
   <button class="brief" id="brief" aria-label="封锁港行动简报">

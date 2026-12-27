@@ -1,0 +1,13 @@
+# Encoded audio and draw data must be identical on every checkout.
+*.bin binary
+*.wasm binary
+*.glb binary
+*.blend binary
+*.mp3 binary
+*.mp4 binary
+*.webp binary
+*.wav binary
+*.jpg binary
+*.png binary
+*.gz binary
+*.sh text eol=lf

@@ -12,7 +12,7 @@ const out=process.env.EVIDENCE_DIR
 if(out)await mkdir(out,{recursive:true})
 const capture=async(page,name)=>{if(out)await page.screenshot({path:join(out,name+'.png')})}
 const mime={'.glb':'model/gltf-binary','.woff2':'font/woff2','.js':'text/javascript','.css':'text/css',
-  '.html':'text/html; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain'}
+  '.html':'text/html; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain','.mp3':'audio/mpeg'}
 const root=new URL('../dist/',import.meta.url)
 const files=new Map()
 for(const path of await readdir(root,{recursive:true,withFileTypes:true})){
@@ -100,8 +100,12 @@ try {
     await frame.locator('#done').click()
     await frame.locator('#go').click()
     await expect(frame.locator('#hp')).toHaveText('100',{timeout:45000})
+    await page.keyboard.press('f')
+    await expect(frame.locator('#toast')).toContainText('鼠标未锁定')
+    await expect(frame.locator('#ammo')).toHaveText('30')
     await frame.locator('#world').click({position:{x:386,y:252}})
     await expect(frame.locator('#toast')).toContainText('鼠标未锁定')
+    await expect(frame.locator('#ammo')).not.toHaveText('30')
     await capture(page,'pointer-lock-denied')
     const arrow=frame.locator('#needle')
     const before=await arrow.getAttribute('style')
@@ -113,5 +117,47 @@ try {
     await page.keyboard.press('Escape')
     await expect(frame.locator('#modalTitle')).toHaveText('行动暂停')
     console.log('PASS pause remains accessible in embedded mode')
+  })
+  // Keep the GLB decoder intact. Reject just the optional raster module
+  // after identifying its exports, on a browser without an offscreen canvas.
+  for(const reject of [false,true])await run(['--use-angle=swiftshader-webgl','--enable-unsafe-swiftshader'],async page=>{
+    const warnings=[]
+    page.on('console',m=>{if(m.text().includes('Using WebGL for opaque geometry'))warnings.push(m.text())})
+    await page.addInitScript(reject=>{
+      HTMLCanvasElement.prototype.transferControlToOffscreen=undefined
+      const instantiate=WebAssembly.instantiate.bind(WebAssembly)
+      window.attempts=0
+      WebAssembly.instantiate=async(...args)=>{
+        const result=await instantiate(...args)
+        if(result.instance?.exports?.storeDock){
+          ++window.attempts
+          if(reject)throw new Error('test refusal')
+        }
+        return result
+      }
+    },reject)
+    await page.goto(url)
+    await page.locator('#sound[aria-pressed=true]').waitFor()
+    await page.locator('#settings').click()
+    await page.locator('#low').check()
+    await page.locator('#enableSound').uncheck()
+    await page.locator('#done').click()
+    await page.locator('#go').click()
+    const canvas=page.locator('#world[data-thread=page][data-quality=low]')
+    await expect(canvas).toBeVisible({timeout:45000})
+    await expect(page.locator('#hp')).toHaveText('100')
+    const mag=page.locator('#ammo')
+    await expect(mag).toHaveText('30')
+    await page.keyboard.press('Space')
+    await expect(mag).toHaveText('29',{timeout:7000})
+    await expect(canvas).toHaveAttribute('data-shot',/^[1-9]/,{timeout:18000})
+    // A compositor stall before the tap cannot consume several rounds.
+    await expect(page.locator('#watch')).not.toHaveText('03:00',{timeout:7500})
+    await expect(mag).toHaveText('29')
+    assert.equal(await page.evaluate(()=>window.attempts),1)
+    assert.equal(warnings.length,Number(reject))
+    if(reject)assert.match(warnings[0],/test refusal/)
+    await capture(page,reject?'raster-fallback':'raster-active')
+    console.log('PASS shot presented with '+(reject?'WebGL after raster startup refusal':'software raster active'))
   })
 } finally {server.closeAllConnections();server.close()}

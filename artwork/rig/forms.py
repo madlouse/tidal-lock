@@ -36,6 +36,45 @@ def ring(profile, n, power, offset=0):
             for t in angles(n)]
 
 
+# A bent sleeve gathers on the inside of the elbow. Shape the valley
+# and lip of each fold on an open diagonal arc between the seams.
+# Height, azimuth, arc half width, bias, trough radius, depth (mm, rad).
+fore_folds = [
+    (-191, .34,1.78, 24, 7, 7.8), (-167, 2.83,1.71,-29, 7, 7.7),
+    (-147,-.48,1.21,-35, 8, 8.5), (-134, 1.89,1.54, 30, 7, 6.4),
+    (-110, .09,1.84, 28, 7, 9.8), ( -95,-2.66,1.61,-24, 6, 8.4),
+    ( -72,1.82,1.44,-29, 8,10.2), ( -55,-.48,1.84,-25, 7, 9.1),
+    ( -28,2.79,1.62, 14, 7, 6.7)
+]
+upper_folds = [
+    (-264, .41,1.49, 17, 6, 7.6), (-246,-2.76,1.64, 18, 8, 6.4),
+    (-228,-.32,1.78,-26, 7, 8.9), (-213, 2.24,1.25,-14, 7, 8.1),
+    ( -99,1.87,1.38,-28, 7, 7.7), ( -85,-1.79,1.21, 21,10, 9.5),
+    ( -52, .82,1.62,-44,10, 6.8), ( -13,-1.86,1.73, 17,10, 6.2)
+]
+
+
+def wrinkle(folds,t,z,seed):
+    angle = t if seed > 0 else pi-t
+    offset = .12*seed
+    height = value = 0
+    for centre,phi,radius,bias,width,depth in folds:
+        if abs(z-centre) > abs(bias)+48:
+            continue
+        a = angle-phi+offset
+        u = atan2(sin(a),cos(a))/radius
+        if abs(u) >= 1:
+            continue
+        pinch = (1-u*u)**2
+        run = z-centre-bias*sin(u*1.47)-4.2*sin(4*u+centre+offset)
+        q = run/width
+        trough = math.exp(-q*q)*pinch
+        lip = math.exp(-.52*(q-1.83)**2)*pinch
+        height += depth*(.39*lip-trough)
+        value += .036*lip-.218*trough
+    return height,value
+
+
 class Part:
     def __init__(self, name, quality):
         self.name = name
@@ -99,7 +138,9 @@ class Part:
                 count = max(1,round((b[0]-a[0])/6))
                 dense.extend(tuple(x+(y-x)*i/count for x,y in zip(a,b)) for i in range(count))
             profiles = [*dense, profiles[-1]]
-            n = max(n,42)
+            n = 36 if self.name.startswith('Upper') else max(n,42)
+        arm = mat[3] == CAMO and self.name.startswith(('Upper','Fore','RaiderUpper'))
+        folds = fore_folds if self.name.startswith('Fore') else upper_folds
         def fabric(p, t, k):
             x, y, z = p
             a = t + seed
@@ -107,7 +148,21 @@ class Part:
             tuck = sin(3*t+.036*z+seed)+.38*cos(t*5.3+seed)
             d = crumple*wave
             value = 1+.06*wave
-            if sleeve:
+            if arm:
+                crease, tint = wrinkle(folds,t,z,seed)
+                d = .63*d+crease
+                value += tint
+                tuck *= .65
+                if folds is upper_folds:
+                    # Dark reinforcement on the same panel. A loose second
+                    # shell can break through the sleeve when the elbow flexes.
+                    shade_edge = max(0,min(1,(-z-242-8*cos(t))/16,(z+326)/14))
+                    value *= 1-.27*shade_edge*(.68-.32*sin(t))
+                    # The tight band flattens the ripstop underneath.
+                    pressure = max(0,min(1,(z+220)/20,(-95-z)/20))
+                    d = d*(1-.72*pressure)-4*pressure
+                    tuck *= 1-.75*pressure
+            elif sleeve:
                 # Compression makes narrow, dark troughs on one side and
                 # wider, lower ridges on the other side of a gathered sleeve.
                 roll = .107*z+3.2*sin(t*2+seed+.018*z)+.7*sin(4*t-.02*z)
@@ -116,10 +171,6 @@ class Part:
                 ridge = .5*sin(roll-1.4)+.5*sin(roll*1.15+seed)
                 d += 2.5*ridge-5.3*crease
                 value *= 1-.184*crease+.045*ridge
-                if self.name.startswith('Upper'):
-                    pressure = max(0,min(1,(z+220)/20,(-95-z)/20))
-                    d = d*(1-.72*pressure)-4*pressure
-                    tuck *= 1-.75*pressure
             return (x+d*cos(t), y+d*sin(t), z+crumple*tuck), value
         self.loft(mat, profiles, n, power, fabric, cap)
         if sleeve and self.name.startswith('Fore') and self.mid:

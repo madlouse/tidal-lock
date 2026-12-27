@@ -3,6 +3,11 @@ import { join } from 'node:path'
 import {watchReload} from './reload-observer.js'
 
 const capture=async(page,name)=>{
+  if(name.startsWith('inspect-')){
+    await expect(page.locator('#studio')).toHaveAttribute('aria-busy','false')
+    const equipment=await page.locator('#unitLabel').textContent()
+    await expect(page.locator('#studio canvas')).toHaveAccessibleName(new RegExp('^'+equipment+'装备模型'))
+  }
   if(process.env.EVIDENCE_DIR)await page.screenshot({path:join(process.env.EVIDENCE_DIR,name+'.png')})
 }
 test.afterEach(async({page})=>{
@@ -42,13 +47,35 @@ test('J6 · 装备检视切换角色、举枪、换弹、旋转和复位',async(
   await page.locator('#swap').click()
   await page.waitForTimeout(770)
   await capture(page,'inspect-rifle')
+  for(const [i,name,detail] of [[3,'突击手','轻型防撞盔'],[4,'狙击手','伪装披肩'],[5,'SM-36','冲锋枪'],[6,'SR-5','4 倍瞄具']]){
+    await page.getByRole('button',{name,exact:true}).click()
+    await expect(page.locator('#unitLabel')).toHaveText(name)
+    await expect(page.locator('#gearNote')).toContainText(detail)
+    if(i<5){
+      await expect(page.locator('#raise')).toBeVisible()
+      await page.locator('#raise').click()
+    }else await expect(page.locator('#raise')).toBeHidden()
+    await page.locator('#swap').click()
+    await page.waitForTimeout(650)
+    await capture(page,'inspect-model-'+i)
+  }
   await page.keyboard.press('Escape')
   await expect(view).toHaveCount(0)
   await expect(open).toBeFocused()
   await open.click()
   await expect(page.locator('#unitLabel')).toHaveText('回收员',{timeout:25000})
   await expect(page.locator('#raise')).toHaveAttribute('aria-pressed','false')
+  const use=page.locator('#fitGun')
+  await expect(use).toBeHidden()
+  await page.locator('[data-model="6"]').click()
+  await expect(use).toHaveAccessibleName('去配装 · SR-5')
+  await use.click()
+  await expect(view).toHaveCount(0)
+  await expect(page.locator('[name="primary"]:checked')).toHaveValue('sr')
+  await expect(page.locator('#tryGun')).toBeVisible()
   await page.locator('#close').click()
+  await expect(page.locator('#loadoutText')).toContainText('AR-30')
+  await expect(open).toBeFocused()
   await expect(page.locator('#modal')).toBeHidden()
 })
 
@@ -64,13 +91,20 @@ test.describe('触摸检视',()=>{
     await page.locator('#zoomOut').tap()
     for(const name of ['portrait','landscape']){
       if(name==='landscape')await page.setViewportSize({width:844,height:390})
-      for(const selector of ['#studio','#raise','#swap','#zoomOut','#zoomIn','#close','[data-model="2"]']){
+      for(const selector of ['#studio','#raise','#swap','#zoomOut','#zoomIn','#close','[data-model="2"]','[data-model="4"]','[data-model="6"]']){
         await expect(page.locator(selector)).toBeInViewport({ratio:.96})
       }
       await page.locator('#raise').tap()
       await capture(page,'inspect-'+name)
     }
-    await page.locator('#close').tap()
+    await page.setViewportSize({width:320,height:568})
+    await page.locator('[data-model="5"]').tap()
+    await expect(page.locator('#fitGun')).toBeInViewport({ratio:.99})
+    await page.locator('#fitGun').tap()
+    await expect(page.locator('[name="primary"]:checked')).toHaveValue('smg')
+    await expect(page.locator('#weaponHint')).toContainText('轻触弹量区换枪')
+    await page.locator('#ready').tap()
+    await expect(page.locator('#loadoutText')).toContainText('SM-36')
     await expect(page.locator('#go')).toBeVisible()
   })
 })

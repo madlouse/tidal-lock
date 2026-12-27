@@ -6,7 +6,8 @@ from mathutils import Matrix, Vector
 from forms import BAND, CAMO, LENS, IRIS, STEEL, PAINT, SHELL, RUBBER
 
 
-def tint(mesh, guard):
+def tint(mesh, member):
+    guard=member!='operator'
     # Blender preview colors. The production shader adds weave and scenery.
     colors = mesh.color_attributes['Paint'].data
     uv = mesh.uv_layers['Surface'].data
@@ -20,9 +21,9 @@ def tint(mesh, guard):
         if kind==BAND:
             factor=(1,.03,.025) if guard else (1,.23,.022)
         elif kind==LENS:
-            factor=(.21,.61,.98) if guard else (1,.39,.07)
+            factor={'raider':(.18,.8,.78),'marksman':(1,.23,.085)}.get(member,(.21,.61,.98) if guard else (1,.39,.07))
         elif kind==CAMO:
-            factor=(1.38,1.3,1.21) if guard else (.79,.87,.9)
+            factor={'raider':(.58,.73,.88),'marksman':(2.02,1.47,.72)}.get(member,(1.38,1.3,1.21) if guard else (.79,.87,.9))
         else:
             continue
         col=colors[k].color
@@ -34,10 +35,11 @@ def bake(path, motion):
     samples=json.loads(Path(motion).read_text())
     scene.render.fps=24
     scene.frame_start=1
-    scene.frame_end=len(samples['operator'])
+    scene.frame_end=len(next(iter(samples.values())))
     to_y=Matrix(((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,0,0,1)))
     source={o.name:o for o in scene.objects}
-    for name,x in [('operator',-.56),('guard',.56)]:
+    for i,name in enumerate(samples):
+        x=(i-.5)*1.12
         collection=bpy.data.collections.new(name.title())
         scene.collection.children.link(collection)
         root=bpy.data.objects.new(name.title(),None)
@@ -51,7 +53,7 @@ def bake(path, motion):
             o.name=name+'.'+part
             o.parent=root
             o.rotation_mode='QUATERNION'
-            tint(o.data,name=='guard')
+            tint(o.data,name)
             last=None
             for i,frame in enumerate(samples[name],start=1):
                 flat=frame[part]
@@ -67,6 +69,8 @@ def bake(path, motion):
         bpy.data.objects.remove(obj,do_unlink=True)
     for frame,label in [(1,'Observe'),(25,'Move'),(49,'Raise'),(89,'Fire'),(109,'Reload'),(157,'Recover')]:
         scene.timeline_markers.new(label,frame=frame)
+    if 'marksman' in samples:
+        scene.timeline_markers.new('Cycle',frame=97)
     scene.frame_set(1)
     for screen in bpy.data.screens:
         for area in screen.areas:

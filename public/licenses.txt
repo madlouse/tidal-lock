@@ -118,3 +118,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+===== Original sound design =====
+
+Tidal Lock uses original sound effects and fictional Mandarin radio voices
+made for this game with Sound, edited and mixed with Web Audio synthesis.
+The game contains no music. Source notes and the adopted audio masters are
+included under artwork/quay and artwork/radio in the project repository.

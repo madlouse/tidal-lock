@@ -91,6 +91,22 @@ def fore_end(m):
                 stud(m,(25*side,y,-76),(side,0,0),3.5)
     m.box(gunmetal,(0,231,-53),(31,268,9),1.6)
     m.box(oxide,(0,236,-99),(34,259,10),2)
+    if m.fine:
+        # Rear face at full eye relief. A pressed inset and two rebates,
+        # with a scuffed central catch and the existing broken-stripe mark.
+        m.box(inset,(0,-101.73,-45),(24.6,.9,7.1),.42,steps=1)
+        m.box(oxide,(0,-102.32,-45),(15.1,1.23,5.3),.58,steps=1)
+        m.box(black,(0,-103,-45),(11.5,.45,3.3),.16,steps=1)
+        for i in (-1,0,1):
+            m.box(steel,(-2.3*i,-103.3,-45),(1,.41,2.4),.16,(0,-27,0),1)
+        for s in (-1,1):
+            stud(m,(s*9.78,-102,-45),(0,-1,0),1.62,gunmetal)
+            m.box(steel,(s*12.24,-97.1,-39.93),(6,.61,2.6),.24,steps=1)
+        for y in (-83.5,-62.5,-41.5):
+            m.box(oxide,(-9,y,-36.18),(3.15,3.2,.43),.14,steps=1)
+        for i,y in enumerate((-94,-73,-52)):
+            m.box(gunmetal,(8,y,-36.21),(3.9,3.3,.54),.19,steps=1)
+            m.box(edge if i else ivory,(8,y,-35.91),(1,1.87,.28))
     for y in [111,357]:
         m.box(blue,(0,y,-76),(51,19,48),4)
     m.box(gunmetal,(0,131,-45),(28,465,9),1.8)
@@ -289,7 +305,11 @@ def make_gloves(parts):
         y=-17-6*i
         z=-146-19*i
         finger(m,[(38,y-17,z),(36,y+6,z),(14,y+12,z+1),(-9,y+12,z),(-21,y+2,z)],10-.4*i)
+    # Keep the two free fingers independent of the palm during the
+    # bolt stroke. They share its origin in the ordinary grip.
+    m=parts('TriggerIndex')
     finger(m,[(43,-34,-133),(36,-9,-124),(22,9,-119),(12,15,-120),(5,14,-122)],10.6)
+    m=parts('TriggerThumb')
     finger(m,[(29,-76,-149),(3,-69,-128),(-22,-57,-121),(-26,-31,-122),(-21,-10,-130)],13)
     m=parts('Cradle')
     m.tube(goat,[(-75,154,-130),(-58,185,-124),(-43,211,-117),(-31,244,-116)],

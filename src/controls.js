@@ -1,32 +1,75 @@
-import { $, toast } from './ui.js'
-import { profile } from './profile.js'
+import { $, toast, touchControls } from './ui.js'
+import { profile, save } from './profile.js'
+import { SLOTS } from './weapons.js'
 
-export function controls(canvas,player,menu,bag){
+export function controls(canvas,player,menu,bag,trial){
   const abort=new AbortController()
   const on=(obj,name,fn)=>obj.addEventListener(name,fn,{signal:abort.signal})
-  const keys=new Set(),pulse=new Set()
-  const view={yaw:player.yaw,pitch:player.pitch}
+  // Remember the owner of each press. Releasing a mouse button must
+  // not release Space or a second finger holding the same control.
+  const down=new Map(),pulse=new Set()
+  function held(key){
+    for(const value of down.values())if(value===key)return true
+    return false
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const view={yaw:player.yaw,pitch:player.pitch,third:trial?.third??profile.third,side:profile.side,reduced:reduced.matches}
+  on(reduced,'change',()=>{view.reduced=reduced.matches})
+  let id=player.weapon,requested,slot=SLOTS.indexOf(id),wheel=-Infinity
+  function select(i){
+    slot=(i+SLOTS.length)%SLOTS.length
+    requested=SLOTS[slot]
+  }
+  function camera(switchSide=false){
+    if(switchSide){
+      view.third=true
+      view.side=-view.side
+    }else view.third=!view.third
+    if(trial)return
+    profile.third=view.third
+    profile.side=view.side
+    save()
+  }
   let aim=false,drag,stick,forward=0,right=0
-  const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
+  const touch=touchControls()
   $('field').classList.toggle('touch',touch)
   const updateAim=(x,y,isTouch=false)=>{
-    const scale=((keys.has('ads')||aim) ? .52 : 1)*profile.sensitivity*.000023*(isTouch?1.8:1)
+    const zoomScale=id==='sr'?.245:id==='smg'?.65:.52
+    const scale=((held('ads')||aim) ? zoomScale : 1)*profile.sensitivity*.000023*(isTouch?1.8:1)
     view.yaw+=x*scale
     view.yaw=Math.atan2(Math.sin(view.yaw),Math.cos(view.yaw))
     view.pitch=Math.max(-1.39,Math.min(1.39,view.pitch-y*scale))
   }
   const keymap={KeyE:'search',KeyR:'reload',KeyQ:'heal',Space:'fire'}
-  function press(key){
-    keys.add(key)
-    if(['reload','heal','fire'].includes(key))pulse.add(key)
+  function press(owner,key){
+    if(!held(key) && ['reload','heal','fire'].includes(key))pulse.add(key)
+    down.set(owner,key)
+  }
+  const pad=$('pad'),nub=$('nub')
+  function centreStick(){
+    stick=null
+    forward=right=0
+    nub.style.transform=''
+    pad.classList.remove('outer')
+  }
+  function steer(e){
+    const x=e.clientX-stick.x,y=e.clientY-stick.y
+    // Ignore small shifts at rest, then map the usable radius continuously.
+    // Keep the cap inside the ring even on the smallest layout.
+    const d=Math.hypot(x,y),gain=Math.min(1,Math.max(0,(d-4)/32))
+    right=gain*x/Math.max(d,1)
+    forward=-gain*y/Math.max(d,1)
+    pad.classList.toggle('outer',gain>.93)
+    nub.style.transform='translate('+right*stick.travel+'px,'+(-forward*stick.travel)+'px)'
   }
   const reset=()=>{
-    keys.clear()
+    down.clear()
     pulse.clear()
-    drag=stick=null
-    forward=right=0
+    drag=null
+    centreStick()
     aim=false
-    $('nub').style.transform=''
+    requested=undefined
+    slot=SLOTS.indexOf(id)
     $('aimBtn').classList.remove('selected')
   }
   on(window,'keydown',e=>{
@@ -35,30 +78,49 @@ export function controls(canvas,player,menu,bag){
     if(e.repeat)return
     if(e.code==='Escape')return menu()
     if(e.code==='Tab')return bag()
-    press(keymap[e.code]||e.code)
+    // Enter free look without also spending a round or starting the trial.
+    // A hybrid laptop may report touch even with a keyboard and mouse.
+    if(e.code==='KeyF'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)return lock(true)
+    if(e.code==='KeyV')return camera()
+    if(e.code==='KeyX')return camera(true)
+    if(/^Digit[123]$/.test(e.code))return select(Number(e.code.at(-1))-1)
+    press(e.code,keymap[e.code]||e.code)
   })
-  on(window,'keyup',e=>keys.delete(keymap[e.code]||e.code))
+  on(window,'keyup',e=>down.delete(e.code))
+  on(canvas,'wheel',e=>{
+    e.preventDefault()
+    if(!$('modal').open && e.deltaY && e.timeStamp-wheel>125){
+      wheel=e.timeStamp
+      select(slot+Math.sign(e.deltaY))
+    }
+  })
+  on($('cameraBtn'),'click',()=>camera())
+  on($('sideBtn'),'click',()=>camera(true))
+  on($('weapon'),'click',()=>select(slot+1))
   on(canvas,'contextmenu',e=>e.preventDefault())
   let explained=false
   function fallback(){
     if(explained||abort.signal.aborted)return
     explained=true
-    toast('鼠标未锁定，可按住拖动或用方向键转向')
+    toast('鼠标未锁定，可按住右键拖动或用方向键转向')
   }
   on(document,'pointerlockerror',fallback)
-  function lock(){
-    if(!touch && !document.pointerLockElement){
+  function lock(mouse=false){
+    if((mouse||!touch) && !document.pointerLockElement){
       if(!canvas.requestPointerLock)return fallback()
       try {canvas.requestPointerLock()?.catch(fallback)}catch{fallback()}
     }
   }
   on(canvas,'mousedown',e=>{
     if(!e.sourceCapabilities?.firesTouchEvents){
-      if(e.button===2)keys.add('ads')
-      if(e.button===0){press('fire');lock()}
+      if(e.button===2)press('right','ads')
+      if(e.button===0){press('left','fire');lock(true)}
     }
   })
-  on(window,'mouseup',e=>keys.delete(e.button===2?'ads':'fire'))
+  on(window,'mouseup',e=>{
+    if(e.button===0)down.delete('left')
+    if(e.button===2)down.delete('right')
+  })
   let locked=false
   on(document,'pointerlockchange',()=>{
     const hadLock=locked
@@ -66,6 +128,9 @@ export function controls(canvas,player,menu,bag){
     if(hadLock&&!locked&&!$('modal').open)menu()
   })
   on(canvas,'pointerdown',e=>{
+    // Suppress compatibility mouse events even if sourceCapabilities
+    // isn't supported. A tap on the view only orients the camera.
+    if(e.pointerType!=='mouse')e.preventDefault()
     if(!document.pointerLockElement && !drag)drag={id:e.pointerId,x:e.clientX,y:e.clientY}
   })
   on(document,'mousemove',e=>{
@@ -77,24 +142,36 @@ export function controls(canvas,player,menu,bag){
       drag.x=e.clientX
       drag.y=e.clientY
     }
-    if(stick?.id===e.pointerId){
-      const x=e.clientX-stick.x,y=e.clientY-stick.y
-      const scale=Math.max(36,Math.hypot(x,y))
-      right=x/scale;forward=-y/scale
-      $('nub').style.transform='translate('+right*36+'px,'+(-forward*36)+'px)'
-    }
+    if(stick?.id===e.pointerId)steer(e)
   })
-  for(const name of ['pointerup','pointercancel'])on(window,name,e=>{
+  // A pointer can be retargeted before the browser actually grants
+  // capture. The original button then sees neither lost capture nor up.
+  const release=e=>{
+    down.delete(e.pointerId)
     if(e.pointerId===drag?.id)drag=null
-    if(e.pointerId===stick?.id){
-      stick=null
-      forward=right=0
-      $('nub').style.transform=''
-    }
+    if(e.pointerId===stick?.id)centreStick()
+  }
+  for(const name of ['pointerup','pointercancel'])on(window,name,release)
+  on(window,'gotpointercapture',e=>{
+    const key=down.get(e.pointerId)
+    if((key && key!==e.target.dataset?.input) || (e.pointerId===stick?.id && e.target!==pad))release(e)
   })
-  on($('pad'),'pointerdown',e=>{
-    const b=e.currentTarget.getBoundingClientRect()
-    stick={id:e.pointerId,x:b.x+b.width/2,y:b.y+b.height/2}
+  on(pad,'pointerdown',e=>{
+    e.preventDefault()
+    if(stick)return
+    pad.setPointerCapture(e.pointerId)
+    const b=pad.getBoundingClientRect()
+    const travel=Math.max(0,(b.width-nub.offsetWidth)/2-3)
+    stick={id:e.pointerId,x:b.x+b.width/2,y:b.y+b.height/2,travel}
+    steer(e)
+  })
+  on(pad,'lostpointercapture',release)
+  // A rotation moves the controls under held fingers. Clear their old
+  // inputs even on a browser that does not emit pointercancel.
+  if(touch)on(matchMedia('(orientation:portrait)'),'change',()=>{
+    for(const key of down.keys())if(typeof key==='number')down.delete(key)
+    drag=null
+    centreStick()
   })
   for(const el of document.querySelectorAll('[data-input]')){
     const key=el.dataset.input
@@ -104,22 +181,27 @@ export function controls(canvas,player,menu,bag){
       if(key==='ads'){
         aim=!aim
         el.classList.toggle('selected',aim)
-      }else press(key)
+      }else{
+        if(key==='fire' && !drag)drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+        press(e.pointerId,key)
+      }
     })
-    for(const name of ['pointerup','pointercancel','lostpointercapture'])on(el,name,()=>keys.delete(key))
+    on(el,'lostpointercapture',release)
   }
   on($('bagBtn'),'click',bag)
   on($('pause'),'click',menu)
   on(window,'blur',()=>{reset();if(!$('modal').open)menu()})
   on(document,'visibilitychange',()=>{if(document.hidden){reset();if(!$('modal').open)menu()}})
-  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
-  const active=k=>keys.has(k)||pulse.has(k)
-  return {view,reset,lock,
+  const axis=(a,b)=>Number(held(a))-Number(held(b))
+  const active=k=>held(k)||pulse.has(k)
+  return {view,reset,lock,equip(value){id=value},
     sample(dt){
       if(dt)updateAim(axis('ArrowRight','ArrowLeft')*dt*790,axis('ArrowDown','ArrowUp')*dt*500)
-      const input={...view,forward:axis('KeyW','KeyS')+forward,right:axis('KeyD','KeyA')+right,
-        sprint:keys.has('ShiftLeft')||keys.has('ShiftRight')||Math.hypot(forward,right)>.93,
-        fire:active('fire'),ads:keys.has('ads')||aim,heal:active('heal'),search:keys.has('search'),reload:active('reload')}
+      const input={yaw:view.yaw,pitch:view.pitch,forward:axis('KeyW','KeyS')+forward,right:axis('KeyD','KeyA')+right,
+        sprint:held('ShiftLeft')||held('ShiftRight')||Math.hypot(forward,right)>.93,
+        fire:held('fire'),ads:held('ads')||aim,heal:active('heal'),search:held('search'),reload:active('reload')}
+      if(requested){input.weapon=requested;requested=undefined}
+      if(pulse.has('fire'))input.trigger=true
       pulse.clear()
       return input
     },

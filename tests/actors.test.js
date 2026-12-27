@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { readKit } from '../src/kit/read.js'
 import * as T from 'three'
 import {presentation,magazineReadout,reloadPhase} from '../src/presentation.js'
+import { operator } from '../src/kit/pose.js'
+import { combatCamera } from '../src/camera.js'
 import { createActors } from '../src/actors.js'
 import { createGame, EYE, step } from '../src/sim.js'
 
@@ -32,6 +34,64 @@ async function load(low) {
   const medium=await read('field')
   return {medium,near:low?medium:await read('rig'),far:await read('far')}
 }
+
+test('TL-05: returning to the shoulder after a first-person run forgets both old footprints',async()=>{
+  const kits=await load(false)
+  for(const reduced of [false,true]){
+    const game=createGame(1,23281),p=game.players[0]
+    const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,16/9,.025,480)
+    scene.add(camera)
+    const actors=createActors(scene,camera,{kits})
+    const compose=combatCamera(camera),origin=p.z
+    let hidden=false,shown=false
+    // Start on the shoulder, walk five metres in first person, stop
+    // and return to the unobstructed shoulder on the other end.
+    for(let n=0;n<=78;n++){
+      const t=n/30,dt=n?1/30:0
+      if(n)for(let j=0;j<2;j++)step(game,[{forward:t>.6 && t<=1.6 ? 1 : 0}])
+      const view={third:t<.4 || t>2,side:1,yaw:p.yaw,pitch:p.pitch,reduced}
+      const framing=compose(game,0,view,0,dt)
+      actors.update(dt,game,0,0,[],p,framing)
+      const unit=actors.instances[0]
+      if(!n)assert.ok(unit.root.visible)
+      if(t>1 && !unit.root.visible)hidden=true
+      if(t<=2 || !unit.root.visible)continue
+      shown=true
+      for(const {shoe,shin} of unit.limbs) {
+        assert.ok(Math.hypot(shoe.position.x,shoe.position.z)<.35)
+        assert.ok(shin.scale.y<1.03)
+      }
+    }
+    assert.ok(hidden && shown && Math.abs(p.z-origin)>4.9)
+    actors.dispose()
+  }
+})
+
+test('TL-05: a patrol glance settles into aim and returns without snapping on radio state changes',async()=>{
+  const {medium}=await load(true)
+  const material=new T.MeshStandardMaterial()
+  for(const fps of [30,60,120]){
+    const guard=operator(medium,material,false)
+    const a={id:2,role:'sentry',weapon:'ar',hp:100,x:0,z:0,pitch:0,yaw:0}
+    const head=guard.root.getObjectByName('Head')
+    const camera=guard.root.getObjectByName('Watch')
+    let previous
+    for(let i=0;i<=fps*3;i++){
+      const t=i/fps
+      a.target=i>0 && i<fps*2?0:null
+      a.intent=a.target===null?'patrol':'hold'
+      guard.update(i?1/fps:0,t,a)
+      const yaw=head.rotation.y
+      assert.ok(camera.quaternion.angleTo(head.quaternion)<1e-6)
+      if(i)assert.ok(Math.abs(yaw-previous)*fps<3.5,'instant scan change at '+i+'/'+fps)
+      else assert.ok(yaw>.12,'should already be looking across the lane')
+      if(i===fps/2)assert.ok(Math.abs(yaw+.08)<.01,'still looking away from the sight')
+      if(i===fps*3)assert.ok(yaw>.1,'glance never resumed')
+      previous=yaw
+    }
+  }
+  material.dispose()
+})
 
 async function inspect(low, index) {
   const scene = new T.Scene()
@@ -86,7 +146,7 @@ async function inspect(low, index) {
     if(events.some(e=>e.type==='shot' && e.who===index)) {
       scene.traverseVisible(o=>{
         if(o.isInstancedMesh && o.count>0)impactFrame=true
-        if(o.geometry?.type==='CylinderGeometry' && !o.isInstancedMesh)casing=true
+        if(o.name==='Ejected brass' && o.geometry.type==='LatheGeometry' && o.material.vertexColors)casing=true
       })
     }
     scene.traverse(obj => assert.ok(obj.matrixWorld.elements.every(Number.isFinite)))

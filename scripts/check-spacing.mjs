@@ -2,19 +2,19 @@
 // Check every fixed step, including the transition back to ordinary patrol.
 import assert from 'node:assert/strict'
 import { createGame,step } from '../src/sim.js'
-import { clear,route,radius } from '../src/routing.js'
+import { patrolClear,patrolRoute,radius } from '../src/routing.js'
 
 const paths=[
   [[0,27],[12,26],[12,13],[0,11],[0,-6],[-16,-12],[-17,-26]],
-  [[0,29],[-12,28],[-12,14],[-18,11],[-18,24],[-31,27],[-31,-12]],
+  [[0,29],[-12,28],[-12,15.5],[-18,11],[-18,24],[-31,27],[-31,-12]],
   [[0,14],[0,6],[-14,7],[0,5],[0,-12],[-16,-11],[-18,-36]],
   [[-15,32],[-38,32],[-38,8],[-30,0],[-30,-13],[-39,-30]]
 ]
 function plan(player,points) {
   let start=player
   return points.flatMap(([x,z])=>{
-    const path=route(start,player.id?{x:-x,z:-z}:{x,z})
-    assert.ok(path.length,'checkpoint unreachable')
+    const path=patrolRoute(start,player.id?{x:-x,z:-z}:{x,z})
+    assert.ok(path.length,`checkpoint unreachable ${x},${z}`)
     start=path.at(-1)
     return path
   })
@@ -35,7 +35,7 @@ for(let i=1;i<=10;i++)for(const count of [1,2])for(const points of paths){
     steps++
     const people=[...game.bots,...game.players].filter(a=>a.hp)
     for(const a of people){
-      assert.ok(clear(a.x,a.z),'actor entered cover')
+      assert.ok(patrolClear(a.x,a.z),'actor entered cover or case')
       for(const b of people){
         if(a.id<=b.id)continue
         const d=(a.x-b.x)**2+(a.z-b.z)**2

@@ -2,6 +2,7 @@
 <title>TL-05 · Equipment motion review</title>
 <canvas></canvas><output></output>
 <script type="module">
+import { loadWeather } from '/src/weather.js'
 import { approach } from './approach.js'
 import * as T from 'three'
 import { footfall } from '/src/kit/shadow.js'
@@ -28,7 +29,7 @@ async function film() {
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.setSize(width,width*9/16)
   const scene=new T.Scene()
-  const level=createLevel(scene,low)
+  const level=createLevel(scene,low,false,await loadWeather())
   level.update(1,new Set(),0)
   const probe=capturePort(renderer,scene,low)
   level.animateShadows()

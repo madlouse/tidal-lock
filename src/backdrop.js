@@ -26,14 +26,23 @@ export function backdrop(renderer,level,scene,camera) {
   }))
   quad.frustumCulled=false
   const previous=new T.Matrix4(),current=new T.Matrix4()
+  let reusable=false
   const size=new T.Vector2()
   return {
     render(){
       camera.updateMatrixWorld()
       current.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
       renderer.getDrawingBufferSize(size)
-      if(!current.equals(previous) || target.width!==size.x || target.height!==size.y){
+      if(!current.equals(previous) || (reusable && (target.width!==size.x || target.height!==size.y))){
         previous.copy(current)
+        reusable=false
+        camera.layers.enable(layer)
+        renderer.render(scene,camera)
+        camera.layers.disable(layer)
+        return
+      }
+      if(!reusable){
+        reusable=true
         target.setSize(size.x,size.y)
         camera.layers.set(layer)
         renderer.setRenderTarget(target)

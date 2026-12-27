@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<title>潮汐禁区 · 软件渲染容量复核</title>
+<script type="module">
+import * as T from 'three'
+import {createLevel} from '../src/level.js'
+import {softwareLayer} from '../src/software/index.js'
+import {loadModels,loadStudio} from '../src/models.js'
+import {prepareStudio} from '../src/software/studio.js'
+import {studioLight} from '../src/kit/studio-light.js'
+import {studio} from '../src/kit/studio.js'
+import {loadWeather} from '../src/weather.js'
+
+// Exercise the actual loader, mip chains and arena, even for equipment
+// combinations that would normally be hidden by the camera or the LOD cut.
+window.inspectKit=async low=>{
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(72,1,.025,480)
+  const [kits,sky]=await Promise.all([loadModels(low),loadWeather()])
+  if(!sky)throw Error('Port panorama unavailable')
+  const level=createLevel(scene,true,true,sky,!low)
+  const size=low?640:768
+  const samples=[]
+  const capture={
+    getDrawingBufferSize:s=>s.setScalar(size),
+    render(object){
+      if(!object.isMesh)return
+      const {pixels,inverseZ}=object.material.uniforms
+      const {width,height,data}=pixels.value.image
+      if(width!==size || height!==size || data.buffer!==inverseZ.value.image.data.buffer)
+        throw Error('Mismatched upload after growth')
+      const depth=inverseZ.value.image.data.subarray(0,size*size)
+      if(!depth.every(x=>Number.isFinite(x)&&x>=0) || !depth.some(x=>x>0))
+        throw Error('Invalid depth attachment')
+      samples.push(data.buffer.byteLength)
+    }
+  }
+  const batches=[]
+  scene.traverse(object=>{
+    if(object.userData.fixed)batches.push([object.geometry.attributes.position.count,object.geometry.index.count])
+    object.frustumCulled=false
+  })
+  const flat=await softwareLayer(capture,scene,camera)
+  const kit=new Set(Object.values(kits).flatMap(group=>Object.values(group)))
+  const metal=new T.MeshBasicMaterial()
+  metal.userData.software='player'
+  for(const geometry of kit){
+    const mesh=new T.Mesh(geometry,metal)
+    mesh.position.set(0,1,-5)
+    mesh.frustumCulled=false
+    scene.add(mesh)
+  }
+  const width=[1,1,1.78,.45]
+  for(let i=0;i<width.length;i++){
+    camera.position.set(0,1.58,30)
+    camera.rotation.y=i*.82
+    camera.aspect=width[i]
+    camera.updateProjectionMatrix()
+    flat.render()
+  }
+  flat.probe.dispose()
+  flat.dispose()
+  level.dispose()
+  metal.dispose()
+  for(const geometry of kit)geometry.dispose()
+  return {low,parts:kit.size,batches,samples}
+}
+
+// Exercise the real worker without a WebGL context. A selection made
+// mid-render must not replace the new model with the old one on arrival.
+window.inspectStudio=async()=>{
+  const [parts,light]=await Promise.all([loadStudio(),studioLight()])
+  const painter=prepareStudio(parts,light.probe)
+  light.painter=painter
+  const frames=[]
+  const viewport={width:960,height:540}
+  const stage=studio({domElement:viewport,render(scene){
+    if(!scene.children.includes(painter.quad))throw Error('Unexpected studio fallback')
+    const {width,height,data}=painter.quad.material.uniforms.pixels.value.image
+    let count=0
+    for(let k=3;k<data.length;k+=4)if(data[k])count++
+    frames.push([width,height,count/(width*height)])
+  }},parts,true,'ar',light)
+  stage.fit(.08,.14)
+  const old=stage.draw(0,0,16/9,'preview')
+  stage.select(1)
+  if(await old)throw Error('Old selection survived')
+  await stage.draw(0,0,16/9,'motion')
+  await stage.draw(0,0,16/9)
+  stage.select(6)
+  Object.assign(viewport,{width:340,height:720})
+  await stage.draw(0,0,340/720)
+  const pending=stage.draw(0,0,340/720)
+  stage.dispose()
+  if(await pending)throw Error('Paint after disposal')
+  return frames
+}
+</script>

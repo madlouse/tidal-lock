@@ -1,10 +1,17 @@
-const KEY='tidal-lock-1'
-const defaults=()=>({volume:true,sensitivity:100,quality:'auto',history:[],stock:[],matches:0,wins:0,kills:0})
+import { weapon } from './weapons.js'
+import { difficulty } from './challenge.js'
+
+const KEY=globalThis.document?.documentElement?.hasAttribute('data-local-test')
+  ?'tidal-lock-local-check-1':'tidal-lock-1'
+const defaults=()=>({volume:true,sensitivity:100,quality:'auto',weapon:'ar',difficulty:'standard',third:false,side:1,history:[],stock:[],matches:0,wins:0,kills:0})
 export function load(storage){
   const d=defaults()
   try{
     const p=JSON.parse(storage().getItem(KEY))
-    if(p && Array.isArray(p.history) && Array.isArray(p.stock) && Number.isFinite(p.matches)) return {...d,...p}
+    if(p && Array.isArray(p.history) && Array.isArray(p.stock) && Number.isFinite(p.matches)) return {
+      ...d,...p,difficulty:difficulty(p.difficulty),weapon:weapon(p.weapon).id,
+      third:p.third===true,side:p.side===-1?-1:1,
+    }
   } catch { /* private browsing or corrupt data */ }
   return d
 }

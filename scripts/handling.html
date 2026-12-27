@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>弹着对照 · 潮汐禁区</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#ecf3f4;background:#0b1419;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0}
+main{max-width:1196px;margin:auto;padding:clamp(16px,4vw,48px) clamp(14px,3vw,30px)}
+header,.bar,.label,.row,.stat{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.bar{flex-wrap:wrap}
+header{border-bottom:1px solid #354950;padding-bottom:22px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,35px);letter-spacing:.04em;font-weight:850}
+small{font:700 12px/1.6 ui-monospace,monospace;color:#f7b963;letter-spacing:.18em}
+header p{max-width:33em;font-size:14px;line-height:1.9;color:#b6cbd0}
+.filters{display:flex;gap:clamp(8px,2vw,26px);margin:20px 0 0}
+fieldset{display:flex;margin:0;padding:0;min-inline-size:0;flex:auto;border:0;gap:3px}
+legend{font-size:13px;padding:0;color:#aec1c7;margin-bottom:7px}
+label{position:relative;flex:1;cursor:pointer}
+input[type=radio]{position:absolute;opacity:0}
+label span,button{display:block;padding:9px 8px;text-align:center;background:#192a31;color:#bdcdd2;
+ font:600 14px/1.6 system-ui,sans-serif;border:1px solid #2b3d46;border-radius:3px;white-space:nowrap}
+label:hover span,button:hover{background:#2f4855}
+input:checked+span{color:#fff;border-color:#c79956;background:#473722;box-shadow:inset 0 -2px #ffc170}
+input:focus-visible+span,button:focus-visible{outline:3px solid #8df1e1;outline-offset:1px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+article{padding:clamp(14px,2vw,21px);border:1px solid #33454d;background:#121f26;border-radius:5px}
+h2{font:750 clamp(21px,3vw,26px)/1.2 ui-monospace,monospace;letter-spacing:.02em}
+.label span{font-size:14px;color:#b8cdd3}
+.target{width:100%;display:block;margin:15px 0;border-radius:3px;background:#0b161c}
+.stat{border-top:1px solid #2b424b;margin-top:12px;padding-top:13px;align-items:baseline}
+strong{color:#74ead8;font-size:30px;line-height:1.25}
+sub{bottom:0;vertical-align:baseline;font-size:16px;color:#a4b8c0}
+.row,.stat{color:#acbfc5;font-size:14px}
+.row{margin-top:7px}
+.row b{font:630 15px/1.5 system-ui,sans-serif;color:#eef2f4}
+.bar{margin:12px 0 16px;font-size:13px;color:#c8d9df}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.legend i{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:6px}
+#scale{font-size:13px;color:#afc6ce}
+#note{margin:18px 0 16px;padding:14px 17px;border-left:3px solid #71decf;background:#102629;font-size:15px;line-height:1.8}
+details{margin-top:19px;font-size:14px;color:#b4c7ce}
+summary{cursor:pointer;display:list-item;color:#ecf3f4;width:fit-content;padding:6px 0}
+details p{margin:10px 0;max-width:70em}
+#play{cursor:pointer;min-width:108px;min-height:42px;color:#f6cd8e;border-color:#8c6f49}
+@media(min-width:851px) and (max-height:830px){
+ main{padding-top:19px}
+ header{padding-bottom:14px}
+ .filters{margin:13px 0 0}
+ .target{max-height:38vh;margin:10px 0}
+ article{padding:16px}
+ .row{margin-top:3px}
+ .stat{margin-top:6px;padding-top:7px}
+ .bar{margin:8px 0 13px}
+}
+@media(max-width:850px){
+ .filters{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+ header p{max-width:none}
+ .cards{gap:9px}
+ .label,.stat{flex-wrap:wrap;gap:2px 10px}
+ article{padding:12px}
+ .row,.row b{font-size:12px}
+}
+@media(max-width:660px){
+ .cards{grid-template-columns:1fr}
+ article{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;align-items:center}
+ .label{grid-column:1/3;margin:4px 0 9px}
+ .stat{border:0;padding:0;margin:0}
+ strong{font-size:24px}
+ .target{grid-column:1;grid-row:2 / span 5;margin:0}
+ .row{margin:0;gap:7px}
+ .filters{grid-template-columns:1.17fr 1fr;gap:12px 9px;margin:18px 0}
+ label span{font-size:13px;padding:9px 3px}
+ #note{font-size:14px}
+ .bar{margin:10px 0 14px}
+ .legend{gap:4px 12px;flex:1}
+ #scale{width:100%;font-size:12px}
+}
+@media(max-width:390px){
+ .row{flex-wrap:wrap;gap:1px 6px}
+ article{gap:4px 9px}
+ label span{font-size:12px;padding:9px 1px}
+ .stat{font-size:12px}
+}
+</style>
+<body>
+<main>
+<header>
+<div><small>TIDAL LOCK　/　换防</small><h1>一匣子弹，落在哪里</h1></div>
+<p>试着把连射改成三发点射，再看站定和横移的差别。靶心对准起始视线，每个点都来自试射中实际发出的子弹。</p>
+</header>
+<form class="filters" id="options"></form>
+<div class="bar">
+ <div class="legend"><span><i style="background:#71eee0"></i>圈内</span><span><i style="background:#ffb768"></i>圈外</span><span id="scale"></span></div>
+ <button type="button" id="play">逐发回放</button>
+</div>
+<section class="cards" aria-label="三枪弹着"></section>
+<p id="note" aria-live="polite"></p>
+<details><summary>怎样读这张图</summary>
+<p>三张图按同一比例绘制。通常显示 1.6 米宽的区域，弹着超过视野时三图一同缩小。中心实线圈的半径固定为 18 厘米。细虚线圈标出整匣子弹中，至少九成落点离靶心不超过多远。重叠的弹孔绘成一个亮点。逐发回放保留实际射速，数字仍显示完整一匣的结果。</p>
+<p>每次从满匣开始，以每秒 60 步运行同一套试射规则。先准备 0.6 秒，举镜组等镜头稳定。横移组每半秒换向。三发点射每 0.65 秒一组。狙击枪每 1.3 秒单击一次，选连射或点射都保持单发。匣内用时从第一发到最后一发，不含准备和装填。</p>
+<p>沿每次射击产生的实际事件射线，平移到同一原点，再投影到指定距离的平面，保留后坐和散布。没有鼠标修正，也不计算遮挡和敌人移动。圈内比例只衡量这一匣的集中程度，不能预测实战命中率。单发伤害按所选距离击中躯干计算。</p>
+</details>
+</main>
+<script>
+const {guns,distances,radius}=/*RESULTS*/
+const byId=id=>document.getElementById(id)
+const options=byId('options'),play=byId('play')
+const controls=[
+ ['d','距离',distances.map(d=>d+' 米'),2],
+ ['aim','瞄准',['腰射','举镜'],1],
+ ['move','脚步',['站定','横移'],0],
+ ['burst','自动武器',['连射','三发点射'],0]
+]
+options.innerHTML=controls.map(([key,name,values,initial])=>'<fieldset><legend>'+name+'</legend>'+
+ values.map((value,i)=>'<label><input type="radio" name="'+key+'" value="'+i+'" '+(i===initial?'checked':'')+'><span>'+value+'</span></label>').join('')+'</fieldset>').join('')
+const cards=document.querySelector('.cards')
+let run,draw,finish=0
+function stop(){
+ cancelAnimationFrame(run)
+ run=null
+ play.textContent='逐发回放'
+ draw?.(finish)
+}
+play.onclick=()=>{
+ if(run)return stop()
+ const start=performance.now()
+ play.textContent='显示整匣'
+ function tick(now){
+  const f=(now-start)*.06
+  if(f>=finish)return stop()
+  draw(f)
+  run=requestAnimationFrame(tick)
+ }
+ tick(start)
+}
+function update(){
+ stop()
+ const get=name=>Number(options.elements.namedItem(name).value)
+ const i=get('d'),d=distances[i],ads=!!get('aim'),moving=!!get('move'),burst=!!get('burst')
+ const rows=guns.map(w=>w.groups.find(g=>g.ads===ads && g.moving===moving && g.burst===(burst && w.id!=='sr')))
+ const max=Math.max(radius,...rows.map(g=>g.r90*d),...rows.flatMap(g=>g.shots.map(([,x,y])=>Math.max(Math.abs(x),Math.abs(y))*d)))
+ const extent=Math.max(.8,Math.ceil(max*11)/10)
+ const s=145/extent
+ const cm=m=>m<.0005?'＜0.1':(100*m).toFixed(1)
+ const plot=(g,w)=>{
+  const ring=(r,c,dash='')=>'<circle r="'+(s*r)+'" stroke="'+c+'" '+dash+' fill="none"/>'
+  let grid=''
+  for(let k=-4;k<=4;k++)grid+='<path d="M-145 '+36*k+'h290 M'+36*k+' -145v290" stroke="#203640"/>'
+  return '<svg viewBox="-150 -150 300 300" class="target" role="img" aria-label="'+w.name+'，'+d+' 米，'+g.inside[i]+' 发在圈内">'+
+   grid+'<path d="M-145 0h290M0 -145v290" stroke="#435b67"/>'+ring(radius,'#88aeb9')+
+   ring(g.r90*d,'#a5b9c2','stroke-dasharray="3 5"')+
+   g.shots.map(([t,x,y])=>'<circle data-time="'+t+'" cx="'+x*d*s+'" cy="'+(-y*d*s)+'" r="4.3" stroke="#0b161c" stroke-width=".85" fill="'+(Math.hypot(x,y)*d<=radius?'#71eee0':'#ffb768')+'"/>').join('')+'</svg>'
+ }
+ const row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'
+ cards.innerHTML=guns.map((w,j)=>{
+  const g=rows[j]
+  return '<article><div class="label"><h2>'+w.name+'</h2><span class="kind">'+w.label+'</span></div>'+
+   plot(g,w)+'<div class="stat"><span>圈内</span><strong>'+g.inside[i]+'<sub> / '+w.mag+'</sub></strong></div>'+
+   row('九成半径',cm(g.r90*d)+' cm')+row('躯干伤害',w.damage[i])+row('匣内用时',(g.shots.at(-1)[0]/60).toFixed(2)+' s')+
+   row('方式',w.id==='sr'?'单发':burst?'三发点射':'连射')+'</article>'
+ }).join('')
+ byId('scale').textContent='半径 18 cm　图宽约 '+(2*extent).toFixed(1)+' m'
+ const other=(j,key)=>guns[j].groups.find(g=>['ads','moving','burst'].every(k=>k===key?g[k]!==rows[j][k]:g[k]===rows[j][k])).inside[i]
+ const tip=(j,key,mode)=>guns[j].name+' 在 '+d+' 米，'+(key==='burst'?(burst?'点射':'连射'):key==='ads'?(ads?'举镜':'腰射'):(moving?'横移':'站定'))+
+  '时有 '+rows[j].inside[i]+' 发落在圈内，'+mode+'后'+(other(j,key)===rows[j].inside[i]?'仍为':'为')+' '+other(j,key)+' 发。'
+ const copy=!ads?tip(2,'ads','举镜'):i===2?tip(0,'burst',burst?'持续按住':'分组点射'):tip(1,'moving',moving?'停步':'横移')
+ byId('note').textContent=copy+(i===0?'近距离还要看打完整匣用多久。':i===1?'这段距离可以在试射里用中间的固定靶练习。':'远距离再比较躯干伤害。冲锋枪的单发伤害从 12 米外开始衰减。')
+ const holes=[...cards.querySelectorAll('[data-time]')].map(e=>[e,Number(e.dataset.time)])
+ const labels=[...cards.querySelectorAll('.kind')]
+ draw=f=>{
+  for(const [el,t] of holes){
+   el.setAttribute('visibility',t<=f?'visible':'hidden')
+   el.setAttribute('r',t<=f && f-t<3 && f<finish?'7':'4.3')
+  }
+  labels.forEach((el,j)=>{
+   const n=rows[j].shots.filter(([t])=>t<=f).length
+   const name=f<finish?'第 '+n+' / '+guns[j].mag+' 发':guns[j].label
+   if(el.textContent!==name)el.textContent=name
+  })
+ }
+ finish=Math.max(...holes.map(([,t])=>t))
+}
+options.onchange=update
+update()
+</script>
+</body>
+</html>

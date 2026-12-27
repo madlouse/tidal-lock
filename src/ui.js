@@ -1,10 +1,19 @@
-import {createElement,Box,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen} from 'lucide'
+import {createElement,Box,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen,View,ArrowLeftRight,SlidersHorizontal} from 'lucide'
 export const $=id=>document.getElementById(id)
-const icons={Box,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen}
+export const touchControls=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
+const icons={Box,Warehouse,Crosshair,ChartNoAxesColumn,Hexagon,Volume2,VolumeX,CircleHelp,Settings,UserRound,UsersRound,ChevronsRight,MapPin,ChevronRight,X,Backpack,Timer,Plus,Pause,Cross,Focus,Target,RotateCw,PackageOpen,View,ArrowLeftRight,SlidersHorizontal}
 export function icon(name) {
   const el=createElement(icons[name])
   el.setAttribute('aria-hidden','true')
   return el.outerHTML
+}
+export function touchGuide(trial=false) {
+  const keys=[['Target','按住开火'],['Focus','点按瞄准'],['RotateCw','换弹'],
+    ['View','切换视角'],['ArrowLeftRight','越肩换边']]
+  if(!trial)keys.push(['PackageOpen','长按搜索'],['Cross','治疗'],['Backpack','背包'])
+  return '<div class="touchGuide">'+
+    '<p>左侧摇杆推满冲刺，右侧滑动转向。拖动开火键跟枪，点弹量区换枪。</p>'+
+    '<div class="gestures">'+keys.map(([symbol,text])=>'<span data-mark="'+symbol+'">'+icon(symbol)+text+'</span>').join('')+'</div></div>'
 }
 export function decorate(){
   document.querySelectorAll('i[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))

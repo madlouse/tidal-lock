@@ -1,0 +1,113 @@
+// Test both the offline reader and the same page served by start-review.mjs.
+import assert from 'node:assert/strict'
+import {readFile,mkdir} from 'node:fs/promises'
+import {join,resolve} from 'node:path'
+import {createServer} from 'node:http'
+import {once} from 'node:events'
+import {chromium,firefox,webkit,expect} from '@playwright/test'
+import config from '../playwright.config.js'
+
+const [html,one,two]=process.argv.slice(2)
+assert.ok(two,'Usage: node scripts/verify-comparison.mjs <html> <first probe.json> <second probe.json>')
+const records=await Promise.all([one,two].map(async f=>JSON.parse(await readFile(f,'utf8'))))
+const data=await readFile(resolve(html)),out=process.env.EVIDENCE_DIR
+if(out)await mkdir(out,{recursive:true})
+const server=createServer((req,res)=>{
+  if(req.url!=='/'){res.writeHead(404).end();return}
+  res.writeHead(200,{'content-type':'text/html;charset=utf-8','content-length':data.length})
+  res.end(data)
+})
+server.listen(0,'127.0.0.1')
+await once(server,'listening')
+const name=config.use.browserName
+let browser
+try{
+  browser=await ({chromium,webkit,firefox})[name].launch({...config.use.launchOptions,headless:!process.env.HEADED})
+  const p=await browser.newPage({viewport:{width:1380,height:930}})
+  const origin='http://127.0.0.1:'+server.address().port+'/'
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('request',r=>{if(![origin,'data:,'].includes(r.url()))errors.push('unexpected request')})
+  p.setDefaultTimeout(35000)
+  const $=id=>p.locator('#'+id)
+  const file=async (...blobs)=>p.setInputFiles('#files',blobs)
+  await p.goto(origin)
+  const n=await $('pickA').locator('option').count()
+  const upload=(index,key)=>({name:key+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(records[index]))})
+  const fit=async(width,height)=>{
+    await p.setViewportSize({width,height})
+    const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,...Array.from(
+      document.querySelectorAll('.slot,dd,th,td,.columns>section,.panel,.actions,#response>div,#triggers,details[open]'))
+      .filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>n.tagName+':'+n.textContent.slice(0,24))])
+    console.log('size',...dims)
+    if(out)await p.screenshot({fullPage:true,path:join(out,name+'-'+width+'.png')})
+    assert.deepEqual(dims,[width,width])
+  }
+  if(!n){
+    await expect($('slots')).toBeHidden()
+    await expect($('charts')).toBeHidden()
+    await expect($('source')).toContainText('导出 JSON')
+    await file(upload(0,'书桌'))
+    await expect($('slots')).toBeVisible()
+    await expect($('flags')).toContainText('同一份')
+    await $('restore').click()
+    await expect($('slots')).toBeHidden()
+    await expect($('key')).toHaveText('')
+  }
+  if(n>=2){
+    await fit(1380,930)
+    await $('pickB').selectOption({index:n-1})
+    await expect($('pickB')).toHaveValue(String(n-1))
+  }
+  await file(upload(0,'<i>客厅'),upload(1,'书房'))
+  await expect($('status')).toContainText('导入 2 份')
+  await expect($('pickA')).toHaveValue(String(n))
+  await expect($('pickB')).toHaveValue(String(n+1))
+  for(const [i,input] of records.entries()){
+    const box=$('slot'+'AB'[i])
+    const {summary}=input
+    const d=box.locator('dd')
+    assert.equal(await d.nth(0).textContent(),String(summary.sceneHz))
+    assert.equal(await d.nth(1).textContent(),String(summary.uiHz))
+    assert.equal(await d.nth(2).textContent(),summary.p95+'ms')
+    assert.ok((await box.locator('.pair').textContent()).includes(summary.median.fire+' ms'))
+  }
+  await expect(p.locator('#compare tr')).toHaveCount(5)
+  const shots=records.map(r=>r.inputs.filter(e=>e.kind==='fire'))
+  const buttons=$('triggers').locator('button')
+  assert.equal(await buttons.count(),Math.max(...shots.map(r=>r.length)))
+  const format=n=>n==null?'—':n+' ms'
+  for(let j=0;j<await buttons.count();j++){
+    await buttons.nth(j).click()
+    await expect(buttons.nth(j)).toHaveAttribute('aria-pressed','true')
+    for(const [i,list] of shots.entries()){
+      const cell=$('response').locator('>div').nth(i)
+      const s=list[j]
+      if(s)assert.deepEqual(await cell.locator('strong').allTextContents(),[format(s.hud),format(s.receipt)])
+      else await expect(cell).toHaveText(/无对应/)
+    }
+  }
+  await $('cursor').fill('8100')
+  await expect($('cursorText')).toHaveText('8.10 s')
+  await $('chart').click({position:{x:156,y:85}})
+  await expect($('cursorText')).not.toHaveText('8.10 s')
+  await p.locator('summary').click()
+  for(const [width,height] of [[1180,820],[844,390],[768,1024],[681,760],[601,901],[390,844],[320,568]])
+    await fit(width,height)
+  await file({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{')})
+  await expect($('status')).toContainText('无法读取')
+  await file({...upload(0,'short'),buffer:Buffer.from(JSON.stringify({...records[0],resized:true}))})
+  await expect($('status')).toContainText('窗口不变')
+  await file({...upload(0,'fake'),buffer:Buffer.from(JSON.stringify({...records[0],gaps:[[10,270]]}))})
+  await expect($('status')).toContainText('格式')
+  await file({...upload(0,'mixed'),buffer:Buffer.from(JSON.stringify({...records[0],base:'0'.repeat(64)}))})
+  await expect($('flags')).toContainText('入口文件不同')
+  await $('restore').click()
+  assert.equal(await $('pickA').locator('option').count(),n)
+  assert.equal(await $('status').textContent(),'')
+  assert.deepEqual(errors,[])
+  console.log('PASS',name,n,'bundled, two imported, raw intervals, version, invalid data and reset')
+}finally{
+  await browser?.close()
+  server.close()
+}

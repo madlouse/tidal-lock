@@ -1,5 +1,8 @@
+import { weapon as spec, drawAmount, reloadProgress, boltStroke, boltReach } from '../weapons.js'
 import { stride } from './stride.js'
 import * as T from 'three'
+import { restSurface, forgetSurface, foothold, legGap } from './support.js'
+import { stepHeight, strideWeight, restTurn } from '../footing.js'
 
 const { sin, cos, PI } = Math
 const { lerp, damp, smoothstep: smooth, clamp } = T.MathUtils
@@ -22,12 +25,13 @@ const TAU = PI*2
 
 // Rest axes follow the model's local -Y. Keep lateral seams pointing out even
 // when an elbow or knee bends through 90 degrees.
-export function orient(mesh, from, to, length) {
+export function orient(mesh, from, to, length, turn=0) {
   yBasis.subVectors(from,to)
   mesh.scale.y=yBasis.length()/length
   yBasis.normalize()
-  xBasis.set(1,0,0)
-  if(Math.abs(yBasis.x)>.965)xBasis.set(0,0,-Math.sign(yBasis.x))
+  xBasis.set(cos(turn),0,-sin(turn))
+  const lateral=yBasis.dot(xBasis)
+  if(Math.abs(lateral)>.965)xBasis.set(-sin(turn),0,-cos(turn)).multiplyScalar(Math.sign(lateral))
   zBasis.crossVectors(xBasis,yBasis).normalize()
   xBasis.crossVectors(yBasis,zBasis)
   mesh.quaternion.setFromRotationMatrix(basis.makeBasis(xBasis,yBasis,zBasis))
@@ -36,7 +40,7 @@ export function orient(mesh, from, to, length) {
 
 // Analytic two-link solve. The wrist or ankle is authoritative. The soft cuff
 // and overlapping sleeve absorb the small remaining stretch at full reach.
-function solve(upper, lower, start, end, pole, a, b) {
+function solve(upper, lower, start, end, pole, a, b, turn=0) {
   axis.subVectors(end,start)
   const length=Math.max(.0001,axis.length())
   axis.multiplyScalar(1/length)
@@ -45,8 +49,85 @@ function solve(upper, lower, start, end, pole, a, b) {
   const h=Math.sqrt(Math.max(0,a*a-reach*reach))
   bend.copy(pole).addScaledVector(axis,-axis.dot(pole)).normalize()
   joint.copy(start).addScaledVector(axis,reach*length/d).addScaledVector(bend,h)
-  orient(upper,start,joint,a)
-  orient(lower,joint,end,b)
+  orient(upper,start,joint,a,turn)
+  orient(lower,joint,end,b,turn)
+}
+
+// Rotate around the hip-to-ankle axis when a knee meets a high part of
+// the pack or muzzle. Preserve segment lengths and both endpoints.
+const radial=vec(),pivot=vec(),candidate=vec()
+function clearKnee(upper,lower,start,end,root,fallen,side=0,turn=0){
+  const clearance=()=>Math.min(legGap(upper,root,fallen),legGap(lower,root,fallen))
+  const cross=p=>(p.x-start.x)*cos(turn)-(p.z-start.z)*sin(turn)
+  let best=side && cross(joint)*side<.003?-.034:clearance()
+  if(best>.018)return best
+  radial.subVectors(joint,start)
+  radial.addScaledVector(axis,-axis.dot(radial))
+  pivot.subVectors(joint,radial)
+  if(radial.length()>.03){
+    for(let n=1;n<=6 && best<.018;n++){
+      for(const sign of [-1,1]){
+        candidate.copy(radial).applyAxisAngle(axis,n*.16*sign).add(pivot)
+        if(side && cross(candidate)*side<.003)continue
+        orient(upper,start,candidate,.42,turn)
+        orient(lower,candidate,end,.427,turn)
+        const gap=clearance()
+        if(gap>best){best=gap;joint.copy(candidate)}
+        if(best>=.018)break
+      }
+    }
+    orient(upper,start,joint,.42,turn)
+    orient(lower,joint,end,.427,turn)
+  }
+  return best
+}
+
+// A walking step or a braking pose may leave the boot over the edge of a
+// pack. Prefer the nearest reachable surface to folding the knee higher.
+const placements=[]
+for(let x=-16;x<=16;x++)for(let z=-16;z<=16;z++){
+  if(x*x+z*z<=260 && (x||z))placements.push([x*.02,z*.02])
+}
+placements.sort(([x,z],[a,b])=>x*x+z*z-a*a-b*b)
+const searchFoot={},nominal=vec()
+function plantBoot(foot,shoe,thigh,shin,start,end,pole,root,fallen,lift,yaw,lowering,moving,drive,legTurn){
+  nominal.copy(end)
+  const c=cos(yaw),s=sin(yaw)
+  const poleX=pole.x
+  for(const turn of [0,-.37,.21,-.61])for(const [dx,dz] of placements){
+    // On a passing step preserve the tread direction and only slide
+    // to the adjacent patch of cloth. A full replant belongs at rest.
+    if(moving && (turn || dx*dx+dz*dz>.08**2))break
+    if((nominal.x+dx)*foot.s<.096)continue
+    searchFoot.angle=foot.angle+turn*foot.s
+    searchFoot.x=foot.x+c*dx-s*dz
+    searchFoot.z=foot.z+s*dx+c*dz
+    const floor=foothold(searchFoot,fallen)
+    if(floor==null || floor>lift+.702)continue
+    // Do not pop a descending leg back onto the top of the pack just
+    // because the deck will be in reach one frame later.
+    if(drive>0 && floor>foot.floor+.136)continue
+    if(moving && floor<foot.floor-.122)continue
+    if(floor>.018 && floor-foothold(searchFoot,fallen,true)>(moving?.016:.012))continue
+    end.set(nominal.x+dx,.094+floor-lift,nominal.z+dz)
+    // First test reach at the destination, then constrain the descent.
+    // Testing a partially lowered boot admits an unreachable spot for
+    // a single frame and makes the leg alternate between two ledges.
+    if(end.distanceToSquared(start)>.864**2)continue
+    end.y=Math.max(end.y,.094+lowering-lift)
+    pole.x=poleX+foot.s*.89*(smooth(floor-lift,.21,.48)-smooth(foot.floor-lift,.21,.48))
+    solve(thigh,shin,start,end,pole,.42,.427,legTurn)
+    // A high foothold below the forearm can fold the knee back into
+    // the ready position. Try a lower support before accepting that pose.
+    if(clearKnee(thigh,shin,start,end,root,fallen,foot.s,legTurn)>.009 && joint.y<start.y+.109){
+      shoe.rotation.y+=turn*foot.s
+      return true
+    }
+  }
+  pole.x=poleX
+  end.copy(nominal)
+  solve(thigh,shin,start,end,pole,.42,.427,legTurn)
+  return false
 }
 
 export function component(parts,material,parent,name) {
@@ -57,31 +138,132 @@ export function component(parts,material,parent,name) {
   return mesh
 }
 
+// Rest each receiver across the vest with clearance for the scope and mag.
+const gunRest={
+  ar:{pitch:-.215,yaw:1.31,roll:.37,depth:.292},
+  smg:{pitch:-.19,yaw:1.31,roll:0,depth:.281},
+  sr:{pitch:-.13,yaw:1.36,roll:-.28,depth:.289},
+}
+
+// Each pack compresses to a different thickness. Wrist targets and
+// elbow poles are relative to the settled hip, in the operator frame.
+const handAngle=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ'))
+const leftRest={
+  patrol:{wrist:vec(-.556,.199,.122),pole:vec(-.075,.107,1.5),hand:handAngle(-.782,2.092,.219)},
+  raider:{wrist:vec(-.474,.106,.092),pole:vec(-.258,-.242,1.5),hand:handAngle(-1.149,2.112,.497)},
+  marksman:{wrist:vec(-.597,.231,.097),pole:vec(.047,-.26,1.5),hand:handAngle(-.748,2.036,.368)},
+}
+
+const rightRest={
+  patrol:{wrist:vec(.396,.022,.119),pole:vec(.237,.249,1.5),hand:handAngle(-1.712,-.122,.012)},
+  raider:{wrist:vec(.618,.181,.105),pole:vec(.202,-.46,1.5),hand:handAngle(-.795,-1.568,-1.588)},
+  marksman:{wrist:vec(.666,.254,.099),pole:vec(.052,.275,1.5),hand:handAngle(-.641,-1.665,-1.312)},
+}
+
+const triggerJoint=vec(.043,-.133,.034),thumbJoint=vec(.029,-.149,.076)
+// Seat the heel of the support glove under each floorplate. The small
+// rotations match the different well widths, lips and curves, so the
+// fingers stay on the far side and the thumb can press against the near wall.
+const baseGrip={
+  ar:{offset:vec(.00871,-.1995,.12594),angle:vec(.06309,-.01417,-.15082)},
+  smg:{offset:vec(.02832,-.16683,.1331),angle:vec(-.20576,.02469,-.30663)},
+  sr:{offset:vec(-.03613,-.03486,.07766),angle:vec(-.45376,-.08397,.21714)}
+}
 const restL=vec(-.064,-.129,-.166), restR=vec(.047,-.162,.099)
 export function handWeapon(parts,material,parent) {
   const root=new T.Group()
   root.name='AR30'
   parent.add(root)
   const pieces=['Carbine','Slide','Magazine','Trigger','Cradle'].map(name=>component(parts,material,root,name))
-  const [,slide,mag,,left]=pieces
+  const [receiver,slide,mag,right,left]=pieces
+  const index=component(parts,material,right,'TriggerIndex')
+  const thumb=component(parts,material,right,'TriggerThumb')
+  pieces.push(index,thumb)
+  let selected='ar'
+  function equip(id,models=parts) {
+    const w=spec(id)
+    if(w.id===selected && parts===models)return
+    parts=models
+    selected=w.id
+    root.name=w.name.replace('-','')
+    const active=w.id!=='ar' && !!parts[w.model]
+    receiver.geometry=active?parts[w.model]:parts.Carbine
+    slide.geometry=active?parts[w.model+'Action']:parts.Slide
+    mag.geometry=active?parts[w.model+'Mag']:parts.Magazine
+    muzzle.position.z=-w.muzzle
+  }
   const muzzle=new T.Object3D()
   muzzle.name='Muzzle'
   muzzle.position.set(0,-.076,-.552)
   root.add(muzzle)
   const wrists=[vec(),vec()]
-  function update(reload,kick,carry) {
+  function update(reload,kick,carry,actor) {
     const grab=smooth(reload,.025,.215)-smooth(reload,.755,.956)
     const pull=smooth(reload,.245,.43)-smooth(reload,.505,.715)
     const arc=sin(grab*PI)
     mag.position.set(-pull*.04,-pull*.186,-pull*.052)
     if(carry)mag.position.add(carry)
-    left.position.set(-.066*arc-.005*grab,-.136*grab-.045*arc,.125*grab).add(mag.position)
-    slide.position.z=kick*.048
+    const long=selected==='sr',short=selected==='smg'
+    // Preserve shoulder-to-wrist reach across different padded stocks.
+    // The forward hand slides back on the rail, then meets the magazine
+    // at the same model-local point as it leaves the receiver.
+    const rail=(spec(selected).butt-.259)*(1-grab)
+    const {offset,angle}=baseGrip[selected]
+    left.rotation.set(angle.x*grab,angle.y*grab,angle.z*grab)
+    // Lift the fingers clear of the fore-end, then scoop up from
+    // below. A straight slide cuts through the body of a long magazine.
+    left.position.set(-.025*arc*arc,-.105*arc,rail-.028*arc)
+      .addScaledVector(offset,grab).add(mag.position)
+    const stroke=long && actor?boltStroke(actor):0
+    const reach=long && actor?boltReach(actor):0
+    slide.position.z=long?stroke*.085:kick*(short?.035:.048)
+    slide.position.y=stroke*.007
+    right.quaternion.identity()
+    right.position.set(.069*reach+.063*sin(PI*reach),.03*reach+stroke*.007,.096*reach+.085*stroke)
+    // Open the index and thumb on the way out, then close around
+    // the moving handle. A cancelled cycle unrolls the same motion.
+    const open=sin(PI*reach),curl=smooth(reach,.52,.995)
+    index.rotation.set(-.07*curl+.18*open,.102*curl-.42*open,.104*curl,'YXZ')
+    const lift=Math.min(.272,(1-reach)*4.25)*smooth(reach,.58,.903)
+    thumb.rotation.set(.123*curl+.41*open+lift,.048*curl-.61*open,-.14*curl,'YXZ')
+    index.position.copy(triggerJoint).applyQuaternion(index.quaternion).negate().add(triggerJoint)
+    thumb.position.copy(thumbJoint).applyQuaternion(thumb.quaternion).negate().add(thumbJoint)
     root.updateMatrix()
-    wrists[0].copy(restL).add(left.position).applyMatrix4(root.matrix)
-    wrists[1].copy(restR).applyMatrix4(root.matrix)
+    wrists[0].copy(restL).applyQuaternion(left.quaternion).add(left.position).applyMatrix4(root.matrix)
+    wrists[1].copy(restR).add(right.position).applyMatrix4(root.matrix)
   }
-  return {root,pieces,muzzle,wrists,update}
+  const midway=handAngle(-1.64,.22,-.78)
+  const turnOver=new T.Quaternion()
+  const turning=new T.Quaternion(),hand=new T.Quaternion(),path=vec()
+  function releaseGrip(hip,progress,rest,side=0){
+    // Clear the fore-end before bringing the hand down. Work in operator
+    // coordinates, then return the released glove to its weapon node.
+    const glove=side?right:left
+    turning.copy(root.quaternion).invert()
+    hand.copy(root.quaternion).multiply(glove.quaternion)
+    if(side){
+      // A direct turn can switch arcs as the moving grip passes 180°.
+      // Use the same palm-down intermediate rotation across that seam.
+      hand.slerp(midway,progress)
+      turnOver.copy(midway).slerp(rest.hand,progress)
+      hand.slerp(turnOver,progress)
+    }else hand.slerp(rest.hand,progress)
+    glove.quaternion.copy(turning).multiply(hand)
+    const arc=sin(PI*progress)
+    const wrist=wrists[side].lerp(path.copy(rest.wrist).add(hip),progress)
+    if(side){
+      wrist.x+=.135*arc
+      wrist.y-=.039*arc
+      wrist.z-=.122*arc
+    }else{
+      wrist.x-=.076*arc
+      wrist.y-=.095*arc*(1-progress)
+      wrist.z-=.092*arc
+    }
+    glove.position.subVectors(wrist,root.position).applyQuaternion(turning)
+      .sub(path.copy(side?restR:restL).applyQuaternion(glove.quaternion))
+  }
+  return {root,pieces,muzzle,wrists,equip,update,releaseGrip}
 }
 
 export function operator(parts,material,human) {
@@ -102,80 +284,220 @@ export function operator(parts,material,human) {
   const ready=vec(), hip=vec(), stock=vec(), tucked=vec()
   const gait=stride()
   let walk=0, run=0, aim=0, alarm=0, kick=0, hit=0, fall=0
-  let dx=0,prevX,prevZ,yaw,follow=0
+  let direction=1,still=0,dx=0,prevX,prevZ,yaw,scan,follow=0
+  let fired=false,struck=false
 
-  function quality(next) {
-    for(const mesh of pieces)mesh.geometry=next[mesh.name]
+  let costume='',issued='ar'
+  function dress(role) {
+    costume=role
+    const id=role==='raider'?'Raider':role==='marksman'?'Marksman':''
+    head.geometry=parts[id+'Head']||parts.Head
+    kit.geometry=human?parts.Optics:parts[id+'Crest']||parts.Watch
+    pack.geometry=parts[id+'Pack']||parts.Pack
+    for(const {upper} of limbs)upper.geometry=parts[id+upper.name]||parts[upper.name]
   }
 
-  function update(dt,t,a,crowd=0) {
+  function quality(next) {
+    forgetSurface(root)
+    parts=next
+    for(const mesh of pieces)mesh.geometry=next[mesh.name]
+    dress(costume)
+    weapon.equip(issued,next)
+  }
+
+  function update(dt,t,a,crowd=0,fallen=[]) {
     const alive=a.hp>0
+    if(!human && a.role && a.role!==costume)dress(a.role)
+    issued=a.weapon||'ar'
+    weapon.equip(issued,parts)
     const distance=prevX==null ? 0 : Math.hypot(a.x-prevX,a.z-prevZ)
     prevX=a.x
     prevZ=a.z
     root.visible=!a.status || a.status==='alive' || a.status==='dead'
-    if(!alive && fall===1)return 1
-    fall=alive?0:Math.min(1,fall+dt*1.29)
+    if(!alive && fall===1){
+      // Online snapshots and the other player's pose use fresh objects
+      // even though the settled rig and its support field can be reused.
+      restSurface(a,root,fall,false)
+      return 1
+    }
+    // The hit may have happened seconds before this first visible frame.
+    // If the authority has stopped, still finish the last pose locally.
+    const sinceHit=a.fellAt==null?0:Math.max(0,t-a.fellAt)
+    fall=alive?0:Math.min(1,Math.max(fall+dt*1.29,sinceHit*1.29))
     const prone=smooth(fall,.09,.93), collapse=sin(PI*fall)
     const angleDown=prone*PI*.5
-    const moving=alive && !!a.moving
+    const assault=costume==='raider'
+    // Lose support on one side before the back of the carrier lands.
+    // The same identity always settles on the same side in both clients.
+    const side=a.id%2?-1:1
+    const spotter=costume==='marksman'
+    const fold=side*(assault?-1:1)
+    const spin=restTurn(a)
+    // The square patrol pack takes the landing broadside. A lighter
+    // pack or rolled cape lets one hip come out and the boot rotate.
+    const turnOut=assault || spotter
+    const settle=turnOut?smooth(fall,.55,.975):0
+    // The load on the back compresses after the heels hit. Let the
+    // hips and the back of the helmet settle around it independently.
+    const sunk=smooth(fall,.56,.984)
+    // An ended match may keep broadcasting the last, moving snapshot
+    // while its camera settles. Allow time for normal packet intervals.
+    still=distance<.00005?still+dt:0
+    // A path segment can finish on the last simulation tick of a
+    // displayed frame. It can still contain a long stride, especially
+    // when two or three ticks precede a single draw.
+    const inTransit=dt>0 && dt<.14 && distance>.001 && distance<1
+    const moving=alive && (a.moving && still<.108 || inTransit)
     const speed=a.sprint?8:human?(a.ads?3:5):a.intent==='patrol'?1.35:
-      a.intent==='search'?2.65:a.target!=null?3.1:4.5
+      a.intent==='search'?2.65:a.target!=null?(assault?4.35:3.1):4.5
     walk=damp(walk,moving?1:0,16,dt)
-    run=damp(run,moving?smooth(speed,1.6,5):0,12,dt)
+    // The route can force a runner to shuffle the last few paces into
+    // position. Match the stride to distance, with a stable velocity
+    // estimate for repeated frames between simulation updates.
+    const actual=dt>0 && dt<.12 && distance<1?distance/dt:speed
+    run=damp(run,moving?smooth(Math.min(speed,actual),1.6,5):0,12,dt)
     const angle=(a.heading??a.yaw)-a.yaw
     if(moving) {
-      dx=damp(dx,sin(angle),21,dt)
-    }
+      const forward=cos(angle)
+      if(Math.abs(forward)>.31)direction=Math.sign(forward)
+      const turn=Math.atan2(direction*sin(angle),direction*forward)
+      const pivot=a.sprint?.93:.55
+      dx=damp(dx,T.MathUtils.clamp(turn,-pivot,pivot),10,dt)
+    }else dx=damp(dx,0,9,dt)
     yaw??=a.yaw
     yaw+=Math.atan2(sin(a.yaw-yaw),cos(a.yaw-yaw))*(1-Math.exp(-dt*22))
+    const lying=yaw+spin*smooth(fall,.24,.96)
+    // Only advance actions already in progress. A slow frame after
+    // a hit must reveal a recovered stance, not the old peak recoil.
+    if(!fired)kick*=Math.exp(-dt*23)
+    if(!struck)hit*=Math.exp(-dt*9)
+    fired=struck=false
     follow=Math.max(0,follow-dt)
     const firing=alive && !a.reload && (human?(a.ads || follow>0):a.target!=null)
     const aware=alive && !human && a.intent && a.intent!=='patrol'
     alarm=damp(alarm,aware?1:0,9,dt)
     aim=damp(aim,firing?1:0,firing?12:5,dt)
     const up=aim*(1-prone)
-    const hipTurn=-.93*dx*walk
-    const phase=gait.step(a,yaw,dt,distance,moving,run,hipTurn,alarm)
+    const hipTurn=-dx*(1-prone)
+    const reload=reloadProgress(a)
+    const tilt=smooth(reload,0,.19)-smooth(reload,.79,1)
+    // At ease an operator settles over one boot. The lookout
+    // supports the long receiver across the carrier. The raider
+    // is already leaning forward. Load comes off that hip before
+    // running, shouldering, taking a hit or dropping onto the pack.
+    const easy=human?0:(1-smooth(fall,0,.27))*(1-alarm)*(1-walk)*(1-up)*(1-tilt)*(1-crowd)
+    const shift=easy*(assault?-.033:spotter?.047:.043)*side
+    const relax=easy*(assault?.002:.021+.006*sin(t*1.85+a.id))
+    const phase=gait.step(a,yaw,dt,distance,moving,run,hipTurn,alarm,alive?fallen:[],easy)
+    const drive=strideWeight(a)
+    const lift=alive?stepHeight(a.x,a.z,fallen,t,false,drive):0
+    for(const f of gait.feet){
+      const ground=alive?foothold(f,fallen):0
+      f.surface=ground
+      // A stopped operator can extend a trailing leg below the approach
+      // ramp while the centre of mass descends. Keep the ankle in reach.
+      f.base=drive>0?Math.max(0,lift-.058):lift
+      f.floor=Math.max(f.base,ground??stepHeight(f.x,f.z,fallen,t))
+      if(moving && ground>.08 && f.rise)f.rise=Math.min(f.rise,.029)
+      if(moving && f.rise && fallen.length && ground!=null && distance>.001){
+        // At toe-off the heel can be nearly still. Look a fraction of a
+        // stride along the direction of travel before the toe catches a
+        // raised pouch or forearm on the next rendered frame.
+        const heading=a.heading??a.yaw
+        const step=Math.min(.284,distance/Math.max(.001,dt)*.057)
+        const x=sin(heading),z=cos(heading)
+        const ahead=foothold({x:f.x+step*x,z:f.z-step*z,angle:f.angle},fallen)
+        // On a high obstacle start to lift on the preceding step,
+        // before the toe reaches the barrel or top of the carrier.
+        const next=foothold({x:f.x+2.2*step*x,z:f.z-2.2*step*z,angle:f.angle},fallen)
+        f.floor=Math.max(f.floor,(ahead||0)-.132,(next||0)-.278)
+      }
+      if(alive && !moving && f.rise && fallen.length){
+        const dx=f.restX-f.x,dz=f.restZ-f.z
+        // Anticipate both the rim in front of the toe and the final
+        // landing. Waiting for the footprint to overlap a high ledge
+        // reverses a descending foot abruptly on the very last frame.
+        const remaining=Math.hypot(dx,dz)
+        const next=Math.min(1,.094/Math.max(.001,remaining))
+        // Rotate the forecast with the toe. Sampling a future patch
+        // at the current angle can touch a sling the actual boot will
+        // miss and make the foot flick upwards for a single frame.
+        const turn=f.restAngle-f.angle
+        const delta=Math.atan2(sin(turn),cos(turn))
+        const at=foothold({x:f.x+dx*next,z:f.z+dz*next,angle:f.angle+delta*next},fallen)
+        const landing=foothold({x:f.restX,z:f.restZ,angle:f.restAngle},fallen)
+        // While the player whips round, the pelvis is catching up
+        // with the view. Allow clearance for that part of the arc as
+        // well, before the ankle comes around over the raised pack.
+        const turnAhead=clamp(Math.atan2(sin(a.yaw-yaw),cos(a.yaw-yaw)),-.38,.38)
+        if(Math.abs(turnAhead)>.043){
+          const x=f.restX-a.x,z=f.restZ-a.z,c=cos(turnAhead),s=sin(turnAhead)
+          const around=foothold({x:a.x+c*x-s*z,z:a.z+s*x+c*z,angle:f.restAngle-turnAhead},fallen)
+          f.floor=Math.max(f.floor,(around||0)-.178-.43*remaining)
+        }
+        f.floor=Math.max(f.floor,(at||0)-.111,(landing||0)-.045-.69*remaining)
+      }
+    }
     const swing=sin(phase*TAU)*walk, beat=cos(phase*TAU*2)*walk
     const breath=alive?sin(t*2.5+a.id*.63):0
     const impact=hit*(1-prone)
-    const reload=a.reload?1-a.reload/1.6:0
-    const tilt=smooth(reload,0,.19)-smooth(reload,.79,1)
-    const low=a.heal?1:0
+    const low=a.healPose??(a.heal?1:0), swap=drawAmount(a)
+    const cycle=boltStroke(a)
     const bob=beat*(.014+.017*run)+.0035*breath
-    const height=.911-.018*alarm-.024*run-.021*walk-bob-.29*collapse
-    root.position.set(a.x+.79*prone*sin(yaw), .297*prone+.019*collapse, a.z-.79*prone*cos(yaw))
-    root.rotation.set(angleDown,-yaw,0,'YXZ')
-    hip.set(.027*swing-.053*collapse,height,.06*crowd)
+    const rush=assault?(1-prone)*(1-crowd)*(1-tilt):0
+    const hood=costume==='marksman'?(1-prone):0
+    // Bend into a staggered stop where one boot reaches the deck
+    // and the other is still on a pack. The hip can yield a little
+    // within the stance while the eye keeps its gameplay height.
+    const stagger=alive && fallen.length && !moving && gait.feet.some(f=>
+      f.surface===0 || f.surface>foothold(f,fallen,true)+.012)
+    const flex=stagger ? .034*smooth(lift,0,.048)*(1-smooth(lift,.076,.162))*(1-drive) : 0
+    const height=.911-relax-flex-.035*Math.abs(dx)-(.011+.027*run)*rush-.018*alarm-.024*run-.021*walk-bob-.29*collapse
+    // Seat on the measured back panel, not only on the heels. The narrow
+    // boarding pack and rolled shelter are thinner than the patrol pack.
+    const depth=assault?.255:costume==='marksman'?.282:.297
+    root.position.set(a.x+.79*prone*sin(lying),depth*prone+.019*collapse+lift,a.z-.79*prone*cos(lying))
+    root.rotation.set(angleDown,-lying,0,'YXZ')
+    const hipRest=assault?.166:spotter?.16:.181
+    hip.set(shift+.027*swing-.053*fold*collapse,height,.06*crowd+(depth-hipRest)*sunk)
     belt.position.copy(hip)
-    belt.rotation.set(.01,hipTurn+.098*swing,-.038*swing,'YXZ')
+    belt.rotation.set(.01,hipTurn+.098*swing-.135*easy,.63*shift-.038*swing,'YXZ')
     body.position.copy(hip)
-    body.rotation.set(-.056-.099*run-.063*alarm+.19*crowd+.18*impact-.07*collapse,
-      -.13-.046*swing-.141*up+.13*hipTurn-(human?.30*crowd:0),
-      -.02*swing-.092*impact+.14*collapse+.046*prone,'YXZ')
+    body.rotation.set(-.056-easy*(assault?.013:.017)-.057*rush-.099*run-.063*alarm+.19*crowd+.18*impact-.07*collapse-.184*sunk,
+      -.13-easy*(assault?.042:.174)-.18*rush-.046*swing-.141*up+.13*hipTurn-(human?.30*crowd:0),
+      .91*shift-.02*swing-.092*impact+.14*fold*collapse+.046*prone,'YXZ')
     pack.position.copy(hip)
     pack.rotation.copy(body.rotation)
-    pack.position.y+=.012*beat
+    pack.position.y+=.012*beat+.038*sunk
+    pack.scale.z=1-(assault?.185:spotter?.225:.311)*sunk
     const cheek=up*(1-crowd)
-    head.position.set(.008+cheek*.04,.708-.061*cheek,-.053-(.021-.008*kick)*cheek+.023*crowd)
+    // The hood comes down to the collar. Draw the neck back as the pad
+    // seats so its seams cannot be pinched against the stock.
+    head.position.set(.008+cheek*(.04-.03*hood),.708-(.061-.019*rush-.02*hood)*cheek,
+      -.053+(.044*hood+.018*rush-.021+.008*kick)*cheek+.023*crowd)
       .applyQuaternion(body.quaternion).add(hip)
-    const scan=(alive && !human && a.target==null ? .17*sin(1.72*t+a.id)+.07*sin(2.41*t) : 0)
-    head.rotation.set(-.052+(a.pitch||0)*.56+.018*breath+.21*impact+.19*collapse,
-      scan-.08*up+.44*prone,-.059-.155*up+.042*swing-.21*prone,'YXZ')
+    head.position.z+=.158*sunk
+    head.position.y-=.029*sunk
+    // A change of assignment cannot zero an unfinished glance in one
+    // frame. Settle quickly behind the sight, then look away more slowly.
+    const looking=alive && !human && a.target==null
+    const glance=looking?.17*sin(1.72*t+a.id)+.07*sin(2.41*t):0
+    scan=damp(scan??glance,glance,looking?7:12,dt)
+    head.rotation.set(-.052+(a.pitch||0)*.56+.018*breath+.21*impact+.19*collapse+.178*sunk,
+      scan-.08*up+fold*(assault?.68:spotter?.39:.44)*prone,-.059-.155*up+.042*swing-.21*prone,'YXZ')
     kit.position.copy(head.position)
     kit.rotation.copy(head.rotation)
     // Pivot at the stock on the shoulder. The hands remain on the prop when
     // the torso breathes, turns, takes a hit, reloads or raises the muzzle.
     const pitch=clamp(a.pitch||0,-1.04,1.07)
-    const cant=-.46+.23*alarm-.13*run-.16*low
-    gun.rotation.set(lerp(cant,pitch,up)+.035*swing+.012*breath+.125*kick+
+    const cant=-.46+easy*(spotter?.135:assault?.089:.058)+.16*rush+.23*alarm-.13*run-.16*low
+    gun.rotation.set(lerp(cant,pitch,up)+.035*swing+.012*breath+(issued==='sr'?.18:issued==='smg'?.079:.125)*kick-.6*swap-.062*cycle+
       .19*tilt-.06*impact-.085*prone,
-      lerp(.46-.23*alarm,.008,up)+.04*swing+.18*tilt+.73*prone,
-      -.095+.07*up+.04*beat-.86*tilt-.45*prone,'YXZ')
+      lerp(.46+easy*(spotter?.19:assault?.041:.145)+.28*rush-.23*alarm,.008,up)+.04*swing+.18*tilt+.73*prone,
+      -.095-.146*easy+.07*up-.145*rush+.04*beat-.86*tilt-.45*prone-.51*swap-.26*cycle,'YXZ')
     // Keep the butt pad ahead of the carrier. The front pouches require
     // more clearance when rolling the weapon for a reload or lying down.
-    ready.set(lerp(.179,.091,up),.491+.033*up+.01*beat-.016*tilt-.056*prone,
+    ready.set(lerp(.179,.091+.036*hood+.01*rush,up),.491-relax+.033*up+.01*beat-.016*tilt-.056*prone,
       -.221+.018*up+.006*kick-.017*impact-.037*tilt-.087*prone).applyQuaternion(body.quaternion).add(hip)
     // The guard checks fire and lifts clear of the other pack. Players
     // retain trigger control. Bring the stock alongside their shoulder,
@@ -196,17 +518,32 @@ export function operator(parts,material,human) {
       ready.z-=.005*sin(PI*crowd)
     }
     // As the back takes the weight, let the rifle roll across the rig.
-    // The wrists stay on the same two grips throughout the landing.
+    // Stagger the two releases and allow the elbows to follow the wrists.
+    const seat=smooth(fall,.24,.94)
     if(fall>0) {
-      const seat=smooth(fall,.24,.94)
       const bounce=sin(PI*smooth(fall,.78,1))
-      gun.rotation.set(lerp(gun.rotation.x,-0.215,seat)-.045*bounce,
-        lerp(gun.rotation.y,1.614,seat),lerp(gun.rotation.z,0.37,seat),'YXZ')
-      ready.lerp(tucked.set(0.197,0.35,-0.347-.028*bounce).add(hip),seat)
+      // The released stock trails the rolling shoulder. Press it down
+      // onto the vest as the back panel compresses under the torso.
+      const bed=gunRest[issued]
+      const laid=smooth(fall,.65,1)
+      gun.rotation.set(lerp(lerp(gun.rotation.x,-.215,seat)-.045*bounce,bed.pitch,laid),
+        lerp(lerp(gun.rotation.y,issued==='smg'?1.466:1.614,seat),bed.yaw,laid),
+        lerp(lerp(gun.rotation.z,.37,seat),bed.roll,laid),'YXZ')
+      const reach=(spec(issued).butt-.259)*.7
+      // A roll onto the radio side has to clear one more raised pouch.
+      const rock=issued==='ar' && fold<0?.023*sin(PI*laid):0
+      const offset=lerp(.347+reach,bed.depth,laid)+.024*bounce+rock
+      ready.lerp(tucked.set(.197,.35,-offset).add(hip),seat)
     }
-    stock.set(0,-.109,.259).applyQuaternion(gun.quaternion)
+    stock.set(0,-.109,lerp(spec(issued).butt,.259,seat)).applyQuaternion(gun.quaternion)
     gun.position.copy(ready).sub(stock)
-    weapon.update(reload,kick)
+    weapon.update(reload,kick,null,a)
+    const release=smooth(fall,.46,1)
+    const rest=leftRest[costume]||leftRest.patrol
+    if(release)weapon.releaseGrip(hip,release,rest)
+    const loosen=smooth(fall,.395,.983)
+    const trailing=rightRest[costume]||rightRest.patrol
+    if(loosen)weapon.releaseGrip(hip,loosen,trailing,1)
     for(let i=0;i<2;i++) {
       const {s,upper,fore,thigh,shin,shoe}=limbs[i]
       shoulder.set(s*.211,.477,-.034).applyQuaternion(body.quaternion).add(hip)
@@ -214,30 +551,71 @@ export function operator(parts,material,human) {
       // full reach. This keeps both cuffs on the wrists through a turn.
       const span=shoulder.distanceTo(weapon.wrists[i])
       if(span>.586)shoulder.lerp(weapon.wrists[i],Math.min(.032,span-.586)/span)
-      pole.set(s*.96,-1,-.57)
-      if(fall>0)pole.lerp(tucked.set(s*1.35,-1,-.28),smooth(fall,.24,.87))
+      pole.set(s*(.96-(s===1?.36:.66)*rush),-1,-.57-.12*rush)
+      if(fall>0)pole.lerp(tucked.set(s*1.56,-.83,.82),smooth(fall,.24,.87))
       if(crowd>0)pole.lerp(human?tucked.set(s*.16,.17,-1):tucked.set(s*.31,-1,.22),crowd)
+      if(i===0 && release)pole.lerp(rest.pole,release)
+      if(i===1 && loosen)pole.lerp(trailing.pole,loosen)
       solve(upper,fore,shoulder,weapon.wrists[i],pole,.306,.28)
       const foot=gait.feet[i]
-      start.set(.098*s,0,0).applyQuaternion(belt.quaternion).add(hip)
+      const legTurn=belt.rotation.y
+      // The loaded leg opens slightly at the hip while turning over
+      // a planted foot. Keep that sole fixed until the next step.
+      const inside=s*(foot.localX*cos(legTurn)-foot.localZ*sin(legTurn))
+      const open=alive?.014*smooth(.099-inside,0,.126):0
+      start.set((.098+.006*walk+.004*easy+open)*s,0,0).applyQuaternion(belt.quaternion).add(hip)
       // World-space foot plants in a moving or tumbling pelvis frame.
-      shoe.rotation.set(foot.roll-.23*prone-.04*collapse,
-        foot.localAngle,-.09*s*foot.rise,'YXZ')
-      const ankleY=(fall || foot.rise?soleHeight(root,shoe):.094)+foot.rise
+      const loose=s===fold
+      const bootTwist=loose?(assault?1.24:.91):(spotter?.33:.45)
+      // The last step onto a raised surface needs a flatter toe than
+      // a stride over level ground. Apply this to the final pose only,
+      // keeping the stride and the next foot placement independent.
+      const settleFoot=alive && !moving && foot.rise?smooth(foot.surface-lift,.07,.24):0
+      const roll=foot.roll*(1-.84*settleFoot)
+      const rise=foot.rise*(1-.72*settleFoot)
+      shoe.rotation.set(roll-lerp(.23,loose?.27:.03,settle)*prone-.04*collapse,
+        lerp(foot.localAngle,-s*bootTwist,settle),-.09*s*rise,'YXZ')
+      const sole=fall || foot.rise?soleHeight(root,shoe):.094
+      const height=foot.floor+rise*(1-.64*foot.floor)
+      // Keep the boot in its descending arc after the toe clears a high
+      // edge. A new snapshot after a long stall has already landed.
+      const lowering=alive && dt>0 && dt<.15 && distance<1?(foot.above||0)-5.6*dt:0
+      const reach=foot.base<lift?start.y+lift-
+        Math.sqrt(Math.max(0,.864**2-(start.x-foot.localX)**2-(start.z-foot.localZ)**2)):0
+      const ankleY=Math.max(reach,sole+Math.max(height,lowering))
       const slide=smooth(fall,.16+.05*s,.95)
-      const ankleZ=lerp(foot.localZ,-.59-.037*s,slide)
+      const toe=turnOut?(loose?(assault?.32:.391):.682):.59+.037*s
+      const ankleZ=lerp(foot.localZ,-toe,slide)
       const heightFromPivot=ankleY-root.position.y
       const forwardFromPivot=ankleZ+.79*prone
-      end.set(foot.localX+s*.14*prone,
+      const spread=loose?(assault?.377:.32):.218
+      end.set(turnOut?lerp(foot.localX,s*spread,slide):foot.localX+s*.14*prone,
         cos(angleDown)*heightFromPivot+sin(angleDown)*forwardFromPivot,
         -sin(angleDown)*heightFromPivot+cos(angleDown)*forwardFromPivot)
-      pole.set(s*(.18+.24*alarm)+dx*run*.38,0,-1)
-      solve(thigh,shin,start,end,pole,.42,.427)
+      const clearElbow=.89*smooth(foot.floor-lift,.21,.48)
+      const lateral=s*lerp(.18+.24*alarm+.74*lift+clearElbow,loose?(assault?2.5:1.34):.56,settle)
+      pole.set(lateral*cos(hipTurn)-sin(hipTurn),0,-cos(hipTurn)-lateral*sin(hipTurn))
+      solve(thigh,shin,start,end,pole,.42,.427,legTurn)
+      if(alive && fallen.length){
+        for(let retry=0;retry<4;retry++){
+          const gap=clearKnee(thigh,shin,start,end,root,fallen,s,legTurn)
+          if(!retry && !foot.rise && foot.surface!=null && (!moving || foot.surface>.08) &&
+            (gap<=.009 || foot.localX*s<.096 || foot.floor>.018 && (foot.surface>.001 || drive===0) &&
+             foot.floor>foothold(foot,fallen,true)+(moving?.016:.012)) &&
+            plantBoot(foot,shoe,thigh,shin,start,end,pole,root,fallen,lift,yaw,lowering,moving,drive,legTurn))break
+          if(gap>.009)break
+          end.y+=Math.min(.14,.032-gap)
+          solve(thigh,shin,start,end,pole,.42,.427,legTurn)
+        }
+      }
       shoe.position.copy(end)
+      foot.above=alive && fallen.length?end.y+root.position.y-sole:0
     }
-    kick*=Math.exp(-dt*23)
-    hit*=Math.exp(-dt*9)
+    if(!alive)restSurface(a,root,fall)
     return fall
   }
-  return {root,weapon,limbs,quality,update,fire(){kick=1;follow=.45},impact(){hit=1}}
+  return {root,weapon,limbs,quality,update,
+    recenter(){yaw=prevX=prevZ=undefined;still=0;gait.reset()},
+    fire(age=0){kick=Math.exp(-age*23);follow=.45;fired=true},
+    impact(age=0){hit=Math.exp(-age*9);struck=true}}
 }

@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/hud.css">
+<title>潮汐禁区 · 换防交火复核</title>
+<main id="field"><canvas id="world"></canvas></main>
+<dialog id="modal"></dialog><output hidden></output>
+<script type="module">
+import {createGame,step} from '../src/sim.js'
+import {makeHud} from '../src/hud.js'
+import {createView} from '../src/render.js'
+import {encodedModels} from '../src/models.js'
+import {aimAmount} from '../src/weapons.js'
+import {mix} from './mix.js'
+import {takes} from './scenarios.js'
+const params=new URLSearchParams(location.search)
+const low=params.has('low'),cpu=params.has('cpu')
+const fps=Number(params.get('fps')||30)
+const script=takes[params.get('take')]
+const canvas=document.querySelector('#world'),output=document.querySelector('output')
+const frames=params.get('samples')?new Set(params.get('samples').split(',').map(Number)):null
+const report=[],track=[]
+const post=(kind,body)=>fetch('/review-data/'+kind,{method:'POST',body})
+let proceed
+document.addEventListener('keydown',e=>{if(e.key==='Enter')proceed?.()})
+async function run(){
+  const game=createGame(1,script.seed,script)
+  const ctx=canvas.getContext('webgl2',{antialias:!low&&!cpu,preserveDrawingBuffer:true})
+  const ext=ctx.getExtension('WEBGL_debug_renderer_info')
+  console.log('WebGL',ext?ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL):'adapter',ctx.getContextAttributes().antialias,innerWidth,innerHeight)
+  const display=await createView(canvas,ctx,{low,software:cpu,fine:params.has('fine'),buffers:await encodedModels(low)})
+  const hud=makeHud(0,false,(type,pan=0,gain=1,id='ar',delay=0)=>track.push([game.time+delay,type,id,pan,gain]))
+  const p=game.players[0]
+  let id=0,ads=0,i=0,fallAt
+  for(let n=0;n<Math.round(script.seconds*fps);n++){
+    const t=n/fps,elapsed=n?1/fps:0
+    while(i<Math.round(t*60)){
+      step(game,[script.input(++i/60)])
+    }
+    const events=game.events.filter(e=>e.id>id)
+    if(events.length)id=events.at(-1).id
+    ads=aimAmount(p,ads,elapsed)
+    const {third,side}=script.input(t)
+    const shot=events.filter(e=>e.type==='shot')
+    const draw=!frames||frames.has(n)
+    if(p.status==='dead'){
+      fallAt??=t
+      ads=0
+    }
+    const view={third,side,yaw:p.yaw,pitch:p.pitch,
+      fall:fallAt==null?0:Math.min(1,(t-fallAt)/.78)}
+    const frame=display.draw({state:game,index:0,...view,ads,shots:shot,elapsed,
+      w:innerWidth,h:innerHeight,dpr:devicePixelRatio},draw)
+    hud(game,events,p.yaw,frame.weapon==='sighted',frame.steps,undefined,frame.framing,view)
+    const bearing=key=>{
+      const node=document.getElementById(key)
+      return node.hidden?null:parseFloat(node.style.transform.split('rotate(')[1])
+    }
+    report.push({n,hitAngle:bearing('direction'),passAngle:bearing('whiz'),t:t.toFixed(4),x:p.x,z:p.z,hp:p.hp,weapon:p.weapon,ads,cycle:p.cycle,mag:p.mag,
+      swap:p.swap,reload:p.reload,cam:frame.framing,events,
+      hit:!document.getElementById('hit').hidden?['left','top'].map(k=>
+        parseFloat(document.getElementById('hit').style[k])*.01*[innerWidth,innerHeight][k==='left'?0:1]):null})
+    if(!draw)continue
+    output.textContent='frame'+n
+    await new Promise(resolve=>{proceed=resolve})
+    output.textContent=''
+  }
+  if(!frames)await post('sound.wav',(await mix(track,script.seconds)).pcm)
+  const capture={low,software:cpu,fine:params.has('fine'),dpr:devicePixelRatio,width:innerWidth,height:innerHeight,rendered:[canvas.width,canvas.height],
+    antialias:ctx.getContextAttributes().antialias,renderer:ext?ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL):null}
+  await post('input.json',JSON.stringify({fps,script:params.get('take'),capture,report,track}))
+  display.dispose()
+  output.textContent='done'
+}
+run().catch(e=>{console.error(e.stack);output.textContent='failed'})
+</script>

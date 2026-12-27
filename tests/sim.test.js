@@ -2,6 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step, abandon } from '../src/sim.js'
 import { CACHES, EXITS, BOUNDS } from '../src/map.js'
+import { patrolClear } from '../src/routing.js'
+
+function besideCase(p,index){
+  const {x,z}=CACHES[index]
+  Object.assign(p,{x,z:z-1.45*Math.sign(z)})
+  assert.ok(patrolClear(p.x,p.z))
+}
 
 function close(actual, expected) {
   assert.ok(Math.abs(actual - expected) < 1e-6, expected + ' expected, got ' + actual)
@@ -56,9 +63,9 @@ test('J2: releasing, moving away or switching sources cancels the search', () =>
   step(g, [{search:true, right:1}], 1)
   assert.equal(p.near, null)
   assert.equal(p.search, 0)
-  Object.assign(p, CACHES[0])
+  besideCase(p,0)
   search(.6)
-  Object.assign(p, CACHES[1])
+  besideCase(p,1)
   search(.6)
   assert.deepEqual(g.opened, [])
   close(p.search, .6)
@@ -87,7 +94,7 @@ test('J2: only the assigned exit with loot counts, leaving resets progress', () 
   step(g, [], 4)
   assert.ok(p.inExit)
   assert.equal(p.extract, 0)
-  Object.assign(p, CACHES[0])
+  besideCase(p,0)
   step(g, [{search:true}], 1)
   Object.assign(p, EXITS[1])
   step(g, [], 4)
@@ -161,6 +168,50 @@ test('J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout', 
   assert.equal(p.hp, 5)
 })
 
+test('J3: keep the rifle down across held treatment without spending a kit early',()=>{
+  for(const hz of [30,60,120]){
+    const g=quiet(),p=g.players[0]
+    p.hp=1
+    for(let i=1;i<=4*hz;i++){
+      step(g,[{heal:true,fire:true}],1/hz)
+      assert.equal(p.hp,i<2*hz?1:i<4*hz?51:100)
+      assert.equal(p.meds,2-Math.floor(i/(2*hz)))
+      if(i>=hz && i<=3*hz)assert.equal(p.healPose,1)
+      assert.equal(p.mag,30)
+    }
+    assert.equal(p.healPose,0)
+  }
+  const g=quiet(),p=g.players[0]
+  p.hp=5
+  step(g,[{heal:true}],1.62)
+  step(g,[],.38)
+  assert.equal(p.healPose,0)
+  assert.equal(p.meds,1)
+  step(g,[{fire:true}])
+  assert.equal(p.mag,29)
+})
+
+test('J3: a queued switch or the last kit ends the treatment pose without a stray round',()=>{
+  for(const queue of [false,true]){
+    const g=quiet(),p=g.players[0]
+    p.hp=1
+    p.meds=queue?2:1
+    step(g,[{heal:true}],1.75)
+    assert.equal(p.healPose,1)
+    step(g,[{heal:true,weapon:queue?'sr':undefined,fire:true}],.25)
+    assert.deepEqual([p.hp,p.meds,p.heal,p.healPose,p.mag],[51,queue?1:0,0,0,30])
+    assert.equal(p.swap,0)
+    step(g,[{heal:true,fire:true}])
+    assert.equal(p.heal,0)
+    if(queue){
+      assert.equal(p.next,'sr')
+      assert.ok(p.swap>0)
+      assert.equal(p.mag,30)
+      assert.ok(!g.events.some(e=>e.type==='shot'))
+    }else assert.equal(p.mag,29)
+  }
+})
+
 test('J3: sight, projectiles and movement respect the same solid cover', () => {
   const g = createGame(), p = g.players[0]
   g.bots.length = 1
@@ -213,7 +264,7 @@ test('J3: timeout wins at the hard deadline even with loot in hand', () => {
 
 test('J4: two players cannot claim the same cache, remaining player can extract', () => {
   const g = quiet(2), [a,b] = g.players
-  Object.assign(b, CACHES[0])
+  besideCase(b,0)
   step(g, [{search:true}, {search:true}], 1)
   assert.equal(a.bag.length, 1)
   assert.equal(b.bag.length, 0)
@@ -223,7 +274,7 @@ test('J4: two players cannot claim the same cache, remaining player can extract'
   abandon(g, 0)
   assert.equal(a.status, 'abandoned')
   assert.equal(g.events.filter(e => e.type === 'end').length, 1)
-  Object.assign(b, CACHES[1])
+  besideCase(b,1)
   step(g, [{}, {search:true}], 1)
   step(g, [{}, {forward:1,sprint:true}], 8.25)
   step(g, [], 3)

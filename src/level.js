@@ -1,28 +1,37 @@
+import { barricade, freight, freightAtlas } from './freight.js'
+import { rigging } from './rigging.js'
+import { gantry } from './gantry.js'
+import { quay, mooring } from './quayside.js'
+import { traffic, fractures } from './paving.js'
+import { puddles } from './apron.js'
+import { ocean } from './ocean.js'
+import { skyTexture, skySample } from './weather.js'
+import { visibleTriangles, launchFaces, sunFaces, portView } from './static-faces.js'
 import { headlands, launch, shoreMaterial } from './shore.js'
+import { caseAtlas, caseUV } from './supply.js'
+import { angleAt, drawCase, PIN_Y, PIN_Z, releaseAt } from './cases.js'
 import { dockMaterial } from './dock-surface.js'
 import * as T from 'three'
 import { BLOCKS, CACHES, EXITS, EXIT_RADIUS, BOUNDS } from './map.js'
 
 const PI = Math.PI, TAU = PI * 2
 const up = new T.Vector3(0, 1, 0)
-export const SUN = new T.Vector3(-37,32,-53)
-const unitBox = new T.BoxGeometry(), plane = new T.PlaneGeometry()
-const pole = new T.CylinderGeometry(.5, .5, 1, 10)
-const iron = 0x273944, trim = 0xc8c6b5, safety = 0xeea538
+export const SUN = new T.Vector3(-37,21,-53)
+const unitBox = new T.BoxGeometry()
 
-// One indexed draw per material. Baking fixed transforms once avoids thousands
-// of tiny instance transforms on drivers with limited instancing support.
+// Bake fixed transforms into one indexed mesh per material. The two largest
+// meshes can skip long runs of indices that fall outside the player view.
 class Batch {
   shapes = new Map()
 
-  add(source, color, x, y, z, w, h, d, rotation) {
+  add(source, color, x, y, z, w, h, d, rotation, surface=0) {
     if (!this.shapes.has(source)) this.shapes.set(source, [])
     const transform = new T.Matrix4().compose(pos.set(x,y,z), rotation || identity, size.set(w,h,d))
-    this.shapes.get(source).push({ transform, color })
+    this.shapes.get(source).push({ transform, color, surface })
   }
 
-  box(x, y, z, w, h, d, color, yaw = 0) {
-    this.add(unitBox, color, x, y, z, w, h, d, turn.setFromAxisAngle(up, yaw))
+  box(x, y, z, w, h, d, color, yaw = 0, surface=0) {
+    this.add(unitBox, color, x, y, z, w, h, d, turn.setFromAxisAngle(up, yaw), surface)
   }
 
   beam(a, b, diameter, color) {
@@ -47,12 +56,13 @@ class Batch {
     const p = attr('position',3), n = attr('normal',3), c = attr('color',3)
     const stone = material.userData.coast ? attr('stone',1) : null
     const tex = material.map ? attr('uv',2) : null
+    const finish = tex ? attr('finish',3) : null
     const idx = count>65535 ? new Uint32Array(indices) : new Uint16Array(indices)
     const normalMatrix = new T.Matrix3(), v = new T.Vector3()
     let base = 0, next = 0
     for (const [shape, pieces] of this.shapes) {
       const {position,normal,uv,color:tones} = shape.attributes
-      for (const {transform,color} of pieces) {
+      for (const {transform,color,surface} of pieces) {
         normalMatrix.getNormalMatrix(transform)
         tint.set(color)
         for (let i=0; i<position.count; i++) {
@@ -62,8 +72,24 @@ class Batch {
           n.setXYZ(base+i,v.x,v.y,v.z)
           if(tones)c.setXYZ(base+i,tint.r*tones.getX(i),tint.g*tones.getY(i),tint.b*tones.getZ(i))
           else c.setXYZ(base+i,tint.r,tint.g,tint.b)
-          if (stone) stone.setX(base+i,shape.userData.rock?1:0)
-          if (tex) tex.setXY(base+i,uv.getX(i),uv.getY(i))
+          if (stone) stone.setX(base+i,shape.userData.rock?1:surface)
+          if(material.userData.supply){
+            const a=uv.getX(i),b=uv.getY(i)
+            const patch=caseUV(color,normal.getX(i),normal.getY(i),normal.getZ(i))
+            finish.setXYZ(base+i,a*2-1,b*2-1,color===0x91958c||color===0x777b76?1:0)
+            if(patch){
+              const [x,y,w,h]=patch
+              tex.setXY(base+i,(x+a*w)/1536,1-(y+(1-b)*h)/1536)
+            }else tex.setXY(base+i,-1,-1)
+          }else if(tex){
+            const pressed=shape.userData.pressed
+            finish.setXYZ(base+i,surface.kind||0,surface.side||0,pressed?position.getX(i):5)
+            if(pressed||shape.userData.skin)tex.setXY(base+i,uv.getX(i),uv.getY(i))
+            else if(surface.decal){
+              const [x,y,w,h]=surface.decal
+              tex.setXY(base+i,(x+uv.getX(i)*w)/2048,1-(y+(1-uv.getY(i))*h)/2048)
+            }else tex.setXY(base+i,-1,-1)
+          }
         }
         for (const i of shape.index.array) idx[next++] = i+base
         base+=position.count
@@ -99,37 +125,10 @@ function painted(size, draw, low) {
   return map
 }
 
-function weather(c, size, rand) {
-  const g = c.createLinearGradient(0, 0, 0, size)
-  for (const [at, color] of [[0,'#dbd5d0'], [.1,'#ffffff'], [.75,'#f8f6f3'], [1,'#b4aea7']])
-    g.addColorStop(at, color)
-  c.fillStyle = g
-  c.fillRect(0, 0, size, size)
-  c.fillStyle = '#755c4026'
-  for (let i=0; i<700; i++) {
-    const x=rand()*size, y=rand()*size
-    c.fillRect(x, y, rand()*3, rand()*6)
-    if (i<125) c.fillRect(x, rand()>.5 ? 0 : size, rand()*4, (rand()-.5)*130)
-  }
-}
-
-function freightLabel(c, s, rand) {
-  c.fillStyle = '#f5f6ed'
-  c.font = '900 italic 142px sans-serif'
-  c.fillText('T / L', 12, 196)
-  c.font = 'bold 39px monospace'
-  c.fillText('PORT  LOGISTICS', 20, 256)
-  c.fillRect(22, 279, 354, 6)
-  c.font = 'bold 24px monospace'
-  c.fillText('TLU 980461  4  |  22 G1', 20, 322)
-  for (let i=0; i<39; i++) c.fillRect(24+i*6, 342, 1+rand()*4, 32)
-  for (let i=0; i<2700; i++) c.clearRect(rand()*s, rand()*s, rand()*9, rand()*4)
-}
-
 function pavement(c, size, rand, low) {
   // The full apron is a single map. Contact shading lives in this texture,
   // so even devices without a shadow buffer keep the base of each stack legible.
-  c.fillStyle = '#778081'
+  c.fillStyle = '#737978'
   c.fillRect(0, 0, size, size)
   const m = size / (BOUNDS*2)
   c.translate(size/2, size/2)
@@ -137,11 +136,11 @@ function pavement(c, size, rand, low) {
   for (let x=-42; x<42; x+=6) for (let z=-42; z<42; z+=6) {
     c.fillStyle = 'rgba(50,52,48,' + rand()*.13 + ')'
     c.fillRect(x,z,6,6)
-    c.strokeStyle = '#2727256b'
-    c.lineWidth = .044
+    c.strokeStyle = low?'#27272562':'#27272536'
+    c.lineWidth = low?.029:.019
     c.strokeRect(x,z,6,6)
-    c.strokeStyle = '#fcf2dd69'
-    c.strokeRect(x+.065,z+.065,5.88,5.88)
+    c.strokeStyle = '#fcf2dd42'
+    c.strokeRect(x+.037,z+.037,5.924,5.924)
   }
   for (let i=0; i<9500; i++) {
     c.fillStyle = i%2 ? '#3b37321b' : '#f9eace1b'
@@ -161,9 +160,9 @@ function pavement(c, size, rand, low) {
     for (const x of [-3.63,3.48]) {
       c.fillStyle = gold
       c.fillRect(x,0,.15,31)
-      c.fillRect(x+.26,0,.045,31)
+      c.fillRect(x<0?-3.37:3.325,0,.045,31)
       c.fillStyle = white
-      for (let z=.5; z<31; z+=4) c.fillRect(x*.91,z,.11,1.35)
+      for (let z=.5; z<31; z+=4) c.fillRect(x<0?-3.23:3.12,z,.11,1.35)
     }
     c.fillStyle = white
     for (const z of [3,15,25]) {
@@ -187,6 +186,8 @@ function pavement(c, size, rand, low) {
     c.fillRect(-41,-41,82,.24)
     c.restore()
   }
+  traffic(c,rand)
+  fractures(c,rand)
   for (const {x,z} of EXITS) {
     c.fillStyle = '#29454e99'
     c.strokeStyle = white
@@ -238,61 +239,9 @@ function pavement(c, size, rand, low) {
   c.fillRect(0,0,size,size)
 }
 
-function container(batch, labels, block, tier, index, low) {
-  const {x,z,w,d} = block
-  const yaw = w>d ? PI/2 : 0
-  const length = Math.max(w,d)
-  const top = tier*3.05
-  const base = tier ? [0xd09848,0x34667a,0x96482d,0xb8b7a9][index%4] : block.color
-  const color = new T.Color(base).lerp(new T.Color(0x49606a),.19).multiplyScalar(.74)
-  const deep = new T.Color(color).multiplyScalar(.49)
-  const light = new T.Color(color).multiplyScalar(1.14)
-  const box = (a,b,c,s,t,u,tone) => batch.box(x+(yaw?c:a), top+b, z+(yaw?-a:c),s,t,u,tone,yaw)
-  box(0,1.525,0,2.84,3.01,length-.16,color)
-  for (const side of [-1,1]) {
-    for (const height of [.095,2.95]) box(side*1.44,height,0,.11,.17,length,deep)
-    for (let i=.45; i<length-.25; i+=low?.68:.44) box(side*1.439,1.52,i-length/2,.065,2.72,low?.33:.205,light)
-    const depth = (length/2-.075)*side
-    if(!low)for(const u of [-.72,.72]) {
-      box(u,1.52,depth+.013*side,1.33,2.76,.036,color)
-      for(const h of [.51,1.18,1.87,2.54])
-        box(u,h,depth+.033*side,1.19,.44,.045,light)
-    }
-    for (const a of [-1.4,1.4]) for(const h of [.12,2.93]) {
-      box(a,h,depth,.19,.22,.18,0x344047)
-      if(!low)box(a,h,depth+.094*side,.097,.072,.009,0x101818)
-      if(!low)box(a+Math.sign(a)*.099,h,depth,.012,.078,.084,0x101818)
-    }
-    for (const a of [-1.4,1.4]) box(a,1.52,depth,.19,3.04,.16,deep)
-    for (const height of [.085,2.96]) box(0,height,depth,2.82,.16,.16,deep)
-    box(0,1.52,depth,.04,2.8,.1,iron)
-    for (const a of [-1.18,-.22,.22,1.18]) {
-      box(a,1.52,depth+.05*side,.047,2.75,.075,0x9ba3a1)
-      for (const h of low?[1.35]:[.37,1.35,2.64]) box(a,h,depth+.083*side,.12,.07,.056,iron)
-    }
-    for (const a of [-.39,.39]) box(a,1.25,depth+.092*side,.39,.06,.048,trim)
-    box(.86*side,.79,depth+.045*side,.41,.24,.03,safety)
-    box(-.6*side,2.52,depth+.045*side,.53,.26,.03,0xd6d3bf)
-    const angle = yaw+side*PI/2
-    labels.add(plane,0xffffff,x+Math.sin(angle)*1.487,top+1.76,z+Math.cos(angle)*1.487,
-      3.65,2.67,1,turn.setFromAxisAngle(up,angle))
-    labels.add(plane,0xffffff,x+(yaw?depth+.081*side:0),top+2,z+(yaw?0:depth+.081*side),
-      1.04,.96,1,turn.setFromAxisAngle(up,yaw+(side===1?0:PI)))
-  }
-}
-
-function barricade(batch, {x,z,w,h,d,color}) {
-  batch.box(x,h/2,z,w,h,d,color)
-  batch.box(x,h-.16,z,w+.01,.24,d+.01,iron)
-  for (let i=-Math.max(w,d)/2+.35; i<Math.max(w,d)/2; i+=.67) {
-    if (w>d) batch.box(x+i,h-.16,z,.29,.24,d+.019,safety)
-    else batch.box(x,h-.16,z+i,w+.019,.24,.29,safety)
-  }
-}
-
-// Project layered, seamless value noise onto a high cloud deck.
-// Moving the camera translates the ground, not the celestial dome.
-function sky() {
+// The lighting volume is fixed in direction, even when the observer moves.
+function sky(image) {
+  const bank=skyTexture(image)
   const random = randomStream(644)
   const bytes = Uint8Array.from({ length: 256*256 }, () => random()*256)
   const noise = new T.DataTexture(bytes,256,256,T.RedFormat)
@@ -303,7 +252,7 @@ function sky() {
   noise.needsUpdate = true
   const material = new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false,
-    uniforms: { clouds: {value: noise} },
+    uniforms: { overcast:{value:bank}, hasBank:{value:!!image} },
     vertexShader: `
       varying vec3 dir;
       void main() {
@@ -313,26 +262,9 @@ function sky() {
     `,
     fragmentShader: `
       varying vec3 dir;
-      uniform sampler2D clouds;
+      ${skySample}
       void main() {
-        vec3 d=normalize(dir);
-        vec3 sunDir=normalize(vec3(-37.,32.,-53.));
-        float sun=max(0.,dot(d,sunDir));
-        float above=smoothstep(-.09,.74,d.y);
-        vec3 horizon=vec3(.65,.739,.76)+vec3(.18,.09,.014)*sun;
-        vec3 col=mix(horizon,vec3(.034,.162,.281),above);
-        vec2 p=d.xz*.024/max(.031,d.y+.013);
-        float f=texture2D(clouds,p).r*.47+texture2D(clouds,p*2.1).r*.24
-          +texture2D(clouds,p*4.3).r*.15+texture2D(clouds,p*8.7).r*.09
-          +texture2D(clouds,p*17.1).r*.05;
-        float height=smoothstep(.035,.17,d.y);
-        float density=smoothstep(.39,.68,f)*height;
-        vec3 cloud=mix(vec3(.91,.93,.95),vec3(.225,.295,.325),smoothstep(.51,.8,f));
-        cloud+=vec3(.5,.203,.06)*pow(sun,11.)*(1.-f);
-        col=mix(col,cloud,density);
-        col+=vec3(1.,.675,.337)*(.28*pow(sun,9.)+.77*pow(sun,77.)
-           +1.36*pow(sun,659.)+step(.99974,sun))*(1.-density*.75);
-        gl_FragColor=vec4(col,1.);
+        gl_FragColor=vec4(skyColor(normalize(dir)),1.);
         #include <colorspace_fragment>
       }
     `
@@ -340,112 +272,40 @@ function sky() {
   const dome = new T.Mesh(new T.SphereGeometry(1,16,8), material)
   dome.frustumCulled = false
   dome.renderOrder = 5
-  return { dome, noise }
-}
-
-function crane(batch,x,z,yaw,paint) {
-  const project = (a,b,c) => new T.Vector3(x+Math.cos(yaw)*a+Math.sin(yaw)*c,b,
-    z-Math.sin(yaw)*a+Math.cos(yaw)*c)
-  const box = (a,b,c,s,t,u,tone) => {
-    const p = project(a,b,c)
-    batch.box(p.x,p.y,p.z,s,t,u,tone,yaw)
-  }
-  const beam = (a,b,d,tone) => batch.beam(project(...a),project(...b),d,tone)
-  box(0,-1.4,0,25,2,14,0x596366)
-  for (const k of [-1,1]) {
-    for (const i of [-1,1]) {
-      box(9*i,.8,k*4,3.8,2.8,1.8,iron)
-      beam([9*i,1,k*4],[5*i,20,k*3],1.35,paint)
-      beam([5*i,20,k*3],[i*1.8,34,k*1.8],.85,paint)
-      beam([i*1.8,34,k*1.8],[i<0?-15:30,21,k*2],.12,iron)
-      beam([i*1.8,34,k*1.8],[i<0?-10:21,21,k*2],.095,iron)
-    }
-    box(7.5,19,k*2,48,1.25,.84,paint)
-    box(7.5,21.4,k*2,48,.6,.63,paint)
-    for (let i=-16; i<31; i+=2)
-      beam([i,19.35,k*2],[i+2,21.4,k*2],.27,paint)
-  }
-  box(0,34,0,4.5,1.65,4.2,paint)
-  box(0,35.35,0,1.2,1.3,1.2,safety)
-  box(0,20,0,11,2.2,6.9,paint)
-  box(-11,23.8,0,8,4,5.75,trim)
-  box(-10,24.6,0,6.2,1.55,5.8,iron)
-  box(-11,26,0,8.2,.42,6,paint)
-  box(8,17,2,3,2.6,3,trim)
-  box(8,17.4,2,3.1,1.3,3.1,0x345870)
-  box(21,18,0,4,.9,5,iron)
-  for (const side of [-1,1]) box(21+side*1.55,14,0,.085,8,.085,iron)
-  box(21,10,0,5,.7,2.5,safety)
-  box(21,9,0,.32,2,.32,iron)
-  box(21.3,8,0,.96,.3,.32,iron)
+  return { dome, noise, bank }
 }
 
 function coast(batch,low) {
+  const lines=rigging()
   headlands(batch,low,randomStream(358))
-  for (const sign of [1,-1]) {
-    for (let i=-42; i<=42; i+=3) {
-      batch.box(42.28*sign,.45,i,.12,.93,.12,iron)
-      batch.box(i,.45,42.28*sign,.12,.93,.12,iron)
-    }
-    for (const h of [.42,.88]) {
-      batch.box(42.28*sign,h,0,.085,.085,84.6,h>.8?safety:iron)
-      batch.box(0,h,42.28*sign,84.6,.085,.085,h>.8?safety:iron)
-    }
-    for (const i of [-1,1]) {
-      batch.box(42.6*sign,6,28*i,.24,12,.24,iron)
-      batch.box(42.6*sign,12,28*i,.95,1.7,3.6,iron)
-      for (const j of [-1,1]) {
-        batch.box(42.1*sign,12,28*i+j*.83,.035,1.3,1.4,trim)
-      }
-    }
-    crane(batch,-24*sign,-54*sign,sign===1?-.15:PI-.15,0xce5629)
-    crane(batch,55*sign,2*sign,sign*PI*.5,0xdc8f27)
+  quay(batch,low)
+  for(const sign of [1,-1]){
+    gantry(batch,-24*sign,-54*sign,sign===1?-.15:PI-.15,sign===1?0xb94729:0xb45532,low,false,lines)
+    gantry(batch,55*sign,2*sign,-sign*PI*.5,sign===1?0xc7862f:0x416870,low,true,lines)
   }
+  return lines.build()
 }
 
 function lootCase(batch, {x,z}, lidMaterial) {
   const side = z>0?1:-1
-  const lid = new Batch()
-  batch.box(x,.32,z,1.25,.58,.77,0x35434a)
-  batch.box(x,.605,z,1.14,.013,.67,0x0d1114)
-  batch.box(x,.13,z,1.32,.16,.82,iron)
-  for (const sign of [-1,1]) {
-    batch.box(x+sign*.55,.34,z,.14,.57,.84,0x192226)
-    for(const dir of [-1,1]) {
-      for (const h of [.086,.515]) {
-        batch.box(x+sign*.565,h,z+dir*.365,.21,.145,.13,0x344149)
-        batch.box(x+sign*.568,h,z+dir*.436,.053,.047,.023,0x91958c)
-      }
-      batch.box(x+dir*.347,.334,z+sign*.387,.095,.348,.043,0x213135)
-      batch.box(x+dir*.347,.433,z+sign*.421,.111,.127,.045,0x777b76)
-      batch.box(x+dir*.347,.419,z+sign*.455,.059,.078,.037,0x28363a)
-      lid.box(dir*.34,.054,.398+sign*.411,.115,.07,.04,0x222a30)
-      lid.box(dir*.31,.197,.389+sign*.19,.26,.021,.06,0xd36c1e)
-    }
-    batch.box(x,.37,z+sign*.391,.36,.12,.038,0x151a1e)
-    batch.box(x,.37,z+sign*.412,.26,.07,.025,0xc6bda8)
-    batch.box(x,.53,z+sign*.392,1.08,.07,.03,0xf18c16)
-    batch.box(x+sign*.637,.38,z,.047,.2,.47,0xe57821)
-    lid.box(sign*.54,.1,.4,.137,.22,.87,0x283035)
-    lid.box(sign*.54,-.04,.84,.16,.26,.06,0xe3b879)
-    lid.box(sign*.54,-.06,.877,.094,.09,.02,iron)
-  }
-  lid.box(0,.095,.4,1.31,.19,.834,0xff870a)
-  lid.box(0,.198,.4,.76,.034,.53,0xffae16)
-  for (const t of [-1,0,1])
-    lid.box(t*.14,.218,.4,.076,.015,.31,iron,-.32)
-  lid.box(0,.1,.822,.36,.073,.028,0xfff89a)
-  lid.box(0,.002,.4,1.14,.018,.72,iron)
+  const lid = new Batch(), latch = new Batch()
+  drawCase(batch,lid,latch,x,z)
   const mesh = lid.mesh(lidMaterial)
+  const clasps = latch.mesh(lidMaterial)
+  clasps.position.set(0,PIN_Y,PIN_Z)
+  clasps.name = 'Releases'
+  clasps.receiveShadow = true
+  mesh.add(clasps)
   mesh.position.set(x,.61,z-side*.4)
   mesh.rotation.order = 'YXZ'
   mesh.rotation.y = side===1 ? 0 : PI
   mesh.receiveShadow = true
-  return mesh
+  return {lid:mesh,clasps}
 }
 
 function exitBeacon({x,z}) {
   const signal = new T.Group()
+  signal.userData.navigation=true
   signal.position.set(x,.025,z)
   const ring = new T.Mesh(new T.RingGeometry(EXIT_RADIUS-.21,EXIT_RADIUS,64),
     new T.MeshBasicMaterial({ color: 0x44ffac, side: T.DoubleSide }))
@@ -475,19 +335,19 @@ function exitBeacon({x,z}) {
   for (const k of [-1,1]) for (const h of [0,.72]) {
     chevrons.beam(new T.Vector3(0,h,0),new T.Vector3(k*.95,h+.51,0),.23,0x32ff99)
   }
-  const arrow = chevrons.mesh(new T.MeshBasicMaterial({ fog:false }))
+  const arrow = chevrons.mesh(new T.MeshBasicMaterial({ fog:false, transparent:true, depthWrite:false }))
   signal.add(arrow)
   return { signal, arrow, ring }
 }
 
-export function createLevel(scene, low=false, software=false) {
+export function createLevel(scene, low=false, software=false, image=null, crisp=false) {
   const root = new T.Group()
   const previousFog = scene.fog
-  const {dome,noise} = sky()
+  const {dome,noise,bank} = sky(image)
   root.add(dome)
   scene.add(root)
-  scene.fog = new T.Fog(0xa9bec4,19,140)
-  const sun = new T.DirectionalLight(0xffd6ac,3.22)
+  scene.fog = new T.Fog(0x789396,17,139)
+  const sun = new T.DirectionalLight(0xffc287,3.77)
   sun.position.copy(SUN)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left:-61, right:61, top:61, bottom:-61, near:1, far:147 })
@@ -504,41 +364,61 @@ export function createLevel(scene, low=false, software=false) {
 
   // The static light rig lets the light renderer shade flat dock panels at
   // their vertices. High quality also accounts for the static shadow map.
-  const dock=(surface,config)=>dockMaterial(surface,noise,config,low?[hemi,sun,bounce]:null)
+  const wet=puddles(bank,low,software)
+  const dock=(surface,config)=>dockMaterial(surface,noise,config,low?[hemi,sun,bounce]:null,wet.uniforms,software)
+  const sheet=low?(crisp?1536:1024):2048
   const floor = new T.Mesh(new T.PlaneGeometry(84,84),
-    dock('road',{map:painted(low ? 1024 : 2048,pavement,low)}))
+    dock('road',{map:painted(sheet,pavement,low)}))
   floor.rotation.x = -PI/2
   floor.receiveShadow = true
-  const sea = new T.Mesh(new T.PlaneGeometry(350,350),dock('sea',{color:0x254b5c}))
-  sea.rotation.x = -PI/2
-  sea.position.y = -1.05
+  const water=ocean(bank,low),sea=water.mesh
   root.add(floor,sea)
 
-  const cargo = new Batch(), labels = new Batch(), horizon = new Batch(), cases = new Batch()
-  BLOCKS.forEach((block,index)=>{
-    if (block.type==='wall') barricade(cargo,block)
-    else for (let i=0; i<Math.round(block.h/3.05); i++) container(cargo,labels,block,i,index,low)
+  const cargo = new Batch(), horizon = new Batch(), cases = new Batch()
+  let serial=0
+  BLOCKS.forEach(block=>{
+    if (block.type==='wall') barricade(cargo,block,low)
+    else for (let i=0; i<Math.round(block.h/3.05); i++) freight(cargo,block,i,serial++,low)
   })
-  coast(horizon,low)
-  const plain = shoreMaterial(noise)
-  const holds = cargo.mesh(dock('metal',{map:painted(256,weather,low)}))
+  const stays=coast(horizon,low)
+  wet.connect(floor,dome,horizon,new Batch(),SUN)
+  const plain = shoreMaterial(noise,bank)
+  const holds = cargo.mesh(dock('enamel',{map:painted(sheet,freightAtlas,low)}))
   holds.castShadow = holds.receiveShadow = true
-  const stamps = labels.mesh(new T.MeshLambertMaterial({
-    map:painted(512,freightLabel,low),alphaTest:.42
-  }))
-  stamps.receiveShadow = true
-  root.add(holds, stamps, horizon.mesh(plain))
-  const ferry=launch(new Batch(),noise)
+  const far=horizon.mesh(plain)
+  far.castShadow=far.receiveShadow=!low
+  root.add(holds,far,stays)
+  if(software && low){
+    holds.renderOrder=-3
+    far.renderOrder=3
+  }
+  const ferry=launch(new Batch(),noise,bank,low)
   const boats=[ferry,ferry.clone()]
   for(const [i,boat] of boats.entries()) {
     const sign=i===0?1:-1
     boat.position.set(-sign*4.03,-1.05,-sign*49.6)
     boat.rotation.y=(i===0?0:PI)-.315
+    boat.receiveShadow=boat.castShadow=!low
     boat.name='Pilot boat'
     root.add(boat)
   }
-  const crate=dock('metal')
-  const lids = CACHES.map(cache => lootCase(cases,cache,crate))
+  if(software && low){
+    const {submit,restore}=launchFaces(ferry.geometry)
+    for(const boat of boats){
+      boat.onBeforeRender=submit
+      boat.onAfterRender=restore
+    }
+  }
+  // The launch and the moving lines share their steel finish. Compile
+  // terrain branches only on the pass that actually draws the shore.
+  if(software && low)ferry.material.defines={...ferry.material.defines,PILOT_ONLY:1}
+  const lines=mooring(boats,software && low?ferry.material:plain,low)
+  root.add(lines.mesh)
+  water.connect([dome,far,stays,lines.mesh,...boats],[hemi,bounce,sun],software?far:null)
+  const crate=dock('metal',{map:painted(low&&!crisp?768:1536,caseAtlas,low)})
+  crate.userData.supply=true
+  const caches = CACHES.map(cache => lootCase(cases,cache,crate))
+  const lids = caches.map(cache => cache.lid)
   const boxes = cases.mesh(crate)
   boxes.castShadow = boxes.receiveShadow = true
   root.add(boxes,...lids)
@@ -548,13 +428,34 @@ export function createLevel(scene, low=false, software=false) {
   if(software)root.traverse(o=>{
     if(o.material?.map)o.material.map.anisotropy=1
   })
+  if(software && low){
+    dome.material.userData.skyNoise=noise
+    for(const o of [holds,far,boxes,floor])o.userData.fixed=true
+  }
+  if(!software && !low){
+    sun.updateWorldMatrix(true,false)
+    sun.shadow.updateMatrices(sun)
+    for(const mesh of [holds,far,boxes])sunFaces(mesh,sun)
+  }
+  if(!software){
+    portView(holds)
+    portView(far)
+  }
+  let cull
   const opens = lids.map(()=>null)
   return {
+    reflectActors:wet.actors,
+    prepare(camera){
+      if(!software)return
+      cull??=[holds,far,boxes].map(visibleTriangles)
+      for(const submit of cull)submit(camera)
+    },
     separateBackdrop(layer) {
+      if(software)cull??=[holds,far,boxes].map(visibleTriangles)
       // Lids and exit beacons still animate even when the camera is steady.
       for (const child of root.children) {
         if (child.isLight) child.layers.enable(layer)
-        else if (child.isMesh && !lids.includes(child) && !boats.includes(child)) child.layers.set(layer)
+        else if (child.isMesh && child!==sea && child!==stays && child!==lines.mesh && !lids.includes(child) && !boats.includes(child)) child.layers.set(layer)
       }
     },
     animateShadows() {
@@ -563,24 +464,26 @@ export function createLevel(scene, low=false, software=false) {
       sun.shadow.autoUpdate=!low && !software
       sun.shadow.normalBias=.022
     },
-    update(seconds, opened, activeExitIndex) {
+    update(seconds, opened, activeExitIndex, openedAt, throughGlass=0) {
+      water.update(seconds)
       for(const [i,boat] of boats.entries()) {
         const t=seconds*1.47+i*PI
         boat.position.y=-1.05+.071*Math.sin(t)
         boat.rotation.z=.012*Math.sin(t+.56)
       }
-      lids.forEach((lid,i)=>{
-        if (opened.has(i)) {
-          opens[i] ??= seconds
-          const progress = Math.min(1,Math.max(0,(seconds-opens[i])*4))
-          lid.rotation.x = -1.86*(1-(1-progress)**3)
-        } else {
-          lid.rotation.x = 0
-          opens[i] = null
-        }
+      lines.update()
+      caches.forEach(({lid,clasps},i)=>{
+        if(opened.has(i))opens[i] ??= openedAt?.[i]??seconds
+        else opens[i]=null
+        lid.rotation.x=angleAt(seconds,opens[i])
+        clasps.rotation.x=releaseAt(seconds,opens[i])
       })
       exits.forEach(({signal,arrow,ring},i)=>{
         signal.visible = activeExitIndex==null || i===activeExitIndex
+        // Navigation glyphs do not belong inside the magnified sight.
+        // Keep the waterline and the actual extraction boundary visible.
+        arrow.visible = throughGlass<1
+        arrow.material.opacity = 1-throughGlass
         arrow.position.y = 6.2+.16*Math.sin(seconds*3.5)
         // Pulse the light, never the boundary used by the simulation.
         ring.material.color.g = .88+.12*Math.cos(seconds*4)
@@ -600,6 +503,10 @@ export function createLevel(scene, low=false, software=false) {
         material.dispose()
       }
       noise.dispose()
+      water.dispose()
+      wet.dispose()
+      bank.dispose()
+      image?.close()
       sun.shadow.dispose()
     }
   }

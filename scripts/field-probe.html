@@ -1,0 +1,549 @@
+<style>
+#localLab{width:min(630px,94vw,var(--dialog-w));border-top:3px solid var(--orange);padding:clamp(16px,3vw,32px);font-size:14px;color:#c8dadd;line-height:1.68;background:linear-gradient(150deg,#132830,#071218)}
+#localLab h2,#localLab p,#localLab h3{margin:0}
+#localLab h2{font-size:1.65em;color:#fff;line-height:1.2}
+#localLab .runner{display:flex;align-items:stretch;gap:12px;margin-top:18px}
+#localLab .runner>*{min-width:0;padding-inline:8px}
+#localLab .runner>.cta{flex:1.3}
+#localLab #testQuality{min-height:44px}
+#localLab .out{display:none;color:var(--mint);font-weight:650;text-underline-offset:.24em}
+html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-height:44px}
+#localLab .exit{display:flex;align-items:center;justify-content:center}
+#localLab .exit>a{padding:0 5px}
+#localLab #testRaid,#localLab #testReturn,#localLab .cta{line-height:1.36}
+#localLab .lab-head>label{flex-shrink:0}
+#eventInfo p{word-break:keep-all;overflow-wrap:anywhere}
+#eventInfo small{display:block;line-height:1.55;color:#ffca83}
+#localLab .band>div>span{min-width:0}
+#localLab .band b{white-space:nowrap}
+@media(max-width:480px){
+  #localLab .band b{font-size:clamp(14px,4vw,18px)}
+  #localLab span, #localLab select{letter-spacing:0}
+  #localLab .runner{flex-wrap:wrap}
+  #localLab .runner>.cta{flex:1 0 100%}
+  #localLab .phase #saveSample{padding-inline:9px}
+}
+@media(max-width:480px){
+  #localLab .lab-head{flex-wrap:wrap;gap:4px 8px}
+  #localLab .lab-head .exit:not([hidden]){order:1;width:100%;justify-content:start;margin:-4px 0 -4px -5px}
+  html:not([data-hosted]) #testExit{display:none}
+}
+@media(max-width:340px){
+  #localLab #scheme{font-size:11px}
+  #localLab .lab-flag{font-size:9px}
+  #localLab #testTitle{font-size:16px}
+}
+#localLab button{font-size:1em;letter-spacing:.035em;min-height:44px;height:auto;flex:1;font-weight:750}
+#localLab button:not(.cta),#localReport{background:#ffffff08;border:1px solid #c6ebf753;color:#eefcfe}
+#localLab button:not(.cta):hover,#localReport:hover{border-color:var(--orange)}
+#localLab .lab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#localLab .lab-flag{display:block;font-size:.82em;letter-spacing:.21em;margin-bottom:6px;color:#ffb66b;font-weight:700}
+#localLab p{color:#c0d4da;text-wrap:pretty}
+#localLab .band{margin:14px 0;padding:12px 0;border-block:1px solid #dbe8f22e}
+#localLab .band>div:not(.phase){display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#localLab b{font:bold 1.8em/1.4 Arial;color:white;display:block}
+#localLab .measured{color:var(--mint)}
+#localLab .phase #duration{white-space:nowrap}
+#localLab .fine{font-size:.9em;color:#98b4be}
+#localLab select{background:#0b1b20;border:1px solid #b4e0ef5e;color:#fff;padding:9px;font:inherit}
+#localLab canvas{display:block;width:100%;height:76px;background:#041215;margin-top:12px}
+#localLab .phase{display:flex;justify-content:space-between;gap:14px;align-items:center}
+#localLab .phase button{flex:none;padding-inline:15px}
+#localLab details{margin-top:12px}
+#localLab summary{cursor:pointer;color:var(--mint)}
+#localLab .readings{margin:10px 0 14px}
+#localLab .readings td{white-space:nowrap}
+#localLab .readings tr.now{color:var(--mint)}
+#localLab .results{overflow-x:auto}
+#localLab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#localLab td,#localLab th{text-align:right;padding:.3em;border-bottom:1px solid #b2e4f52e}
+#localLab td:first-child,#localLab th:first-child{text-align:left}
+#localReport{min-height:44px;width:100%}
+body:has(#probeTick:not([hidden])) #keyGuide{display:none}
+#probeTick{position:fixed;bottom:max(2.25vh, var(--safe-bottom));left:50%;transform:translateX(-50%);background:#0a161cd6;color:#e2fff5;padding:5px 10px;font-size:13px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Keep the repeat buttons visible alongside the previous measurements on
+   a laptop. The expanded event log can still scroll inside the dialog. */
+@media(min-width:890px){
+  #localLab:has(#testResult:not([hidden]) .readings:not([hidden])){width:min(990px,94vw,var(--dialog-w));padding:22px 27px}
+  #localLab #testResult:not([hidden]):has(.readings:not([hidden])){
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px
+  }
+  #testResult>.phase,#testResult>details{grid-column:1/-1}
+  #localLab .readings:not([hidden]){grid-column:2;grid-row:2/5;align-self:stretch;
+    border-left:1px solid #dbe8f22e;padding:14px 0 0 24px;margin:14px 0 0}
+  #localLab .readings table{margin:13px 0 15px}
+  #localLab .readings td,#localLab .readings th{padding:7px 3px}
+  #eventInfo{margin-top:7px}
+}
+@media(min-width:890px) and (max-height:770px){
+  #localLab:has(#testResult:not([hidden]) .readings:not([hidden])){font-size:13px;padding:14px 24px}
+  #localLab .lab-head{margin-bottom:10px}
+  #localLab .runner{margin-top:10px}
+  #localLab canvas{height:60px;margin-top:8px}
+}
+@media(max-width:600px),(max-height:550px){#localLab{font-size:12px;padding:14px}#localLab .runner{gap:6px}#probeTick{bottom:auto;top:24%;font-size:11px}}
+/* In a short viewport the report scrolls between its title and actions.
+   A separate scroll area keeps every line readable above the buttons. */
+@media(max-height:550px) and (min-width:481px){
+  #localLab[open]{
+    display:flex;flex-direction:column;max-height:min(94dvh,var(--dialog-h));
+    width:min(800px,96vw,var(--dialog-w));padding:9px 16px 11px
+  }
+  #localLab .lab-head,#localLab .runner{flex-shrink:0}
+  #localLab .lab-head{margin-bottom:4px}
+  #localLab .lab-flag{display:none}
+  #localLab .band{margin:5px 0;padding:6px 0}
+  #localLab .runner{margin-top:8px}
+  #localLab #testIntro,#localLab #testResult{overflow:auto;overscroll-behavior:contain}
+  #localLab #testResult:not([hidden]){
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    align-items:start;column-gap:20px
+  }
+  #localLab #testResult>.phase{grid-column:1;grid-row:1}
+  #localLab #testResult>.band{grid-column:1;grid-row:2}
+  #localLab #sampleSize{grid-column:1;grid-row:3}
+  #localLab #eventInfo{grid-column:2;grid-row:1/3;margin:7px 0 0}
+  #localLab #testResult details{grid-column:1/-1;grid-row:5;margin-top:8px}
+  #localLab #testResult details:not([open]){grid-column:2;grid-row:3;margin:4px 0 0}
+  #localLab .band canvas{height:40px;margin-top:5px}
+  #localLab .readings:not([hidden]){
+    grid-column:1/-1;grid-row:4;padding:9px 0 0;border:0;margin:10px 0;border-top:1px solid var(--line)
+  }
+  #localLab .phase #saveSample{padding-inline:8px}
+  #localLab .phase{gap:6px}
+  #localLab .phase #sampleInfo{line-height:1.45}
+  #localLab .band b{font-size:clamp(14px,2.35vw,20px)}
+  #localLab .band>div:not(.phase){gap:5px}
+  #localLab .readings table{margin:2px 0}
+}
+@media(max-height:370px) and (min-width:481px){
+  #localLab[open]{max-height:min(97dvh,var(--dialog-h));padding:6px 11px 9px}
+  #localLab .band canvas{height:28px}
+  #localLab .band .fine{line-height:1.3}
+  #localLab .band b{font-size:14px}
+  #localLab .runner{margin-top:5px}
+  #localLab #testResult{line-height:1.45}
+  #localLab #testResult .phase #saveSample{padding-inline:6px}
+  #localLab #sampleInfo{font-size:11px}
+}
+</style>
+<dialog aria-labelledby="testTitle" id="localLab">
+  <div class="lab-head"><div><span class="lab-flag">TIDAL LOCK　/　LOCAL</span><h2 id="testTitle">本机实战测试</h2></div>
+    <div class="exit" id="testExit"><a class="out" href="/">回到正式大厅</a></div>
+    <label id="scheme">画质　<select id="testQuality"><option value="auto">自动</option><option value="high">精细</option><option value="low">节能</option></select></label>
+  </div>
+  <div id="testIntro">
+    <p>固定顺序测试开火、举镜、转向和换枪。先用自动画质，测完可换档对比。</p>
+    <div class="band"><strong>手动实战中按 Esc 或点暂停查看表现</strong>
+    <p>WASD 移动，右键瞄准，左键开火。触屏建议横握，左手移动，右手转向和射击。</p></div>
+    <p class="fine">载入后开始计时，请保持前台。测试用独立存档，读数不上传。</p>
+  </div>
+  <section id="testResult" hidden>
+    <div class="phase"><span id="sampleInfo"></span><button id="saveSample">导出数据</button></div>
+    <div class="band">
+      <div><span>场景更新 / 秒<b class="measured" id="sceneRate"></b></span><span>帧间隔 P95<b id="gapValue"></b></span><span>超过 50 毫秒<b id="longCount"></b></span></div>
+      <canvas id="timings" width="1100" height="152" aria-label="场景更新间隔，超过 50 毫秒的时段用橙色标示"></canvas>
+      <div class="fine phase"><span>每格取最长间隔，橙色超过 50 毫秒</span><span id="duration"></span></div>
+    </div>
+    <div id="sampleSize" class="fine"></div>
+    <div class="readings" id="comparison" hidden>
+      <strong>同窗口试射对照</strong>
+      <div class="results">
+        <table><thead><tr><th>设置</th><th>场景像素</th><th>每秒更新</th><th>P95</th><th>开火回执</th></tr></thead><tbody id="previous"></tbody></table>
+      </div>
+      <p class="fine">同尺寸、同像素比的完整试射，每档保留最近一次。时间单位为毫秒，开火回执取中位数。刷新页面后清空。</p>
+    </div>
+    <div id="eventInfo"></div>
+    <details><summary>逐次输入与测量方法</summary>
+      <p class="fine">界面更新是浏览器动画帧回调，场景更新只统计收到新画面的回调。软件绘制表示浏览器报告了软件适配器。兼容绘制表示启动时两次绘制都较慢，改用简化路径。WebGL 2 表示常规路径，无法据此判断显卡。</p>
+      <table><thead><tr><th>操作</th><th>弹数变化</th><th>画面回执</th></tr></thead><tbody id="receipts"></tbody></table>
+      <p class="fine">单位为毫秒。每次渲染回调检查一次新场景。P95 表示 95% 的场景间隔不超过这个数。图中不包含后台和暂停时间。</p>
+      <p class="fine">只对干净的按下动作计时，连射取第一发。弹数变化来自屏幕计数器，画面回执来自游戏提交的首个对应射击帧。开镜包含抬枪时间。转向采样采用静止后首个方向键和发生旋转的相机帧。未观察到的事件记为横杠。显示器扫描和像素响应未计入。</p>
+    </details>
+  </section>
+  <div class="runner">
+    <button class="cta" id="testAuto">试射采样 · 18 秒</button>
+    <button id="testRaid">手动实战</button>
+    <button id="testReturn">返回大厅</button>
+  </div>
+</dialog>
+<output hidden id="probeTick"></output>
+<script type="module">
+const base='SOURCE_DIGEST'
+const $=id=>document.getElementById(id),box=$('localLab'),menu=$('modal'),field=$('field')
+const names={sr:'SR-5',ar:'AR-30',smg:'SM-36'}
+const modes={auto:'自动',low:'节能',high:'精细'}
+const moves={fire:'开火',aim:'举镜',turn:'转向',swap:'换枪'}
+const round=x=>Math.round(x*10)/10
+const quantile=(values,q=.5)=>{
+  if(!values.length)return null
+  const ordered=values.slice().sort((a,b)=>a-b)
+  return round(ordered[Math.ceil(q*ordered.length)-1])
+}
+const ms=x=>x==null?'—':round(x)+'\u00a0ms'
+const clock=()=>performance.now()
+let run,last,auto=false,opening
+const historyByMode=new Map()
+let sampleId=0
+function remember(data){
+  if(!data.requested || data.interrupted || data.resized || !data.gaps.length ||
+    !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))return
+  data.sampleId=++sampleId
+  const {sampleId:id,requested,quality,resolution,buffer,dpr}=data
+  historyByMode.set(requested,{id,requested,quality,resolution,buffer,dpr,...describe(data)})
+}
+function compare(data){
+  const records=[...historyByMode.values()].filter(r=>r.dpr===data.dpr &&
+    r.resolution[0]===data.resolution[0] && r.resolution[1]===data.resolution[1])
+  const table=$('previous')
+  table.replaceChildren()
+  for(const r of records){
+    const row=table.insertRow()
+    if(r.id===data.sampleId && !data.resumed)row.className='now'
+    for(const item of [modes[r.requested],r.buffer.join('×'),r.sceneHz,r.p95,r.median.fire]){
+      row.insertCell().textContent=item??'—'
+    }
+  }
+  $('comparison').hidden=!data.sampleId || data.resumed || records.length<2
+  return data.auto?records:[]
+}
+function repeatable(){
+  return !!(run?.data.auto && run.data.range && run.data.complete && !run.data.resumed &&
+    menu.open && $('resume') && $('abandon'))
+}
+function describe(data){
+  const gaps=data.gaps.map(e=>e[1]),p95=quantile(gaps,.95)
+  const elapsed=data.activeMs
+  return {uiHz:elapsed?round(data.ticks*1000/elapsed):0,sceneHz:elapsed?round(gaps.length*1000/elapsed):0,p95,
+    over50:gaps.filter(g=>g>50).length,
+    median:Object.fromEntries(Object.keys(moves).map(k=>[k,quantile(data.inputs
+      .filter(r=>r.kind===k&&r.receipt!=null).map(r=>r.receipt))]))}
+}
+function open(data){
+  const live=!!$('world') && !$('field').hidden
+  $('testIntro').hidden=!!data
+  $('testResult').hidden=!data
+  $('testTitle').textContent=data?'本机表现':'本机实战测试'
+  const repeat=repeatable()
+  $('testRaid').hidden=live||menu.open
+  $('testAuto').hidden=$('scheme').hidden=(live||menu.open)&&!repeat
+  $('testAuto').textContent=repeat?'结束本轮并重测':'试射采样 · 18 秒'
+  $('testReturn').textContent=menu.open?'返回游戏菜单':'测试大厅'
+  $('testExit').hidden=live||menu.open
+  if(data){
+    const stat=describe(data)
+    last=structuredClone({...data,activeMs:round(data.activeMs),summary:stat})
+    last.comparisons=compare(data)
+    const title=data.resumed?'试射续玩':data.auto?'固定试射':data.range?'手动试射':'手动实战'
+    const {resolution,buffer,dpr,quality,requested,thread,software}=data
+    const scheme=requested==='auto'?'自动 → '+modes[quality]:modes[quality]
+    $('sampleInfo').textContent=title+' / '+scheme+' · '+(software?'软件绘制':data.compat?'兼容绘制':'WebGL 2')
+    $('sampleSize').textContent='场景 '+buffer.join(' × ')+' px　/　窗口 '+resolution.join(' × ')+
+      '　/　像素比 '+round(dpr)+(data.entryMs!=null?'　/　进场 '+ms(data.entryMs):'')+
+      '　/　界面 '+stat.uiHz+' 次/秒'+(thread==='worker'?'　/　独立线程':'')
+    $('duration').textContent=(data.activeMs/1000).toFixed(1)+' 秒'
+    $('sceneRate').textContent=data.gaps.length?stat.sceneHz:'—'
+    $('gapValue').textContent=ms(stat.p95)
+    $('longCount').textContent=stat.over50+' 次'
+    const show=(txt,tag='p')=>{const p=document.createElement(tag);p.textContent=txt;return p}
+    const lines=$('eventInfo')
+    lines.replaceChildren()
+    for(const kind of Object.keys(moves)){
+      const list=data.inputs.filter(e=>e.kind===kind)
+      if(!list.length)continue
+      const count=list.filter(e=>e.receipt!=null).length
+      const hud=kind==='fire'?'　弹数 '+ms(quantile(list.filter(e=>e.hud!=null).map(e=>e.hud))):''
+      lines.append(show(moves[kind]+'　'+count+' / '+list.length+' 次　画面中位 '+ms(stat.median[kind])+hud))
+    }
+    if(data.complete && data.sampleId && !data.resumed && !data.resized && data.gaps.length){
+      const tip=stat.p95>50 ? quality==='low'
+        ? software?'已是节能档。可在启用图形加速的浏览器上复测。':'已是节能档。可关闭后台应用后在相同尺寸复测。'
+        :'长帧较多。切到节能档再测一轮，看 P95 和开火回执是否缩短。'
+        :stat.p95<=33.4?'至少 95% 的场景间隔在约 33 毫秒内。可用手动实战复查跟枪。'
+        :'有些场景间隔超过 33 毫秒。可再测另一档，比较举镜和开火。'
+      lines.append(show(tip,'small'))
+    }
+    if(!data.inputs.length)lines.append(show('本段尚未观察到开火、举镜、换枪或方向键转向。'))
+    if(data.complete && !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))
+      lines.append(show('没有可确认的开火画面。本轮不参与对比，建议使用节能档重测。','small'))
+    if(data.resized)lines.append(show('采样中窗口大小改变，显示的是开始时的尺寸。','small'))
+    if(data.interrupted)lines.append(show('试射在中途停止，读数只覆盖实际进行的片段。'))
+    const rows=$('receipts')
+    rows.replaceChildren()
+    for(const item of data.inputs){
+      const row=document.createElement('tr')
+      row.append(show((names[item.held]||'')+'　'+moves[item.kind],'td'),
+        show(ms(item.hud),'td'),show(ms(item.receipt),'td'))
+      rows.append(row)
+    }
+    const c=$('timings').getContext('2d')
+    c.clearRect(0,0,1100,152)
+    const values=Array(220).fill(0)
+    for(const [t,gap] of data.gaps){
+      const j=Math.min(values.length-1,Math.floor(t*220/Math.max(data.activeMs,1)))
+      values[j]=Math.max(gap,values[j])
+    }
+    const high=Math.max(67,...values)*1.07
+    c.fillStyle='#39505a'
+    c.fillRect(0,152-50*152/high,1100,2)
+    values.forEach((g,i)=>{
+      c.fillStyle=g>50?'#ff983d':'#6bedca'
+      c.fillRect(i*5,152,4,-152*g/high)
+    })
+  }
+  box.showModal()
+  box.scrollTop=0
+  $('testResult').scrollTop=0
+}
+$('testReturn').onclick=()=>box.close()
+$('saveSample').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(last)],{type:'application/json'}))
+  a.download='Tidal-Lock-readings.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+
+// Local-only timed run. All changes go through the same input listeners
+// as manual play. A lost focus, a modal, or a real key cancels the routine.
+function sequence(world){
+  const queue=[]
+  const key=(t,code,length=24)=>{
+    queue.push([t,()=>dispatchEvent(new KeyboardEvent('keydown',{code}))])
+    queue.push([t+length,()=>dispatchEvent(new KeyboardEvent('keyup',{code}))])
+  }
+  function sight(t,ms){
+    queue.push([t,()=>world.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:2}))])
+    queue.push([t+ms,()=>dispatchEvent(new MouseEvent('mouseup',{button:2}))])
+  }
+  key(910,'Space')
+  sight(1820,1470)
+  key(2520,'Space')
+  key(3750,'ArrowRight',320)
+  key(4520,'ArrowLeft',320)
+  key(5130,'KeyD',485)
+  key(5510,'Digit2')
+  key(6480,'Space',305)
+  key(7050,'KeyA',485)
+  key(7890,'KeyV')
+  key(8780,'KeyX')
+  key(9510,'Space',201)
+  key(10500,'Digit3')
+  sight(11520,2560)
+  key(12420,'Space')
+  key(14500,'KeyV')
+  sight(15000,2320)
+  key(16100,'Space')
+  return queue.sort((a,b)=>a[0]-b[0])
+}
+function monitor(world,fixed){
+  const now=clock()
+  const data={base,auto:fixed,range:field.classList.contains('trial'),quality:world.dataset.quality,
+    software:world.dataset.software==='true',compat:world.dataset.compat==='true',ticks:0,thread:world.dataset.thread,resolution:[innerWidth,innerHeight],buffer:[world.width,world.height],
+    dpr:devicePixelRatio,requested:opening?.requested,entryMs:opening?round(now-opening.at):null,activeMs:0,gaps:[],inputs:[]}
+  opening=null
+  let frame=0,prev,tick,seen=world.framing,paused=true,lastRate=0,count=0
+  const plans=fixed?sequence(world):[]
+  const ready=fixed?now+300:Infinity
+  let scripted=fixed
+  const start=new Map(),pending=new Map()
+  const signal=new AbortController(),timer=$('probeTick')
+  const listen=(key,listener)=>addEventListener(key,listener,{capture:true,signal:signal.signal})
+  const ammo=$('ammo')
+  const sample=kind=>{
+    if(paused || menu.open || !world.isConnected)return
+    observe()
+    const t=clock()
+    const item={kind,held:world.dataset.held,at:round(data.activeMs)}
+    const last=pending.get(kind)
+    if(last){
+      // A late worker response could belong to either press. Never pair a
+      // previous bullet with a subsequent press when there is ambiguity.
+      pending.delete(kind)
+      if(!last.item.receipt)last.item.ambiguous=true
+      item.ambiguous=true
+    }
+    if(t-(start.get(kind)||-Infinity)<(kind==='fire'?330:265))item.ambiguous=true
+    start.set(kind,t)
+    data.inputs.push(item)
+    if(item.ambiguous)return
+    const clip=world.framing?.clip
+    pending.set(kind,{t,item,rounds:Number(ammo.textContent),shot:world.dataset.shot,
+      facing:clip&&Math.atan2(clip[3],-clip[11])})
+  }
+  function interrupt(){
+    if(!scripted)return
+    scripted=false
+    data.interrupted=true
+    plans.length=0
+    for(const code of ['KeyD','KeyA','ArrowRight','ArrowLeft','Space'])
+      dispatchEvent(new KeyboardEvent('keyup',{code}))
+    dispatchEvent(new MouseEvent('mouseup',{button:2}))
+    timer.hidden=true
+  }
+  listen('keydown',e=>{
+    if(e.repeat || paused)return
+    if(e.isTrusted)interrupt()
+    if(e.code==='Space')sample('fire')
+    else if(e.code==='ArrowLeft'||e.code==='ArrowRight')sample('turn')
+    else if(/^Digit[123]$/.test(e.code) && ['ar','smg','sr'][Number(e.code[5])-1]!==world.dataset.held)sample('swap')
+  })
+  listen('mousedown',e=>{
+    if(e.target!==world || e.sourceCapabilities?.firesTouchEvents)return
+    if(e.isTrusted)interrupt()
+    if(e.button===0)sample('fire')
+    if(e.button===2)sample('aim')
+  })
+  listen('pointerdown',e=>{
+    if(!field.contains(e.target))return
+    if(e.isTrusted)interrupt()
+    const el=e.target.closest('button')
+    if(el?.dataset.input==='fire')sample('fire')
+    else if(el?.id==='aimBtn'&&!el.classList.contains('selected'))sample('aim')
+    else if(el?.id==='weapon')sample('swap')
+  })
+  listen('wheel',e=>{if(e.target===world){interrupt();sample('swap')}})
+  listen('resize',()=>{data.resized=true})
+  const observe=()=>{
+    const now=clock(),dataset=world.dataset
+    for(const [kind,row] of pending){
+      const {item,t}=row
+      const elapsed=round(now-t)
+      if(elapsed>3000){pending.delete(kind);continue}
+      if(kind==='fire' && item.hud==null && dataset.held===item.held && Number(ammo.textContent)<row.rounds)item.hud=elapsed
+      const clip=world.framing?.clip
+      if(kind==='fire' && dataset.shot!==row.shot && dataset.held===item.held ||
+        kind==='aim' && ['scope','sighted'].includes(dataset.weapon) ||
+        kind==='swap' && dataset.held!==item.held ||
+        kind==='turn' && clip && Math.abs(Math.atan2(clip[3],-clip[11])-row.facing)>.0005){
+        item.receipt=elapsed
+        pending.delete(kind)
+      }
+    }
+  }
+  const change=new MutationObserver(observe)
+  change.observe(world,{attributes:true,attributeFilter:['data-shot','data-weapon','data-held']})
+  change.observe(ammo,{childList:true,characterData:true,subtree:true})
+  function loop(){
+    if(paused)return
+    const current=clock()
+    if(!tick)tick=prev=current
+    if(current>tick)data.ticks++
+    data.activeMs+=current-tick
+    if(!data.resized && world.width && world.height){
+      data.buffer[0]=world.width
+      data.buffer[1]=world.height
+    }
+    tick=current
+    observe()
+    if(seen!==world.framing){
+      seen=world.framing
+      if(current>prev)data.gaps.push([round(data.activeMs),round(current-prev)])
+      prev=current
+    }
+    if(scripted){
+      const t=current-ready
+      while(plans.length && plans[0][0]<=t)plans.shift()[1]()
+      if(current-lastRate>=500){
+        timer.hidden=false
+        const fps=Math.round(1000*(data.gaps.length-count)/(current-lastRate))
+        timer.textContent='试射采样　'+Math.max(0,Math.min(18,Math.ceil((18000-t)/1000)))+' s'+
+          (lastRate?'　/　'+fps+' 帧每秒':'')
+        lastRate=current
+        count=data.gaps.length
+      }
+      if(t>=18000){
+        scripted=false
+        data.complete=true
+        remember(data)
+        timer.hidden=true
+        $('pause').click()
+        open(data)
+        return
+      }
+    }
+    frame=requestAnimationFrame(loop)
+  }
+  function pause(next){
+    if(paused===next)return
+    paused=next
+    pending.clear()
+    if(next){
+      cancelAnimationFrame(frame)
+      interrupt()
+    }else{
+      if(data.complete)data.resumed=true
+      tick=prev=clock()
+      seen=world.framing
+      frame=requestAnimationFrame(loop)
+    }
+  }
+  return {data,world,pause,dispose(){
+    pause(true)
+    signal.abort()
+    change.disconnect()
+    timer.hidden=true
+    last=structuredClone(data)
+  }}
+}
+function sync(){
+  const world=$('world')
+  if(run && (world!==run.world || field.hidden)){
+    run.dispose()
+    run=null
+  }
+  if(world && !field.hidden && !run){
+    run=monitor(world,auto)
+    auto=false
+  }
+  run?.pause(menu.open||document.hidden||box.open)
+  if(run && menu.open && ($('resume') || $('back')) && !$('localReport')){
+    const button=document.createElement('button')
+    button.id='localReport'
+    button.textContent='查看本机表现'
+    button.onclick=()=>open(run.data)
+    $('sheet').append(button)
+  }
+}
+const changes=new MutationObserver(sync)
+changes.observe(field,{attributes:true,childList:true,attributeFilter:['hidden']})
+for(const d of [menu,box])changes.observe(d,{attributes:true,attributeFilter:['open']})
+changes.observe($('sheet'),{childList:true})
+document.addEventListener('visibilitychange',sync)
+function start(fixed){
+  if(fixed && repeatable()){
+    box.close()
+    $('abandon').click()
+    $('back').click()
+  }else box.close()
+  auto=fixed
+  $('solo').click()
+  $('settings').click()
+  $($('testQuality').value).click()
+  $('done').click()
+  if(fixed){
+    $('deployPlan').click()
+    const f=$('kitForm')
+    for(const value of ['ar','standard','first'])f.querySelector('input[value="'+value+'"]').click()
+    opening={at:clock(),requested:$('testQuality').value}
+    $('tryGun').click()
+  }else {
+    opening={at:clock(),requested:$('testQuality').value}
+    $('go').click()
+  }
+}
+$('testAuto').onclick=()=>start(true)
+$('testRaid').onclick=()=>start(false)
+$('multi').textContent='本机测试'
+$('multi').removeAttribute('aria-pressed')
+$('multi').onclick=()=>open(last)
+document.querySelector('#home .eyebrow').lastChild.textContent='本机测试 · 独立存档'
+if(document.documentElement.hasAttribute('data-hosted')){
+  const hall=$('hall')
+  hall.textContent='返回大厅'
+  hall.title='离开测试，回到正式大厅'
+  hall.classList.remove('current')
+  hall.onclick=()=>location.assign('/')
+}
+open()
+</script>

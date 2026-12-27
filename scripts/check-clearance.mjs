@@ -2,87 +2,18 @@
 // tiers and articulated limbs. A body-radius check cannot see a rifle barrel
 // or the supporting forearm intersecting the other operator's pack.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import * as T from 'three'
-import { readKit } from '../src/kit/read.js'
+import { load, meshes, overlaps } from './mesh-contact.mjs'
 import { operator } from '../src/kit/pose.js'
 import { createActors } from '../src/actors.js'
 import { createGame, step } from '../src/sim.js'
 import { CACHES } from '../src/map.js'
+import { weapon } from '../src/weapons.js'
 
-const trees=new WeakMap()
-function tree(geo) {
-  if(trees.has(geo))return trees.get(geo)
-  const p=geo.attributes.position
-  const v=i=>new T.Vector3().fromBufferAttribute(p,geo.index.getX(i))
-  const tris=[]
-  for(let i=0;i<geo.index.count;i+=3) {
-    const tri=new T.Triangle(v(i),v(i+1),v(i+2))
-    tris.push({tri,center:tri.getMidpoint(new T.Vector3())})
-  }
-  function split(list) {
-    const box=new T.Box3()
-    for(const {tri:{a,b,c}} of list)box.expandByPoint(a).expandByPoint(b).expandByPoint(c)
-    if(list.length<=8)return {box,list}
-    const {x,y,z}=box.getSize(new T.Vector3())
-    const axis=x>y&&x>z?'x':y>z?'y':'z'
-    list.sort((a,b)=>a.center[axis]-b.center[axis])
-    const mid=list.length>>1
-    return {box,left:split(list.slice(0,mid)),right:split(list.slice(mid))}
-  }
-  const root=split(tris)
-  trees.set(geo,root)
-  return root
-}
-
-const ray=new T.Ray(),hit=new T.Vector3(),box=new T.Box3(),tri=new T.Triangle()
-function crosses(p,q,{a,b,c}) {
-  ray.origin.copy(p)
-  const length=ray.direction.subVectors(q,p).length()
-  if(length<1e-8)return false
-  ray.direction.multiplyScalar(1/length)
-  if(!ray.intersectTriangle(a,b,c,false,hit))return false
-  const distance=hit.distanceTo(p)
-  return distance>1e-7 && distance<length-1e-7
-}
-function edge({a,b,c},other) {
-  return crosses(a,b,other) || crosses(b,c,other) || crosses(c,a,other)
-}
-function overlaps(a,b) {
-  const transform=b.matrixWorld.clone().invert().multiply(a.matrixWorld)
-  if(!a.geometry.boundingBox)a.geometry.computeBoundingBox()
-  if(!b.geometry.boundingBox)b.geometry.computeBoundingBox()
-  if(!box.copy(a.geometry.boundingBox).applyMatrix4(transform).intersectsBox(b.geometry.boundingBox))return false
-  function visit(x,y) {
-    if(!box.copy(x.box).applyMatrix4(transform).intersectsBox(y.box))return false
-    if(!x.list && (y.list || box.getSize(size).lengthSq()>y.box.getSize(size).lengthSq()))
-      return visit(x.left,y)||visit(x.right,y)
-    if(!y.list)return visit(x,y.left)||visit(x,y.right)
-    for(const f of x.list){
-      tri.copy(f.tri)
-      tri.a.applyMatrix4(transform)
-      tri.b.applyMatrix4(transform)
-      tri.c.applyMatrix4(transform)
-      for(const g of y.list)if(edge(tri,g.tri)||edge(g.tri,tri))return true
-    }
-    return false
-  }
-  const size=new T.Vector3()
-  return visit(tree(a.geometry),tree(b.geometry))
-}
-async function load(name) {
-  const data=await readFile(new URL('../src/kit/'+name+'.glb',import.meta.url))
-  return readKit(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength))
-}
-function meshes(group) {
-  const list=[]
-  group.traverse(obj=>{if(obj.isMesh)list.push(obj)})
-  return list
-}
 // Include both forearms and the moving magazine. A correct wrist position
 // alone cannot guarantee that the rest of the sleeve clears the armor.
 function equipment(parts) {
-  const gear=parts.filter(o=>/^(ForeL|ForeR|Carbine|Slide|Magazine|Trigger|Cradle)$/.test(o.name))
+  const gear=parts.filter(o=>/^(ForeL|ForeR|Carbine|Slide|Magazine|Trigger|TriggerIndex|TriggerThumb|Cradle)$/.test(o.name))
   const body=parts.filter(o=>/^(Head|Watch|Optics|Body|Belt|Pack|ThighL|ThighR)$/.test(o.name))
   return (frame,failures)=>{
     for(const a of gear)for(const b of body)
@@ -90,7 +21,9 @@ function equipment(parts) {
   }
 }
 
-const medium=await load('field'),far=await load('far'),high=await load('rig')
+const medium=Object.assign(await load('field'),await load('armsField'))
+const far=Object.assign(await load('far'),await load('armsFar'))
+const high=Object.assign(await load('rig'),await load('arms'))
 const errors=[]
 const observer=process.argv.includes('--near')?{x:-3.89,z:15.5}:undefined
 for(const low of [true,false])
@@ -198,10 +131,13 @@ for(const low of [true,false]) {
 
 // Isolated posture sweep. Unlike the route above, no opponent can make
 // the operator change course midway through this reload or fall.
-for(const low of [true,false])for(const human of [true,false]){
+for(const low of [true,false])for(const [role,id] of [
+  [null,'ar'],['sentry','ar'],[null,'smg'],['raider','smg'],[null,'sr'],['marksman','sr']
+]){
+  const human=!role
   const material=new T.MeshStandardMaterial()
   const unit=operator(low?medium:high,material,human)
-  const a={id:human?0:2,hp:100,x:0,z:0,yaw:0,pitch:0,heading:0,target:null,intent:'patrol'}
+  const a={role,weapon:id,id:human?0:2,hp:100,x:0,z:0,yaw:0,pitch:0,heading:0,target:null,intent:'patrol'}
   const check=equipment(meshes(unit.root)),collisions=[]
   let stretch=0
   for(let n=0;n<236;n++){
@@ -209,10 +145,11 @@ for(const low of [true,false])for(const human of [true,false]){
     if(a.moving)a.z-=human?.167:.108
     if(n===25)a.intent='push'
     if(n===42)Object.assign(a,{target:0,ads:true})
-    if(n===74||n===79)unit.fire()
+    if(n===74||n===79 && id!=='sr')unit.fire()
+    if(id==='sr' && n>=74)a.cycle=Math.max(0,weapon(id).interval-(n-74)/30)
     if(n===87)unit.impact()
     if(n===117)a.ads=false
-    a.reload=n>=117 && n<165?(165-n)/30:0
+    a.reload=n>=117 && n<165?(165-n)/48*weapon(id).reload:0
     if(n===175)Object.assign(a,{target:null,intent:'patrol'})
     if(n===187)a.hp=0
     unit.update(1/30,n/30,a)
@@ -220,8 +157,10 @@ for(const low of [true,false])for(const human of [true,false]){
     check(n,collisions)
     for(const limb of unit.limbs)stretch=Math.max(stretch,limb.fore.scale.y)
   }
-  console.log(low?'low':'full',unit.root.name,'236 frames, maximum reach',stretch.toFixed(3),'intersections',collisions.length)
+  console.log(low?'low':'full',unit.root.name,id,'236 frames, maximum reach',stretch.toFixed(3),'intersections',collisions.length)
+  if(collisions.length)console.log('Equipment contact',id,role,collisions)
   assert.ok(stretch<=1.03)
-  assert.deepEqual(collisions,[])
+  errors.push(...collisions)
   material.dispose()
 }
+assert.deepEqual(errors,[])

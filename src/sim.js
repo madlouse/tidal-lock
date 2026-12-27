@@ -1,8 +1,14 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
 import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
-import { COVER, clear, patrolClear, radius, tuck } from './routing.js'
-import { coordinate, advance, turn, regroup } from './squad.js'
+import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
+import { coordinate, advance, turn, regroup, alertBanks } from './squad.js'
+
+import { SLOTS, SWAP, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
+import { caseContact } from './cases.js'
+import { rangeTick } from './range.js'
+import { riseAt, strideWeight } from './footing.js'
+import { difficulty, LEVELS } from './challenge.js'
 
 export const EYE = 1.55
 export const PVP_GRACE = 5
@@ -28,20 +34,34 @@ function emit(game, who, type, data) {
   game.events.push({id: ++game._seq, t: game.time, who, type, ...data})
 }
 
-export function createGame(count = 1, seed = 1) {
+export function createGame(count = 1, seed = 1, options = {}) {
+  const level=count===2?'standard':difficulty(options.difficulty)
+  const starting=id=>weapon(options.loadout?.[id]??options.weapon)
   const players = Array.from({length: count === 2 ? 2 : 1}, (_, id) => ({
     id, x: 0, z: id ? -32 : 32, yaw: id ? Math.PI : 0, pitch: 0,
-    hp: 100, status: 'alive', moving: false, sprint: false, ads: false,
-    mag: 30, reserve: 90, meds: 2, reload: 0, heal: 0, kills: 0,
-    bag: [], value: 0, near: null, search: 0, extract: 0, inExit: false,
+    hp: 100, status: 'alive', moving: false, sprint: false, ads: false, aiming:false,
+    weapon:starting(id).id, mag:starting(id).mag, reserve:starting(id).reserve,
+    swap:0, stowed:0, next:null, cycle:0, kickX:0, kickY:0, steady:0, bloom:0,
+    meds: 2, reload: 0, heal: 0, healPose: 0, kills: 0,
+    rounds:0, hits:0, headshots:0, defeatedBy:null,
+    _armory:Object.fromEntries(SLOTS.map(k=>[k,{mag:weapon(k).mag,reserve:weapon(k).reserve,ready:0}])),
+    _round:0, _held:false, _queued:null,
+    bag: [], value: 0, near: null, search: 0, releaseSearch: false, extract: 0, inExit: false,
     _cooldown: 0, _searchId: null, _advanced: false, _lastShot: -30, _shotPending:false,
   }))
+  const roles=['sentry','sentry','raider','raider','marksman','marksman']
   const bots = BOTS.map(({x,z}, i) => ({
     id: i+2, x, z, yaw: i % 2 ? 0 : Math.PI, pitch: 0,
     hp: 100, moving: false, target: null, looted: false,
-    intent: 'patrol', reload:0, _rounds:6+2*(i%3), _follow:false, _fireAt:0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
+    role:roles[i], weapon:WEAPON_BY_ROLE[roles[i]], cycle:0, lock:0,
+    intent: 'patrol', reload:0, _rounds:i>=4?5:6+2*(i%3), _follow:false, _fireAt:0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
   }))
-  const game = { time: 0, left: DURATION, players, bots, opened: [], events: [],
+  if(level==='lockdown'){
+    // A visible, flankable marksman covers the long alley on the hardest
+    // solo route. Pick between surveyed clear posts without consuming loot RNG.
+    Object.assign(bots[4],{x:(seed&4)?-2.65:2.65,z:(seed&8)?-6:-12,_post:true})
+  }
+  const game = { difficulty:level, time: 0, left: DURATION, players, bots, opened: [], openedAt:CACHES.map(()=>null), events: [],
     _seed: seed >>> 0, _seq: 0, _reports:players.map(()=>null), _planAt:0 }
   for (const p of players) p.near = nearby(game, p)?.kind ?? null
   return game
@@ -50,8 +70,9 @@ export function createGame(count = 1, seed = 1) {
 function finish(game, p, status) {
   if (!p || p.status !== 'alive') return
   p.status = status
-  p.moving = p.sprint = p.ads = false
-  p.reload = p.heal = p.search = 0
+  p.moving = p.sprint = p.ads = p.aiming = false
+  p.stowed = p.swap = p.cycle = p.reload = p.heal = p.healPose = p.search = 0
+  p.next = null
   p.near = null
   if (status !== 'escaped') p.extract = 0
   emit(game, p.id, 'end', {status})
@@ -62,8 +83,8 @@ export function abandon(game, index) {
 }
 
 // Separate axes let the player slide along a container. No step is long
-// enough to jump across a collider. Guards keep their legs clear of
-// the cases. Players can still traverse a pickup as on the original map.
+// enough to jump across a collider. Guards and operators need the same
+// leg clearance at cases. An opened lid never turns a case into a path.
 const separation2=(2*radius)**2
 function contact(game,a,x,z) {
   for(const group of [game.bots,game.players])for(const b of group) {
@@ -76,9 +97,26 @@ function move(game, actor, dx, dz) {
   const {x,z} = actor
   actor.moving=false
   if (!dx && !dz) return
-  const available=actor.id>=2?patrolClear:clear
-  let nextX=available(x+dx,z)?x+dx:x
-  let nextZ=available(nextX,z+dz)?z+dz:z
+  let nextX=patrolClear(x+dx,z)?x+dx:x
+  let nextZ=patrolClear(nextX,z+dz)?z+dz:z
+  // Glancing along a case edge, carry part of the blocked stride around
+  // it. A deliberate push into the middle of a face stops normally. Do
+  // not override a strafe or increase speed on either bank.
+  if(actor.id<2){
+    if(nextZ===z && Math.abs(dx)<.07*Math.abs(dz)){
+      const b=caseAt(x,z+dz)
+      if(b && Math.abs(x-b.x)>.25){
+        const slide=x+Math.sign(x-b.x)*Math.abs(dz)*.62
+        if(patrolClear(slide,z))nextX=slide
+      }
+    }else if(nextX===x && Math.abs(dz)<.07*Math.abs(dx)){
+      const b=caseAt(x+dx,z)
+      if(b && Math.abs(z-b.z)>.19){
+        const slide=z+Math.sign(z-b.z)*Math.abs(dx)*.62
+        if(patrolClear(x,slide))nextZ=slide
+      }
+    }
+  }
   // Steering softens a formation, but it cannot prevent two patrols crossing
   // on a corner. Slide along the other living body within the same step budget.
   const block=contact(game,actor,nextX,nextZ)
@@ -90,7 +128,7 @@ function move(game, actor, dx, dz) {
     const side=nx*dz-nz*dx>EPS?1:-1
     nextX=x-nz*stride*side
     nextZ=z+nx*stride*side
-    if(!available(nextX,nextZ) || contact(game,actor,nextX,nextZ))return
+    if(!patrolClear(nextX,nextZ) || contact(game,actor,nextX,nextZ))return
   }
   actor.x=nextX
   actor.z=nextZ
@@ -101,8 +139,8 @@ function move(game, actor, dx, dz) {
 // Slab intersection in horizontal metres. The vertical slope handles
 // shooting at the ground or over a container. Sight and bullets use the
 // same cover geometry. All cover extends from the floor above eye height.
-function blockDistance(from, dx, dz, slope, limit) {
-  let nearest = slope < 0 ? Math.min(limit, -EYE/slope) : limit
+function blockDistance(from, dx, dz, slope, limit, surface, eye=EYE) {
+  let nearest = slope < 0 ? Math.min(limit, -eye/slope) : limit
   for (const b of COVER) {
     let start = 0, end = nearest
     if (Math.abs(dx) < EPS) {
@@ -120,7 +158,10 @@ function blockDistance(from, dx, dz, slope, limit) {
       start = Math.max(start, Math.min(a,c))
       end = Math.min(end, Math.max(a,c))
     }
-    if (start <= end && EYE + slope*start <= b.h) nearest = start
+    if (start <= end && eye + slope*start <= b.h) {
+      nearest = start
+      if(surface)surface.block=b
+    }
   }
   return nearest
 }
@@ -131,6 +172,7 @@ function visible(from, to, distance) {
 }
 
 function nearby(game, p) {
+  if(game.range)return null
   let closest = 2.5, found = null
   function consider(pos, kind, index) {
     const distance = dist(p, pos)
@@ -150,8 +192,13 @@ function nearby(game, p) {
 
 function loot(game, p, source) {
   const body = source.kind === 'body'
-  if (body) game.bots[source.index].looted = true
-  else game.opened.push(source.index)
+  if (body) {
+    game.bots[source.index].looted = true
+    alertBanks(game)
+  } else {
+    game.opened.push(source.index)
+    game.openedAt[source.index]=game.time
+  }
   // The exposed flank crates and defeated guards have a higher rare-item chance.
   const roll = random(game) * (!body && source.index < 2 ? 1.7 : 1)
   const [rarity, items] = LOOT[roll < .055 ? 3 : roll < .24 ? 2 : roll < .62 ? 1 : 0]
@@ -160,16 +207,28 @@ function loot(game, p, source) {
   p.bag.push(item)
   p.value += value
   const meds = p.meds < 4 && random(game) < .25 ? 1 : 0
-  const ammo = meds ? 0 : Math.min(180-p.reserve, body ? 20 : 12)
+  const precision=p.weapon==='sr'
+  const ammo=meds?0:Math.max(0,Math.min((precision?35:180)-p.reserve,precision?(body?4:2):body?20:12))
   p.reserve += ammo
   p.meds += meds
-  emit(game, p.id, 'loot', {item, ammo, meds})
+  emit(game, p.id, 'loot', {item, ammo, meds, weapon:p.weapon, caseId:body?undefined:source.index})
 }
 
-function interact(game, p, searching, dt) {
+// A player may keep holding through two ordinary crates. A different
+// guard pack carries a new cost and always requires a fresh press.
+// Keep this latch across brief gaps in range or a competing pickup.
+function searchSource(game, p, held) {
   const source = nearby(game, p)
+  if (!held) p._pressSource = undefined
+  else if (source) p._pressSource ??= source.id
   p.near = source?.kind ?? null
-  if (!searching || !source || p.bag.length >= 6) {
+  p.releaseSearch = !!held && p.near === 'body' && p._pressSource !== source.id
+  return source
+}
+
+function interact(game, p, held, free, dt) {
+  const source = searchSource(game, p, held)
+  if (!held || !free || !source || p.releaseSearch || p.bag.length >= 6) {
     p.search = 0
     p._searchId = null
     return
@@ -180,37 +239,96 @@ function interact(game, p, searching, dt) {
   if (p.search >= 1-EPS) {
     loot(game, p, source)
     p.search = 0
-    p.near = nearby(game, p)?.kind ?? null
+    searchSource(game, p, held)
   }
 }
 
-// Intersect the ray with the actor's two vertical cylinders. Return the
+// Intersect the ray with an upright cylinder. Return the
 // entry distance, including when the player aims down at a nearby target.
-function cylinder(along, lateral, slope, radius, bottom, top) {
+function cylinder(along, lateral, slope, radius, bottom, top, eye) {
   if (lateral > radius) return Infinity
   const half = Math.sqrt(radius*radius - lateral*lateral)
   let start = Math.max(0, along - half), end = along + half
   if (Math.abs(slope) < EPS) {
-    if (EYE < bottom || EYE > top) return Infinity
+    if (eye < bottom || eye > top) return Infinity
   } else {
-    const a = (bottom-EYE)/slope, b = (top-EYE)/slope
+    const a = (bottom-eye)/slope, b = (top-eye)/slope
     start = Math.max(start, Math.min(a,b))
     end = Math.min(end, Math.max(a,b))
   }
   return start <= end ? start : Infinity
 }
 
-function shoot(game, actor, yaw, pitch) {
+// Scale the vertical axis so the ellipsoid becomes a sphere. This leaves
+// room for a shot to clear either side of a curved helmet. Use the same
+// horizontal distance as the torso and cover, including on inclined rays.
+function crown(along,lateral,slope,{radius,top,bottom},eye) {
+  if(lateral>radius)return Infinity
+  const scale=2*radius/(top-bottom)
+  const y=(eye-(top+bottom)*.5)*scale, k=slope*scale
+  const a=1+k*k, b=along-k*y
+  const d=b*b-a*(along*along+lateral*lateral+y*y-radius*radius)
+  if(d<0)return Infinity
+  const h=Math.sqrt(d)
+  return b+h<0?Infinity:Math.max(0,(b-h)/a)
+}
+
+// Portable proxy for the rendered helmet. These offsets come from the
+// three detail levels in patrol, braced aim and advancing pose. Keeping the
+// proxies in the simulation prevents LOD, frame rate or screen size from
+// changing the result. The camera is the player's own eye anchor.
+export function helmetProfile(a,crowd=0) {
+  if(a.id<2){
+    const top=a.moving?1.71:1.775
+    return {x:a.x,z:a.z,top,bottom:Math.min(1.48,top-.272),radius:.21}
+  }
+  const raider=a.role==='raider', hood=a.role==='marksman'
+  const walk=strideWeight(a)
+  const run=a.intent==='patrol'?0:walk
+  const aim=a.brace??(a.target!=null && !a.reload?1:0)
+  const blend=(carry,ready)=>carry+(ready-carry)*aim
+  const stow=raider && a.reload ? clamp(Math.min(weapon(a.weapon).reload-a.reload,a.reload)*5,0,1):0
+  // Advance further over the toes in the lighter kit. The cheek
+  // slides over the stock as the rifle reaches the shoulder.
+  const forward=raider?blend(.126+.094*run,.133+.052*run):
+    blend(.092+.09*run,(hood?.101:.128)+.027*run)
+  const side=raider?blend(.046+.027*run,.117+.022*run):
+    blend(.024+.012*run,(hood?.045:.082)+.01*run)
+  const height=raider?blend(1.589-.075*run,1.526-.077*run):
+    blend(1.591-.047*run,(hood?1.555:1.53)-.036*run)
+  // Draw the head back as two bodies pass at arm's reach.
+  const z=forward-.211*crowd-.034*stow, x=(side-.041*stow)*(1-.79*crowd)
+  const y=height+(.041*aim+.013)*crowd-.015*walk+.029*stow
+  const yaw=a.bodyYaw??a.yaw, s=Math.sin(yaw),c=Math.cos(yaw)
+  return {x:a.x+s*z+c*x,z:a.z-c*z+s*x,
+    bottom:y-(hood?.155:.138),top:y+(hood?.166:.148)+.009*walk,
+    radius:(hood?.182:.155)+.012*walk}
+}
+
+// No random sampling or mutation. The shoulder reticle projects this very
+// same line, including blocked targets and the two-player grace period.
+export function traceAim(game, actor, yaw, pitch) {
   const ai = actor.id >= 2
   const dx = Math.sin(yaw), dz = -Math.cos(yaw), slope = Math.tan(pitch)
-  let distance = blockDistance(actor, dx, dz, slope, 100 * Math.cos(pitch))
-  let target = null, head = false, damage = 0
+  const surface={}, limit=100*Math.cos(pitch)
+  const eye=EYE+riseAt(actor,game)
+  let distance = blockDistance(actor, dx, dz, slope, limit, surface,eye)
+  const box=caseContact(game,actor,eye,dx,slope,dz,distance)
+  if(box)distance=box.distance
+  let target = null, head = false
   function test(candidate) {
     if (candidate === actor || !candidate.hp || (candidate.status && candidate.status !== 'alive')) return
     const x = candidate.x-actor.x, z = candidate.z-actor.z
     const along = x*dx + z*dz, lateral = Math.abs(x*dz-z*dx)
-    const helmet = cylinder(along, lateral, slope, .21, 1.48, 1.83)
-    const torso = cylinder(along, lateral, slope, .36, 0, 1.48)
+    if(lateral>.45 || along<-.45 || along>distance+.45)return
+    const pose=helmetProfile(candidate,candidate.id<2?0:tuck(candidate,game))
+    const relativeEye=eye-riseAt(candidate,game)
+    const hx=pose.x-actor.x,hz=pose.z-actor.z
+    const depth=hx*dx+hz*dz, across=Math.abs(hx*dz-hz*dx)
+    const helmet=candidate.id<2?
+      cylinder(depth,across,slope,pose.radius,pose.bottom,pose.top,relativeEye):
+      crown(depth,across,slope,pose,relativeEye)
+    const torso=cylinder(along,lateral,slope,.36,0,pose.bottom,relativeEye)
     if (Math.min(helmet, torso) >= distance) return
     target = candidate
     distance = Math.min(helmet, torso)
@@ -219,87 +337,195 @@ function shoot(game, actor, yaw, pitch) {
   // Allow both clients to finish loading. AI combat is live throughout.
   if (ai || game.time + EPS >= PVP_GRACE) game.players.forEach(test)
   if (!ai) game.bots.forEach(test)
+  const x=actor.x+dx*distance, y=eye+slope*distance, z=actor.z+dz*distance
+  if(box && !target){
+    const {nx,ny,nz,caseId,lid,angle,latch}=box
+    return {x,y,z,hit:'steel',nx,ny,nz,caseId,lid,angle,latch,target:null,head:false}
+  }
+  const b=surface.block
+  const hit=target?'cloth':b?(b.type==='wall'?'concrete':'steel'):distance<limit?'ground':'air'
+  let nx=0,ny=0,nz=0
+  if(hit==='ground')ny=1
+  else if(!target && b){
+    if(Math.abs(x-b.x0)<EPS)nx=-1
+    else if(Math.abs(x-b.x1)<EPS)nx=1
+    else nz=Math.abs(z-b.z0)<EPS?-1:1
+  }
+  return {x,y,z,hit,nx,ny,nz,target:target?.id??null,head}
+}
+
+function shoot(game,actor,yaw,pitch) {
+  const ai=actor.id>=2
+  const result=traceAim(game,actor,yaw,pitch)
+  const target=result.target==null?null:
+    result.target<2?game.players[result.target]:game.bots.find(b=>b.id===result.target)
+  let damage=0
+  if(!ai){
+    actor.rounds++
+    if(target)actor.hits++
+    if(result.head)actor.headshots++
+  }
   if (target) {
-    damage = ai ? 7 + Math.floor(random(game)*5) : head ? 68 : 34
+    const range=Math.hypot(result.x-actor.x,result.z-actor.z)
+    damage = ai ? actor.weapon==='sr'?37:actor.weapon==='smg'?5+Math.floor(random(game)*4):
+      7 + Math.floor(random(game)*5) : damageAt(actor.weapon,result.head,range)
     target.hp = Math.max(0, target.hp - damage)
     if (!target.hp) {
       if (!ai) actor.kills++
+      if(target.id<2)target.defeatedBy={
+        role:actor.role||'player',weapon:actor.weapon,distance:Math.round(range),
+      }
+      target.fellAt=game.time
       target.moving = false
-      if (target.id >= 2) { target.target = null; target.reload=0 }
+      if (target.id >= 2) { target.target=null; target.lock=target.reload=target.cycle=0 }
+    } else if (target.lock) {
+      // A well-timed hit buys a fresh warning, even without a kill.
+      target.lock=0
+      target._fireAt=game.time+.37
     }
   }
   emit(game, actor.id, 'shot', {
-    x: actor.x + dx*distance, y: EYE + slope*distance, z: actor.z + dz*distance,
-    target: target?.id ?? null, head, damage, kill: target?.hp === 0,
+    ...result, damage, kill: target?.hp === 0, weapon:actor.weapon,
+    fromX:actor.x, fromY:EYE+riseAt(actor,game), fromZ:actor.z,
   })
   if (target?.status && !target.hp) finish(game, target, 'dead')
+}
+
+function select(game,p,request,dt) {
+  if(validWeapon(request))p._queued=request
+  if(!p.swap && !p.heal && p._queued){
+    const wanted=p._queued
+    p._queued=null
+    if(p.weapon!==wanted){
+      // Carry the interrupted assembly below the frame before exchanging
+      // models. Its magazine is never credited from a cancelled animation.
+      p.stowed=p.reload
+      p.reload=p.search=p.steady=0
+      p.swap=SWAP
+      p.next=wanted
+      emit(game,p.id,'switch',{weapon:wanted})
+    }
+  }
+  if(!p.swap)return
+  p.swap=Math.max(0,p.swap-dt)
+  if(p.next && p.swap<=SWAP/2){
+    p._armory[p.weapon]={mag:p.mag,reserve:p.reserve,ready:game.time+p.cycle}
+    const {mag,reserve,ready}=p._armory[p.next]
+    p.weapon=p.next
+    p.stowed=0
+    p.next=null
+    p.mag=mag
+    p.reserve=reserve
+    p.cycle=p._cooldown=Math.max(0,ready-game.time)
+    p.bloom=p.kickX=p.kickY=0
+  }
+}
+
+// A separate sequence leaves guard decisions and loot rolls independent of
+// accuracy. One dispersed line per round, shared with both clients.
+function firePlayer(game,p,w) {
+  const {yaw,pitch}=sightline(p)
+  const i=++p._round+23*p.id
+  const angle=2.39996323*i
+  const radius=Math.sqrt((i*.75487767)%1)*spread(p)
+  shoot(game,p,yaw+Math.cos(angle)*radius,clamp(pitch+Math.sin(angle)*radius,-1.5,1.5))
+  const rise=w.kick*(1+.91*p.bloom)*(p.ads?.73:1)
+  p.kickY=Math.min(.056,p.kickY+rise)
+  p.kickX=clamp(p.kickX+Math.sin(i*1.46)*rise*.46,-.018,.018)
+  p.bloom=Math.min(1,p.bloom+w.bloom)
+  p._cooldown=w.interval+Math.min(0,p._cooldown)
+  p.cycle=w.id==='sr'?w.interval:0
+  p.mag--
+  p._lastShot=game.time
+  p._shotPending=true
 }
 
 function tickPlayer(game, p, input, dt) {
   if (p.status !== 'alive') return
   if (Number.isFinite(input.yaw)) p.yaw = input.yaw % (2*Math.PI)
   if (Number.isFinite(input.pitch)) p.pitch = clamp(input.pitch, -1.5, 1.5)
-  p._cooldown = Math.max(0, p._cooldown - dt)
-  if (!p.reload && !p.heal) {
+  p.cycle=Math.max(0,p.cycle-dt)
+  p._cooldown=p._cooldown>EPS?p._cooldown-dt:0
+  const release=Math.exp(-dt*(p._held?7:11))
+  p.kickX*=release
+  p.kickY*=release
+  p.bloom=Math.max(0,p.bloom-dt*(p._held?.85:2.8))
+  select(game,p,input.weapon,dt)
+  const w=weapon(p.weapon)
+  if (!p.swap && !p.reload && !p.heal) {
     if (input.heal && p.meds && p.hp < 100) {
       p.heal = 2
       emit(game, p.id, 'heal')
-    } else if (input.reload && p.mag < 30 && p.reserve) {
-      p.reload = 1.6
-      emit(game, p.id, 'reload')
+    } else if (input.reload && p.mag < w.mag && p.reserve) {
+      p.reload=w.reload
+      emit(game, p.id, 'reload',{weapon:p.weapon})
     }
   }
 
   const forward = clamp(finite(input.forward), -1, 1)
   const right = clamp(finite(input.right), -1, 1)
-  const free = !p.reload && !p.heal
-  p.ads = free && !!input.ads
+  const free = !p.swap && !p.reload && !p.heal
+  const scopeRecover=w.id==='sr' && p.cycle>.27 && p.cycle<w.interval-.08
+  p.aiming = free && !!input.ads && !(input.search && p.near && !input.fire)
+  p.ads = p.aiming && !scopeRecover
+  p.steady=p.ads?Math.min(1,p.steady+dt/w.raise):0
   p.sprint = free && !!input.sprint && !p.ads && !input.fire && !input.search && !!(forward || right)
   const speed = p.heal ? 2 : p.ads ? 3 : p.sprint ? 8 : 5
   const scale = dt * speed / Math.max(1, Math.hypot(forward, right))
   const sin = Math.sin(p.yaw), cos = Math.cos(p.yaw)
-  move(game,p, (sin*forward + cos*right)*scale, (-cos*forward + sin*right)*scale)
+  let dx=(sin*forward+cos*right)*scale,dz=(-cos*forward+sin*right)*scale
+  if(game.range){
+    dx=clamp(p.x+dx,-3,3)-p.x
+    dz=clamp(p.z+dz,30,34)-p.z
+  }
+  move(game,p,dx,dz)
   if (Math.hypot(p.x, p.z-(p.id ? -32 : 32)) > 4) p._advanced = true
 
-  if (free && input.fire && p._cooldown <= EPS && p.mag > 0) {
-    p._cooldown = .1
-    p.mag--
-    p._lastShot=game.time
-    p._shotPending=true
-    shoot(game, p, p.yaw, p.pitch)
-  }
-  interact(game, p, free && input.search && !input.fire, dt)
+  if (free && input.fire && (w.id!=='sr' || !p._held) && p._cooldown<=EPS && p.mag>0)
+    firePlayer(game,p,w)
+  p._held=!!input.fire
+  interact(game, p, input.search, free && !input.fire, dt)
   if (p.reload && (p.reload -= dt) <= EPS) {
-    const n = Math.min(30-p.mag, p.reserve)
+    const n = Math.min(w.mag-p.mag, p.reserve)
     p.mag += n
     p.reserve -= n
     p.reload = 0
   }
-  if (p.heal && (p.heal -= dt) <= EPS) {
-    p.hp = Math.min(100, p.hp+50)
-    p.meds--
-    p.heal = 0
-  }
+  if(p.heal){
+    // The pose can bridge the one-tick gap between two dressings.
+    // Count each kit only when its own timer has run out.
+    const continuing=input.heal && !p._queued && p.meds>1 && p.hp<50
+    p.heal-=dt
+    p.healPose=Math.min(p.healPose+4*dt,continuing?1:Math.min(1,Math.max(0,p.heal)*4))
+    if(p.heal<=EPS){
+      p.hp=Math.min(100,p.hp+50)
+      p.meds--
+      p.heal=0
+      if(!continuing)p.healPose=0
+    }
+  }else p.healPose=0
   p.inExit = dist(p, EXITS[p.id]) <= EXIT_RADIUS+EPS
   p.extract = p.inExit && p.bag.length ? p.extract + dt/3 : 0
 }
 
 function tickBot(game,b,dt) {
   if (!b.hp) return
+  const level=LEVELS[game.difficulty]
+  b.cycle=Math.max(0,b.cycle-dt)
   if (b.reload) {
     b.reload=Math.max(0,b.reload-dt)
     if (b.reload<EPS) {
       b.reload=0
-      b._rounds=30
+      b._rounds=weapon(b.weapon).mag
       b._fireAt=Math.max(b._fireAt,game.time+.36)
     }
   }
-  if (b.target==null) b._follow=false
+  if (b.target==null) {b._follow=false; b._burst=b.lock=0}
   if (!advance(game,b,dt,visible,move)) {
     b.intent='patrol'
     b.pitch=0
     b._path=null
-    if (b.id<=3 && game.time<10) {b.moving=false;return}
+    if ((b.id<=3 || b._post) && game.time<10) {b.moving=false;return}
     if (b._turnAt<=game.time || b._patrolYaw==null ||
         (!b.moving && Math.cos(b.yaw-b._patrolYaw)>.95)) {
       b._patrolYaw=random(game)*Math.PI*2
@@ -315,7 +541,8 @@ function tickBot(game,b,dt) {
     // An operator still at spawn gets a visible wind-up after the initial
     // shield. Advancing into the port surrenders that extra time.
     b._follow=false
-    b._fireAt=game.time+1.25+random(game)*.5
+    const initial=b.weapon==='sr'?.3:b.weapon==='smg'?.92:1.25
+    b._fireAt=game.time+(initial+random(game)*.5)*level.delay
   }
   if (!enemy || !enemy.hp || b.reload || game.time<b._fireAt) return
   if (!enemy._advanced && game.time<(enemy._lastShot>0?PVP_GRACE+1.25:15)) return
@@ -323,6 +550,7 @@ function tickBot(game,b,dt) {
   // Keep tracking and moving, then reacquire a firing line before resuming.
   if(tuck(b,game)>.06) {
     b._follow=false
+    b._burst=b.lock=0
     b._fireAt=game.time+.16
     return
   }
@@ -330,23 +558,60 @@ function tickBot(game,b,dt) {
   const yaw=Math.atan2(enemy.x-b.x,b.z-enemy.z)
   // Orders never confer aim. The observer must turn and recheck its own
   // line of sight from the position reached this tick before each shot.
-  if (Math.cos(yaw-b.yaw)<.986 || !visible(b,enemy,d)) return
-  // Short pairs separated by a readable break. The second round is still a
-  // distinct observation and ray, so stepping behind cover cancels the pair.
-  b._fireAt=game.time+(b._follow?1.19+random(game)*.72:.16)
-  const error=random(game)<(b._follow?.42:.36) ? .16 : 1.25
-  b._follow=!b._follow
-  const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
-  shoot(game,b,yaw+offset,b.pitch)
-  if(!b._follow)regroup(b)
-  if (--b._rounds===0) {
-    b.reload=1.6
+  if (Math.cos(yaw-b.yaw)<.986 || !visible(b,enemy,d)) {
+    b.lock=b._burst=0
     b._follow=false
-    emit(game,b.id,'reload')
+    return
+  }
+
+  if(b.weapon==='sr'){
+    // The cue tracks the current observer. Aim freezes before release, giving
+    // a lateral dodge a chance. Each frame still checks the actual sight line.
+    if(!b.lock)emit(game,b.id,'glint',{target:enemy.id})
+    if(b.lock<.79)b._aim={x:enemy.x,z:enemy.z,rise:riseAt(enemy,game)}
+    b.lock=Math.min(1,b.lock+dt/level.lock)
+    if(b.lock<1)return
+    b.lock=0
+    b.cycle=weapon('sr').interval
+    b._fireAt=game.time+Math.max(b.cycle,(1.5+.5*random(game))*level.pause)
+    const point=b._aim
+    const azimuth=Math.atan2(point.x-b.x,b.z-point.z)
+    shoot(game,b,azimuth,Math.atan2((point.rise||0)-riseAt(b,game)-.38,Math.max(1,dist(point,b))))
+  } else if(b.weapon==='smg'){
+    if(d>21){b._burst=0;return}
+    const chance=.52+level.accuracy-Math.max(0,d-7)*.025
+    const error=random(game)<chance?.2:.65+random(game)
+    const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
+    shoot(game,b,yaw+offset,b.pitch)
+    b._burst=((b._burst||0)+1)%3
+    b._fireAt=game.time+(b._burst?.1:(1.01+random(game)*.51)*level.pause)
+    if(!b._burst)regroup(b)
+  } else {
+    // Each round in a pair has its own observation and ray.
+    b._fireAt=game.time+(b._follow?(1.19+random(game)*.72)*level.pause:.16)
+    const error=random(game)<(b._follow?.42:.36)+level.accuracy ? .16 : 1.25
+    b._follow=!b._follow
+    const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
+    shoot(game,b,yaw+offset,b.pitch)
+    if(!b._follow)regroup(b)
+  }
+  if (--b._rounds===0) {
+    b.reload=weapon(b.weapon).reload
+    b._follow=false
+    b._burst=0
+    emit(game,b.id,'reload',{weapon:b.weapon})
   }
 }
 
 function tick(game, inputs, dt) {
+  while (game.events.length && game.events[0].t < game.time+dt-1) game.events.shift()
+  // Ease into and out of a step without tying the support height to the
+  // local rendering frequency. The previous movement is known to both
+  // the camera and the authority before either character can fire.
+  for(const team of [game.players,game.bots])for(const a of team){
+    if(a.moving || a.stepDrive)a.stepDrive=clamp((a.stepDrive||0)+(a.moving?6:-5.25)*dt,0,1)
+  }
+  if(game.range)return rangeTick(game,inputs[0],dt,tickPlayer,finish)
   game.time = Math.min(DURATION, game.time + dt)
   game.left = DURATION - game.time
   if (game.left < EPS) {
@@ -355,10 +620,21 @@ function tick(game, inputs, dt) {
     for (const p of game.players) finish(game, p, 'timeout')
     return
   }
-  while (game.events.length && game.events[0].t < game.time-1) game.events.shift()
   for (const p of game.players) tickPlayer(game, p, inputs[p.id] ?? {}, dt)
   coordinate(game,visible,emit)
-  for (const bot of game.bots) tickBot(game, bot, dt)
+  // A guard can change heading while still shouldering the rifle. Match
+  // the rig's angular lag, in seconds, without reading a render clock.
+  for(const bot of game.bots)if(bot.hp){
+    const facing=bot.bodyYaw??bot.yaw
+    tickBot(game,bot,dt)
+    const turn=bot.yaw-facing
+    const delta=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.exp(-22*dt)
+    bot.bodyYaw=bot.yaw-(Math.abs(delta)>.0001?delta:0)
+    // Same rates as the rig, including the slower release into a reload.
+    const old=bot.brace||0
+    if(bot.target!=null && !bot.reload)bot.brace=1-(1-old)*Math.exp(-12*dt)
+    else if(old)bot.brace=old<.0001?0:old*Math.exp(-5*dt)
+  }
   for (const p of game.players) {
     if (p.status === 'alive' && p.extract >= 1-EPS) {
       p.extract = 1
@@ -371,9 +647,17 @@ export function step(game, inputs = [], dt = 1/60) {
   if (!Number.isFinite(dt) || dt <= 0) return game
   const seconds = Math.min(dt, DURATION)
   const steps = Math.ceil(seconds * 30)
+  // A press between polls belongs to the current tick. In particular a
+  // stalled frame must not turn one tap into several automatic rounds.
+  // Inputs with just fire=true represent an uninterrupted hold.
+  let held=inputs,last=inputs
+  if(inputs.some(p=>p?.trigger===true)){
+    if(steps>1)held=inputs.map(p=>p?.trigger===true?{...p,fire:false}:p)
+    last=inputs.map(p=>p?.trigger===true?{...p,fire:true}:p)
+  }
   for (let i=0; i<steps; i++) {
     if (!game.players.some(p => p.status === 'alive')) break
-    tick(game, inputs, seconds / steps)
+    tick(game,i===steps-1?last:held,seconds/steps)
   }
   return game
 }

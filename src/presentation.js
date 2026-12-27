@@ -1,3 +1,5 @@
+import { weapon } from './weapons.js'
+
 // The room and the input clock keep advancing while a frame is in flight.
 // During a reload, sample the moving parts at the estimated presentation
 // time. A device stall must never replay an old withdrawal over a full mag.
@@ -21,8 +23,9 @@ export function presentation(index) {
         let remaining=Math.min(last,Math.max(.001,player.reload-lead))
         // Preserve one legible withdrawal pose on very slow adapters.
         // Once we have shown it, never return to it after insertion.
-        if(last>1.11 && remaining<.91)remaining=.91
-        if(last<=1.11 && lead>.24 && remaining<.38)remaining=.001
+        const scale=weapon(player.weapon).reload/1.6
+        if(last>1.11*scale && remaining<.91*scale)remaining=.91*scale
+        if(last<=1.11*scale && lead>.24 && remaining<.38*scale)remaining=.001
         last=remaining
         if(remaining!==player.reload) {
           players=players.slice()
@@ -36,11 +39,11 @@ export function presentation(index) {
 
 // One draw may still be in flight even when the simulation has finished
 // reloading. Only a finished draw can prove the magazine is back in place.
-export function reloadPhase(visible,submitted=0){
+export function reloadPhase(visible,submitted=0,id='ar'){
   // Only the pull stroke in kit/pose.js can displace the magazine.
   // Anticipate it for an unfinished frame. On receipt, use the actual
   // position, including the last few millimetres of insertion.
-  const r=1-submitted/1.6
+  const r=1-submitted/weapon(id).reload
   if(r>.245 && r<.715)return 'pending'
   if(visible==='magazine-out'||visible==='magazine-moving')return 'magazine-out'
   return visible==='loading'||submitted>.02?'loading':false
@@ -53,9 +56,10 @@ export function magazineReadout(){
   let previous
   return (p,now,phase)=>{
     const {mag,reserve}=p
-    if(p.reload)previous={mag,reserve,finish:now+p.reload,pending:phase==='pending'}
+    if(previous && (p.weapon!==previous.id || p.swap))previous=null
+    if(p.reload)previous={id:p.weapon,mag,reserve,finish:now+p.reload,pending:phase==='pending'}
     else if(previous){
-      const loaded=Math.min(30-previous.mag,previous.reserve)
+      const loaded=Math.min(weapon(p.weapon).mag-previous.mag,previous.reserve)
       // A submitted withdrawal and the following insertion are two
       // different draws. Start the insertion watchdog exactly once when
       // the first one arrives late. Repeated HUD ticks cannot extend it.

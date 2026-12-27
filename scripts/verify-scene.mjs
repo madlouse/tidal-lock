@@ -1,6 +1,6 @@
 // Component-level WebGL checks. The player journeys run separately in npm run e2e.
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
 import { createServer } from 'vite'
@@ -25,16 +25,22 @@ try {
   for (const quality of fixture==='audio'?['stereo']:['low', 'full']) {
     const page = await browser.newPage({viewport:{width:880,height:560}})
     page.setDefaultTimeout(90000)
-    const errors = []
+    const errors = [], samples = []
     page.on('pageerror', e=>errors.push(e.message))
-    page.on('console', m=>{if (m.type()==='error') errors.push(m.text())})
+    page.on('console', m=>{if (m.type()==='error'||(m.type()==='warning' && m.text().includes('Using WebGL for opaque geometry'))) errors.push(m.text())})
     await page.goto(server.resolvedUrls.local[0]+'tests/'+fixture+'.html?quality='+quality+(turn?'&turn':'')+(fire?'&fire':''))
     const output = page.locator('output')
     for (;;) {
       await page.locator('output:not(:empty)').waitFor({state:'attached'})
       const data = JSON.parse(await output.textContent())
       assert.ok(!data.error, data.error)
-      console.log(quality, fixture==='audio'?JSON.stringify(data):data)
+      if (fixture==='encounter' && data.split) {
+        samples.push(data)
+        console.log(quality,data.frame,data.calls,'calls',data.triangles,'triangles',
+          Object.entries(data.split).map(([k,x])=>k+'='+x.calls).join(' '))
+      } else console.log(quality, fixture==='audio'?JSON.stringify(data):data)
+      if (data.done && samples.length && out)
+        writeFileSync(join(out,quality+'-passes.json'),JSON.stringify({quality,samples,disposed:data},null,2)+'\n')
       if (data.done) break
       if (out) await page.locator('canvas').screenshot({path:join(out,quality+'-'+data.frame+'.png')})
       await page.getByRole('button', {name:'Next'}).click()

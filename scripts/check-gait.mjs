@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import * as T from 'three'
 import { readKit } from '../src/kit/read.js'
 import { operator } from '../src/kit/pose.js'
+import { rehearsal } from '../tests/crew.js'
 import { approach } from '../tests/approach.js'
 
 const v=new T.Vector3()
@@ -74,10 +75,59 @@ function patrol(actor,n,fps) {
     actor.z-=1.35*Math.cos(actor.heading)/fps
   }
 }
+
+// The trailing foot used to land for a single frame, jump up and land
+// again when the patrol changed direction. Exercise the real shoe meshes,
+// including the weight transfer as the pelvis turns back towards the camera.
+function changeDirection(parts,fps,mirror){
+  const {game,frame}=rehearsal(fps)
+  const units=game.bots.map(()=>operator(parts,new T.MeshStandardMaterial(),false))
+  let fastest=0,change=0,slide=0,longest=0,hover=0,stretch=0
+  const landings=game.bots.map(()=>0)
+  const previous=[],airborne=game.bots.map(()=>0)
+  for(let n=0;n<6.4*fps;n++){
+    const {dt,clock,shots}=frame(n)
+    for(const [i,b] of game.bots.entries()){
+      const unit=units[i]
+      if(shots.some(e=>e.who===b.id))unit.fire()
+      const a=mirror?{...b,x:-b.x,yaw:-b.yaw,heading:-b.heading}:b
+      unit.update(dt,clock,a)
+      if(n<5*fps)continue
+      const feet=measure(unit,n),last=previous[i]
+      previous[i]=feet
+      const gap=Math.min(...feet.map(f=>f.gap))
+      if(!b.moving)hover=Math.max(hover,gap)
+      airborne[i]=gap>.01?airborne[i]+dt:0
+      longest=Math.max(longest,airborne[i])
+      if(!last)continue
+      for(const [k,f] of feet.entries()){
+        const old=last[k]
+        f.dx=(f.x-old.x)*fps
+        f.dz=(f.z-old.z)*fps
+        const speed=Math.hypot(f.dx,f.dz)
+        if(f.gap<=.01 && old.gap<=.01)slide=Math.max(slide,speed/fps)
+        if(f.gap<=.01 && old.gap>.01)landings[i]++
+        fastest=Math.max(fastest,speed)
+        change=Math.max(change,Math.hypot(f.dx-(old.dx??0),f.dz-(old.dz??0)))
+        stretch=Math.max(stretch,f.stretch)
+      }
+    }
+  }
+  const msg='side step '+fps+' fps '+(mirror?'mirrored':'direct')
+  console.log(msg,'landings',landings,'peak speed',fastest.toFixed(2),'m/s, largest velocity change',
+    change.toFixed(2),'m/s, slide',slide.toFixed(4),'m, at rest',hover.toFixed(4),'m')
+  assert.ok(fastest<6.5 && change<5,msg+' boot snapping on takeoff or recovery')
+  assert.ok(landings.every(n=>n>=3 && n<=5),msg+' missed step or stutter')
+  assert.ok(slide<=.01 && longest<.09 && hover<=.003 && stretch<1.03,msg+' support or reach')
+}
 for(const name of ['rig','field','far']){
   const bytes=await readFile(new URL('../src/kit/'+name+'.glb',import.meta.url))
   const parts=await readKit(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength))
   console.log(name)
+  if(name==='field')for(const fps of [24,30,60,120]){
+    changeDirection(parts,fps,false)
+    changeDirection(parts,fps,true)
+  }
   for(const fps of [24,60]){
     trial(parts,false,fps,approach)
     trial(parts,false,fps,patrol)

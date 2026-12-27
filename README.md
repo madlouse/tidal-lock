@@ -1,40 +1,61 @@
 # 潮汐禁区 · TIDAL LOCK
 
-[正式站点](https://tidal-lock.vercel.app/) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [本轮验收](docs/07-verification.md) · [首版记录](docs/05-validation.md)
+[正式站点](https://tidal-lock.vercel.app/) · [设备试射](https://tidal-lock.vercel.app/check.html) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [枪战设计](docs/08-combat.md) · [换防验收](docs/09-shift.md) · [上一版](docs/07-verification.md) · [首版记录](docs/05-validation.md)
 
-三分钟一局的中文第一人称 3D 网页游戏。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
+三分钟一局的中文 3D 搜撤游戏。默认第一人称，随时切换左右越肩。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
 
-主分支与正式站点分别发布。体验本轮的三维装备和守卫合围，可按下文在本机运行。正式站点的版本见[本轮记录](docs/07-verification.md)。
+![封锁港实战，回收员从右肩视角接近首哨](docs/media/shift-boarding.jpg)
+
+第一次玩，打开 **单人行动 → 出战配置 · 试射 → 试射 30 秒**。先看左上角三个目标的生命和距离。先按 F 锁定鼠标，按住右键瞄准中间的巡卫。扣下扳机才计时。近靶开始移动后按 2 换冲锋枪追枪，再按 3 用长镜找右侧披肩。试射不计战绩和物资。
+
+[逐段看交火和复核结果](docs/09-shift.md) · [查看生产版本与发布记录](https://github.com/madlouse/tidal-lock/issues/10)
+
+## 选择交火方式
+
+| 起始武器 | 匣内 / 备弹 | 最适合验证的手感 |
+|---|---:|---|
+| 1　AR-30 突击步枪 | 30 / 90 | 主路短点射，松开扳机看准星回落 |
+| 2　SM-36 冲锋枪 | 36 / 108 | 追踪左侧移动靶，边走边短连射，观察远距伤害降低 |
+| 3　SR-5 狙击枪 | 5 / 20 | 对准右侧远靶，等四倍分划出现再扣扳机。每次单击一发，复进后重新瞄准 |
+
+三把枪都随身携带。局内按数字键、滚轮或点弹量区可切换，分别保留弹药。新手可选侦察熟悉路线。标准难度下先观察对手从哪一侧接近。封锁难度下主路有远程警戒，出现镜片反光和方向提示时可以横移、打断瞄准，或退到货柜后。双人房固定标准难度。
 
 ## 看装备，认出对手
 
-从大厅进入装备检视。点选回收员、港区守卫或 AR-30，拖动旋转，滚轮或加减键缩放。人物可以举枪，三项都能换弹。回收员用橙色袖带、折起的双目镜和琥珀风镜。守卫用红色袖带、盔前摄像头和冷色风镜。实际交战中先看袖带和头盔轮廓。
+在大厅打开装备检视，拖动旋转，滚轮或加减键缩放。可看四种人物和三把枪。单独检视一把枪时，点 **去配装** 可带着它进入出战配置。点保存配置后才会更换起始武器。人物可以举枪，全部七项都能演示换弹。回收员有橙色袖带、折起的双目镜和琥珀风镜。守卫统一红袖带。黑色摄像盔的巡卫负责点射，白盔和浅色护肩的突击手接近后连射，穿伪装披肩的狙击手守住长视线。稳定瞄准后会显示当前目标的兵种与武器。
 
-| 回收员 | 港区守卫 |
+| 回收员 · 橙色识别带 | 巡卫 · 黑盔与天线 |
 |---|---|
-| ![回收员侧前方](docs/media/operator.png) | ![守卫侧前方](docs/media/guard.png) |
+| ![回收员侧前方](docs/media/shift-operator.png) | ![守卫侧前方](docs/media/shift-guard.png) |
 
-[11 秒动作预演](docs/media/action.mp4) · [三面合围](docs/media/formation.mp4) · [逐帧复盘](docs/06-encounter.md#拖动录像检查六个时刻) · [近身交会与开火](docs/media/passing.mp4) · [枪械侧面](docs/media/carbine.png) · [Blender 工程](artwork/rig/Tidal-Lock.blend) · [制作与重建](artwork/rig/README.md)
+| 突击手 · 浅色护肩 | 狙击手 · 伪装披肩 |
+|---|---|
+| ![突击手侧前方](docs/media/raider.png) | ![狙击手侧前方](docs/media/marksman.png) |
+| ![SM-36 冲锋枪侧面](docs/media/sm36.png) | ![SR-5 狙击枪侧面](docs/media/sr5.png) |
+
+[9 秒三人动作对照](docs/media/shift-crew.mp4) · [12 秒三面合围](docs/media/shift-formation.mp4) · [八个时刻的逐帧复盘](docs/06-encounter.md#拖动录像检查八个时刻) · [AR-30 侧面](docs/media/shift-carbine.png) · [基础人物](artwork/rig/Tidal-Lock.blend) · [换防 Blender 工程](artwork/rig/Shift.blend) · [制作与重建](artwork/rig/README.md)
 
 ## 第一局怎么打
 
 1. 选单人行动后开始。出生点左下方有一只橙色箱子，原地长按 E 一秒搜索。
-2. 正前方是守卫，瞄准后短点射。沿主路冲过港区最快，侧翼的箱子和守卫身上更容易搜到稀有物资。右上角可以看背包。
+2. 用步枪瞄准正前方的守卫。先打两发，松手等准星回落，再对准后排点射。沿主路冲过港区最快。想多拿些，可以绕去侧翼搜箱，或搜倒下的守卫。**搜完守卫背包会报警**，空闲守卫会去补防出口。右上角可以看背包。
 3. 看左上角地图和顶部绿色方向箭头。携带至少一件物品，在对岸绿色圈内停留三秒即可带回仓库。离开圆圈会重新计时。阵亡、超时、掉线或主动放弃都会失去本局未带出的物品。
-4. 选在线对战 → 进入房间 → 创建房间，把六位码分享给一位朋友。朋友在相同页面输入房间码加入。可等待 90 秒，满员并完成装载后开始。前五秒真人之间无法互相造成伤害，之后可以互相击倒。任何持码人都可能先加入，请只发给对手。
+4. 选在线对战 → 进入房间 → 创建房间，把六位码分享给一位朋友。朋友在相同页面输入房间码加入。可等待 90 秒。满员后等双方载入，各自的装载阶段会显示在屏幕上。进入战场后若还在等对手，行动倒计时会停在 03:00。前五秒真人之间无法互相造成伤害，之后可以互相击倒。任何持码人都可能先加入，请只发给对手。
 
 | 操作 | 键盘鼠标 | 触屏 |
 |---|---|---|
-| 移动与冲刺 | WASD、Shift | 左摇杆，推到边缘冲刺 |
-| 转向 | 点击战场锁定鼠标，也可用方向键或按住拖动 | 右半屏滑动 |
+| 移动与冲刺 | WASD、Shift | 按左摇杆移动，推到底冲刺 |
+| 转向 | 按 F 锁定鼠标，直接点左键会同时开火。也可按住右键拖动或用方向键转向 | 右半屏滑动 |
 | 开火、瞄准 | 左键或空格射击，按住右键开镜 | 右侧靶心、瞄具键 |
+| 切视角、换肩 | V 切换，X 换肩 | 顶部视角键，越肩时点双箭头 |
+| 换枪 | 1 / 2 / 3 或滚轮 | 点击弹量区循环切换 |
 | 搜索 | 长按 E | 长按开箱键 |
 | 换弹、治疗 | R、Q | 回转箭头、医疗图标 |
 | 查看背包、菜单 | Tab、Esc | 右上角背包、暂停按钮 |
 
-守卫会主动呼援，在主路压近，沿两侧寻找能看到你的位置。右侧警报显示呼援、锁定人数变化和附近脚步方向。左上角只标出正看见你的守卫。躲进箱巷后停止开火，有机会甩开搜查。守卫两发点射之间会变换位置，换弹时可能退入遮挡。想体验合围，可以先搜近箱，留在出生点观察第一名哨兵的变化。
+守卫看见你时可能用中文呼援，在主路压近，沿两侧寻找能看到你的位置。听见接应岗的回答，说明至少还有一名同伴接到了任务。单靠枪声只能引来搜查。右侧警报显示呼援、锁定人数变化和附近脚步方向。左上角只标出正看见你的守卫。躲进箱巷后停止开火，有机会甩开搜查。巡卫和突击手可以在两轮交火之间换位，装填时会寻找能及时抵达的掩体。想体验合围，可以先搜近箱，留在出生点观察第一名哨兵的变化。
 
-推荐带 WebGL 2 的桌面浏览器，手机建议横屏。锁定鼠标后浏览器可能先接收 Esc。画质默认为自动，也可手动选精细或节能。在线菜单不会暂停服务器。仓库、最近 30 场与设置保存在此站点的当前浏览器中，清除站点数据会清空记录。
+推荐带 WebGL 2 的桌面浏览器，手机建议横屏。锁定鼠标后浏览器可能先接收 Esc。画质默认为自动，也可手动选精细或节能。联机时菜单、背包和退出确认窗都会显示剩余时间和生命，对手和守卫仍在行动。仓库、最近 30 场与设置保存在此站点的当前浏览器中，清除站点数据会清空记录。
 
 ## 单文件离线版
 
@@ -46,7 +67,7 @@ node scripts/standalone.mjs
 node scripts/verify-offline.mjs
 ```
 
-生成文件位于 `dist-offline/Tidal-Lock.html`。验证脚本需要下文所述的 Chromium，使用断网的独立浏览器上下文。
+生成文件位于 `dist-offline/Tidal-Lock.html`。验证脚本通过本机回环地址装入这一份 HTML，随即停服并在独立 Chromium 上下文中断网。
 
 浏览器限制直接打开 HTML 时，可把 [本机启动脚本](scripts/serve-offline.mjs) 放到单文件旁边。已解压离线包的用户可在该目录直接运行 `node serve-offline.mjs`。从源码打包时，在项目根目录执行以下命令。
 
@@ -56,6 +77,49 @@ node dist-offline/serve-offline.mjs
 ```
 
 在同一台电脑上访问 http://127.0.0.1:37658/ 即可进入单人版。无需互联网或额外依赖，脚本只提供同目录的游戏 HTML。按 Ctrl+C 结束服务。端口冲突时可在命令末尾添加 `0`，再打开终端打印的地址。浏览器按地址和端口分别保存进度。
+
+已下载含行动手册的玩家包时，完整解压后打开 `index.html`。浏览器限制直接打开本地文件时，在玩家包内运行 `node start-review.mjs`，打开 http://127.0.0.1:37659/ 即可选择单人、逐帧复盘、设备测试和环境短片。此脚本随玩家包提供，源码见 [手册启动脚本](scripts/start-review.mjs)。端口已占用时追加参数 `0`，使用终端打印的地址。存档按浏览器和访问地址分开保留。
+
+### 在自己的设备上测实战
+
+正式站在大厅右上角的 **设置 → 本机实战测试**，也可以[直接试射](https://tidal-lock.vercel.app/check.html)。测试页和游戏页加载同一批引擎模块、场景、人物与声音。测试大厅使用独立存档，关掉测试或返回正式大厅，原来的仓库、战绩和画质都不会变。离线包可打开 `Tidal-Lock-test.html` 或在包内运行 `node serve-offline.mjs --test`。
+
+先选 **自动**，点 **试射采样 · 18 秒**，保持前台和窗口尺寸不变。报告中再选一档，点 **结束本轮并重测**。对照表保留相同窗口和像素比下每档最近一次完整试射的结果。中断、窗口变化或缺少有效开火画面时，不纳入对比。一次开火也没有确认时建议重测。刷新页面会清空读数，导出 JSON 只保存在本机。想自己操作，可以从测试大厅选 **本机测试 → 手动实战**，暂停看本机表现。
+
+看清准星和动靶分别跟得上多快。**场景更新 / 秒** 只数收到新场景的回调，**界面** 统计浏览器动画回调。看 **帧间隔 P95** 判断卡顿，95% 的场景间隔不超过这个值。开火后先看弹数变化，再看对应场景的画面回执。两项都不包含屏幕本身的显示延迟。进场时间另列，从按下出发到游戏场景就绪。
+
+建议在手机、平板和电脑上分别测。手机横屏，用双手完成换肩、开镜、射击，试一次旋转后继续操作。电脑还可以按 F 锁定鼠标。移动设备尽量保持同一浏览器、亮度和供电状态，在连续两局后再测一次。分享结果时可附设备型号、浏览器版本、读数与卡顿发生的位置。页面不会自动上传这些信息。
+
+可在根目录用以下命令重建和检验离线测试版。
+
+```sh
+node scripts/field-probe.mjs
+node scripts/verify-field-probe.mjs
+```
+
+如需测试网页上的采样、普通大厅和触屏切换，先用 `npm run build` 构建并启动预览。另一个终端执行以下命令。可选 `small`、`phone`、`tablet`、`desktop`，省略窗口参数会测试所有支持的布局。使用 WebKit 时指定 `TIDAL_BROWSER=webkit`。Firefox 只测桌面。脚本使用新浏览器上下文，通过公开界面进入试射，检查存档、导出、横竖屏、换肩和狙击。触控和尺寸是模拟的，性能数据属于运行脚本的机器。
+
+```sh
+GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../windows node scripts/verify-devices.mjs
+```
+
+要跨设备复查，把各次试射结束后导出的 JSON 放到一起。在玩家包点 **对比试射记录**，或运行下面的第一条命令生成空白对照页，用浏览器打开。导入两份文件，选择第几次按下扳机，看弹数和画面的响应各用了多久。数据只在页面内存里处理，重置会清空导入的记录。优先比较同版本、同分辨率的完整试射。受省电模式、刷新率及机身温度影响，同一设备也会有差别。
+
+```sh
+node scripts/compare-devices.mjs ../Tidal-Lock-devices.html
+node scripts/verify-comparison.mjs ../Tidal-Lock-devices.html ../windows/chromium-desktop.json ../windows/chromium-phone.json
+```
+
+第二条命令用前面浏览器检查导出的两份试射记录，验证导入、显示、逐次开火、拖动时间轴与异常文件处理。制作玩家包时，在第一条命令末尾加 Linux 云电脑上的 `verify-devices.mjs` 输出目录，每个浏览器的记录各放一个目录。生成器只写新文件。内置样本会标为云电脑，个人设备请从页面导入。
+
+跨浏览器联机用一个 Chromium 桌面窗口和一个 WebKit 平板触控窗口。两端从大厅用自动画质建房和加入，复核同一箱物资、换枪及离场。需要先用 `npx playwright install webkit` 安装测试用 WebKit。可选 `WEBKIT_PATH` 指定可执行文件。另一个终端保持预览服务运行。
+
+```sh
+GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../duel node scripts/verify-pair.mjs
+GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../duel-stay node scripts/verify-pair.mjs --stay
+```
+
+两局都让桌面端先离场。第一局从触屏端主动放弃。第二局让角色停在原地，保持在线菜单打开，检查时间、生命、低血提示、阵亡和刷新后的记录。
 
 ## 本地运行
 
@@ -83,7 +147,25 @@ Playwright 默认使用系统 Chromium 或已安装的 Playwright Chromium。缺
 ```sh
 npm run e2e
 node scripts/check-pursuit.mjs
+node scripts/check-gunplay.mjs 100
+node scripts/decision-window.mjs 128 30
+node scripts/check-salvage.mjs 192 30
+node scripts/check-handling.mjs --html > ../handling.html
+node scripts/verify-handling.mjs ../handling.html
+EVIDENCE_DIR=../mix node scripts/verify-mix.mjs
+node scripts/formation-review.mjs > ../formation.html
+node scripts/verify-formation.mjs ../formation.html
 node scripts/check-spacing.mjs
+node scripts/check-controls.mjs
+node scripts/check-hud.mjs
+node scripts/check-adapter.mjs
+node scripts/check-pivot.mjs
+node scripts/check-pivot.mjs --high
+node scripts/check-pivot.mjs --far
+node scripts/check-reticle.mjs --full
+node scripts/check-visor.mjs --full
+node scripts/check-crossing.mjs
+node scripts/check-crossing.mjs --high
 node scripts/check-kit.mjs
 node scripts/check-gait.mjs
 node scripts/check-cadence.mjs
@@ -96,22 +178,32 @@ EVIDENCE_DIR=../depth node scripts/verify-scene.mjs --backdrop
 node scripts/verify-scene.mjs --audio
 npm run build
 EVIDENCE_DIR=../fallbacks node scripts/check-fallbacks.mjs
-GAME_URL=https://tidal-lock.vercel.app EVIDENCE_DIR=../public-evidence npm run e2e
-GAME_URL=https://tidal-lock.vercel.app node scripts/verify-release.mjs
+GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../timing node scripts/sample-combat.mjs auto
+GAME_URL=http://127.0.0.1:3000 node scripts/verify-release.mjs
 ```
 
-发布复核脚本在同一版本构建后执行。它会逐文件校验首页和 dist 的所有资源，然后通过两个 WebSocket 检查开箱、房主退出和另一人带货离场。测试房间只存活于本次运行。验证脚本通过 Web Crypto 读取文件摘要，使用 HTTPS 或本机回环地址。
+最后两条命令需在另一个终端先运行 `npm run preview`。`sample-combat` 只接受本机服务，可选 `auto`、`high` 和 `low`，记录试射中界面、场景提交回执和三次扳机的时间。发布复核脚本在同一版本构建后执行。它会逐文件校验首页和 dist 的所有资源，然后通过两个 WebSocket 检查开箱、房主退出和另一人带货离场。测试房间只存活于本次运行。验证脚本通过 Web Crypto 读取文件摘要，使用 HTTPS 或本机回环地址。
 
 若要复核本机构建，可在构建后运行 `npm run preview`，另开终端执行 `GAME_URL=http://127.0.0.1:3000 npm run e2e`。Playwright 访问 localhost、127.0.0.1 和 ::1 时直接连接本机，访问公网测试地址时沿用 HTTPS_PROXY 配置。
 
-可用 CHROMIUM_PATH 指定可执行文件，TRACE=1 在失败时留存追踪。SwiftShader 测试主要验证交互，无法由此推断独显帧率。普通机器若遇到指针锁限制，仍可用键盘转向和空格射击。
+`verify-scene.mjs --combat` 在指定的证据目录内另存 `low-passes.json` 和 `full-passes.json`。每帧分列环境、世界角色与场内特效、手持武器、两类阴影和反射的绘制次数与三角形数，另记退出后的几何体和贴图计数。绘制次数用来比较工作量，实时帧间隔由独立的试射测试采集。
+
+如需手动选用 Chromium，可设置 `CHROMIUM_PATH`。`TRACE=1` 在失败时留存追踪。也可选用 Playwright 安装的 WebKit 或 Firefox 做交叉复核。已自行安装对应 Playwright 版本的浏览器时可用 `TIDAL_BROWSER_PATH` 指定文件。Firefox 选桌面用例，触控旅程中使用 CDP 同步输入的用例只适用于 Chromium。
+
+```sh
+npx playwright install webkit firefox
+TIDAL_BROWSER=webkit npx playwright test tests/lobby.spec.js
+TIDAL_BROWSER=firefox npx playwright test tests/lobby.spec.js --grep-invert 触屏大厅
+```
+
+SwiftShader 测试主要验证交互，无法由此推断独显帧率。普通机器若遇到指针锁限制，仍可用键盘转向和空格射击。
 
 - [关卡约定](docs/level.md) 说明容器布局、可通行区域、出口和关卡观察点。
-- src/map.js、src/sim.js、src/squad.js、src/routing.js 提供共用的地图、规则、协作和寻路。src/level.js 构造环境，src/models.js 加载网格，src/actors.js 和 src/kit 驱动人物、装备和动作。
+- src/map.js、src/sim.js、src/squad.js、src/routing.js 提供共用的地图、规则、协作和寻路。src/weapons.js 和 src/challenge.js 定义武器与难度。src/range.js 只在本机试射运行。src/level.js 构造环境，src/models.js 加载网格，src/actors.js 和 src/kit 驱动人物、装备和动作。
 - src/main.js、src/ui.js、src/profile.js 负责大厅、设置、结算和浏览器存储。src/game.js 管理一局的输入、渲染和资源释放。
 - src/network.js、server/rooms.js 和 api/ws.js 实现在线房间。房间数据驻留单个实例，适合短局好友邀请。不同实例可能找不到同一个房号，重试失败可重新建房。没有断线恢复、排位、全局匹配和跨设备同步。
 - scripts/issues.mjs 从工作项表读取 10 项任务。默认仅列出，指定 --apply 才在目标仓库存在且授权可写时创建缺少的 GitHub Issues。
 
 ## 素材
 
-原始无字海报和生成说明保存在 artwork，网页只加载 public/port.webp。可从原图用 ImageMagick 的 `convert artwork/port.png -quality 89 public/port.webp` 恢复。标记和地图为项目内绘制。标题字体为 Noto Sans SC 900 四字子集，授权见 public/Noto-OFL.txt。图标来自 Lucide，三维几何、程序纹理和 Web Audio 音效可在源码中继续编辑。没有背景音乐或外部音频依赖。
+原始无字海报和生成说明保存在 artwork，网页只加载 public/port.webp。可从原图用 ImageMagick 的 `convert artwork/port.png -quality 89 public/port.webp` 恢复。标记和地图为项目内绘制。标题字体为 Noto Sans SC 900 四字子集，授权见 public/Noto-OFL.txt。图标来自 Lucide，三维几何、程序纹理和 Web Audio 合成可在源码中继续编辑。原始音效和两名虚构守卫的普通话对白由 Sound 生成后剪辑，详见[港区声场](artwork/quay/README.md)与[呼援触发条件](artwork/radio/README.md)。游戏随包提供音频，不请求在线声库。

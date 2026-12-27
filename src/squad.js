@@ -1,22 +1,30 @@
 // A guard knows what it can see plus the latest radio report. Assignment
 // and travel use snapshots, never a hidden player's live transform.
+import { CACHES } from './map.js'
+import { riseAt } from './footing.js'
 import { patrolClear, patrolRoute } from './routing.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-const VISION=29, RADIO=39, EARSHOT=23
+import { LEVELS } from './challenge.js'
+
+const EARSHOT=23
+// Acknowledgements have a brief, distinct turn after each report.
+// The answering voice must still have a live, assigned guard to speak for.
+const RESPONSE=[1.12,1.28,1.39,1.64]
 
 function observe(game, guard, visible) {
-  let target=null, limit=VISION
+  let target=null, limit=guard.role==='marksman'?46:29
   for (const p of game.players) {
     if (p.status!=='alive') continue
-    const loud=game.time-p._lastShot<.7
     // Firing gives up the quiet start. Reinforcements that arrive after
     // the sound has faded must still be able to see a stationary shooter.
     if (!p._advanced && p._lastShot<0 && game.time<10 && guard.target!==p.id) continue
     const d=distance(guard,p)
     if (d>limit) continue
     const facing=(p.x-guard.x)*Math.sin(guard.yaw)-(p.z-guard.z)*Math.cos(guard.yaw)
-    if (d>12 && facing<.32*d && !loud && guard.target!==p.id) continue
+    // A noise behind a guard can start a search below. It cannot put a
+    // distant shooter in a guard's field of view, even down an empty lane.
+    if (d>12 && facing<.32*d && guard.target!==p.id) continue
     if (!visible(guard,p,d)) continue
     target=p
     limit=d
@@ -24,10 +32,28 @@ function observe(game, guard, visible) {
   return target
 }
 
-function assign(team, report) {
+// Opening a fallen guard's radio seal alerts each bank, without reporting
+// who opened it or where. Only idle guards can leave their patrol. Keep the
+// approach beside each starter case, clear of the extraction ring and lane.
+const approaches=CACHES.slice(0,2).map(c=>({x:c.x+Math.sign(c.x)*1.4,z:c.z}))
+export function alertBanks(game) {
+  for(const post of approaches){
+    let guard
+    for(const b of game.bots){
+      if(!b.hp || b._post || b.target!=null || b._assignment!=null || b.z*post.z<=0)continue
+      if(b._watch){guard=b;break}
+      if(!guard || distance(b,post)<distance(guard,post))guard=b
+    }
+    if(!guard)continue
+    if(!guard._watch)guard._path=null
+    guard._watch={...post,until:game.time+12}
+  }
+}
+
+function assign(team, report,radio) {
   const {id,x,z,axis} = report
   const candidates=team.filter(b=>
-    (b.target===id || b.target==null) && distance(b,report)<=RADIO &&
+    !b._watch && (b.target===id || b.target==null) && (distance(b,report)<=radio || b.target===id) &&
     (b._assignment==null || b._assignment===id || b.target===id)
   )
   const cost=b=>distance(b,report)-(b.target===id?9:0)-(b._assignment===id?(b._side?3:8):0)
@@ -66,8 +92,16 @@ export function coordinate(game,visible,emit) {
   let dirty=false
   for (const b of team) {
     const seen=observe(game,b,visible)
+    // A confirmed sighting on either player supersedes the fixed post.
+    if(b._watch && (seen || now>=b._watch.until)){
+      b._watch=null
+      b._path=null
+      dirty=true
+    }
     if (b.target!==(seen?.id ?? null)) {
       b.target=seen?.id ?? null
+      b.lock=0
+      b._burst=0
       if (seen) {
         b._spotted=now
         if (b._assignment!==seen.id) b._side=0
@@ -108,12 +142,25 @@ export function coordinate(game,visible,emit) {
     game._planAt=now+.8
     for (const r of reports) {
       if (!r) continue
-      assign(team,r)
-      if (!r.sent && r.visual && team.filter(b=>b._assignment===r.id).length>=2) {
-        emit(game,-1,'radio',{target:r.id})
-        r.sent=true
-      }
+      assign(team,r,LEVELS[game.difficulty].radio)
+      if (r.sent || !r.visual) continue
+      const witness=team.find(b=>b.target===r.id)
+      if (!witness || !team.some(b=>b!==witness && b._assignment===r.id)) continue
+      const p=game.players[r.id]
+      // Alternate initial reports without advancing the simulation RNG.
+      const close=distance(witness,r)<10
+      r.call=p._called?3:close?2:((game._seed>>>7)^r.id)&1
+      r.sender=witness.id
+      r.answerAt=now+RESPONSE[r.call]
+      r.sent=p._called=true
+      emit(game,-1,'radio',{target:r.id,call:r.call})
     }
+  }
+  for (const r of reports) {
+    if (!r || r.answerAt==null || now<r.answerAt) continue
+    r.answerAt=null
+    if (team.some(b=>b.id!==r.sender && b._assignment===r.id))
+      emit(game,-1,'reply',{target:r.id,call:r.call})
   }
   for (const b of team) {
     if (b._announce) {
@@ -125,16 +172,21 @@ export function coordinate(game,visible,emit) {
 
 function station(b, r, search, visible) {
   const f=r.axis, s=b._side
-  const reach=search?1.6:s?7.4:6.8
+  const overwatch=b.role==='marksman' && !search
+  const close=b.role==='raider'
+  const reach=search?1.6:overwatch?19:close?5.85:s?7.4:6.8
+  // A short weapon takes a shallow diagonal even in the lead. Leave the
+  // central lane to the supporting rifles and keep a side-step available.
+  const bias=!search && !s && close ? (b.id%2?-.26:.26) : 0
   let best=r, cost=Infinity
   for (const arc of [0,.48,-.48,.95,-.95]) {
-    const angle=(s?s*1.32:0)+arc+(search?0:b._offset||0)
+    const angle=(s?s*1.32:bias)+arc+(search?0:b._offset||0)
     const dx=f.x*Math.cos(angle)+f.z*Math.sin(angle)
     const dz=f.z*Math.cos(angle)-f.x*Math.sin(angle)
     for (const range of [reach,reach*.72,reach*1.25]) {
       const point={x:r.x+dx*range,z:r.z+dz*range}
       if (!patrolClear(point.x,point.z)) continue
-      const score=6*Math.abs(arc)+Math.abs(range-reach)+.17*distance(b,point)
+      const score=6*Math.abs(arc)+Math.abs(range-reach)+(overwatch?.45:.17)*distance(b,point)
         +(visible(point,r,range)?0:12)
       if (score<cost) {cost=score;best=point}
     }
@@ -182,34 +234,37 @@ export function turn(b,yaw,dt) {
 }
 
 export function advance(game,b,dt,visible,move) {
+  const watch=b._watch
   const r=game._reports[b._assignment]
   if(!r || !b.reload || b._shelter?.id!==r.id)b._shelter=null
-  if (!r) {
+  if (!r && !watch) {
     b._offset=0
     return false
   }
-  if(b.reload && !b._shelter && b.target===r.id)
+  if(r && b.reload && !b._shelter && b.target===r.id)
     b._shelter={id:r.id,point:nearbyShelter(b,r,visible)}
   const shelter=b._shelter?.point
-  const age=game.time-r.at
-  const search=age>.65 || !r.visual
-  if(search || b._order!==r.id)b._offset=0
-  const plan=shelter?'cover':b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
-  if (!b._path || plan!==b._plan || b._order!==r.id || game.time>=b._pathUntil) {
-    b._path=plan==='hold'?[]:patrolRoute(b,shelter||station(b,r,search,visible))
-    b._order=r.id
+  const search=r && (game.time-r.at>.65 || !r.visual)
+  if(watch || search || b._order!==r?.id)b._offset=0
+  // A marksman that has earned a usable line stops to telegraph the shot.
+  // No view, no hold. A radio position alone still requires a move.
+  const posted=r && b.role==='marksman' && b.target===r.id && distance(b,r)>11
+  const plan=watch?'guard':shelter?'cover':posted || b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
+  if (!b._path || plan!==b._plan || b._order!==r?.id || game.time>=b._pathUntil) {
+    b._path=plan==='hold'?[]:patrolRoute(b,watch||shelter||station(b,r,search,visible))
+    b._order=r?.id
     b._plan=plan
     b._pathUntil=game.time+.72+b.id*.035
   }
   const path=b._path
   while (path.length && distance(b,path[0])<.11) path.shift()
   const next=path[0]
-  const d=distance(b,r)
+  const d=distance(b,watch||r)
   b.moving=false
   b.intent=plan
   if (next && !(b.target!=null && game.time-b._spotted<.26)) {
     const len=distance(b,next)
-    const speed=shelter || search?2.65:b.target!=null?3.1:4.5
+    const speed=shelter || search?2.65:b.target==null?4.5:b.role==='raider'?4.35:3.1
     let vx=(next.x-b.x)/len, vz=(next.z-b.z)/len
     for (const other of game.bots) {
       if (other===b || !other.hp) continue
@@ -223,11 +278,13 @@ export function advance(game,b,dt,visible,move) {
     move(game,b,vx*scale,vz*scale)
     if (!b.moving) b._pathUntil=0
   }
-  if (shelter || b.target!=null || !next) {
+  if (watch && !next) {
+    turn(b,Math.atan2(-b.x,b.z*.5),dt)
+  } else if (shelter || b.target!=null || !next) {
     if (!shelter && !next && !search) b.intent='hold'
     const sweep=search && !next ? .85*Math.sin(game.time*2+b.id) : 0
     turn(b,Math.atan2(r.x-b.x,b.z-r.z)+sweep,dt)
   } else turn(b,Math.atan2(next.x-b.x,b.z-next.z),dt)
-  b.pitch=b.target!=null ? Math.atan2(-.38,Math.max(1,d)) : 0
+  b.pitch=b.target!=null ? Math.atan2(riseAt(game.players[b.target],game)-riseAt(b,game)-.38,Math.max(1,d)) : 0
   return true
 }

@@ -5,6 +5,7 @@
 <canvas></canvas>
 <div><button>Next</button> <output></output></div>
 <script type="module">
+import { loadWeather } from '/src/weather.js'
 import * as T from 'three'
 import { createLevel } from '../src/level.js'
 import { CACHES, EXITS } from '../src/map.js'
@@ -13,9 +14,9 @@ import { createGame, EYE } from '../src/sim.js'
 const output = document.querySelector('output')
 const low = new URLSearchParams(location.search).get('quality') === 'low'
 const check = (ok, why) => { if (!ok) throw new Error(why) }
-function* frames() {
+async function* frames() {
   const scene = new T.Scene()
-  const level = createLevel(scene, low)
+  const level = createLevel(scene,low,false,await loadWeather())
   for (const [i, exit] of EXITS.entries()) {
     for (const t of [0, Math.PI/4, Math.PI/2]) {
       level.update(t, new Set(), i)
@@ -77,11 +78,15 @@ function* frames() {
   camera.lookAt(cache.x,.5,cache.z)
   const opened=new Set([0])
   level.update(3,opened,0)
+  level.update(3.07,opened,0)
+  const release=lid=>lid.getObjectByName('Releases').rotation.x
+  check(release(lids[0])<-.6 && lids.every(o=>!o.rotation.x),'Unlock before opening')
+  check(lids.slice(1).every(o=>!release(o)),'Only searched case unlocks')
   level.update(3.3,opened,0)
   check(lids[0].rotation.x< -1.5 && lids.slice(1).every(o=>o.rotation.x===0), 'Only searched lid opens')
   yield {frame:'searched',calls:draw()}
   level.update(0,closed,1)
-  check(lids.every(o=>o.rotation.x===0), 'Lids must reset')
+  check(lids.every(o=>o.rotation.x===0 && !release(o)), 'Lids must reset')
   yield {frame:'reset',calls:draw()}
   level.dispose()
   const {geometries,textures} = renderer.info.memory
@@ -92,9 +97,9 @@ function* frames() {
 }
 
 const sequence = frames()
-function next() {
+async function next() {
   try {
-    const {done, value} = sequence.next()
+    const {done, value} = await sequence.next()
     output.textContent = JSON.stringify(done ? {done} : value)
   } catch (error) {
     output.textContent = JSON.stringify({error:error.message})

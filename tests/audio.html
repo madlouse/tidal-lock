@@ -5,6 +5,7 @@
 <output></output>
 <script type="module">
 import {audioMixer} from '../src/audio.js'
+import { fieldAudio } from '../src/field-audio.js'
 import {profile} from '../src/profile.js'
 
 const result=document.querySelector('output')
@@ -13,8 +14,13 @@ const rate=44100
 async function render(play){
   const ctx=new OfflineAudioContext(2,rate*2,rate)
   const mixer=audioMixer(ctx)
+  await mixer.field(fieldAudio)
   profile.volume=true
-  play(mixer)
+  const interrupt=play(mixer)
+  if(typeof interrupt==='function')ctx.suspend(.23).then(()=>{
+    interrupt()
+    return ctx.resume()
+  })
   const buffer=await ctx.startRendering()
   return (start=0,stop=2)=>[0,1].map(channel=>{
     const data=buffer.getChannelData(channel).subarray(Math.floor(start*rate),Math.floor(stop*rate))
@@ -24,7 +30,108 @@ async function render(play){
   })
 }
 
+// The entry path warms exactly once. No first-shot work, pre-play,
+// or stale scheduled sounds may leak across pause or redeployment.
+async function startup(blockWorker){
+  const ctx=new OfflineAudioContext(2,2*rate,rate)
+  const mixer=audioMixer(ctx)
+  let reads=0,calls=0,workers=0,clips=0
+  const assets={
+    async surf(){return null},
+    report(id){reads++;return fieldAudio.report(id)},
+    intercept(c,n,r){calls++;return fieldAudio.intercept(c,n,r)},
+    async bake(hz,tasks,accept){
+      workers++
+      if(blockWorker)throw Error('worker disabled in fixture')
+      await fieldAudio.bake(hz,tasks,bank=>{
+        if(!clips)check(bank[0][0]==='sr' && bank[1][0]==='sr-far','late opening weapon')
+        clips+=bank.length
+        accept(bank)
+      })
+    },
+  }
+  profile.volume=false
+  await mixer.field(assets)
+  await mixer.prepare()
+  check(!workers && !calls && !reads,'muted startup used samples')
+  profile.volume=true
+  const ready=mixer.prepare('sr')
+  check(ready===mixer.prepare(),'duplicate worker during startup')
+  await ready
+  await mixer.prepare()
+  mixer.stop()
+  await mixer.field(assets)
+  await mixer.prepare()
+  check(workers===1 && calls===8 && (blockWorker||reads===15),'incomplete or repeated preparation')
+  if(!blockWorker)check(clips===19,'incomplete worker bank')
+  const count=reads
+  for(const id of ['sr','ar','smg']){
+    mixer.sound('shot',0,1,id,.2)
+    mixer.sound('bounce',.7,.8,id,.2)
+    mixer.sound('distant',-.5,.6,id,.33)
+    mixer.sound('reload',0,1,id,.57)
+  }
+  for(let n=0;n<4;n++){
+    mixer.sound('step',.32,.71,'ar',.36+n*.3)
+    mixer.sound('radio',0,1,n,.5)
+    mixer.sound('reply',0,1,n,.8)
+  }
+  check(reads===count && calls===8,'first action built a new sample')
+  const signal=(await ctx.startRendering()).getChannelData(0)
+  check(signal.subarray(0,Math.floor(.19*rate)).every(x=>x===0),'warm-up made sound')
+  check(signal.subarray(Math.ceil(.2*rate),Math.floor(.28*rate)).some(x=>Math.abs(x)>.01),'missing first report')
+  return {workers,clips,calls,onDemand:reads-count}
+}
+
+// Trigger a real shot while its own worker result is in flight. A late
+// result must not play a sound or replace the clip used by that shot.
+async function firstTrigger(){
+  const ctx=new OfflineAudioContext(2,rate*2,rate)
+  const sources=[]
+  const make=ctx.createBufferSource.bind(ctx)
+  ctx.createBufferSource=()=>{
+    const node=make()
+    sources.push(node)
+    return node
+  }
+  const m=audioMixer(ctx)
+  let reports=0,release
+  const later=new Promise(r=>{release=r})
+  await m.field({
+    async surf(){return null},
+    intercept:fieldAudio.intercept,
+    report(id){reports++;return fieldAudio.report(id)},
+    async bake(hz,tasks,accept){
+      check(tasks[0][0]==='smg','wrong opening report')
+      await later
+      // A failed worker may have returned the first batch already.
+      accept([['smg',new Float32Array(64)],['smg-far',new Float32Array(64)]])
+      throw Error('aborted after one clip')
+    },
+  })
+  const ready=m.prepare('smg')
+  m.sound('shot',0,1,'smg',.15)
+  m.sound('bounce',.3,.4,'smg',.19)
+  const original=sources[0].buffer,early=sources.at(-1).buffer,count=sources.length
+  release()
+  await ready
+  check(sources.length===count,'warm-up played back a shot')
+  const before=reports
+  m.sound('shot',0,1,'smg',1.2)
+  m.sound('bounce',.3,.4,'smg',1.24)
+  m.sound('distant',-.3,.2,'sr',1.63)
+  check(sources[count].buffer===original && sources.at(-2).buffer===early,'worker replaced live clip')
+  check(reports===before && original.length>rate*.48,'incomplete worker recovery')
+  const signal=(await ctx.startRendering()).getChannelData(0)
+  for(const t of [.15,1.2])check(signal.subarray(Math.ceil(t*rate),Math.ceil((t+.08)*rate))
+    .some(x=>Math.abs(x)>.03),'lost opening shot')
+  return {triggers:2,extraReads:reports-before}
+}
+
 try{
+  const prepared=await startup(false)
+  const raced=await firstTrigger()
+  const fallback=await startup(true)
   const stereo={}
   for(const type of ['step','distant']){
     const left=(await render(m=>m.sound(type,-1,.85)))()
@@ -34,15 +141,31 @@ try{
     check(far[1]>0 && right[1]>far[1]*3,'gain '+type)
     stereo[type]={left,right,far}
   }
+  const echo=await render(m=>m.sound('bounce',-1,.4,'sr'))
+  check(echo(0,.04)[0]===0 && echo(.046,.1)[0]>.001 && echo()[1]===0 && echo(.24)[0]===0,'early reflection')
+  const boot=await render(m=>m.sound('boot',.115,1))
+  check(boot(0,.07)[0]>.001 && boot(.38)[0]===0,'boot contact')
   const reload=await render(m=>m.sound('reload'))
   const clicks=[reload(0,.12),reload(.93,1.15),reload(1.38,1.5)]
   check(clicks.flat().every(v=>v>.001),'missing reload audio')
   const muted=(await render(m=>{
     profile.volume=false
-    for(const key of ['shot','step','heal','loot','radio','reload','distant','hit'])m.sound(key)
+    m.sound('tide',.2,.93)
+    m.sound('radio',0,1,1,0)
+    m.sound('reply',0,1,1,1.28)
+    for(const key of ['shot','step','boot','bounce','heal','loot','unmute','seal','radio','reload','distant','hit'])m.sound(key)
   }))()
   check(muted.every(v=>v===0),'muted output')
+  const channel=await render(m=>{
+    m.sound('radio',0,1,1,0)
+    m.sound('switch')
+    return ()=>m.stop()
+  })
+  check(channel(.13,.22).every(v=>v>.003) && channel(.24).every(v=>v===0),'radio stop')
   const stopped=await render(m=>{
+    m.sound('tide',.21,.95)
+    m.sound('radio',0,1,0,0)
+    m.sound('reply',0,1,0,1.1)
     m.sound('reload')
     m.sound('shot')
     m.stop()
@@ -50,6 +173,27 @@ try{
     m.sound('step',-1)
   })
   check(stopped()[0]>0 && stopped()[1]===0 && stopped(.4).every(v=>v===0),'old audio after redeploy')
-  result.textContent=JSON.stringify({stereo,clicks,muted,afterStop:stopped(.4),done:true})
+  const active=await render(m=>{
+    m.sound('shot',0,1,'sr')
+    m.sound('tide',.21,.95)
+    m.sound('radio',0,1,0,0)
+    m.sound('reply',0,1,0,1.1)
+    m.sound('fall')
+    m.sound('bounce',-.6,.48,'sr',.18)
+    m.sound('boot',.115,.74,'ar',.208)
+    // Pause, mute and exit must stop even a round scheduled after
+    // the currently audible burst.
+    m.sound('shot',0,1,'smg',.194)
+    m.sound('shot',0,1,'smg',.194+1/15)
+    return ()=>{
+      profile.volume=false
+      m.stop()
+      m.sound('shot',0,1,'smg')
+    }
+  })
+  check(active(0,.22).every(v=>v>.01),'missing active mix before mute')
+  check(active(.25).every(v=>v===0),'lingering audio after live mute')
+  result.textContent=JSON.stringify({prepared,raced,fallback,stereo,early:echo(.046,.1),boot:boot(0,.07),clicks,muted,afterStop:stopped(.4),
+    beforeMute:active(0,.22),afterMute:active(.25),done:true})
 }catch(error){result.textContent=JSON.stringify({error:error.message})}
 </script>

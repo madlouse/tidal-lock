@@ -1,33 +1,46 @@
 import * as T from 'three'
+import { softwareLayer } from './software/index.js'
 import { backdrop } from './backdrop.js'
+import { loadWeather } from './weather.js'
 import { createLevel } from './level.js'
 import { createActors } from './actors.js'
 import { decodeModels } from './kit/tiers.js'
-import { frameGate } from './quality.js'
-import { EYE } from './sim.js'
+import { frameGate, sceneScale } from './quality.js'
+import { combatCamera } from './camera.js'
 
 // The same renderer runs on the main thread or a dedicated OffscreenCanvas.
 // Only the visible world is sent here. Input, rules, storage and the room
 // connection all keep running if a WebGL call or a shader compile stalls.
-export async function createView(canvas,context,{low,software,buffers}){
-  const kits=await decodeModels(buffers)
+export async function createView(canvas,context,options,progress){
+  const {low,software,buffers}=options
+  const limit=options.fine&&!software?context.getParameter(context.MAX_RENDERBUFFER_SIZE):1600
+  const [kits,sky]=await Promise.all([decodeModels(buffers),loadWeather()])
+  progress?.('port')
   const gate=frameGate(context,software)
   const renderer=new T.WebGLRenderer({canvas,context})
-  renderer.shadowMap.enabled=!low
+  const light=low||software
+  renderer.shadowMap.enabled=!light
   renderer.shadowMap.type=software?T.PCFSoftShadowMap:T.PCFShadowMap
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(70,1,.025,480)
   scene.add(camera)
-  const level=createLevel(scene,low,software)
-  const actors=createActors(scene,camera,{low,renderer,kits,software})
+  const compose=combatCamera(camera)
+  const level=createLevel(scene,light,software,sky,!low)
+  progress?.('actors')
+  let fast=null
+  if(software && sky)try{
+    fast=await softwareLayer(renderer,scene,camera)
+  }catch(e){console.warn('Using WebGL for opaque geometry',e)}
+  const actors=createActors(scene,camera,{low,renderer,kits,software,port:fast?.probe})
+  level.reflectActors(actors.instances)
   level.animateShadows()
-  const plate=software?backdrop(renderer,level,scene,camera):null
+  if(software)actors.prime(renderer)
+  let plate=fast||(software?backdrop(renderer,level,scene,camera):null)
   let width,height,scale
   return {
     ready:gate.ready,
-    draw({state,index,yaw,pitch,ads,shots,elapsed,w,h,dpr}){
-      const cap=low?640:software?768:1600
-      const ratio=Math.min(dpr,1.5,cap/Math.max(w,h))
+    draw({state,index,yaw,pitch,third,side,fall,reduced,ads,shots,elapsed,w,h,dpr},present=true){
+      const ratio=sceneScale(w,h,dpr,options,limit)
       if(width!==w || height!==h || scale!==ratio){
         width=w
         height=h
@@ -36,16 +49,28 @@ export async function createView(canvas,context,{low,software,buffers}){
         camera.aspect=w/h
       }
       const player=state.players[index]
-      camera.position.set(player.x,EYE,player.z)
-      camera.rotation.set(pitch,-yaw,0,'YXZ')
-      camera.fov=70-24*ads
-      camera.updateProjectionMatrix()
-      level.update(state.time,new Set(state.opened),index)
-      const footfalls=actors.update(elapsed,state,index,ads,shots)
-      if(plate)plate.render()
-      else renderer.render(scene,camera)
-      gate.submitted()
-      return {shot:shots.findLast(e=>e.who===index)?.id,steps:footfalls.map(({x,z})=>({x,z})),weapon:actors.weaponPose(),
+      const framing=compose(state,index,{yaw,pitch,third,side,fall,reduced},ads,elapsed)
+      level.update(state.time,new Set(state.opened),state.range?-1:index,state.openedAt,framing.throughGlass)
+      const footfalls=actors.update(elapsed,state,index,ads,shots,player,framing)
+      framing.eyeGuard=actors.eyeGuard()
+      // Review samples still advance every joint, decaying recoil,
+      // unspent particles and the camera at the gameplay clock.
+      if(present){
+        if(!fast)level.prepare(camera)
+        if(plate){
+          try{plate.render()}catch(error){
+            if(!fast)throw error
+            console.warn('Using WebGL for opaque geometry',error)
+            fast.dispose()
+            fast=null
+            plate=backdrop(renderer,level,scene,camera)
+            level.prepare(camera)
+            plate.render()
+          }
+        }else renderer.render(scene,camera)
+        gate.submitted()
+      }
+      return {framing,held:player.weapon,shot:shots.findLast(e=>e.who===index)?.id,steps:footfalls.map(({x,z})=>({x,z})),weapon:actors.weaponPose(),
         motion:player.moving?'moving':'still'}
     },
     dispose(){

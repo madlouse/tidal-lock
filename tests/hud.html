@@ -1,0 +1,89 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/hud.css">
+<title>潮汐禁区 · 战斗界面校核</title>
+<main id="field"></main><dialog id="modal"></dialog>
+<script type="module">
+import * as T from 'three'
+import {combatCamera} from '../src/camera.js'
+import {createGame} from '../src/sim.js'
+import {setUpRange} from '../src/range.js'
+import {makeHud} from '../src/hud.js'
+
+const root=document.getElementById('field')
+window.layout=(name,touch)=>{
+  root.className=touch?'touch':''
+  root.replaceChildren()
+  const range=name.startsWith('range')
+  const scoped=name.endsWith('scope')
+  const start=name.endsWith('entry')
+  const duel=name==='duel'
+  const online=duel || name.startsWith('pack')
+  const plan={weapon:scoped || name.startsWith('down-')?'sr':'smg',difficulty:'lockdown'}
+  const state=createGame(online?2:1,181,plan)
+  if(range)setUpRange(state,plan)
+  const sounds=[]
+  const hud=makeHud(0,online,type=>sounds.push(type))
+  const me=state.players[0],b=state.bots[0]
+  const events=[]
+  const camera={external:!scoped,side:1,scoped,throughGlass:+scoped,cone:.01,distance:17}
+  if(!start && !duel){
+    state.time=16
+    state.left-=state.time
+    me.rounds=5
+    me.kills=1
+    me.value=103450
+    me.near=null
+    if(!range){
+      b.target=0
+      b.lock=.6
+      me.bag.push({name:'精密电机',value:4500})
+    }
+    if(name==='double-lock'){
+      Object.assign(state.bots[5],{target:0,lock:.83,x:me.x+17,z:me.z-6})
+    }else if(name==='crossfire'){
+      me.hp=24
+      const {x,z}=me
+      events.push({type:'shot',who:3,fromX:x+8,fromZ:z-8,x,y:1.37,z,target:0,weapon:'sr',damage:37},
+        {type:'shot',who:2,fromX:x-12,fromZ:z+.48,x:x+3,y:1.5,z:z+.48,weapon:'smg'})
+    }else if(name.startsWith('down-')){
+      const eye=new T.PerspectiveCamera(70,innerWidth/innerHeight,.025,480)
+      const pitch=name==='down-glass'?-.88:-.8
+      const side=name==='down-left'?-1:1
+      Object.assign(me,{pitch,yaw:-.28,near:'cache'})
+      Object.assign(camera,combatCamera(eye)(state,0,{pitch,yaw:me.yaw,third:true,side},0,0))
+    }else if(scoped){
+      me.aiming=true
+      if(name==='raider-scope')Object.assign(b,{role:'raider',weapon:'smg'})
+      if(name!=='empty-scope')camera.identified=b.id
+      events.push({type:'shot',who:0,target:9,kill:true,head:true,weapon:'sr',hit:'cloth',damage:150})
+      me.cycle=.8
+    }else if(name.startsWith('pack')){
+      b.lock=name==='pack-glint'?.6:0
+      if(['pack','pack-held','pack-search'].includes(name)){
+        me.near='body'
+        me.search=name==='pack-search'?.6:0
+        me.releaseSearch=name==='pack-held'
+      }else{
+        const pickup={type:'loot',item:{name:'铱金样本',value:12600},ammo:20,t:state.time}
+        events.push({...pickup,who:name==='pack-other'?1:0})
+        if(name==='pack-both')events.push({...pickup,who:1})
+      }
+    }else if(name==='treat' || name==='bridge' || name==='dressed'){
+      Object.assign(me,{inExit:true,extract:.78,hp:name==='treat'?1:51,
+        meds:name==='treat'?3:2,heal:name==='treat'?.6:0,healPose:name==='bridge'?1:0})
+    }else if(name==='extract'){
+      me.extract=.14
+      me.inExit=true
+      events.push({type:'loot',who:0,item:me.bag[0],ammo:24,t:state.time,caseId:0})
+    }else{
+      me.reload=.6
+      events.push({type:'shot',who:0,target:9,kill:true,weapon:'smg',hit:'cloth',damage:27})
+    }
+  }
+  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,reduced:touch && name==='crossfire'})
+  return sounds
+}
+</script>
