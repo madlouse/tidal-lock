@@ -44,5 +44,5 @@ export function escapeHTML(s){
 }
 export const labels={escaped:'撤离成功',dead:'行动阵亡',abandoned:'放弃行动',timeout:'行动超时',lost:'连接中断'}
 export function inventory(list){
-  return '<section>'+list.map(it=>'<div class="entry"><span class="'+(['rare','legendary','epic'].includes(it.rarity)?it.rarity:'')+'">'+escapeHTML(it.name)+(it.count?' × '+fmt(it.count):'')+'</span><b>⬡ '+fmt(it.value*(it.count||1))+'</b></div>').join('')+'</section>'
+  return '<section>'+list.map(it=>'<div class="entry"><span class="'+(['rare','legendary','epic'].includes(it.rarity)?it.rarity:'')+'">'+escapeHTML(it.name)+(it.count?' × '+fmt(it.count):'')+'</span><b class="credits">'+fmt(it.value*(it.count||1))+'</b></div>').join('')+'</section>'
 }

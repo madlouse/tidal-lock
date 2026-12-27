@@ -90,7 +90,7 @@ $('sound').onclick=()=>{
 }
 $('stash').onclick=$('assets').onclick=()=>{
   const count=p.stock.reduce((a,v)=>a+v.count,0)
-  show('物资仓库','<div class="stats">'+stat('带出物资',fmt(count))+stat('仓库总价值','⬡ '+fmt(worth()))+'</div>'+
+  show('物资仓库','<div class="stats">'+stat('带出物资',fmt(count))+stat('仓库总价值','<span class="credits">'+fmt(worth())+'</span>')+'</div>'+
     (count?inventory([...p.stock].sort((a,b)=>b.value-a.value)):'<p>仓库暂时为空。在封锁港搜索物资，成功撤离后即可带回仓库。</p>')+
     '<p>仅保存在此浏览器中。</p>')
 }

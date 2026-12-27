@@ -66,17 +66,24 @@ try{
               issues.push({title,problem:'alarm priority'})
             if(label==='pack-open' && innerWidth<=540){
               const line=(el,text)=>{
-                const i=el.textContent.indexOf(text)
-                if(i===-1)return -1
-                const range=document.createRange()
-                range.setStart(el.firstChild,i)
-                range.setEnd(el.firstChild,i+text.length)
-                return range.getBoundingClientRect().top
+                const nodes=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+                while(nodes.nextNode()){
+                  const node=nodes.currentNode,i=node.data.indexOf(text)
+                  if(i<0)continue
+                  const range=document.createRange()
+                  range.setStart(node,i)
+                  range.setEnd(node,i+text.length)
+                  return range.getBoundingClientRect().top
+                }
+                throw Error('Expected '+text+' in '+el.textContent)
               }
               const message=document.getElementById('message')
               if(line(warning,'报警')!==line(warning,'出口') || line(warning,'脚步')<=line(warning,'出口'))
                 issues.push({title,problem:'alarm and bearing split'})
-              if(line(message,'⬡')!==line(message,'12,600') || line(message,'弹药')!==line(message,'+20'))
+              const amount=message.querySelector('.credits')
+              const badge=amount && getComputedStyle(amount,'::before')
+              if(!amount || amount.textContent!=='12,600' || amount.getClientRects().length!==1 ||
+                !parseFloat(badge.width) || badge.clipPath==='none' || line(message,'弹药')!==line(message,'+20'))
                 issues.push({title,problem:'orphan pickup amount'})
             }
             for(const [event,expected] of [['seal',triggered],['loot',own],['cache',ordinary]]){

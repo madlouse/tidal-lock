@@ -25,7 +25,7 @@ export function makeHud(index,online,sound=playSound){
       <div class="topButtons">
         <button id="sideBtn" aria-label="切换肩位" hidden>${icon('ArrowLeftRight')}<kbd>X</kbd></button>
         <button id="cameraBtn" aria-label="切换视角">${icon('View')}<span id="cameraLabel"></span><kbd>V</kbd></button>
-        <button id="bagBtn" aria-label="背包">${icon('Backpack')}<span><b id="bagCount">0</b>/6</span><strong id="value">0</strong><kbd>Tab</kbd></button>
+        <button id="bagBtn" aria-label="背包">${icon('Backpack')}<span><b id="bagCount">0</b>/6</span><strong id="value" class="credits">0</strong><kbd>Tab</kbd></button>
         <button id="pause" aria-label="行动菜单">${icon('Pause')}<kbd>Esc</kbd></button>
       </div>
       <div id="crosshair"><i></i></div><div id="hit" hidden></div><div id="hitText" hidden></div>
@@ -58,8 +58,14 @@ export function makeHud(index,online,sound=playSound){
   const comms=dispatch(),nearby=gearCues(),rounds=burstTiming()
   const magazine=magazineReadout()
   const target=EXITS[index]
-  const note=(msg,t,duration=2,color='white')=>{
-    set('message',msg)
+  const note=(msg,t,duration=2,color='white',pickup)=>{
+    if(pickup){
+      const amount=document.createElement('span')
+      amount.className='credits'
+      amount.textContent=fmt(pickup.item.value)
+      const extra=pickup.meds?'　药包\u00a0+1':pickup.ammo?'　弹药\u00a0+'+pickup.ammo:''
+      $('message').replaceChildren(msg,amount,extra)
+    }else set('message',msg)
     $('message').style.color=color
     noteUntil=t+duration
   }
@@ -179,7 +185,7 @@ export function makeHud(index,online,sound=playSound){
         if(e.type==='loot' && e.caseId!=null)sound('cache')
         else if(e.type!=='end')sound(e.type,0,1,e.weapon)
         else if(e.status==='dead')sound('fall')
-        if(e.type==='loot')note('+ '+e.item.name+'　⬡\u00a0'+fmt(e.item.value)+(e.meds?'　药包\u00a0+1':e.ammo?'　弹药\u00a0+'+e.ammo:''),t,2.2,'#ffce80')
+        if(e.type==='loot')note('+ '+e.item.name+'　',t,2.2,'#ffce80',e)
       }else if(e.type==='alert' && e.target===index && t>noteUntil && t>radioUntil)note('被守卫发现',t,1,'#ff966d')
       else if(e.type==='end' && e.status!=='dead')note(e.status==='escaped'?'对手已撤离':'对手已离开',t)
     }
@@ -273,7 +279,7 @@ export function makeHud(index,online,sound=playSound){
     $('life').style.background=me.hp<35?'#ff6445':'var(--mint)'
     set('time',clock(Math.ceil(game.left)))
     $('watch').style.color=game.left<(trial?6:30)?'#ff7354':'white'
-    set('bagCount',me.bag.length);set('value','⬡ '+fmt(me.value))
+    set('bagCount',me.bag.length);set('value',fmt(me.value))
     if(trial){
       set('totalTargets',me.kills+' / '+game.bots.length)
       set('trialGoal',trial.cleared!=null?'已完成　'+trial.elapsed.toFixed(2)+' 秒':
