@@ -157,6 +157,8 @@ test('J4 · 双方沿主路接近，观察两种阵营，房主断开后另一�
     await expect(counter).toHaveText(/^0[0-3]:[0-5][0-9]$/)
     await expect(hp).toHaveText(/^(?:100|[1-9]\d?)$/)
     await guest.locator('#abandon').click()
+    await expect(guest.locator('#hp')).toBeHidden()
+    await expect(guest.locator('#world')).toBeVisible()
     await expect(counter).toBeVisible()
     await expect(hp).toBeVisible()
     await guest.locator('#confirmLeave').click()

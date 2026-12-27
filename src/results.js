@@ -1,0 +1,43 @@
+import { icon, action, show, stat } from './ui.js'
+import { inventory, fmt, clock, labels } from './profile.js'
+import { weapon, ROLE_LABEL } from './weapons.js'
+import { LEVELS } from './challenge.js'
+
+function afterAction(game,player){
+  const stats=LEVELS[game.difficulty].label+' · 命中 '+player.hits+' / '+player.rounds+' 发 · 头部 '+player.headshots+' 发'
+  const by=player.defeatedBy
+  let review=''
+  if(by){
+    const hint={
+      raider:'留意侧面脚步，切换冲锋枪应对近身。',
+      marksman:'发现镜面反光就横移，借箱角遮断视线。',
+      sentry:'趁两轮点射之间转移，提防侧翼增援。',
+      player:'离开主路，尝试借集装箱绕到侧翼。',
+    }
+    review='<div class="loss">击倒者　'+(ROLE_LABEL[by.role]||'对手')+' · '+weapon(by.weapon).name+
+      ' · '+by.distance+' m<small>'+hint[by.role]+'</small></div>'
+  }
+  return '<div class="report">'+stats+review+'</div>'
+}
+
+// Keep primary actions visible even when a long inventory scrolls.
+// The same debrief can be shown in a deterministic capture. Storage and
+// navigation belong to the real session and are never triggered by a replay.
+export function results(title,content,retry,home,kind='range'){
+  const adjust=kind==='range'?action('adjust','调整配置',true):''
+  const actions=action('again',retry)+adjust+action('back','返回大厅',true)
+  show(title,'<div class="breakdown">'+content+'</div><div class="planActions finalActions" data-finish="'+kind+'">'+actions+'</div>',home)
+}
+
+export function debrief(game,index,online,saved,home){
+  const p=game.players[index],win=p.status==='escaped'
+  const state=win?'clear':p.status==='dead'?'down':'return'
+  const title=labels[p.status]||'行动结束'
+  const stats='<div class="stats">'+stat('行动用时',clock(game.time))+stat('击倒',p.kills)+
+    stat(win?'带出价值':'损失价值',fmt(p.value))+'</div>'
+  const stock=saved==null?'本段回放不写入仓库和战绩。':saved?(win?'物资已存入本机仓库。':'本次未能带出物资，仓库资产不变。'):
+    '无法写入本机，刷新后会丢失记录。'
+  const items=p.bag.length?inventory(p.bag):''
+  results(title,stats+'<p class="manifest">'+icon(win?'Warehouse':'Backpack')+stock+'</p>'+
+    afterAction(game,p)+items,online?'再次组局':'再来一局',home,state)
+}

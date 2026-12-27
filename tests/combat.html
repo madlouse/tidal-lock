@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/src/hud.css">
 <title>潮汐禁区 · 换防交火复核</title>
 <main id="field"><canvas id="world"></canvas></main>
-<dialog id="modal"></dialog><output hidden></output>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="sheet"></div></dialog><output hidden></output>
 <script type="module">
 import {createGame,step} from '../src/sim.js'
 import {makeHud} from '../src/hud.js'
@@ -13,6 +13,7 @@ import {encodedModels} from '../src/models.js'
 import {aimAmount} from '../src/weapons.js'
 import {mix} from './mix.js'
 import {takes} from './scenarios.js'
+import {debrief} from '../src/results.js'
 const params=new URLSearchParams(location.search)
 const low=params.has('low'),cpu=params.has('cpu')
 const fps=Number(params.get('fps')||30)
@@ -25,6 +26,11 @@ let proceed
 document.addEventListener('keydown',e=>{if(e.key==='Enter')proceed?.()})
 async function run(){
   const game=createGame(1,script.seed,script)
+  if(script===takes.salvage){
+    const still=new Image()
+    still.src='/mooring.webp'
+    await still.decode()
+  }
   const ctx=canvas.getContext('webgl2',{antialias:!low&&!cpu,preserveDrawingBuffer:true})
   const ext=ctx.getExtension('WEBGL_debug_renderer_info')
   console.log('WebGL',ext?ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL):'adapter',ctx.getContextAttributes().antialias,innerWidth,innerHeight)
@@ -49,16 +55,25 @@ async function run(){
     }
     const view={third,side,yaw:p.yaw,pitch:p.pitch,
       fall:fallAt==null?0:Math.min(1,(t-fallAt)/.78)}
+    const finished=p.status==='escaped'
     const frame=display.draw({state:game,index:0,...view,ads,shots:shot,elapsed,
-      w:innerWidth,h:innerHeight,dpr:devicePixelRatio},draw)
-    hud(game,events,p.yaw,frame.weapon==='sighted',frame.steps,undefined,frame.framing,view)
+      w:innerWidth,h:innerHeight,dpr:devicePixelRatio},draw&&!finished)
+    if(finished && !document.getElementById('modal').open){
+      debrief(game,0,false,null,()=>{})
+      await document.fonts.ready
+      await new Promise(requestAnimationFrame)
+      const box=document.getElementById('field')
+      if(getComputedStyle(box.querySelector('.hud')).visibility!=='hidden' ||
+          getComputedStyle(canvas).visibility!=='hidden')throw Error('Stale HUD in debrief')
+    }
+    if(!finished)hud(game,events,p.yaw,frame.weapon==='sighted',frame.steps,undefined,frame.framing,view)
     const bearing=key=>{
       const node=document.getElementById(key)
       return node.hidden?null:parseFloat(node.style.transform.split('rotate(')[1])
     }
-    report.push({n,hitAngle:bearing('direction'),passAngle:bearing('whiz'),t:t.toFixed(4),x:p.x,z:p.z,hp:p.hp,weapon:p.weapon,ads,cycle:p.cycle,mag:p.mag,
+    report.push({n,finish:finished?document.getElementById('modalTitle').textContent:undefined,hitAngle:finished?null:bearing('direction'),passAngle:finished?null:bearing('whiz'),t:t.toFixed(4),x:p.x,z:p.z,hp:p.hp,weapon:p.weapon,ads,cycle:p.cycle,mag:p.mag,
       swap:p.swap,reload:p.reload,cam:frame.framing,events,
-      hit:!document.getElementById('hit').hidden?['left','top'].map(k=>
+      hit:!finished&&!document.getElementById('hit').hidden?['left','top'].map(k=>
         parseFloat(document.getElementById('hit').style[k])*.01*[innerWidth,innerHeight][k==='left'?0:1]):null})
     if(!draw)continue
     output.textContent='frame'+n

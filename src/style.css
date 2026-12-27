@@ -362,3 +362,44 @@ body:has(#world:is([data-software=true],[data-compat=true])) dialog:has(.roomSta
   #sheet:has(.pauseGoal,.moreControls) p{line-height:1.4}
   .gestures,.touchGuide{row-gap:3px}
 }
+
+/* A carried item or the live clock belongs to a single layer. Keep the
+   muted world, hide stale controls behind a dialog, and restore on close. */
+#field:has(+ #modal[open]) .hud{visibility:hidden}
+#sheet:has(.finalActions) #close:focus:not(:focus-visible){outline:none}
+#field:has(+ #modal[open] .finalActions) #world{visibility:hidden}
+#field:has(+ #modal[open] .finalActions){
+  background:linear-gradient(90deg,#04121880,#0e222655),#0b1a20 url('/mooring.webp') center / cover no-repeat
+}
+dialog:has(.finalActions)::backdrop{
+  background:radial-gradient(ellipse at center,#0c1b2140,#020f16a6);
+  backdrop-filter:none
+}
+dialog:has(.finalActions){background:linear-gradient(118deg,#13272dfc,#08171bf9);border-color:#77929b99}
+#sheet:has(.finalActions){--finish:#ffad65;border-top-color:var(--finish)}
+#sheet:has([data-finish=clear]){--finish:var(--mint)}
+#sheet:has([data-finish=down]){--finish:#ff9677}
+#sheet:has(.finalActions) h2{font-weight:800;letter-spacing:.06em}
+#sheet:has(.finalActions) h2:before{
+  content:"";width:19px;height:21px;flex:none;
+  background:linear-gradient(90deg,var(--finish) 0 25%,transparent 25% 38%,var(--finish) 38% 63%,transparent 63% 76%,var(--finish) 76%);
+  transform:skewX(-17deg);margin-left:3px
+}
+#sheet:has(.finalActions) #close{margin-left:auto;width:44px;height:44px}
+.breakdown .manifest{display:flex;gap:9px;align-items:center}
+.breakdown .manifest svg{color:var(--finish)}
+.breakdown .stats b{font-variant-numeric:tabular-nums}
+.breakdown .stats span:last-child b{color:var(--finish)}
+.breakdown .stats span:last-child{text-align:right}
+.breakdown .report{border-color:var(--finish)}
+.breakdown section{padding-inline:1px 4px}
+@media (min-height:581px) and (min-width:720px){
+  dialog:has(.finalActions){width:min(542px,var(--dialog-w))}
+  #sheet:has(.finalActions){gap:21px;padding:18px 30px 26px}
+  #sheet:has(.finalActions) h2{font-size:26px;padding-bottom:13px}
+  .breakdown .stats b{font-size:29px;line-height:1.42}
+  .breakdown .stats span{font-size:15px}
+}
+@media(max-height:420px){
+  #sheet:has(.finalActions) h2:before{height:16px;width:15px}
+}

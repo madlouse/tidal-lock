@@ -87,13 +87,16 @@ export async function readTake(dir,width){
         else if(missedBy(e,p,riseAt(p,game))<1.6){miss=bearing;stats.misses++}
       }
     }
-    const injury=hurt && (p.hp===0 || t-hurt.t<.53)?hurt.yaw-p.yaw:null
-    const pass=p.hp>0 && miss && t-miss.t<=.35?miss.yaw-p.yaw:null
+    const escaped=p.status==='escaped'
+    assert.equal(r.finish,escaped?'撤离成功':undefined,at+' debrief')
+    const injury=!escaped && hurt && (p.hp===0 || t-hurt.t<.53)?hurt.yaw-p.yaw:null
+    const pass=!escaped && p.hp>0 && miss && t-miss.t<=.35?miss.yaw-p.yaw:null
     checkAngle(r.hitAngle,injury,at+' injury')
     checkAngle(r.passAngle,pass,at+' near miss')
     if(injury!=null && pass!=null)stats.both++
     // The end vignette hides all earlier hit markers.
-    if(p.hp>0){
+    if(escaped)assert.equal(r.hit,null,at+' reticle on report')
+    else if(p.hp>0){
       const projected=hit && t<=until && marker(hit,r.cam,width,width*9/16)
       if(projected){
         assert.ok(r.hit,at+' missing hit')
@@ -105,8 +108,8 @@ export async function readTake(dir,width){
     }
     const c=r.cam
     frames.push({hp:p.hp,id:p.weapon,mag:p.mag,reserve:p.reserve,angle:+c.fov.toFixed(1),
-      pose:p.hp===0?'倒地':c.scoped?'4 倍镜':c.external?c.side<0?'左肩':'右肩':r.ads>.94?'举镜':'第一人称',
-      verb:p.hp===0?'阵亡':p.swap?'换枪':p.reload?'装填':p.weapon==='sr' && p.cycle?'复进':
+      pose:escaped?'结算':p.hp===0?'倒地':c.scoped?'4 倍镜':c.external?c.side<0?'左肩':'右肩':r.ads>.94?'举镜':'第一人称',
+      verb:escaped?'撤离成功':p.hp===0?'阵亡':p.swap?'换枪':p.reload?'装填':p.weapon==='sr' && p.cycle?'复进':
         shots.at(-1)?.n===n?'开火':p.sprint?'冲刺':p.moving?'移动':'持枪',
       hurt:injury!=null,whiz:pass!=null})
   }

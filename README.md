@@ -206,4 +206,4 @@ SwiftShader 测试主要验证交互，无法由此推断独显帧率。普通�
 
 ## 素材
 
-原始无字海报和生成说明保存在 artwork，网页只加载 public/port.webp。可从原图用 ImageMagick 的 `convert artwork/port.png -quality 89 public/port.webp` 恢复。标记和地图为项目内绘制。标题字体为 Noto Sans SC 900 四字子集，授权见 public/Noto-OFL.txt。图标来自 Lucide，三维几何、程序纹理和 Web Audio 合成可在源码中继续编辑。原始音效和两名虚构守卫的普通话对白由 Sound 生成后剪辑，详见[港区声场](artwork/quay/README.md)与[呼援触发条件](artwork/radio/README.md)。游戏随包提供音频，不请求在线声库。
+原始无字海报和生成说明保存在 artwork，大厅使用 public/port.webp，结算场景取自[封锁港实景回放](artwork/weather/README.md#结算时的港区)。可从原图用 ImageMagick 的 `convert artwork/port.png -quality 89 public/port.webp` 恢复。标记和地图为项目内绘制。标题字体为 Noto Sans SC 900 四字子集，授权见 public/Noto-OFL.txt。图标来自 Lucide，三维几何、程序纹理和 Web Audio 合成可在源码中继续编辑。原始音效和两名虚构守卫的普通话对白由 Sound 生成后剪辑，详见[港区声场](artwork/quay/README.md)与[呼援触发条件](artwork/radio/README.md)。游戏随包提供音频，不请求在线声库。

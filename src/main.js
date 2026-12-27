@@ -3,7 +3,8 @@ import { profile as p, save, record, worth, fmt, inventory, clock, labels } from
 import { sound, unlock } from './audio.js'
 import { connect } from './network.js'
 import { milestones,stages } from './loading.js'
-import { SLOTS,weapon,ROLE_LABEL } from './weapons.js'
+import { SLOTS,weapon } from './weapons.js'
+import { results,debrief } from './results.js'
 import { LEVELS } from './challenge.js'
 import { silhouette } from './sights.js'
 
@@ -182,28 +183,6 @@ function home(){
   busy=false
   update()
 }
-function afterAction(game,player){
-  const stats=LEVELS[game.difficulty].label+' · 命中 '+player.hits+' / '+player.rounds+' 发 · 头部 '+player.headshots+' 发'
-  const by=player.defeatedBy
-  let review=''
-  if(by){
-    const hint={
-      raider:'留意侧面脚步，切换冲锋枪应对近身。',
-      marksman:'发现镜面反光就横移，借箱角遮断视线。',
-      sentry:'趁两轮点射之间转移，提防侧翼增援。',
-      player:'离开主路，尝试借集装箱绕到侧翼。',
-    }
-    review='<div class="loss">击倒者　'+(ROLE_LABEL[by.role]||'对手')+' · '+weapon(by.weapon).name+
-      ' · '+by.distance+' m<small>'+hint[by.role]+'</small></div>'
-  }
-  return '<div class="report">'+stats+review+'</div>'
-}
-// Keep the next action and the way out visible even when a full bag
-// needs to scroll on a phone held in landscape.
-function results(title,content,retry,adjust=false){
-  const actions=action('again',retry)+(adjust?action('adjust','调整配置',true):'')+action('back','返回大厅',true)
-  show(title,'<div class="breakdown">'+content+'</div><div class="planActions finalActions">'+actions+'</div>',home)
-}
 function drillReport(game,player){
   const {plan,stats,elapsed}=game.range
   const weapons=SLOTS.filter(id=>stats[id].rounds).map(id=>{
@@ -216,7 +195,7 @@ function drillReport(game,player){
     '试试先瞄准中路，再用短枪追踪左侧移动目标，最后用长镜找右侧远靶。'
   results(title,'<div class="stats">'+stat('击倒',player.kills+' / 3')+stat('命中率',ratio)+
     stat('首发起计',elapsed.toFixed(2)+' 秒')+'</div><section>'+weapons+'</section><p>'+hints+'试射不计入战绩与仓库。</p>',
-    '再试一次',true)
+    '再试一次',home)
   $('again').onclick=()=>{home();launch(null,plan)}
   $('adjust').onclick=()=>{home();configure(plan)}
   $('back').onclick=home
@@ -227,13 +206,10 @@ function complete(game,index,net){
   active.dispose()
   active=null
   if(game.range)return drillReport(game,player)
-  const win=player.status==='escaped'
   record(p,player,net,game.time)
   const saved=save()
   update()
-  results(labels[player.status]||'行动结束','<div class="stats">'+stat('行动用时',clock(game.time))+stat('击倒',player.kills)+stat(win?'带出价值':'损失价值',fmt(player.value))+'</div>'+
-    '<p>'+(win?'物资已存入本机仓库。':'本次未能带出物资，仓库资产不变。')+(saved?'':'无法写入本机，刷新后会丢失记录。')+'</p>'+
-    afterAction(game,player)+inventory(player.bag),net?'再次组局':'再来一局')
+  debrief(game,index,!!net,saved,home)
   $('back').onclick=home
   $('again').onclick=()=>{home();go.click()}
 }

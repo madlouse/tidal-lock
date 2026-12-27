@@ -64,3 +64,12 @@ ffmpeg -framerate 24 -i "$out/pier/%05d.jpg" -i "$out/pier/sound.wav" \
 ```sh
 OPTIONS='harbor&watch=1&fps=5&width=960&to=180.1' EVIDENCE_DIR="$out/watch" node scripts/render-motion.mjs
 ```
+
+## 结算时的港区
+
+[结算背景](../../public/mooring.webp) 取自同一张地图的第 451 帧。前景为蓝色货柜，右侧为红白灯塔。结束对局时先释放三维场景再展示带出物资，避免在成绩背后残留旧生命或误导性搜索指令。下面用项目的观察机位重新取景，光栅器和显卡驱动可能带来像素差异。
+
+```sh
+OPTIONS='harbor=1&width=1920&fps=24&to=24&samples=451' EVIDENCE_DIR="$out/receipt" node scripts/render-motion.mjs
+cwebp -q 89 "$out/receipt/00451.jpg" -o "$out/mooring.webp"
+```

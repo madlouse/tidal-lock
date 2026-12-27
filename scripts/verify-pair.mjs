@@ -127,6 +127,9 @@ try{
     await expect(title).toContainText('在线行动')
     await expect(remaining).toHaveText(/^0[0-3]:[0-5][0-9]$/)
     await expect(life).toHaveText(/^(?:100|[1-9]\d?)$/)
+    await expect(b.locator('#hp')).toBeHidden()
+    await expect(b.locator('#world')).toBeVisible()
+    await expect(b.locator('#aimBtn')).toBeHidden()
     const firstTime=await remaining.innerText()
     console.log('Menu at',firstTime,'HP',await life.innerText())
     const result=stay?'行动阵亡':'放弃行动'
@@ -159,6 +162,8 @@ try{
       await press(b,'#confirmLeave')
       await expect(title).toHaveText(result)
     }
+    await expect(b.locator('#world')).toBeHidden()
+    for(const id of ['hp','aimBtn','hint','task'])await expect(b.locator('#'+id)).toBeHidden()
     if(out)await b.screenshot({path:join(out,'tablet-result.jpg'),scale:'css',quality:94})
     await press(b,'#back')
     await b.reload()

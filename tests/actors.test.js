@@ -435,3 +435,31 @@ test('TL-07: an irregular renderer shows withdrawal, then insertion, without dis
     actors.dispose()
   }
 })
+
+test('TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight',async()=>{
+  const {effects}=await import('../src/kit/effects.js')
+  const scene=new T.Scene(),gun=new T.Object3D(),muzzle=new T.Object3D()
+  gun.name='smg'
+  gun.add(muzzle)
+  scene.add(gun)
+  const fx=effects(scene),dt=1/8
+  const sample=(now,shots=[],scoped=false)=>{
+    for(const t of shots)
+      fx.fire({who:0,weapon:'smg',t,id:Math.round(15*t),x:0,y:1,z:-12,hit:'air'},muzzle,true,0,false,scoped,now,dt)
+    fx.update(dt,null,null,scoped)
+    return fx.burstLight.intensity
+  }
+  const peak=sample(.125,[.125])
+  assert.ok(peak>0)
+  const curve=[]
+  for(let i=2;i<=7;i++){
+    const t=i*dt
+    curve.push(sample(t,[t-.113,t-.046]))
+  }
+  assert.deepEqual(curve.map(Boolean),[false,false,true,false,false,true])
+  assert.ok(curve.every(x=>x<peak*.6))
+  assert.equal(sample(1),0)
+  assert.equal(sample(1.125),0)
+  assert.equal(sample(1.25,[.945]),0)
+  assert.equal(sample(1.375,[1.375],true),0)
+})

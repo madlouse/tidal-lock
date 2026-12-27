@@ -32,7 +32,7 @@ css+='\n'+output.filter(a=>a.fileName.endsWith('.css')).map(a=>a.source).join('\
 html=html.replace(' data-hosted','').replace(/<link rel="preload".*?>\n/g,'')
   .replace('<link rel="stylesheet" href="/src/style.css">',()=>'<style>'+css+'</style>')
   .replace('<script type="module" src="/src/main.js"></script>',()=>'<script type="module">'+chunks[0].code.replaceAll('</script','<\\/script')+'</script>')
-for(const [name,mime] of [['mark.svg','image/svg+xml'],['title.ttf','font/ttf'],['port.webp','image/webp']]){
+for(const [name,mime] of [['mark.svg','image/svg+xml'],['title.ttf','font/ttf'],['port.webp','image/webp'],['mooring.webp','image/webp']]){
   html=html.replaceAll('/'+name,'data:'+mime+';base64,'+(await readFile('public/'+name)).toString('base64'))
 }
 const notices=await Promise.all(['licenses.txt','Noto-OFL.txt'].map(file=>readFile('public/'+file,'utf8')))

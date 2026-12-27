@@ -97,7 +97,8 @@ export const takes={
     // The first standard 60 Hz sample from check-salvage.mjs, all four
     // pickups and treatment. Pan past both packs and the exit while
     // retaining the recorded movement, search and treatment inputs.
-    seconds:17,seed:23281,weapon:'ar',difficulty:'standard',
+    // At 16.90 s the live round ends. Keep the real receipt on screen.
+    seconds:20,seed:23281,weapon:'ar',difficulty:'standard',
     input(t){
       const i=Math.round(t*60)
       const search=i<=64 || i>234 && i<=298 || i>522 && i<=586 || i>720 && i<=784

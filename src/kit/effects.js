@@ -135,9 +135,12 @@ export function effects(world) {
     // At low refresh one packet may contain several rounds. Keep the
     // tap visible. For a running burst use the last discharge's age.
     if(!flare.fresh){
+      // Count missed samples once per presented packet. Two rounds in
+      // one update still own only one flash and one lighting impulse.
       const gap=e.t-flare.firedAt
       flare.continues=gap>0 && gap<.145 && flare.family===muzzle.parent.name
       flare.locked=flare.continues && flare.sprite.visible && flare.onPeak
+      flare.missed=flare.continues && !flare.sprite.visible ? (flare.missed||0)+1 : 0
     }
     flare.firedAt=e.t
     const decay=flare.continues?T.MathUtils.smoothstep(dt,1/24,1/16):0
@@ -147,7 +150,12 @@ export function effects(world) {
     const phase=.5+.5*Math.cos(2.4*(e.id||0))
     flare.onPeak=elapsed<.006
     const shutter=flare.locked && flare.onPeak?(.011+.021*phase):0
-    const flashAge=T.MathUtils.lerp(age,Math.max(elapsed,shutter),decay)
+    let flashAge=T.MathUtils.lerp(age,Math.max(elapsed,shutter),decay)
+    // At 8 Hz a 15 rps burst can repeatedly miss the 24 ms hot phase.
+    // If two consecutive frames saw none, integrate a little of the newest
+    // discharge. Don't replay old events, or add heat to an empty frame.
+    if(flare.missed>=2 && dt>=1/12 && dt<=.22 && elapsed<.064 && flashAge>=FLASH_TIME)
+      flashAge=.014+.003*phase
     const origin = muzzle.getWorldPosition(flare.sprite.position)
     flare.mount=muzzle
     const long=e.weapon==='sr',short=e.weapon==='smg'
