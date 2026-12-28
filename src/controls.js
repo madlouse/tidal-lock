@@ -79,6 +79,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   }
   const reset=()=>{
     down.clear()
+    canvas.classList.remove('tracking','keyAim')
     pulse.clear()
     drag=null
     centreStick()
@@ -99,6 +100,9 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
     if(e.code==='KeyV')return camera()
     if(e.code==='KeyX')return camera(true)
     if(/^Digit[123]$/.test(e.code))return select(Number(e.code.at(-1))-1)
+    // Keep the parked pointer off the target during keyboard fire and
+    // look. The next deliberate mouse motion restores it without a click.
+    if(e.code==='Space'||e.code.startsWith('Arrow'))canvas.classList.add('keyAim')
     press(e.code,keymap[e.code]||e.code)
   })
   on(window,'keyup',e=>down.delete(e.code))
@@ -128,13 +132,25 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   }
   on(canvas,'mousedown',e=>{
     if(!e.sourceCapabilities?.firesTouchEvents){
-      if(e.button===2)press('right','ads')
+      if(e.button===2){
+        canvas.classList.add('tracking')
+        press('right','ads')
+      }
       if(e.button===0){press('left','fire');if(!abort.signal.aborted)lock(true)}
     }
   })
   on(window,'mouseup',e=>{
     if(e.button===0)down.delete('left')
-    if(e.button===2)down.delete('right')
+    if(e.button===2){
+      canvas.classList.remove('tracking')
+      down.delete('right')
+    }
+  })
+  on(window,'pointercancel',e=>{
+    if(e.pointerType!=='mouse')return
+    canvas.classList.remove('tracking')
+    down.delete('right')
+    down.delete('left')
   })
   let locked=false
   on(document,'pointerlockchange',()=>{
@@ -150,6 +166,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   })
   on(document,'mousemove',e=>{
     if(document.pointerLockElement===canvas)updateAim(e.movementX,e.movementY)
+    else if((e.movementX||e.movementY) && canvas.classList.contains('keyAim'))canvas.classList.remove('keyAim')
   })
   on(window,'pointermove',e=>{
     if(drag?.id===e.pointerId && !document.pointerLockElement){
