@@ -99,16 +99,18 @@ test('TL-05: expensive generic WebGL retains the requested setting and releases 
   const mock=adapter(t,'Generic GPU')
   const gl=mock.gl
   let layers=[],duration=[],now=0,fences=0,programs=0,fail=false
+  const viewports=[]
   t.mock.method(performance,'now',()=>now)
   Object.assign(gl,{
     TIMEOUT_EXPIRED:1,WAIT_FAILED:2,TRIANGLES:4,
+    canvas:{},viewport(...rect){viewports.push(rect)},
     createProgram(){programs++;return {}},deleteProgram(){programs--},
     createShader(){return {}},shaderSource(){},compileShader(){},attachShader(){},deleteShader(){},
     linkProgram(){},getProgramParameter(){return true},useProgram(){},
     drawArraysInstanced(mode,start,count,n){layers.push(n);now+=duration.shift()},
     fenceSync(){fences++;return {}},flush(){},deleteSync(){fences--},
     clientWaitSync(_,flags,ns){assert.equal(ns,0);return fail?2:0},
-    isContextLost(){return false},clear(){},getContextAttributes(){return {antialias:true}}
+    isContextLost(){return false},clear(){},getContextAttributes(){return mock.requests.at(-1)}
   })
   duration=[134,4]
   const fast=await chooseGraphics('auto')
@@ -121,6 +123,25 @@ test('TL-05: expensive generic WebGL retains the requested setting and releases 
   assert.equal(slow.canvas.dataset.quality,'low')
   assert.deepEqual(layers,[1,6,6])
   assert.equal(mock.abandoned(),1)
+  layers=[]
+  for(const [times,compat] of [[[160,7],false],[[160,96,32],false],[[160,56,42],true]]){
+    duration=[140,110,68,...times]
+    const marginal=await chooseGraphics('auto')
+    assert.deepEqual(layers,[1,6,6,1,8,...(times.length===3?[8]:[])])
+    assert.ok(marginal.low && !marginal.software)
+    assert.equal(marginal.compat,compat)
+    assert.equal(duration.length,0)
+    assert.equal(programs,0)
+    assert.equal(fences,0)
+    layers=[]
+  }
+  assert.equal(viewports.length,3)
+  assert.deepEqual(gl.canvas,{width:640,height:360})
+  assert.ok(viewports.every(([x,y,w,h])=>!x && !y && w===640 && h===360))
+  duration=[147,60,44]
+  const low=await chooseGraphics('low')
+  assert.ok(low.low && !low.software && low.compat)
+  assert.deepEqual(layers,[1,8,8])
   layers=[]
   const requested=await chooseGraphics('high')
   assert.ok(!requested.low && !requested.software && !requested.compat)
@@ -135,5 +156,5 @@ test('TL-05: expensive generic WebGL retains the requested setting and releases 
   assert.ok(!unsupported.low && !unsupported.compat)
   assert.equal(programs,0)
   assert.equal(fences,0)
-  assert.equal(mock.abandoned(),1)
+  assert.equal(mock.abandoned(),4)
 })

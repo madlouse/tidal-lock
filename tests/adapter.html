@@ -10,6 +10,49 @@ import {prepareStudio} from '../src/software/studio.js'
 import {studioLight} from '../src/kit/studio-light.js'
 import {studio} from '../src/kit/studio.js'
 import {loadWeather} from '../src/weather.js'
+import {edgeShade} from '../src/backdrop.js'
+
+// Compare the scene-buffer shade at pixel centres with both CSS gradient
+// stops, including a portrait/landscape change on the same GL context.
+window.inspectShade=()=>{
+  const renderer=new T.WebGLRenderer({antialias:false})
+  const gl=renderer.getContext()
+  const shade=edgeShade(renderer,new T.Camera())
+  const tint=[202,162,110]
+  const result=[]
+  try{
+    for(const [w,h] of [[640,444],[296,640],[768,432]]){
+      renderer.setSize(w,h,false)
+      gl.clearColor(...tint.map(c=>c/255),1)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      shade.draw()
+      if(!renderer.autoClear)throw Error('Colour clearing left disabled')
+      const pixels=new Uint8Array(w*h*4)
+      gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+      let peak=0,total=0
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const u=(x+.5)/w,v=1-(y+.5)/h
+        const distance=Math.hypot((u-.5)/.5,(v-.46)/.54)/Math.SQRT2
+        const corner=56/255*Math.min(1,Math.max(0,(distance-.54)/.46))
+        const top=68/255*Math.max(0,1-v/.12)
+        const bottom=85/255*Math.max(0,(v-.85)/.15)
+        for(let k=0;k<3;k++){
+          const band=(1-top-bottom)*tint[k]+top*[9,21,28][k]+bottom*[8,21,27][k]
+          const rgb=(1-corner)*band+corner*[6,18,30][k]
+          const diff=Math.abs(pixels[(x+y*w)*4+k]-Math.round(rgb))
+          peak=Math.max(peak,diff)
+          total+=diff
+        }
+      }
+      result.push({w,h,peak,mean:total/(w*h*3)})
+    }
+  }finally{
+    shade.dispose()
+    renderer.dispose()
+    renderer.forceContextLoss()
+  }
+  return result
+}
 
 // Exercise the actual loader, mip chains and arena, even for equipment
 // combinations that would normally be hidden by the camera or the LOD cut.

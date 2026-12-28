@@ -83,11 +83,23 @@ async function capacity(gl) {
     }
     // The first draw includes shader compilation. Ignore it. A fast
     // sample rules out both fallbacks without taking the second sample.
+    const aa=!!gl.getContextAttributes()?.antialias
+    // Without MSAA the default 300x150 buffer can complete on a CPU in
+    // under 30 ms even when a normal low-detail scene takes over 300 ms.
+    // Sample the low tier's actual landscape area before deciding. A
+    // 640x360 draw with eight layers is 98,304 triangles, still less than
+    // half the geometry of the opening frame at that tier.
+    if(!aa){
+      gl.canvas.width=640
+      gl.canvas.height=360
+      gl.viewport(0,0,640,360)
+    }
+    const layers=aa?6:8
     await time(1)
-    const first=await time(6)
+    const first=await time(layers)
     if(first<24)return 'normal'
-    const second=await time(6)
-    return workload(first,second,gl.getContextAttributes()?.antialias)
+    const second=await time(layers)
+    return workload(first,second,aa)
   }catch{
     return 'normal'
   }finally{
@@ -109,12 +121,17 @@ export function workload(a,b,aa) {
 export async function chooseGraphics(mode){
   const preset=graphics(mode)
   if(preset.software || document.hidden || mode==='high')return preset
-  const level=await capacity(preset.context)
+  let level=await capacity(preset.context)
   if(level==='normal' || document.hidden)return preset
   let result=preset
   if(!preset.low){
     preset.context.getExtension('WEBGL_lose_context')?.loseContext()
     result=graphics('low')
+    // A marginal multisample result alone cannot predict the cost of
+    // single-sample WebGL. Check the actual replacement before loading
+    // the port. One fast warm draw still keeps native geometry.
+    if(level==='light' && !result.software && !document.hidden)
+      level=await capacity(result.context)
   }
   // A slow draw alone cannot tell us which GPU is installed. Mark the
   // fallback separately from a browser-reported software adapter.

@@ -20,6 +20,10 @@
 .hud button:hover{color:white;background:#162931d9}
 .hud button:active,.hud button.selected{color:var(--orange);border-color:var(--orange)}
 .hud:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse farthest-corner at 50% 46%,transparent 54%,#06121e38 100%),linear-gradient(#09151c44,transparent 12% 85%,#08151b55)}
+/* The main-thread software renderer draws this shade at scene resolution.
+   Keep the damage flash on its own layer to avoid repainting the viewport. */
+#world[data-thread=page]:is([data-compat=true],[data-software=true])+.hud:before{display:none}
+#world[data-thread=page]:is([data-compat=true],[data-software=true])+.hud :is(#damage,#scope,#eyeGuard){will-change:transform}
 .hud kbd{font-size:.86em;line-height:1.05;color:#feffff;min-width:1.6em;padding:3px 5px;background:#17232b66;border:1px solid #d2eef370;border-radius:2px}
 #scope,#eyeGuard{inset:0;width:100%;height:100%;pointer-events:none}
 #damage{
@@ -75,6 +79,8 @@
 #identify svg{color:var(--orange);width:1.08em;height:1.08em}
 #whiz{background:conic-gradient(from -21deg,transparent,#ffdb95 9deg 15deg,transparent 16deg 26deg,#ffdb95 27deg 33deg,transparent 42deg);mask-image:radial-gradient(closest-side,transparent 78%,#000 79% 81.5%,transparent 82.5%)}
 #message,#contact{text-wrap:balance}
+#peerNotice{display:block;color:#aeebe1;white-space:nowrap}
+#actionNote:not([hidden])+#peerNotice{margin-top:.12em;font-size:.96em}
 #rangeValue{grid-column:2;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;background:#071b22d4;color:#acfee3;padding:.24em .64em;letter-spacing:.06em}
 #contact.sniper{color:#ffe0c2;background:linear-gradient(to right,#ff7435 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat,#45150bea}
 #cameraBtn[aria-pressed=true]{color:#ffba73}
@@ -181,6 +187,8 @@
 }
 @media(max-height:560px) and (min-width:541px){
  #sightInfo{top:calc(50% - 16vmin)}
+ /* Use the empty navigation row above the scope's distance reading. */
+ .throughGlass .duel #message{top:calc(var(--hud-top) + 3.3em)}
  #message{max-width:37vw;top:calc(var(--hud-top) + 5.6em);left:50%;transform:translateX(-50%);white-space:nowrap}
  .touchKeys{--thumb-y:max(23%, 61px + var(--safe-bottom))}
  .touchKeys>*{width:46px;height:46px}

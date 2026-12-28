@@ -77,11 +77,23 @@ try{
       let count=0
       for(const touch of [true,false]){
         let priorX
-        for(const label of ['entry','duel','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
           'pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
           const title=(touch?'touch':'keys')+'-'+label
+          if(label.startsWith('peer-')){
+            const root=document.getElementById('message')
+            const line=root.innerText.replace(/\s+/gu,'')
+            const expected=label==='peer-loot' ? '对手已撤离' : '对手已离开'
+            const peer=!['peer-wait','peer-clear','peer-other'].includes(label)
+            const kill=!['peer-wait','peer-clear','peer-expired','peer-loot'].includes(label)
+            if(root.hidden!==(label==='peer-clear') || line.includes(expected)!==peer ||
+                line.includes('玩家交火保护·1s')!==(label==='peer-wait') ||
+                line.includes('击倒守卫×2')!==kill ||
+                (label==='peer-loot' && (!line.includes('12,600') || !line.includes('弹药+20'))))
+              issues.push({title,problem:'wrong overlap or expiry for raid and room information',line})
+          }
           if(label.startsWith('pack') || label==='extract'){
             const pending=['pack','pack-held','pack-search'].includes(label)
             const ordinary=label==='extract'
@@ -200,7 +212,7 @@ try{
       record.count++
       record.sizes.add(size)
     }
-    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','crossfire','double-lock','extract','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
+    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','peer-late','peer-scope','peer-loot','crossfire','double-lock','extract','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
       await page.evaluate(label=>window.layout(label,true),view)
       await page.screenshot({path:join(out,(width===320 && height===640?'320x640':size)+'-'+view+'.png')})
     }

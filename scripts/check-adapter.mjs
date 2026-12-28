@@ -8,7 +8,7 @@ const server=await createServer({configFile:false,server:{host:'127.0.0.1',port:
 let browser
 try{
   await server.listen()
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--enable-unsafe-swiftshader']})
   for(const low of [false,true]){
     const page=await browser.newPage()
     const errors=[]
@@ -28,6 +28,10 @@ try{
     assert.equal(new Set(r.samples).size,1)
     assert.ok(r.samples[0]<=128*1024*1024)
     if(!low){
+      const tint=await page.evaluate(()=>window.inspectShade())
+      console.log('Edge shade',tint)
+      assert.equal(tint.length,3)
+      for(const {mean,peak} of tint)assert.ok(mean<.6 && peak<=2)
       const frames=await page.evaluate(()=>window.inspectStudio())
       console.log('Studio',frames)
       assert.deepEqual(errors,[])

@@ -12,7 +12,7 @@ import { scopeReading, scopeGlass, silhouette, missedBy, impactPosition, hitResp
 const set=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v}
 export function makeHud(index,online,sound=playSound){
   $('field').insertAdjacentHTML('beforeend',`
-    <div class="hud">
+    <div class="hud${online?' duel':''}">
       <div id="eyeGuard" hidden></div>
       <canvas id="scope" aria-hidden="true" hidden></canvas>
       <div id="damage"></div><div id="lastHit" hidden></div>
@@ -21,7 +21,7 @@ export function makeHud(index,online,sound=playSound){
       <aside><canvas id="radar" width="360" height="360" aria-label="白箭头代表自己，橙色菱形代表物资，红色三角代表正在锁定你的守卫，绿圈是撤离点"></canvas><div class="maplabel">封锁港 <span id="missionMode"></span></div></aside>
       <div id="watch">${icon('Timer')}<b id="time"></b></div>
       <div id="heading"><span id="needle" aria-hidden="true"></span> <span id="distance"></span></div>
-      <div id="message"></div><div id="contact" hidden></div>
+      <div id="message"><span id="actionNote"></span><span id="peerNotice" hidden></span></div><div id="contact" hidden></div>
       <div class="topButtons">
         <button id="sideBtn" aria-label="切换肩位" hidden>${icon('ArrowLeftRight')}<kbd>X</kbd></button>
         <button id="cameraBtn" aria-label="切换视角">${icon('View')}<span id="cameraLabel"></span><kbd>V</kbd></button>
@@ -59,6 +59,11 @@ export function makeHud(index,online,sound=playSound){
   let targets,woundedFrom=0,previousHp=100,engaged=false
   let impact,glassHit=false,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
   let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,lastSeal=-10
+  // The other player can leave in the same snapshot as a hit or pickup.
+  // Give that event its own lifetime, in either order. Neither motion nor
+  // the transport rate should decide which of the two the player sees.
+  let peerUntil=-1
+  const message=$('message'),actionNote=$('actionNote'),peerNotice=$('peerNotice')
   const bruise=$('damage'),vitals=$('hp').closest('.vitals')
   let strength=0
   const comms=dispatch(),nearby=gearCues(),rounds=burstTiming()
@@ -70,9 +75,9 @@ export function makeHud(index,online,sound=playSound){
       amount.className='credits'
       amount.textContent=fmt(pickup.item.value)
       const extra=pickup.meds?'　药包\u00a0+1':pickup.ammo?'　弹药\u00a0+'+pickup.ammo:''
-      $('message').replaceChildren(msg,amount,extra)
-    }else set('message',msg)
-    $('message').style.color=color
+      actionNote.replaceChildren(msg,amount,extra)
+    }else set('actionNote',msg)
+    message.style.color=color
     noteUntil=t+duration
   }
   return (game,events,yaw,sighted,footfalls=[],reloadPhase=false,frame,view={})=>{
@@ -134,7 +139,7 @@ export function makeHud(index,online,sound=playSound){
     nearby(game,index,me,yaw,sound)
     if(boot)sound('boot',boot.pan,boot.force)
     if(step)sound('step',step.pan,step.proximity)
-    if(!trial && line && t>noteUntil && t>radioUntil)note(line,t,2,'#a3ffdf')
+    if(!trial && line && t>noteUntil && t>peerUntil && t>radioUntil)note(line,t,2,'#a3ffdf')
     const delays=rounds(events,t)
     for(const e of events){
       // A broken radio seal is public. Only its owner hears the clasp.
@@ -197,7 +202,10 @@ export function makeHud(index,online,sound=playSound){
         else if(e.status==='dead')sound('fall')
         if(e.type==='loot')note('+ '+e.item.name+'　',t,2.2,'#ffce80',e)
       }else if(e.type==='alert' && e.target===index && t>noteUntil && t>radioUntil)note('被守卫发现',t,1,'#ff966d')
-      else if(e.type==='end' && e.status!=='dead')note(e.status==='escaped'?'对手已撤离':'对手已离开',t)
+      else if(online && e.type==='end' && e.status!=='dead'){
+        set('peerNotice',e.status==='escaped'?'对手已撤离':'对手已离开')
+        peerUntil=t+2
+      }
     }
     const dead=me.status==='dead',since=t-injury
     const arc=arrow-yaw
@@ -274,7 +282,16 @@ export function makeHud(index,online,sound=playSound){
     $('crosshair').hidden=treating || sighted || !!frame?.scoped || (frame?.eyeGuard?.fade||0)>.27 || !!me.swap
     $('crosshair').classList.toggle('blocked',!!frame?.nearCover)
     $('crosshair').style.setProperty('--gap',Math.min(37,4+(frame?.cone||0)*innerHeight*.5)+'px')
-    $('message').hidden=t>noteUntil || (focusing && $('message').textContent.startsWith('引航台'))
+    const peerActive=online && t<=peerUntil
+    const action=t<=noteUntil && !(focusing && actionNote.textContent.startsWith('引航台'))
+    const waiting=online && t<5 && !peerActive && t>noteUntil
+    if(waiting)set('actionNote',t?'玩家交火保护 · '+Math.ceil(5-t)+'s':'等待双方就绪')
+    if(waiting && message.style.color!=='white')message.style.color='white'
+    if(!peerActive && !peerNotice.hidden)peerNotice.textContent=''
+    if(t>noteUntil && !waiting && actionNote.hasChildNodes())actionNote.replaceChildren()
+    actionNote.hidden=!action && !waiting
+    peerNotice.hidden=!peerActive
+    message.hidden=actionNote.hidden && !peerActive
     const reading=magazine(me,t,reloadPhase)
     set('hp',me.hp);set('meds',me.meds);set('ammo',reading.mag);set('reserve',reading.reserve)
     // The extraction clock owns the central prompt. Treatment still
@@ -341,9 +358,5 @@ export function makeHud(index,online,sound=playSound){
     $('task').classList.toggle('exit',me.inExit&&!!me.bag.length)
     $('meter').style.width=(progress*100)+'%'
     set('hint',hint)
-    if(online && t<5 && t>noteUntil){
-      set('message',t?'玩家交火保护 · '+Math.ceil(5-t)+'s':'等待双方就绪')
-      $('message').hidden=false
-    }
   }
 }

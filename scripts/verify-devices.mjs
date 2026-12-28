@@ -87,6 +87,12 @@ try{
       await page.waitForFunction(p=>(innerHeight>innerWidth)===p,portrait)
     }
     async function playable(){
+      const {fused,gradient}=await page.evaluate(()=>{
+        const {thread,software,compat}=document.querySelector('#world').dataset
+        const fused=thread==='page' && (software==='true'||compat==='true')
+        return {fused,gradient:getComputedStyle(document.querySelector('.hud'),'::before').display!=='none'}
+      })
+      assert.equal(gradient,!fused,'Exactly one edge shade on the playfield')
       await unobstructed('.hud button,#pad,#contact,#task,.vitals')
       for(const key of ['pause','weapon','aimBtn','cameraBtn','sideBtn','pad']){
         await expect($(key),key).toBeInViewport({ratio:.97})
@@ -272,7 +278,14 @@ try{
       await $('testResult').waitFor()
       await tap('testReturn')
       await tap('hall')
-      await page.waitForURL(root.href)
+      // Some WebKit ports defer the top-level load event on a return
+      // navigation, even after the lobby has bound its controls. Check
+      // content readiness directly, including the mark and title font.
+      await page.waitForURL(root.href,{waitUntil:'domcontentloaded'})
+      await page.waitForFunction(()=>document.querySelector('#sound')?.hasAttribute('aria-pressed') &&
+        typeof document.querySelector('#settings')?.onclick==='function' &&
+        document.querySelector('header img')?.naturalWidth>0 && document.fonts.status==='loaded' &&
+        document.fonts.check('900 24px Tide'))
       assert.equal(await storage(),before)
       await tap('settings')
       await expect($('high')).toBeChecked()

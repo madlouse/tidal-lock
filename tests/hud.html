@@ -37,7 +37,8 @@ window.layout=(name,touch)=>{
   const scoped=name.endsWith('scope')
   const start=name.endsWith('entry')
   const duel=name==='duel'
-  const online=duel || name.startsWith('pack')
+  const paired=name.startsWith('peer-')
+  const online=duel || paired || name.startsWith('pack')
   const plan={weapon:scoped || name.startsWith('down-')?'sr':'smg',difficulty:'lockdown'}
   const state=createGame(online?2:1,181,plan)
   if(range)setUpRange(state,plan)
@@ -58,7 +59,30 @@ window.layout=(name,touch)=>{
       b.lock=.6
       me.bag.push({name:'精密电机',value:4500})
     }
-    if(name==='double-lock'){
+    if(paired){
+      me.kills=2
+      const kill={type:'shot',who:0,target:9,kill:true,weapon:'ar',damage:68,head:true,hit:'cloth'}
+      const loot={type:'loot',who:0,item:{name:'铱金样本',value:12600},ammo:20,t:state.time,caseId:0}
+      const end={type:'end',who:1,status:'abandoned'}
+      if(scoped){
+        me.aiming=true
+        camera.identified=b.id
+      }
+      const at=t=>{state.time=t;state.left=180-t}
+      if(['peer-late','peer-expired','peer-wait','peer-clear','peer-other'].includes(name)){
+        const exitFirst=name==='peer-other'
+        at(2.5)
+        hud(state,[exitFirst?end:kill],0,false,[],false,camera)
+        at(2.8333)
+        if(name==='peer-late')events.push(end)
+        else{
+          hud(state,[exitFirst?kill:end],0,false,[],false,camera)
+          at(name==='peer-clear'?5.1:name==='peer-wait'?4.95:4.55)
+        }
+      }else if(name==='peer-loot')events.push(loot,{...end,status:'escaped'})
+      else if(name==='peer-reverse')events.push(end,kill)
+      else events.push(kill,end)
+    }else if(name==='double-lock'){
       Object.assign(state.bots[5],{target:0,lock:.83,x:me.x+17,z:me.z-6})
     }else if(name==='crossfire'){
       me.hp=24

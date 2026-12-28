@@ -123,7 +123,7 @@ export async function startDisplay(mode,state,index,lost,pose={},progress=()=>tr
       }
     }
     const {createView}=await import('./render.js')
-    const view=await createView(canvas,context,options,progress)
+    const view=await createView(canvas,context,{...options,shade:software},progress)
     progress('frame')
     let steps=presented(canvas,view.draw(first))
     progress('present')

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { softwareLayer } from './software/index.js'
-import { backdrop } from './backdrop.js'
+import { backdrop, edgeShade } from './backdrop.js'
 import { loadWeather } from './weather.js'
 import { createLevel } from './level.js'
 import { createActors } from './actors.js'
@@ -25,6 +25,7 @@ export async function createView(canvas,context,options,progress){
   const camera=new T.PerspectiveCamera(70,1,.025,480)
   scene.add(camera)
   const compose=combatCamera(camera)
+  const shade=options.shade?edgeShade(renderer,camera):null
   const level=createLevel(scene,light,software,sky,!low)
   progress?.('actors')
   let fast=null
@@ -75,6 +76,7 @@ export async function createView(canvas,context,options,progress){
           try{render()}finally{release()}
         }
         render(warm && fast && actors.prime)
+        shade?.draw()
         warm=false
         gate.submitted()
       }
@@ -82,6 +84,7 @@ export async function createView(canvas,context,options,progress){
         motion:player.moving?'moving':'still'}
     },
     dispose(){
+      shade?.dispose()
       plate?.dispose()
       gate.dispose()
       actors.dispose()
