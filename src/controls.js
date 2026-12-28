@@ -8,7 +8,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   const on=(obj,name,fn)=>obj.addEventListener(name,fn,{signal:abort.signal})
   // Remember the owner of each press. Releasing a mouse button must
   // not release Space or a second finger holding the same control.
-  const down=new Map(),pulse=new Set()
+  const down=new Map(),pulse=new Set(),contacts=new Map()
   function held(key){
     for(const value of down.values())if(value===key)return true
     return false
@@ -79,6 +79,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   }
   const reset=()=>{
     down.clear()
+    contacts.clear()
     canvas.classList.remove('tracking','keyAim')
     pulse.clear()
     drag=null
@@ -113,9 +114,46 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
       select(slot+Math.sign(e.deltaY))
     }
   })
-  on($('cameraBtn'),'click',()=>camera())
-  on($('sideBtn'),'click',()=>camera(true))
-  on($('weapon'),'click',()=>select(slot+1))
+  // A pan or a second finger can suppress the compatibility click. Handle
+  // release on the original button and send one ordinary click through
+  // the existing audio, mouse, keyboard and accessibility path.
+  function button(id,activate){
+    const el=$(id),scrollable=id==='resume'
+    on(el,'click',activate)
+    const listen=(name,fn)=>el.addEventListener(name,fn,{passive:false,signal:abort.signal})
+    listen('touchstart',e=>{
+      if(!scrollable && e.cancelable)e.preventDefault()
+      const {identifier,clientX:x,clientY:y}=e.changedTouches[0]
+      if(!contacts.has(el))contacts.set(el,{identifier,x,y})
+    })
+    // Swiping through a long sheet must not resume play, even if the
+    // finger comes back to the button before lifting.
+    const moved=(finger,start)=>Math.hypot(finger.clientX-start.x,finger.clientY-start.y)>12
+    if(scrollable)on(el,'touchmove',e=>{
+      const start=contacts.get(el)
+      if(!start)return
+      for(const finger of e.changedTouches){
+        if(finger.identifier===start.identifier && moved(finger,start))contacts.delete(el)
+      }
+    })
+    listen('touchend',e=>{
+      if(e.cancelable)e.preventDefault()
+      const start=contacts.get(el)
+      if(!start)return
+      for(const finger of e.changedTouches){
+        if(finger.identifier!==start.identifier)continue
+        contacts.delete(el)
+        if(scrollable && moved(finger,start))return
+        if(el.contains(document.elementFromPoint(finger.clientX,finger.clientY)))el.click()
+      }
+    })
+    on(el,'touchcancel',()=>contacts.delete(el))
+  }
+  button('cameraBtn',()=>camera())
+  button('sideBtn',()=>camera(true))
+  button('weapon',()=>select(slot+1))
+  button('bagBtn',bag)
+  button('pause',menu)
   on(canvas,'contextmenu',e=>e.preventDefault())
   let explained=false
   function fallback(){
@@ -201,6 +239,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   // A rotation moves the controls under held fingers. Clear their old
   // inputs even on a browser that does not emit pointercancel.
   if(touch)on(matchMedia('(orientation:portrait)'),'change',()=>{
+    contacts.clear()
     for(const key of down.keys())if(typeof key==='number')down.delete(key)
     drag=null
     centreStick()
@@ -220,13 +259,12 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
     })
     on(el,'lostpointercapture',release)
   }
-  on($('bagBtn'),'click',bag)
-  on($('pause'),'click',menu)
   on(window,'blur',()=>{reset();if(!$('modal').open)menu()})
   on(document,'visibilitychange',()=>{if(document.hidden){reset();if(!$('modal').open)menu()}})
   const axis=(a,b)=>Number(held(a))-Number(held(b))
   const active=k=>held(k)||pulse.has(k)
   return {view,reset,lock,equip(value){id=value},
+    bindResume(resume){button('resume',resume)},
     sample(dt){
       if(dt)updateAim(axis('ArrowRight','ArrowLeft')*dt*790,axis('ArrowDown','ArrowUp')*dt*500,false,true)
       const input={yaw:view.yaw,pitch:view.pitch,forward:axis('KeyW','KeyS')+forward,right:axis('KeyD','KeyA')+right,

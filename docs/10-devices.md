@@ -230,6 +230,23 @@ node scripts/check-approach.mjs 512 30
 npx playwright test tests/raid.spec.js -g '完整触屏行动' --repeat-each=2
 ```
 
+## 滑动镜头后，为什么要再点一次暂停
+
+看到按钮没有反应，先对照触摸记录和菜单状态。在 `818e209` 正式站的 Chromium 156 模拟窗口里，转屏后回到试射，交替向上、向下滑动镜头，等 0 至 4 次界面刷新，再点暂停。五次独立进场，手机四轮、平板一轮，每轮 14 次。70 次都收到按钮上的按下和松开。其中 3 次没有收到浏览器补发的点击，菜单也没有打开。
+
+第一轮只改局内按钮。暂停 70 次全通过，继续按钮还漏了 4 次。现在这两步都跟踪原手指。左手可以一直推摇杆，右手轻触切换。滑到按钮外再松开、触摸取消或转屏时，不执行指令。菜单仍能滚动，滑过继续按钮再折返也不应恢复游戏。键鼠和辅助技术保留点击路径。
+
+用 [J8](../tests/gunplay.spec.js) 主动阻止浏览器补发点击，检查换枪、换肩、背包、暂停和继续，再切回鼠标、键盘。还可在[浏览器脚本](../scripts/verify-devices.mjs)设置 `TIDAL_TOUCH_CYCLES`，在正常的转屏与试射后额外重复 1 到 14 次继续、滑动和暂停。以下命令使用 Chromium，模拟安全区和分享按钮可见时的布局，不会分享文件。
+
+```sh
+npx playwright test tests/gunplay.spec.js -g 'J8 '
+TIDAL_INSETS=1 TIDAL_TEST_SHARE=1 TIDAL_TOUCH_CYCLES=14 \
+  GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../touch-review \
+  node scripts/verify-devices.mjs phone tablet
+```
+
+两个窗口用的仍是云电脑上的 Chromium。手机系统打断手势、长按菜单、掌根误触和实际抬指到显示之间的时间，需要在目标设备上单独检查。
+
 ## 两台电脑从公网进同一局
 
 两台独立 Linux 主机使用各自的 Chromium，分别以键鼠和模拟触屏加入正式站，再交换主机。房主与访客都从真实大厅进入、各搜一只箱子。脚本观察正常 WebSocket 收到的局面，所有输入都通过界面。房主切到冲锋枪，横移，开菜单放弃。访客用步枪解决两个哨位，推满摇杆跑到对岸，进入绿圈治疗，再核对历史、仓库和余额。

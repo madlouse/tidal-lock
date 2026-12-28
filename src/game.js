@@ -87,11 +87,11 @@ export async function run(net,finish,trial,progress){
       else silence()
       save()
     }
-    $('resume').onclick=resume
+    input.bindResume(resume)
     $('abandon').onclick=()=>{
       if(trial)return end('abandoned')
       show((net?'确认放弃？':'确认放弃行动？')+onlineBar(),'<p>本局背包内的物资将全部丢失。</p>'+action('resume','继续行动')+action('confirmLeave','确认放弃',true),pause)
-      $('resume').onclick=resume
+      input.bindResume(resume)
       if(net)syncStatus()
       $('confirmLeave').onclick=()=>end('abandoned')
     }
@@ -102,7 +102,7 @@ export async function run(net,finish,trial,progress){
     const p=state.players[index]
     show('行动背包'+onlineBar(),backpackContents(p,!!net),resume)
     if(net)syncStatus()
-    $('resume').onclick=resume
+    input.bindResume(resume)
   }
   function end(reason){
     if(ended)return

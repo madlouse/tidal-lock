@@ -269,6 +269,28 @@ try{
         await expect($('localLab')).toBeHidden()
         await expect($('abandon')).toBeVisible()
         await expect($('time')).toHaveText(remaining)
+        // A real pan can suppress a subsequent tap's compatibility click.
+        // Check both directions before leaving the range. Use the unchanged
+        // button coordinates and vary the delay after the camera has moved.
+        const cycles=Number(process.env.TIDAL_TOUCH_CYCLES??0)
+        assert.ok(Number.isInteger(cycles) && cycles>=0 && cycles<=14)
+        for(let i=0;i<cycles;i++){
+          await tap('resume')
+          await expect($('modal')).toBeHidden()
+          const prev=await $('world').evaluate(el=>el.framing?.turn??0)
+          const offset=(i%2?-1:1)*.134
+          await touchAt('touchStart',.5)
+          await touchAt('touchMove',.5+offset*.61)
+          await touchAt('touchMove',.5+offset)
+          await touchAt('touchEnd')
+          await page.waitForFunction(n=>document.querySelector('#world').framing?.turn>n,prev)
+          await page.evaluate(async n=>{
+            for(let j=0;j<n;j++)await new Promise(done=>requestAnimationFrame(()=>done()))
+          },i===0?2:[0,1,2,4][i%4])
+          await tap('pause')
+          await expect($('resume')).toBeVisible()
+        }
+        if(cycles)console.log(prefix,'continued, panned and paused again',cycles)
         if(!cdp)await touchSession.detach()
       }
       await tap('abandon')
@@ -336,6 +358,13 @@ try{
         await expect($('resume')).toBeInViewport({ratio:.98})
         await expect($('abandon')).toBeInViewport({ratio:.98})
         await shot('pause')
+        if(name==='webkit'){
+          // WebKit can drive taps without a Chromium debugging session.
+          await tap('resume')
+          await expect($('modal')).toBeHidden()
+          await tap('pause')
+          await expect($('resume')).toBeVisible()
+        }
         // A real resize can happen while *both* thumbs are still down.
         // Use Chromium's multi-contact input on the running range, check a
         // live timer as well as the stopped controls, then take another shot.
