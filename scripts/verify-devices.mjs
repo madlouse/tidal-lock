@@ -133,6 +133,20 @@ try{
       await tap('testLink')
       await page.waitForURL(new URL('check.html',root).href)
       await $('localLab').waitFor()
+      // In a separate pass, model the missing compatibility click after
+      // a fast pan. Only the browser's synthesized click is suppressed.
+      // Keep the real tap, navigation, report, file and storage checks.
+      const direct=touch && process.env.TIDAL_DIRECT_TAPS==='1'
+      if(direct)await page.evaluate(()=>{
+        window.menuClicks=[]
+        window.addEventListener('touchend',event=>{
+          if(event.cancelable && event.target.closest('dialog button'))event.preventDefault()
+        },{passive:false})
+        window.addEventListener('click',event=>{
+          const button=event.target.closest('dialog button')
+          if(button)window.menuClicks.push(button.id)
+        },true)
+      })
       await expect($('testQuality')).toHaveValue('auto')
       await fits('localLab')
       await unobstructed('#localLab,#testAuto')
@@ -152,9 +166,11 @@ try{
       await shot('result')
       await fits('localLab')
       await unobstructed('#localLab,#testAuto')
-      const blob=page.waitForEvent('download')
-      await tap('saveSample')
-      const raw=await readFile(await (await blob).path(),'utf8')
+      async function exportTrial(){
+        const [file]=await Promise.all([page.waitForEvent('download'),tap('saveSample')])
+        return readFile(await file.path(),'utf8')
+      }
+      const raw=await exportTrial()
       if(dest)await writeFile(join(dest,prefix+'.json'),raw)
       const record=JSON.parse(raw)
       const {base,auto,range,activeMs,requested,resolution,buffer,thread,software,compat,summary,inputs,gaps}=record
@@ -257,10 +273,9 @@ try{
         await expect($('resume')).toBeVisible()
         const remaining=await $('time').textContent()
         await tap('localReport')
+        await expect($('localLab')).toBeVisible()
         await expect($('readSample')).toBeHidden()
-        const report=page.waitForEvent('download')
-        await tap('saveSample')
-        const live=JSON.parse(await readFile(await (await report).path(),'utf8'))
+        const live=JSON.parse(await exportTrial())
         const extra=live.inputs.slice(inputs.length)
         assert.ok(live.resumed && extra.length===1 && extra[0].kind==='turn' && extra[0].receipt>0,JSON.stringify(extra))
         assert.ok(!/clientX|clientY|pointerId|yaw|pitch/.test(JSON.stringify(live)))
@@ -301,6 +316,19 @@ try{
       await $('home').waitFor()
       await shot('lobby')
       assert.equal(await storage(),before)
+      if(direct){
+        const clicks=await page.evaluate(()=>window.menuClicks)
+        // Starting the fixed run also commits its settings and launches
+        // the range. Count these two programmatic clicks separately.
+        const expected=['testAuto','done','tryGun','saveSample',...(sharing?['shareSample']:[]),'readSample','closeReader','testReturn']
+        if(name==='chromium'){
+          expected.push('resume','localReport','saveSample','testReturn')
+          for(let i=0;i<Number(process.env.TIDAL_TOUCH_CYCLES??0);i++)expected.push('resume')
+        }
+        expected.push('abandon','back')
+        assert.deepEqual(clicks,expected)
+        console.log(prefix,'dialog taps without compatibility clicks',clicks.length-2)
+      }
       await tap('multi')
       await $('testResult').waitFor()
       await tap('testReturn')

@@ -236,7 +236,11 @@ npx playwright test tests/raid.spec.js -g '完整触屏行动' --repeat-each=2
 
 第一轮只改局内按钮。暂停 70 次全通过，继续按钮还漏了 4 次。现在这两步都跟踪原手指。左手可以一直推摇杆，右手轻触切换。滑到按钮外再松开、触摸取消或转屏时，不执行指令。菜单仍能滚动，滑过继续按钮再折返也不应恢复游戏。键鼠和辅助技术保留点击路径。
 
-用 [J8](../tests/gunplay.spec.js) 主动阻止浏览器补发点击，检查换枪、换肩、背包、暂停和继续，再切回鼠标、键盘。还可在[浏览器脚本](../scripts/verify-devices.mjs)设置 `TIDAL_TOUCH_CYCLES`，在正常的转屏与试射后额外重复 1 到 14 次继续、滑动和暂停。以下命令使用 Chromium，模拟安全区和分享按钮可见时的布局，不会分享文件。
+`082f69e` 的正式站复测里，继续和暂停各 70 次都响应了。接着做完退出流程，发现平板模拟窗口仍会留在试射菜单，连续两次复现。保留 14 次继续、转向、暂停的原速度，在点击前多读一次页面，四次都能离开。去掉这次读取后复现。一次记录里，从暂停到手指在结束试射上抬起只隔约 136 毫秒。结束按钮收到了按下和松开，随后没有点击事件。在另一次操作中，导出也超时了，缺少单独的触摸记录，无法确定是否同因。
+
+现在，局内轻触按钮、暂停与确认菜单、结算、试射读数都跟踪最初按下的手指。关掉的菜单不会把触摸传给下一层。滑动超过 12 个 CSS 像素后再移回来，或在确认时转屏，都不能放弃行动。换枪时图标本身会换掉，弹量区保持同一个触摸目标。单独运行 `node scripts/check-controls.mjs`，可在按下和松手之间刷新图标，连按两次应依次取出冲锋枪和狙击枪。
+
+用 [J8](../tests/gunplay.spec.js) 主动阻止浏览器补发点击，检查换枪、换肩、背包、暂停和继续，再切回鼠标、键盘。随后在确认放弃上试试取消触摸、移开折返、关闭、继续、确认和返回大厅。还可在[浏览器脚本](../scripts/verify-devices.mjs)设置 `TIDAL_TOUCH_CYCLES`，在正常的转屏与试射后额外重复 1 到 14 次继续、滑动和暂停。以下命令使用 Chromium，模拟安全区和分享按钮可见时的布局，不会分享文件。
 
 ```sh
 npx playwright test tests/gunplay.spec.js -g 'J8 '
@@ -246,6 +250,21 @@ TIDAL_INSETS=1 TIDAL_TEST_SHARE=1 TIDAL_TOUCH_CYCLES=14 \
 ```
 
 两个窗口用的仍是云电脑上的 Chromium。手机系统打断手势、长按菜单、掌根误触和实际抬指到显示之间的时间，需要在目标设备上单独检查。
+
+### 刻意让浏览器漏发点击
+
+运行上面的浏览器脚本时再加 `TIDAL_DIRECT_TAPS=1`。在本机试射页，测试会阻止浏览器为菜单按钮补发点击事件。保留实际的触摸、导出和界面切换，逐次检查收到的点击和顺序。文件分享用本机替身，核对内容，不拉起系统分享界面。以下命令使用构建后的本地预览。
+
+```sh
+TIDAL_INSETS=1 TIDAL_DIRECT_TAPS=1 TIDAL_TEST_SHARE=1 TIDAL_TOUCH_CYCLES=14 \
+  GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../direct-chromium \
+  node scripts/verify-devices.mjs phone tablet small
+TIDAL_BROWSER=webkit TIDAL_DIRECT_TAPS=1 TIDAL_TEST_SHARE=1 \
+  GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../direct-webkit \
+  node scripts/verify-devices.mjs phone tablet
+```
+
+候选版 Chromium 156 的三个窗口各 26 次菜单轻触，Linux WebKit 27.2 的两个窗口各 8 次。94 次按原顺序各生效一次。另有每轮固定试射自动应用设置和启动试射的两次程序点击，单独核对，未计作手指操作。双指、画面旋转和重复移动镜头使用 Chromium 测试接口，WebKit 这一组只检查点按和转屏。
 
 ## 两台电脑从公网进同一局
 

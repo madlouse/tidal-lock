@@ -22,13 +22,65 @@ export function touchGuide(trial=false) {
 export function decorate(){
   document.querySelectorAll('i[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
 }
+// A swipe or a second finger can suppress the browser's compatibility
+// click. Dispatch exactly one click on release, so a change of dialog
+// cannot transfer the tap to a newly displayed confirmation button.
+// Delegate to the stable parent. Pause, reports and results replace their
+// buttons every time, including after the game's controls are disposed.
+export function buttonTaps(root,scrollable,signal){
+  const held=new Map()
+  const clear=()=>held.clear()
+  const listen=(target,name,fn,passive=true)=>target.addEventListener(name,fn,{signal,passive})
+  const target=e=>e.target.closest('button:not([data-input])')
+  const moved=(finger,start)=>Math.hypot(finger.clientX-start.x,finger.clientY-start.y)>12
+  listen(root,'touchstart',e=>{
+    const el=target(e)
+    if(!el || el.disabled)return
+    if(!scrollable && e.cancelable)e.preventDefault()
+    const {identifier,clientX:x,clientY:y}=e.changedTouches[0]
+    if(!held.has(el))held.set(el,{identifier,x,y,scrolled:false})
+  },false)
+  // Keep native scrolling. Leaving and then returning to the same button
+  // must not resume a fight or accept a destructive action.
+  if(scrollable)listen(root,'touchmove',e=>{
+    const start=held.get(target(e))
+    if(!start)return
+    for(const finger of e.changedTouches){
+      if(finger.identifier===start.identifier && moved(finger,start))start.scrolled=true
+    }
+  })
+  listen(root,'touchend',e=>{
+    const el=target(e)
+    if(!el)return
+    if(e.cancelable)e.preventDefault()
+    const start=held.get(el)
+    if(!start)return
+    for(const finger of e.changedTouches){
+      if(finger.identifier!==start.identifier)continue
+      held.delete(el)
+      if(scrollable && (start.scrolled||moved(finger,start)))return
+      if(el.contains(document.elementFromPoint(finger.clientX,finger.clientY)))el.click()
+    }
+  },false)
+  listen(root,'touchcancel',e=>held.delete(target(e)))
+  listen(window,'blur',clear)
+  listen(document,'visibilitychange',clear)
+  listen(matchMedia('(orientation:portrait)'),'change',clear)
+  return clear
+}
 let dismiss
 const dialog=$('modal')
+const clearSheet=buttonTaps(dialog,true)
+for(const panel of document.querySelectorAll('#localLab,#readDialog')){
+  panel.addEventListener('close',buttonTaps(panel,true))
+}
 export function hide(){
+  clearSheet()
   dismiss=null
   dialog.close()
 }
 export function show(title,body,onClose=hide){
+  clearSheet()
   dismiss=onClose
   $('sheet').innerHTML='<h2 id="modalTitle">'+title+(onClose?'<button id="close" aria-label="关闭">'+icon('X')+'</button>':'')+'</h2>'+body
   if(onClose)$('close').onclick=onClose

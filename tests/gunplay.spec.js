@@ -223,8 +223,13 @@ test.describe('换防 · 双指操作',()=>{
     // another finger is on the stick. Suppress that click deterministically.
     // This listener runs after the control's own release handler.
     await page.evaluate(()=>{
+      window.menuLog=[]
+      window.addEventListener('click',event=>{
+        const id=event.target.closest('button')?.id
+        if(['abandon','close','confirmLeave','back'].includes(id))window.menuLog.push(id)
+      },true)
       window.addEventListener('touchend',event=>{
-        if(event.cancelable && event.target.closest('#field button,#resume'))event.preventDefault()
+        if(event.cancelable && event.target.closest('#field button,#modal button'))event.preventDefault()
       },{passive:false})
     })
     const camera=await point('#cameraBtn',3)
@@ -268,6 +273,40 @@ test.describe('换防 · 双指操作',()=>{
     await shown(page,'camera','shoulder')
     await page.keyboard.press('v')
     await shown(page,'camera','first')
+    // Confirmation has two different sheets. A tap opening the second
+    // cannot activate its destructive action. Swipes that cross the button
+    // and an interrupted contact must leave it open.
+    const modal=page.locator('#modal')
+    const confirm=page.locator('#confirmLeave')
+    const tapMenu=id=>page.locator('#'+id).tap()
+    await tapMenu('pause')
+    await tapMenu('abandon')
+    await expect(confirm).toBeVisible()
+    const leave=await point('#confirmLeave',9)
+    await touch('touchStart',[leave])
+    await touch('touchCancel',[])
+    await expect(confirm).toBeVisible()
+    await touch('touchStart',[leave])
+    await touch('touchMove',[{...leave,x:leave.x+27}])
+    await touch('touchMove',[leave])
+    await touch('touchEnd',[])
+    await expect(confirm).toBeVisible()
+    await tapMenu('close')
+    await expect(page.locator('#abandon')).toBeVisible()
+    await tapMenu('abandon')
+    await expect(confirm).toBeVisible()
+    await tapMenu('resume')
+    await expect(modal).toBeHidden()
+    await tapMenu('pause')
+    await tapMenu('abandon')
+    await tapMenu('confirmLeave')
+    await expect(page.locator('#modalTitle')).toHaveText('放弃行动')
+    await tapMenu('back')
+    await expect(page.locator('#go')).toBeVisible()
+    await expect(modal).toBeHidden()
+    expect(await page.evaluate(()=>window.menuLog)).toEqual([
+      'abandon','close','abandon','abandon','confirmLeave','back'
+    ])
     await session.detach()
   })
 })

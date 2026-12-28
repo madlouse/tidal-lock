@@ -21,6 +21,8 @@
 .hud>*{position:absolute}
 .hud button,.touchKeys>*{pointer-events:auto;touch-action:none}
 .hud button{transition:none;text-shadow:inherit}
+/* Keep the contact on the button when a weapon swap replaces its SVG. */
+#weapon *{pointer-events:none}
 .hud button:hover{color:white;background:#162931d9}
 .hud button:active,.hud button.selected{color:var(--orange);border-color:var(--orange)}
 .hud:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse farthest-corner at 50% 46%,transparent 54%,#06121e38 100%),linear-gradient(#09151c44,transparent 12% 85%,#08151b55)}

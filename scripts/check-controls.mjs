@@ -36,6 +36,23 @@ try{
   results.look=!look.fire&&!look.trigger
   const session=await page.context().newCDPSession(page)
   const touch=(type,touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
+  // During a quick double swap the previous icon may be replaced
+  // between pressing its silhouette and lifting on the same button.
+  const shape=await page.locator('#gunShape svg').boundingBox()
+  assert.ok(shape)
+  const swap={id:7,x:shape.x+shape.width/2,y:shape.y+shape.height/2}
+  await touch('touchStart',[swap])
+  await page.evaluate(()=>{
+    const shape=document.getElementById('gunShape')
+    shape.replaceChildren(shape.firstChild.cloneNode(true))
+  })
+  await touch('touchEnd',[])
+  const one=await read()
+  await touch('touchStart',[swap])
+  await touch('touchEnd',[])
+  const two=await read()
+  results.refreshedWeapon=one.weapon==='smg' && two.weapon==='sr'
+  await page.evaluate(()=>window.input.reset())
   const pos=await page.locator('[data-input=fire]').boundingBox()
   const a={id:1,x:pos.x+.27*pos.width,y:pos.y+.5*pos.height},b={...a,id:2,x:pos.x+.73*pos.width}
   await touch('touchStart',[a])
