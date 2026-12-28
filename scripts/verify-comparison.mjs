@@ -77,6 +77,7 @@ try{
     assert.equal(await d.nth(0).textContent(),String(summary.sceneHz))
     assert.equal(await d.nth(1).textContent(),String(summary.uiHz))
     assert.equal(await d.nth(2).textContent(),summary.p95+'ms')
+    await expect(box.locator('.pair')).toContainText('首次更新 '+input.gaps[0][1]+' ms')
     assert.ok((await box.locator('.pair').textContent()).includes(summary.median.fire+' ms'))
   }
   const shots=records.map(r=>r.inputs.filter(e=>e.kind==='fire'))

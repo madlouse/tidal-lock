@@ -21,6 +21,32 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||
 try{
   const page=await browser.newPage({viewport:{width:1280,height:720}})
   const onPage=process.argv.includes('--page')
+  const paced=process.argv.includes('--cold')
+  if(paced){
+    // Delay the first new frame, leaving clocks, the game and the test page
+    // unmodified. Two scheduled presses used to arrive in one callback.
+    await page.addInitScript(()=>{
+      const request=window.requestAnimationFrame,cancel=window.cancelAnimationFrame
+      let until,serial=0
+      const waiting=new Map()
+      window.requestAnimationFrame=function(fn){
+        const field=document.getElementById('field')
+        if(field && !field.hidden && document.getElementById('world'))until??=performance.now()+3350
+        if(!until || performance.now()>=until)return request.call(window,fn)
+        const id=--serial
+        function check(now){
+          if(now<until)waiting.set(id,request.call(window,check))
+          else {waiting.delete(id);fn.call(window,now)}
+        }
+        waiting.set(id,request.call(window,check))
+        return id
+      }
+      window.cancelAnimationFrame=function(id){
+        cancel.call(window,waiting.get(id)??id)
+        waiting.delete(id)
+      }
+    })
+  }
   if(onPage)await page.addInitScript(()=>{
     HTMLCanvasElement.prototype.transferControlToOffscreen=undefined
   })
@@ -97,6 +123,14 @@ try{
   assert.ok(exercise.auto && exercise.range && !exercise.interrupted && exercise.activeMs>=18000)
   const shots=exercise.inputs.filter(e=>e.kind==='fire')
   assert.equal(shots.length,6)
+  const [first,wait]=exercise.gaps[0]
+  if(paced){
+    assert.ok(wait>=3200)
+    await expect($('gapLegend')).toContainText('▲ 超过')
+  }
+  assert.ok(shots[0].at-first>=1209 && shots[1].at-shots[0].at>=330)
+  assert.ok(exercise.activeMs-first>=18299)
+  await expect($('sampleSize')).toContainText('首次更新 '+wait+' ms')
   if(onPage)assert.equal(exercise.thread,'page')
   const complete=shots.filter(e=>e.drawn!=null)
   assert.ok(complete.length>0)
@@ -124,9 +158,22 @@ try{
   await $('readSample').click()
   await expect(curves.locator('#slotB')).toBeHidden()
   await expect(curves.locator('#slotA')).toContainText('本机试射')
+  await expect(curves.locator('#slotA')).toContainText('首次更新 '+wait+' ms')
   await expect(curves.locator('#pickA option')).toHaveCount(1)
   await expect(curves.locator('#triggers button')).toHaveCount(6)
   await shot('first-curve')
+  if(paced){
+    const scale=curves.locator('#fullScale'),hint=curves.locator('#caption')
+    await expect(hint).toContainText('最长 '+wait+' ms')
+    const at=await curves.locator('#cursor').inputValue()
+    await scale.click()
+    await expect(scale).toHaveAttribute('aria-pressed','true')
+    await expect(hint).not.toContainText('▲')
+    await expect(curves.locator('#cursor')).toHaveValue(at)
+    await shot('full-curve')
+    await scale.click()
+    await expect(hint).toContainText('▲')
+  }
   await curves.locator('#jump').click()
   await expect(curves.locator('#readings')).toBeInViewport()
   await curves.locator('#files').setInputFiles({

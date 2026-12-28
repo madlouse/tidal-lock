@@ -185,7 +185,7 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
     <p>固定顺序测试开火、举镜、转向和换枪。先用自动画质，测完可换档对比。</p>
     <div class="band"><strong>手动实战中按 Esc 或点暂停查看表现</strong>
     <p>WASD 移动，右键瞄准，左键开火。触屏建议横握，左手移动，右手转向和射击。</p></div>
-    <p class="fine">载入后开始计时，请保持前台。测试用独立存档，读数不上传。</p>
+    <p class="fine">等场景首次更新后开始试射，请保持前台。测试用独立存档，读数不上传。</p>
   </div>
   <section id="testResult" hidden>
     <div class="phase"><span id="sampleInfo"></span><div class="exportGroup"><button hidden id="readSample">看曲线</button><button id="saveSample">导出</button><button hidden id="shareSample" aria-label="用系统分享试射文件">分享</button></div></div>
@@ -193,7 +193,7 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
     <div class="band">
       <div><span>场景更新 / 秒<b class="measured" id="sceneRate"></b></span><span>帧间隔 P95<b id="gapValue"></b></span><span>超过 50 毫秒<b id="longCount"></b></span></div>
       <canvas id="timings" width="1100" height="152" aria-label="场景更新间隔，超过 50 毫秒的时段用橙色标示"></canvas>
-      <div class="fine phase"><span>每格取最长间隔，橙色超过 50 毫秒</span><span id="duration"></span></div>
+      <div class="fine phase"><span id="gapLegend">每格取最长间隔，橙色超过 50 毫秒</span><span id="duration"></span></div>
     </div>
     <div id="sampleSize" class="fine"></div>
     <div class="readings" id="comparison" hidden>
@@ -208,7 +208,7 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
       <p class="fine">界面更新是浏览器动画帧回调，场景更新只统计收到新画面的回调。软件绘制表示浏览器报告了软件适配器。兼容绘制表示启动时两次绘制都较慢，改用简化路径。WebGL 2 表示常规路径，无法据此判断显卡。</p>
       <div class="results"><table><thead><tr><th>操作</th><th>弹数</th><th>回执</th><th>绘制确认</th></tr></thead><tbody id="receipts"></tbody></table></div>
       <p class="fine">每列都从按下时开始计时。开火回执到达时，主线程可能刚提交绘制。绘制确认要等 WebGL 通知这帧已画完，包含等待查询的时间。独立线程在画完后才发回结果，两列通常相同。未确认、等待超过 3 秒或中途暂停时留空。</p>
-      <p class="fine">单位为毫秒。每次渲染回调检查一次新场景。P95 表示 95% 的场景间隔不超过这个数。图中不包含后台和暂停时间。</p>
+      <p class="fine">单位为毫秒。每次渲染回调检查一次新场景。P95 表示 95% 的场景间隔不超过这个数。图中保留从进场到场景首次更新的等待时间，扣除后台和暂停时间。</p>
       <p class="fine">只对干净的按下动作计时，连射取第一发。弹数变化来自屏幕计数器，画面回执来自游戏提交的首个对应射击帧。开镜包含抬枪时间。转向从按下方向键，或停顿后首次有效滑屏、移动鼠标开始，计到画面包含该次输入。不会保存滑动轨迹。未观察到的事件记为横杠。显示器扫描和像素响应未计入。</p>
     </details>
   </section>
@@ -308,6 +308,7 @@ function open(data){
     $('sampleInfo').textContent=title+' / '+scheme+' · '+(software?'软件绘制':data.compat?'兼容绘制':'WebGL 2')
     const facts=[(data.scales?'末帧场景 ':'场景 ')+buffer.join(' × ')+' px','窗口 '+resolution.join(' × '),'像素比 '+round(dpr)]
     if(data.entryMs!=null)facts.push('进场 '+ms(data.entryMs))
+    if(data.gaps.length)facts.push('首次更新 '+ms(data.gaps[0][1]))
     facts.push('界面 '+stat.uiHz+' 次/秒',thread==='worker'?'独立线程':'主线程')
     $('sampleSize').replaceChildren(...facts.map(text=>{
       const span=document.createElement('span')
@@ -349,7 +350,8 @@ function open(data){
     if(data.complete && !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))
       lines.append(show('没有可确认的开火画面。本轮不参与对比，建议使用节能档重测。','small'))
     if(data.resized)lines.append(show('窗口或像素比改变。保留原窗口和变化前的场景尺寸，本轮不参与对比。','small'))
-    if(data.interrupted)lines.append(show('试射在中途停止，读数只覆盖实际进行的片段。'))
+    if(data.interrupted)lines.append(show(data.gaps.length?'试射在中途停止，读数只覆盖实际进行的片段。':
+      '还没有收到更新的画面。可返回大厅，改用节能档重测。'))
     const rows=$('receipts')
     rows.replaceChildren()
     for(const item of data.inputs){
@@ -366,12 +368,29 @@ function open(data){
       const j=Math.min(values.length-1,Math.floor(t*220/Math.max(data.activeMs,1)))
       values[j]=Math.max(gap,values[j])
     }
-    const high=Math.max(67,...values)*1.07
+    // Preserve the full duration and the raw gaps. Reserve chart space for
+    // the rest of the firefight when a single stall dominates the sample.
+    const peak=Math.max(67,...values)
+    const cap=Math.max(100,Math.ceil(1.5*stat.p95/20)*20)
+    const ceiling=peak>cap*2?cap:peak
+    const high=ceiling*1.11
+    const legend=peak>ceiling?'橙色 > 50 ms，▲ 超过 '+ceiling+' ms':'每格取最长间隔，橙色超过 50 毫秒'
+    $('gapLegend').textContent=legend
+    c.canvas.setAttribute('aria-label','每格取最长场景更新间隔。'+legend)
     c.fillStyle='#39505a'
     c.fillRect(0,152-50*152/high,1100,2)
     values.forEach((g,i)=>{
       c.fillStyle=g>50?'#ff983d':'#6bedca'
-      c.fillRect(i*5,152,4,-152*g/high)
+      c.fillRect(i*5,152,4,-152*Math.min(g,ceiling)/high)
+      if(g>ceiling){
+        const x=Math.min(1092,Math.max(8,i*5+2))
+        c.fillStyle='#ffbc71'
+        c.beginPath()
+        c.moveTo(x,0)
+        c.lineTo(x-8,12)
+        c.lineTo(x+8,12)
+        c.fill()
+      }
     })
   }
   box.showModal()
@@ -453,7 +472,10 @@ function monitor(world,fixed){
   opening=null
   let frame=0,prev,tick,seen=world.framing,paused=true,lastRate=0,count=0
   const plans=fixed?sequence(world):[]
-  const ready=fixed?now+300:Infinity
+  // Let the initial scene change once before starting the fixed sequence.
+  // Keep the entire wait in the trace. A cold compositor can spend several
+  // seconds here, long enough to fire two scheduled presses in one callback.
+  let ready=null
   let scripted=fixed
   const start=new Map(),pending=new Map()
   const probe=completionProbe(world,clock)
@@ -565,6 +587,21 @@ function monitor(world,fixed){
       prev=current
     }
     if(scripted){
+      if(ready==null){
+        if(!data.gaps.length){
+          timer.hidden=false
+          timer.textContent='等待场景首次更新'
+          if(data.activeMs>=12000){
+            interrupt()
+            $('pause').click()
+            open(data)
+            return
+          }
+          frame=requestAnimationFrame(loop)
+          return
+        }
+        ready=current+300
+      }
       const t=current-ready
       while(plans.length && plans[0][0]<=t)plans.shift()[1]()
       if(current-lastRate>=500){

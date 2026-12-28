@@ -80,12 +80,15 @@ try{
     const ack=fire.filter(x=>x.receipt!=null),done=fire.filter(x=>x.drawn!=null)
     assert.deepEqual(fire.map(e=>e.held),['ar','ar','smg','smg','sr','sr'])
     assert.ok(fire.every(e=>Number.isFinite(e.hud) && e.hud>=0 && e.hud<=e.receipt))
+    const [first,firstMs]=data.gaps[0]
+    assert.ok(fire[0].at-first>=1209 && activeMs-first>=18299)
+    await expect($('sampleSize')).toContainText('首次更新 '+firstMs+' ms')
     assert.ok(ack.length && done.length)
     assert.ok(done.every(e=>e.drawn>=e.receipt && e.receipt>=0))
     assert.deepEqual(errors,[])
     assert.equal(await profile(),before)
     const row={sampleId,thread,software,compat,buffer,activeMs,entryMs,sceneHz:summary.sceneHz,p95:summary.p95,
-      shots:fire.length,receipts:ack.length,confirmed:done.length,fireMs:summary.median.fire,drawMs:summary.drawn}
+      firstMs,firstFireMs:fire[0].receipt,shots:fire.length,receipts:ack.length,confirmed:done.length,fireMs:summary.median.fire,drawMs:summary.drawn}
     if(data.scales){
       assert.deepEqual(data.scales.at(-1).slice(1),buffer)
       row.scales=data.scales

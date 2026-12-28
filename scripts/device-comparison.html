@@ -59,6 +59,8 @@ dd small{margin-left:3px;letter-spacing:0;font-size:12px;font-weight:500}
 .legend .hit{background:transparent;border:1px solid var(--dim);width:7px;height:7px;transform:rotate(45deg);margin:0 8px 1px 1px}
 .graph{width:100%;height:208px;display:block;margin-top:12px;touch-action:pan-y;cursor:crosshair}
 .readout{display:flex;gap:15px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:14px}
+#fullScale{font-size:13px;min-height:40px;padding:5px 10px;color:var(--blue);white-space:nowrap}
+#fullScale[aria-pressed=true]{border-color:var(--blue);background:#143337}
 #cursorText{font-family:ui-monospace,monospace;color:var(--label);min-width:7ch}
 input[type=range]{width:100%;min-width:0;flex:1;min-height:28px;margin:0;accent-color:var(--blue);cursor:ew-resize}
 #instant{display:grid;grid-template-columns:1fr 1fr;gap:9px;color:var(--label);font-size:14px;margin:.3em 0 .6em}
@@ -214,7 +216,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div class="row"><h2>哪一刻画面变慢了</h2>
 <div class="legend"><span class="a"><i></i>A 场景</span><span class="b"><i></i>B 场景</span><span><i class="hit"></i>按下开火</span></div></div>
 <canvas class="graph" id="chart" aria-label="两轮试射每段最长场景更新间隔，纵轴为毫秒"></canvas>
-<div class="readout"><output id="cursorText" for="cursor"></output><input type="range" id="cursor" aria-label="查看试射时刻" min="0" max="18400" value="1200" step="10"></div>
+<div class="readout"><output id="cursorText" for="cursor"></output><input type="range" id="cursor" aria-label="查看试射时刻" min="0" max="18400" value="1200" step="10"><button type="button" id="fullScale" aria-pressed="false" aria-controls="chart" hidden>完整纵轴</button></div>
 <div id="instant"></div>
 <p class="fine" id="caption"></p>
 <div id="shots">
@@ -249,7 +251,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <summary>采样方法与版本</summary>
 <p>云端样本来自 Linux 浏览器访问固定试射页。桌面、手机、窄屏、平板表示浏览器窗口和触控设置。每份数据来自一次运行。云机使用软件图形栈，各浏览器选择的绘制路径可能不同。模拟窗口无法验证实体设备的 GPU、屏幕延迟、发热或触感。</p>
 <p>导入试射页导出的完整固定试射 JSON。每次导出对应当轮的原始数据，文件内较早几轮的对照只含摘要。手动实战、中途暂停、改变窗口大小、无开火回执的记录均不纳入。导入只在本页内存中处理，刷新或重置后清空。</p>
-<p>场景更新取相邻新画面回调。P95 为场景更新间隔的第 95 百分位，越短越好。百分位与中位数都用从小到大排列后的向上取整位置。每秒更新按有效时长计算，包含约 300 毫秒的起步。图上的柱子标在收到新画面的位置。浏览器回执不含硬件显示延迟。</p>
+<p>场景更新取相邻新画面回调。P95 为场景更新间隔的第 95 百分位，越短越好。百分位与中位数都用从小到大排列后的向上取整位置。每秒更新按有效时长计算，包含进场后等待场景首次更新的时间。固定试射从首次更新约 300 毫秒后开始。图上的柱子标在收到新画面的位置。浏览器回执不含硬件显示延迟。</p>
 <p id="key"></p>
 </details>
 </main>
@@ -351,7 +353,12 @@ if(trial){
 const original=JSON.parse($('builtin').textContent).map(x=>({...parse(x.data,x.title,!trial),trial}))
 const nodes=[$('slotA'),$('slotB')],picks=[]
 let records=[],current=[],plot,session=0
-const chart=$('chart'),slider=$('cursor')
+const chart=$('chart'),slider=$('cursor'),fullScale=$('fullScale')
+fullScale.onclick=()=>{
+  fullScale.setAttribute('aria-pressed',String(fullScale.getAttribute('aria-pressed')!=='true'))
+  plot=null
+  paint()
+}
 for(const [i,box] of nodes.entries()){
   box.append(document.querySelector('template').content.cloneNode(true))
   const mark='AB'[i],pick=box.querySelector('select')
@@ -386,6 +393,7 @@ function detail(box,r){
   })
   box.querySelector('.pair').replaceChildren(el('span','开火画面　'+ms(r.measures[1].median)),
     el('span','进场　'+(d.entryMs==null?'—':round(d.entryMs/1000)+' s')),
+    el('span','首次更新　'+ms(d.gaps[0][1])),
     el('span','超过 50 ms　'+r.slow+' 次'))
 }
 function bridge(show){
@@ -448,6 +456,7 @@ function refresh(){
     }
     $('compare').append(tr)
   }
+  fullScale.setAttribute('aria-pressed','false')
   slider.max=Math.ceil(Math.max(a.data.activeMs,b.data.activeMs)/10)*10
   plot=null
   triggers()
@@ -509,9 +518,12 @@ function prepare(){
   const left=42,right=w-18,bottom=h-28,top=25
   const colors=['#73ebcf','#ffab51']
   const duration=+slider.max
-  const limit=Math.max(50,...current.map(r=>r.peak))
-  const step=limit<120?10:limit<600?50:limit<1400?100:500
-  const max=Math.ceil(limit/step)*step
+  const peak=Math.max(50,...current.map(r=>r.peak))
+  const cap=Math.max(100,Math.ceil(1.5*Math.max(...current.map(r=>r.p95))/20)*20)
+  fullScale.hidden=peak<=cap*2
+  const clipped=!fullScale.hidden && fullScale.getAttribute('aria-pressed')!=='true'
+  const step=peak<120?10:peak<600?50:peak<1400?100:500
+  const max=clipped?cap:Math.ceil(peak/step)*step
   const n=Math.min(220,Math.max(40,Math.floor((right-left)/5)))
   const stride=(right-left)/n
   const bin=t=>Math.max(0,Math.min(n-1,Math.floor(t*n/duration)))
@@ -520,7 +532,9 @@ function prepare(){
     for(const [t,d] of r.data.gaps)values[bin(t)]=Math.max(values[bin(t)]??0,d)
     return values
   })
-  $('caption').textContent='每格约 '+Math.round(duration/n)+' 毫秒。柱高为格内收到的最长场景间隔，空格没有新画面回执。拖动滑块查看。'
+  const hint=clipped?'▲ 超过 '+max+' ms，最长 '+ms(peak)+'。':''
+  $('caption').textContent=hint+'每格约 '+Math.round(duration/n)+' 毫秒，取最长间隔。空格没有新画面回执。拖动查看原值。'
+  chart.setAttribute('aria-label','每段最长场景更新间隔，纵轴为毫秒。'+hint)
   return {w,h,scale,left,right,bottom,top,colors,duration,max,n,stride,bin,bins}
 }
 function paint(){
@@ -563,8 +577,8 @@ function paint(){
   }
   ctx.textAlign='center'
   ctx.fillText('ms',left-15,11)
-  const every=w<500?6:3
-  for(let s=0;s<=18;s+=every)ctx.fillText(s+'s',x(s*1000),bottom+19)
+  const every=Math.max(w<500?6:3,Math.ceil(duration/1000/Math.max(1,Math.floor((right-left)/46))))
+  for(let s=0;s<=duration/1000;s+=every)ctx.fillText(s+'s',x(s*1000),bottom+19)
   ctx.fillStyle='#ffffff18'
   ctx.fillRect(left+selected*stride-1,top-5,stride+2,bottom-top+5)
   const lanes=records.length===1?1:2
@@ -572,7 +586,17 @@ function paint(){
     const base=left+side*stride/lanes
     ctx.fillStyle=colors[side]
     bins[side].forEach((d,i)=>{
-      if(d!=null)ctx.fillRect(base+i*stride,y(d),Math.max(1,stride/lanes-.55),bottom-y(d))
+      if(d==null)return
+      const h=y(Math.min(d,max)),px=base+i*stride,bw=Math.max(1,stride/lanes-.55)
+      ctx.fillRect(px,h,bw,bottom-h)
+      if(d>max){
+        const mid=px+bw*.5
+        ctx.beginPath()
+        ctx.moveTo(mid,h-6)
+        ctx.lineTo(mid-3.8,h-1)
+        ctx.lineTo(mid+3.8,h-1)
+        ctx.fill()
+      }
     })
     const selectedShot=current[side].shots[triggerIndex]
     if(selectedShot?.receipt!=null){
