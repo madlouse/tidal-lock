@@ -183,7 +183,7 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
   </div>
   <div id="testIntro">
     <p>固定顺序测试开火、举镜、转向和换枪。先用自动画质，测完可换档对比。</p>
-    <div class="band"><strong>手动实战中按 Esc 或点暂停查看表现</strong>
+    <div class="band"><strong>暂停实战后，点本机表现 → 看曲线，查看最长停顿</strong>
     <p>WASD 移动，右键瞄准，左键开火。触屏建议横握，左手移动，右手转向和射击。</p></div>
     <p class="fine">等场景首次更新后开始试射，请保持前台。测试用独立存档，读数不上传。</p>
   </div>
@@ -218,8 +218,8 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
     <button id="testReturn">返回大厅</button>
   </div>
 </dialog>
-<dialog id="readDialog" aria-label="本机试射曲线">
-  <div>试射曲线<button id="closeReader">返回读数　×</button></div>
+<dialog id="readDialog" aria-label="本机表现曲线">
+  <div><span id="readerTitle">试射曲线</span><button id="closeReader">返回读数　×</button></div>
   <iframe id="readFrame" sandbox="allow-scripts" title="各次开火的画面回执"></iframe>
 </dialog>
 <output hidden id="probeTick"></output>
@@ -280,6 +280,12 @@ function describe(data){
     median:Object.fromEntries(Object.keys(moves).map(k=>[k,quantile(data.inputs
       .filter(r=>r.kind===k&&r.receipt!=null).map(r=>r.receipt))]))}
 }
+// A raid is a single timeline. Keep it out of the fixed-drill table.
+function raidTrace(data){
+  return !data.auto && !data.range && !data.resized && data.requested &&
+    data.gaps.length>=2 && data.ticks>0 && data.activeMs>0 && data.activeMs<=300000 &&
+    data.ticks<=100000 && data.inputs.length<=5000 && data.gaps.length<=50000
+}
 function open(data){
   const live=!!$('world') && !$('field').hidden
   $('testIntro').hidden=!!data
@@ -295,8 +301,10 @@ function open(data){
     const stat=describe(data)
     last=structuredClone({...data,activeMs:round(data.activeMs),summary:stat})
     last.comparisons=compare(data)
-    $('readSample').hidden=!curves.has(data.sampleId)||!!data.resumed||!!data.resized
-    $('readSample').textContent=curves.size>1?'对比':'看曲线'
+    const raid=raidTrace(data)
+    $('readSample').hidden=!raid && (!curves.has(data.sampleId)||!!data.resumed||!!data.resized)
+    $('readSample').textContent=!raid && curves.size>1?'对比':'看曲线'
+    $('readerTitle').textContent=raid?'实战曲线':'试射曲线'
     $('shareTip').textContent=''
     $('shareSample').hidden=true
     if(navigator.share && navigator.canShare)try{
@@ -309,6 +317,11 @@ function open(data){
     const facts=[(data.scales?'末帧场景 ':'场景 ')+buffer.join(' × ')+' px','窗口 '+resolution.join(' × '),'像素比 '+round(dpr)]
     if(data.entryMs!=null)facts.push('进场 '+ms(data.entryMs))
     if(data.gaps.length)facts.push('首次更新 '+ms(data.gaps[0][1]))
+    if(raid){
+      const starts=new Set(data.breaks?.map(e=>e[0]))
+      const longest=data.gaps.reduce((a,b,i)=>!i||starts.has(i)||b[1]<=a[1]?a:b,[0,0])
+      if(longest[1])facts.push('局内最长 '+ms(longest[1])+' · '+(longest[0]/1000).toFixed(2)+' 秒')
+    }
     facts.push('界面 '+stat.uiHz+' 次/秒',thread==='worker'?'独立线程':'主线程')
     $('sampleSize').replaceChildren(...facts.map(text=>{
       const span=document.createElement('span')
@@ -349,6 +362,7 @@ function open(data){
     if(!data.inputs.length)lines.append(show('本段尚未观察到开火、举镜、换枪或转向。'))
     if(data.complete && !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))
       lines.append(show('没有可确认的开火画面。本轮不参与对比，建议使用节能档重测。','small'))
+    if(raid && data.breaks)lines.append(show('已继续游戏 '+data.breaks.length+' 次，时间轴已扣除暂停的时长。'))
     if(data.resized)lines.append(show('窗口或像素比改变。保留原窗口和变化前的场景尺寸，本轮不参与对比。','small'))
     if(data.interrupted)lines.append(show(data.gaps.length?'试射在中途停止，读数只覆盖实际进行的片段。':
       '还没有收到更新的画面。可返回大厅，改用节能档重测。'))
@@ -400,7 +414,7 @@ function open(data){
 $('testReturn').onclick=()=>box.close()
 const reader=$('readDialog')
 $('readSample').onclick=()=>{
-  const rows=[...curves].map(([id,data])=>({title:'第 '+id+' 轮',data}))
+  const rows=raidTrace(last)?[{title:'手动实战',data:last}]:[...curves].map(([id,data])=>({title:'第 '+id+' 轮',data}))
   const content=JSON.stringify(rows).replaceAll('<','\\u003c')
   const html=READER_DOCUMENT
   $('readFrame').srcdoc=html.replace('<script id="builtin" type="application/json">[]',
@@ -468,7 +482,7 @@ function monitor(world,fixed){
   const now=clock()
   const data={base,auto:fixed,range:field.classList.contains('trial'),quality:world.dataset.quality,
     software:world.dataset.software==='true',compat:world.dataset.compat==='true',ticks:0,thread:world.dataset.thread,resolution:[innerWidth,innerHeight],buffer:[world.width,world.height],
-    dpr:devicePixelRatio,requested:opening?.requested,entryMs:opening?round(now-opening.at):null,activeMs:0,gaps:[],inputs:[]}
+    dpr:devicePixelRatio,requested:world.dataset.requested??opening?.requested,entryMs:opening?round(now-opening.at):null,activeMs:0,gaps:[],inputs:[]}
   opening=null
   let frame=0,prev,tick,seen=world.framing,paused=true,lastRate=0,count=0
   const plans=fixed?sequence(world):[]
@@ -635,6 +649,12 @@ function monitor(world,fixed){
       interrupt()
     }else{
       if(data.complete)data.resumed=true
+      if(!data.auto && !data.range && data.ticks){
+        data.breaks??=[]
+        const previous=data.breaks.at(-1),index=data.gaps.length
+        if(previous && previous[0]===index)previous[1]=round(data.activeMs)
+        else data.breaks.push([index,round(data.activeMs)])
+      }
       tick=prev=clock()
       seen=world.framing
       frame=requestAnimationFrame(loop)

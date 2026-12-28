@@ -171,6 +171,10 @@ static void triangle(Vertex *a,Vertex *b,Vertex *c){
         float o=baseR*k0,p=b->r*k1,q=c->r*k2;
         float r=o+p+q;
         if(r<=zbuffer[at] || r<1.f/far)continue;
+        // Underwater eye. Discard submerged fragments before they can
+        // occlude exposed stone on the other side of a quay.
+        if(material==COAST && eye.y< -1.1f &&
+           (eye.y+1.056f)*r+direction(x+.5f,y+.5f).y<0.f)continue;
         if(!fragment){
           fragment=face(a,b,c);
           fragment->du=cx;
@@ -429,6 +433,20 @@ EX(draw) void draw(int kind,const float *data,int count,const word *indices,int 
   deferKit=!inspecting && kind>=PLAYER && !(kind==HELD && focus>0);
   triangles(indices,size,count);
   if(pendingCount)finishLayer();
+}
+// The mirror sees the same immutable shore mesh as the player's eye.
+// Resolve directly into its own colour and depth attachments. The main
+// camera's colour, depth and cached depth gradients must survive intact.
+EX(reflectCoast) void reflectCoast(int w,int h,word *image,float *depth,
+    const float *vertices,int count,const word *indices,int size){
+  if(w<=0 || h<=0 || w>256 || h>256)__builtin_trap();
+  inspecting=depthOnly=0;
+  pixels=image;zbuffer=depth;
+  viewport(w,h);
+  __builtin_memset(pixels,0,w*h*sizeof(word));
+  frozen=settled=1;
+  draw(COAST,vertices,count,indices,size,NIL,0);
+  pixels=frameColor;zbuffer=frameDepth;
 }
 EX(skyline) void skyline(void){
   if(frozen)return;

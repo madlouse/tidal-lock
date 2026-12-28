@@ -115,6 +115,7 @@ window.inspectKit=async low=>{
   const level=createLevel(scene,true,true,sky,!low)
   const size=low?640:768
   const samples=[]
+  let liveHeap
   const capture={
     getDrawingBufferSize:s=>s.setScalar(size),
     render(object){
@@ -126,6 +127,7 @@ window.inspectKit=async low=>{
       const depth=inverseZ.value.image.data.subarray(0,size*size)
       if(!depth.every(x=>Number.isFinite(x)&&x>=0) || !depth.some(x=>x>0))
         throw Error('Invalid depth attachment')
+      liveHeap=data.buffer
       samples.push(data.buffer.byteLength)
     }
   }
@@ -135,6 +137,31 @@ window.inspectKit=async low=>{
     object.frustumCulled=false
   })
   const flat=await softwareLayer(capture,scene,camera)
+  const reflected=low?flat.shore(scene.getObjectByName('Shore')):null
+  const mirror=camera.clone()
+  mirror.position.set(0,-3.8,-27)
+  mirror.lookAt(0,2,-82)
+  mirror.updateMatrixWorld()
+  // The preloaded reflection can live across a heap growth on the first
+  // draw with the whole kit resident. Relink both uploads before reuse.
+  function checkShore(height){
+    if(!reflected)return
+    const {panel}=reflected
+    const gpu={getRenderTarget:()=>({width:256,height})}
+    panel.onBeforeRender(gpu,scene,mirror)
+    const {pixels,inverseZ}=panel.material.uniforms
+    const {data}=pixels.value.image
+    const depth=inverseZ.value.image.data
+    if(data.length!==256*height*4 || depth.length!==256*height ||
+       data.buffer!==depth.buffer || !data.some(x=>x) ||
+       !depth.every(x=>Number.isFinite(x)&&x>=0) || !depth.some(x=>x>0))
+      throw Error('Invalid shore upload')
+    if(samples.length && data.buffer!==liveHeap)throw Error('Shore upload still points to the old heap')
+    const version=pixels.value.version
+    panel.onBeforeRender(gpu,scene,mirror)
+    if(version!==pixels.value.version)throw Error('Repeated an unchanged shore upload')
+  }
+  checkShore(144)
   const kit=new Set(Object.values(kits).flatMap(group=>Object.values(group)))
   const metal=new T.MeshBasicMaterial()
   metal.userData.software='player'
@@ -151,7 +178,9 @@ window.inspectKit=async low=>{
     camera.aspect=width[i]
     camera.updateProjectionMatrix()
     flat.render()
+    checkShore(i<2?144:256)
   }
+  reflected?.dispose()
   flat.probe.dispose()
   flat.dispose()
   level.dispose()

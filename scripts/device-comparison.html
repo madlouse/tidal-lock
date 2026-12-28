@@ -85,7 +85,7 @@ summary:after{content:'＋';font-size:16px}
 details[open] summary:after{content:'−'}
 details p{margin-bottom:1em;color:var(--dim);font-size:14px;max-width:75em}
 #key{word-break:break-all}
-body.drag:before{content:'松开文件，读取本机试射';display:grid;place-items:center;position:fixed;inset:10px;border:2px dashed var(--blue);background:#08161bee;color:var(--blue);font-size:20px;font-weight:bold;pointer-events:none;z-index:1}
+body.drag:before{content:'松开文件，读取本机记录';display:grid;place-items:center;position:fixed;inset:10px;border:2px dashed var(--blue);background:#08161bee;color:var(--blue);font-size:20px;font-weight:bold;pointer-events:none;z-index:1}
 @media(max-width:800px){#slots{gap:10px}.slot{padding:14px}.columns{gap:22px}dt,.pair{font-size:12px}.opts{gap:7px}.logo span{display:none}}
 @media(max-width:680px){#slots,.columns{grid-template-columns:1fr}.title{margin:20px 0 9px}.graph{height:184px}.pair{font-size:13px}.slot{padding:14px 15px}.title p{font-size:14px}.panel{margin-top:16px}.list{margin-top:8px}.columns{gap:26px}dd{font-size:clamp(22px,6vw,32px)}#slotB [data-extra],#slotA [data-extra]{display:none}}
 @media(max-width:390px){.slot{padding:11px}.logo{font-size:11px;gap:7px}header{padding:13px 0;font-size:13px}.actions{gap:6px}button{padding:9px 10px}dd small{font-size:10px}dt{font-size:12px}dd{font-size:21px}dt span{display:none}.readout{font-size:13px;gap:6px}#instant{font-size:13px}.legend{gap:6px 10px}th,td{padding:8px 3px}}
@@ -166,6 +166,62 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
  #bridge ol{margin-top:9px;text-align:left}
  .actions button{padding-inline:8px;font-size:13px}
 }
+#peaks{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 8px;align-items:center}
+#peaks:empty{display:none}
+#peaks button{display:flex;align-items:baseline;gap:7px;max-width:100%;flex-wrap:wrap;padding:9px 12px;min-height:44px;justify-content:space-between;border-left:3px solid var(--key);font-size:13px}
+#peaks button strong{font-size:15px;color:var(--key);white-space:nowrap}
+#peaks button span{font-variant-numeric:tabular-nums;color:var(--label);font-weight:540}
+#peaks button[aria-pressed=true]{background:#1b333d;outline:1px solid var(--key);outline-offset:-1px}
+#peaks button:focus-visible{outline:2px solid white;outline-offset:2px}
+#peaks .b{--key:var(--gold)}
+#peaks .a{--key:var(--blue)}
+#peaks button::after{content:'↗';color:var(--key)}
+#triggers{max-height:159px;overflow:auto;padding:3px}
+#triggers button{flex:none}
+@media(max-width:680px){
+  #peaks{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+  #peaks button{font-size:12px;padding:7px 9px;gap:4px}
+}
+/* Keep a tap on the right rail and the corresponding bars in sight together. */
+@media(min-width:501px) and (max-height:480px){
+  .trial.single.has-peak .panel{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(211px,38%,348px);
+    grid-template-rows:max-content 1fr;column-gap:clamp(13px,2.4vw,24px);align-items:start;padding-top:8px
+  }
+  .trial.single.has-peak .trace{grid-area:1/1/3/2;min-width:0}
+  .trial.single.has-peak #peaks{grid-area:1/2;margin:0}
+  .trial.single.has-peak #peaks button{width:100%}
+  .trial.single.has-peak #shots{grid-area:2/2;padding:0;border:0;margin:6px 0 0;min-width:0}
+  .trial.single.has-peak #triggers{max-height:100px;min-width:0;max-width:100%;margin:0 -3px}
+  .trial.single.has-peak .panel #shots .row{gap:0 8px}
+  .trial.single.has-peak #triggers button{flex:none}
+  .trial.single.has-peak #peaks button{align-items:center;gap:5px;padding:7px 9px}
+  .trial.single.has-peak #peaks button strong{font-size:14px}
+  .trial.single.has-peak .panel #shots{margin-top:12px}
+  .trial.single.has-peak .graph{height:clamp(134px,calc(100dvh - 131px),254px)}
+  .trial.single.has-peak .trace h2,.trial.single.has-peak #shots h2{font-size:15px}
+  .trial.single.has-peak .trace .row{gap:3px 12px}
+  .trial.single.has-peak .panel #response{margin:6px 0}
+  .trial.single.has-peak #response>div{padding:8px 10px}
+  .trial.single.has-peak #response p{margin:4px 0 0;font-size:13px;gap:0 8px}
+  .trial.single.has-peak #response strong{font-size:14px}
+  .trial.single.has-peak .panel .fine,.trial.single.has-peak #jump{grid-column:span 2}
+  .trial.single.has-peak .panel .fine{padding-top:6px;line-height:1.55}
+  .trial.single.has-peak #caption{margin-top:6px;border-top:1px solid var(--line)}
+}
+@media(min-width:501px) and (max-width:630px) and (max-height:480px){
+  .trial.single.has-peak .trace .legend{margin-left:0}
+  .trial.single.has-peak .panel .graph{height:clamp(124px,calc(100dvh - 146px),236px)}
+  .trial.single.has-peak #peaks button{font-size:12px;padding-inline:6px}
+  .trial.single.has-peak #peaks button::after{display:none}
+  .trial.single.has-peak .trace .readout{gap:5px}
+  .trial.single.has-peak #response .split{gap:2px;font-size:13px}
+}
+@media(min-width:501px) and (max-height:355px){
+  .trial.single.has-peak #triggers{flex-wrap:nowrap;scroll-snap-type:x proximity}
+  .trial.single.has-peak #triggers button{scroll-snap-align:center}
+  .trial.single.has-peak #shots .row{row-gap:3px}
+}
 </style>
 <header>
 <div class="logo"><svg viewBox="0 0 66 54" aria-hidden="true"><path d="M0 7h35l-6 10H6zm10 16h16l-6 10h-4zm12 16L43 3h13L29 51z" fill="#ff902e"/><path d="M66 7L45 43H33L54 7zM47 49l15-26v14L55 49z" fill="#f5fbfc"/></svg>TIDAL LOCK<span>封锁港　/　设备测试</span></div>
@@ -173,9 +229,9 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 </header>
 <main>
 <div class="title">
-<div><h1>实战读数</h1><p>用相同的试射动作，比较界面、场景和开火响应。</p></div>
+<div><h1>实战读数</h1><p>用固定试射比较设备，沿实战时间轴找出停顿。</p></div>
 <div class="actions">
-<button id="add"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14V2M4 8l6-6 6 6M2 13v5h16v-5"/></svg>导入试射 JSON</button>
+<button id="add"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14V2M4 8l6-6 6 6M2 13v5h16v-5"/></svg>导入记录 JSON</button>
 <input type="file" id="files" multiple accept=".json,application/json" hidden>
 <button id="pairing" hidden aria-expanded="false" aria-controls="bridge">扫码试射</button>
 <button id="restore">重置对照</button>
@@ -213,11 +269,14 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <p id="flags"></p>
 <div id="charts" hidden>
 <section class="panel">
+<div class="trace">
 <div class="row"><h2>哪一刻画面变慢了</h2>
-<div class="legend"><span class="a"><i></i>A 场景</span><span class="b"><i></i>B 场景</span><span><i class="hit"></i>按下开火</span></div></div>
-<canvas class="graph" id="chart" aria-label="两轮试射每段最长场景更新间隔，纵轴为毫秒"></canvas>
-<div class="readout"><output id="cursorText" for="cursor"></output><input type="range" id="cursor" aria-label="查看试射时刻" min="0" max="18400" value="1200" step="10"><button type="button" id="fullScale" aria-pressed="false" aria-controls="chart" hidden>完整纵轴</button></div>
-<div id="instant"></div>
+<div class="legend"><span class="a"><i></i>A 场景</span><span class="b"><i></i>B 场景</span><span id="triggerKey"><i class="hit"></i>按下开火</span></div></div>
+<canvas class="graph" id="chart" aria-label="两份记录每段最长场景更新间隔，纵轴为毫秒"></canvas>
+<div class="readout"><output id="cursorText" for="cursor"></output><input type="range" id="cursor" aria-label="查看采样时刻" min="0" max="18400" value="1200" step="10"><button type="button" id="fullScale" aria-pressed="false" aria-controls="chart" hidden>完整纵轴</button></div>
+<div id="instant" aria-live="polite"></div>
+</div>
+<div id="peaks"></div>
 <p class="fine" id="caption"></p>
 <div id="shots">
 <div class="row">
@@ -225,8 +284,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div id="triggers" role="group" aria-label="选择第几次开火"></div>
 </div>
 <div id="response" aria-live="polite"></div>
-<p class="fine">选一次开火，图上会标出按下扳机到首个画面回执的区间。三项读数均从按下算起。两轮按键时间可能略有偏差，连射只取首发。</p>
 </div>
+<p class="fine" id="shotHint">选一次开火，图上会标出按下扳机到首个画面回执的区间。三项读数均从按下算起。两轮按键时间可能略有偏差，连射只取首发。</p>
 </section>
 <div class="columns">
 <section>
@@ -250,7 +309,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <details>
 <summary>采样方法与版本</summary>
 <p>云端样本来自 Linux 浏览器访问固定试射页。桌面、手机、窄屏、平板表示浏览器窗口和触控设置。每份数据来自一次运行。云机使用软件图形栈，各浏览器选择的绘制路径可能不同。模拟窗口无法验证实体设备的 GPU、屏幕延迟、发热或触感。</p>
-<p>导入试射页导出的完整固定试射 JSON。每次导出对应当轮的原始数据，文件内较早几轮的对照只含摘要。手动实战、中途暂停、改变窗口大小、无开火回执的记录均不纳入。导入只在本页内存中处理，刷新或重置后清空。</p>
+<p>导入试射页导出的完整固定试射或手动实战 JSON。手动实战允许只走动不开枪。选择局内最长可跳到这一段结束时刻。图中保留首次画面和继续游戏时的等待，局内最长仅在同一段连续游玩中查找。从中途打断的试射、试射续玩或调整窗口的记录无法对比。导入只在本页内存中处理，刷新或重置后清空。</p>
 <p>场景更新取相邻新画面回调。P95 为场景更新间隔的第 95 百分位，越短越好。百分位与中位数都用从小到大排列后的向上取整位置。每秒更新按有效时长计算，包含进场后等待场景首次更新的时间。固定试射从首次更新约 300 毫秒后开始。图上的柱子标在收到新画面的位置。浏览器回执不含硬件显示延迟。</p>
 <p id="key"></p>
 </details>
@@ -282,13 +341,14 @@ function parse(data,title,builtin=false){
   const {base,auto,range,complete,resized,resumed,interrupted,activeMs,ticks,resolution,buffer,
     dpr,inputs,gaps,entryMs,requested,quality,software,compat,thread}=data
   if(typeof base!=='string'||!/^[0-9a-f]{64}$/.test(base))problem()
-  if(auto!==true||range!==true||complete!==true||resumed||interrupted||resized)
-    throw Error('请保持窗口不变，完成一次固定试射后立即导出')
-  if(!valid(activeMs,300000)||activeMs<18000||!Number.isInteger(ticks)||!valid(ticks,50000)||!ticks||
+  const raid=auto===false && range===false && complete==null
+  if((!raid && (auto!==true||range!==true||complete!==true))||resumed||interrupted||resized)
+    throw Error('请保持窗口不变，导出完整固定试射或手动实战')
+  if(!valid(activeMs,300000)||(raid?activeMs<=0:activeMs<18000)||!Number.isInteger(ticks)||!valid(ticks,raid?100000:50000)||!ticks||
     !pair(resolution)||!pair(buffer)||!valid(dpr,32)||!dpr||!(entryMs===null||valid(entryMs))||
     typeof requested!=='string'||!Object.hasOwn(modes,requested)||!['low','high'].includes(quality)||
     !['worker','page'].includes(thread)||typeof compat!=='boolean'||typeof software!=='boolean'||(software&&compat)||
-    !Array.isArray(inputs)||!Array.isArray(gaps)||!gaps.length||gaps.length>50000||inputs.length>100)problem()
+    !Array.isArray(inputs)||!Array.isArray(gaps)||gaps.length<(raid?2:1)||gaps.length>50000||inputs.length>(raid?5000:100))problem()
   if(data.scales!=null){
     const {scales}=data
     if(!Array.isArray(scales) || scales.length<2 || scales.length>120 ||
@@ -301,20 +361,38 @@ function parse(data,title,builtin=false){
     }
     if(scales[0][0]!==0 || scales.at(-1)[1]!==buffer[0] || scales.at(-1)[2]!==buffer[1])problem()
   }
-  let prev=0
-  for(const e of gaps){
+  const starts=new Map()
+  if(data.breaks!=null){
+    if(!raid||!Array.isArray(data.breaks)||data.breaks.length>gaps.length+1)problem()
+    let last=-1
+    for(const row of data.breaks){
+      if(!Array.isArray(row)||row.length!==2||!Number.isInteger(row[0])||row[0]<=last||
+        row[0]>gaps.length||!valid(row[1],activeMs+.11))problem()
+      last=row[0]
+      starts.set(last,row[1])
+    }
+  }
+  let prev=0,longest=null
+  for(const [index,e] of gaps.entries()){
+    const start=starts.get(index)
+    if(start!=null){
+      if(start<prev)problem()
+      prev=start
+    }
     if(!Array.isArray(e)||e.length!==2||!valid(e[0],activeMs+.11)||e[0]<prev||!valid(e[1],activeMs+.11)||
       Math.abs(e[0]-prev-e[1])>.21)problem()
+    if(index && start==null && (!longest || e[1]>longest[1]))longest=e
     prev=e[0]
   }
+  if(starts.get(gaps.length)<prev)problem()
   for(const e of inputs){
     if(!e||typeof e.kind!=='string'||!Object.hasOwn(labels,e.kind)||!valid(e.at,activeMs)||
       (e.hud!=null&&!valid(e.hud,3000))||(e.receipt!=null&&!valid(e.receipt,3000))||
       (e.drawn!=null && (e.kind!=='fire'||e.receipt==null||!valid(e.drawn,3000)||e.drawn<e.receipt)))problem()
   }
   const shots=inputs.filter(i=>i.kind==='fire')
-  if(shots.length>24 || shots.some(s=>s.held!=null && !['ar','smg','sr'].includes(s.held)))problem()
-  if(!shots.some(i=>i.receipt!=null))throw Error('没有可确认的开火画面')
+  if((!raid && shots.length>24) || shots.some(s=>s.held!=null && !['ar','smg','sr'].includes(s.held)))problem()
+  if(!raid && !shots.some(i=>i.receipt!=null))throw Error('没有可确认的开火画面')
   const measures=[['弹数变化',shots,'hud'],...Object.entries(labels).map(([id,text])=>
     [text,inputs.filter(i=>i.kind===id),'receipt']),['开火绘制确认',shots,'drawn']].map(([text,list,key])=>{
       const values=list.map(e=>e[key]).filter(x=>x!=null)
@@ -324,7 +402,7 @@ function parse(data,title,builtin=false){
   const preset=requested==='auto'?'自动 → '+modes[quality]:modes[quality]
   const hz=round(gaps.length*1000/activeMs),ui=round(ticks*1000/activeMs)
   const gapsOnly=gaps.map(e=>e[1])
-  return {data,title,builtin,preset,path,hz,ui,shots,measures,peak:Math.max(...gapsOnly),
+  return {data,title,builtin,raid,longest,preset,path,hz,ui,shots,measures,peak:Math.max(...gapsOnly),
     slow:gapsOnly.filter(d=>d>50).length,p95:q(gapsOnly,.95)}
 }
 
@@ -372,7 +450,7 @@ function choices(a=0,b=1){
   for(const [i,pick] of picks.entries()){
     pick.replaceChildren()
     for(const [j,r] of records.entries()){
-      const option=el('option',r.title+' · '+r.preset)
+      const option=el('option',r.title+(r.raid&&!r.trial?' · 实战':'')+' · '+r.preset)
       option.value=j
       pick.append(option)
     }
@@ -384,7 +462,7 @@ function choices(a=0,b=1){
 function detail(box,r){
   const {data:d,hz,ui,p95}=r
   const top=box.querySelector('.detail')
-  top.replaceChildren(el('strong',r.builtin?'云电脑':r.trial?'本机试射':'本地导入'),'　'+r.path+'　/　'+(d.thread==='worker'?'独立线程':'主线程'),
+  top.replaceChildren(el('strong',r.builtin?'云电脑':r.trial?r.raid?'本机实战':'本机试射':r.raid?'本地导入 · 实战':'本地导入'),'　'+r.path+'　/　'+(d.thread==='worker'?'独立线程':'主线程'),
     d.scales?'　/　调整 '+(d.scales.length-1)+' 次':'',
     el('br'),'窗口 '+size(d.resolution)+'　·　'+(d.scales?'末帧':'场景')+' '+size(d.buffer)+' px')
   box.querySelectorAll('dd').forEach((n,i)=>{
@@ -428,17 +506,23 @@ function refresh(){
   const builtin=current.some(r=>r.builtin)
   $('source').replaceChildren(el('b',builtin?'云端样本使用 Linux 软件渲染。':'导入记录只在本机显示。'),
     builtin?' 手机、平板表示模拟窗口。实际设备的帧率需要单独测量。':' 设备名称沿用你选择的文件名，页面不会判断硬件型号。')
-  if(current.some(r=>r.trial))$('source').textContent='本页保留最近两轮完整试射。导入的文件只在本机读取，返回读数时清除。'
+  const raid=current.some(r=>r.raid)
+  if(current.some(r=>r.trial))$('source').textContent=(original[0]?.raid?'当前实战仅展示已记录的时段。':'本页保留最近两轮完整试射。')+'导入的文件只在本机读取，返回读数时清除。'
+  if(trial)$('readings').querySelector('h1').textContent=raid?'实战读数':'试射记录'
   const flags=[]
   const varying=current.some(r=>r.data.scales)
-  if(varying)flags.push('试射过程中自动调整了场景分辨率。拖动时间轴可查看每次变化。')
-  if(one)flags.push(records.length===1?'只有一份记录。再试射一轮或导入另一份即可对比。':'当前两栏为同一份记录。')
+  if(raid){
+    flags.push(a.raid!==b.raid?'固定试射与手动实战的动作不同，不能直接比较帧率。':'手动实战的路线、交火和时长会改变负载。')
+    if(current.some(r=>r.data.breaks?.length))flags.push('时间轴已扣除暂停时长。')
+  }
+  if(varying)flags.push('采样过程中自动调整了场景分辨率。拖动时间轴可查看每次变化。')
+  if(one)flags.push(records.length===1?'只有一份记录。再导入一份即可对比。':'当前两栏为同一份记录。')
   else{
     if(a.data.base!==b.data.base)flags.push('两份入口文件不同，可能是不同版本或离线包。')
     if(size(a.data.resolution)!==size(b.data.resolution)||a.data.dpr!==b.data.dpr)
       flags.push('窗口尺寸或像素比不同，不能只凭读数判断画质档位的影响。')
     else if(!varying && size(a.data.buffer)!==size(b.data.buffer))flags.push('场景分辨率不同，绘制开销也会变化。')
-    else if(!varying)flags.push('两次试射的窗口、像素比和场景尺寸相同。')
+    else if(!varying)flags.push('两份记录的窗口、像素比和场景尺寸相同。')
   }
   $('flags').textContent=flags.join(' ')
   $('key').textContent=current.slice(0,records.length).map((r,i)=>'AB'[i]+' 入口摘要　'+r.data.base).join('　/　')
@@ -457,18 +541,64 @@ function refresh(){
     $('compare').append(tr)
   }
   fullScale.setAttribute('aria-pressed','false')
+  slider.step=raid?'.1':'10'
   slider.max=Math.ceil(Math.max(a.data.activeMs,b.data.activeMs)/10)*10
   plot=null
+  peaks()
+  document.body.classList.toggle('has-peak',!!$('peaks').childElementCount)
   triggers()
+  if(raid){
+    const first=a.raid?a:b
+    slider.value=first.longest?.[0]??0
+  }
   paint()
 }
 const guns={ar:'突击步枪',smg:'冲锋枪',sr:'狙击枪'}
 let triggerIndex=0
 const seconds=t=>(t/1000).toFixed(2)+' s'
+// Keep the first frame and each return from pause in the chart. The
+// longest in-play gap only compares consecutive frames in one segment.
+// The embedded viewer has its own scroll position. A tap lower down
+// the time series should bring the selected bars back into view.
+function showInterval(){
+  const rect=chart.getBoundingClientRect()
+  if(document.body.matches('.trial.single.has-peak') && innerWidth>=501 && innerHeight<=480){
+    window.scrollTo(0,0)
+    return
+  }
+  if(rect.top<0 || rect.bottom>innerHeight)scrollBy(0,rect.top-8)
+}
+function peaks(){
+  const group=$('peaks')
+  group.replaceChildren()
+  if(!current.some(r=>r.raid))return
+  for(const [i,r] of current.slice(0,records.length).entries()){
+    if(!r.longest)continue
+    const [at,gap]=r.longest
+    const label='AB'[i]+' 局内最长'
+    const btn=el('button',label,i?'b':'a')
+    btn.append(el('strong',ms(gap)),el('span',seconds(at)))
+    btn.setAttribute('aria-label','定位 '+label+'间隔 '+ms(gap)+'，结束于 '+seconds(at))
+    btn.setAttribute('aria-controls','chart cursor instant')
+    btn.onclick=()=>{
+      slider.value=at
+      paint()
+      showInterval()
+    }
+    group.append(btn)
+    btn.dataset.end=at
+  }
+}
 function triggers(){
   const group=$('triggers')
   group.replaceChildren()
   const count=Math.max(...current.map(r=>r.shots.length))
+  $('shotHint').hidden=$('shots').hidden=$('triggerKey').hidden=!count
+  if(!count){
+    triggerIndex=0
+    $('response').replaceChildren()
+    return
+  }
   for(let j=0;j<count;j++){
     const btn=el('button',j+1)
     btn.setAttribute('aria-label','第 '+(j+1)+' 次开火')
@@ -476,6 +606,7 @@ function triggers(){
       triggerIndex=j
       displayShot(true)
       paint()
+      if(document.body.matches('.trial.single.has-peak') && innerWidth>=501 && innerHeight<=480)showInterval()
     }
     group.append(btn)
   }
@@ -533,7 +664,7 @@ function prepare(){
     return values
   })
   const hint=clipped?'▲ 超过 '+max+' ms，最长 '+ms(peak)+'。':''
-  $('caption').textContent=hint+'每格约 '+Math.round(duration/n)+' 毫秒，取最长间隔。空格没有新画面回执。拖动查看原值。'
+  $('caption').textContent=hint+'每格约 '+Math.round(duration/n)+' 毫秒，取最长间隔。空格没有新画面回执。拖动查看每格读数。'+($('peaks').childElementCount?'局内最长排除首次更新和暂停后首帧。':'')+(current.some(r=>r.raid) && records.length>1 && current[0]!==current[1]?'路线或动作不同，帧率不宜直接比较。':'')
   chart.setAttribute('aria-label','每段最长场景更新间隔，纵轴为毫秒。'+hint)
   return {w,h,scale,left,right,bottom,top,colors,duration,max,n,stride,bin,bins}
 }
@@ -544,11 +675,14 @@ function paint(){
   const {w,h,scale,left,right,bottom,top,colors,duration,max,n,stride,bin,bins}=plot
   const ctx=chart.getContext('2d'),t=+slider.value,selected=bin(t)
   $('cursorText').textContent=(t/1000).toFixed(2)+' s'
+  for(const btn of $('peaks').children)btn.setAttribute('aria-pressed',String(+btn.dataset.end===t))
   const rows=current.map((r,i)=>{
     const cell=el('div',null,i?'b':'a')
     const d=bins[i][selected]
-    cell.append(el('b','AB'[i]+'　'),d==null?'未收到新画面':ms(d))
-    if(r.data.scales){
+    const exact=r.longest?.[0]===t?r.longest[1]:d
+    const text=t>r.data.activeMs+.1?'已结束':exact==null?'未收到新画面':ms(exact)
+    cell.append(el('b','AB'[i]+'　'),text)
+    if(r.data.scales && t<=r.data.activeMs+.1){
       const point=r.data.scales.findLast(s=>s[0]<=t)
       cell.append(' · '+point[1]+'×'+point[2])
     }
@@ -622,6 +756,13 @@ function paint(){
   line(x(t),top-5,x(t),bottom,'#f5fafa')
 }
 slider.oninput=paint
+slider.onkeydown=e=>{
+  if(!plot || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  const dir=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1
+  slider.value=+slider.value+dir*plot.duration/plot.n
+  paint()
+}
 function point(e){
   if(!plot||!e.isPrimary)return
   const ratio=(e.clientX-chart.getBoundingClientRect().left-plot.left)/(plot.right-plot.left)
@@ -668,7 +809,7 @@ async function addFiles(files){
   if(added.length)triggerIndex=0
   if(added.length)choices(added.length>=2||other<0?index:other,added.length>=2?index+1:index)
   status.classList.toggle('alert',issues.length>0)
-  status.textContent=[added.length?'已在本机导入 '+added.length+' 份试射。':'',...issues].join(' ')
+  status.textContent=[added.length?'已在本机导入 '+added.length+(added.some(r=>r.raid)?' 份记录。':' 份试射。'):'',...issues].join(' ')
 }
 $('files').onchange=e=>{
   const files=Array.from(e.target.files)

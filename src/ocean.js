@@ -160,36 +160,48 @@ export function ocean(bank,low){
   mesh.renderOrder=4
   mesh.name='Inlet'
   const sources=[]
-  let uncut=null
+  let coast=null,plate=null
   const at=new T.Vector3()
+  function reflect(renderer,camera){
+    for(const [source,copy] of sources)copy.matrix.copy(source.matrixWorld)
+    mirror.render(renderer,camera)
+  }
+  function restore(){
+    if(!plate)return
+    probe.remove(plate.panel)
+    plate.dispose()
+    plate=null
+    coast.visible=true
+  }
   mesh.onBeforeRender=(renderer,_,camera)=>{
     const gain=uniforms.weight
     gain.value=0
     if(!sources.length || camera.parent?.isCubeCamera || !camera.isPerspectiveCamera)return
     const x=camera.matrixWorld.elements[12],z=camera.matrixWorld.elements[14]
-    const edge=Math.max(Math.abs(x),Math.abs(z))
-    if(edge<25)return
+    if(Math.max(Math.abs(x),Math.abs(z))<25)return
     camera.getWorldDirection(at)
     const side=(p,d)=>T.MathUtils.smoothstep(Math.abs(p),25,34)*
       T.MathUtils.smoothstep(d*Math.sign(p),-.52,-.08)
     gain.value=Math.max(side(x,at.x),side(z,at.z))
-    if(gain.value<=0)return
-    for(const [source,copy] of sources)copy.matrix.copy(source.matrixWorld)
-    mirror.render(renderer,camera)
+    if(gain.value>0)reflect(renderer,camera)
   }
   return {
-    mesh,
+    mesh,restore,
     connect(objects,lights,filtered=null){
       for(const o of objects){
-        // The fast path rewrites the main camera's index buffer on
-        // every turn. Reflection must retain the full, original winding.
-        if(o===filtered)uncut=o.geometry.clone()
-        const copy=new T.Mesh(o===filtered?uncut:o.geometry,o.material)
-        if(o===filtered && low){
-          // Dedicated static indices. The mirrored eye may see the backs
-          // of the very faces that survived main-camera culling.
-          const submit=visibleTriangles(copy)
-          copy.onBeforeRender=(_,__,eye)=>submit(eye)
+        const copy=new T.Mesh(o.geometry,o.material)
+        if(o===filtered){
+          // The WebGL fallback rewrites the main camera indices. Keep
+          // a separate, full winding for the eye below the waterline.
+          coast=copy
+          const g=new T.BufferGeometry()
+          for(const [name,attr] of Object.entries(o.geometry.attributes))g.setAttribute(name,attr)
+          g.setIndex(o.geometry.index.clone())
+          copy.geometry=g
+          if(low){
+            const submit=visibleTriangles(copy)
+            copy.onBeforeRender=(_,__,eye)=>submit(eye)
+          }
         }
         copy.frustumCulled=o.frustumCulled
         copy.matrixAutoUpdate=false
@@ -202,9 +214,23 @@ export function ocean(bank,low){
         probe.add(copy)
       }
     },
+    // The usual spawn faces inland. Prepare both the launch and the
+    // headland now, before the first sprint to either extraction point.
+    prepare(renderer,raster){
+      if(coast && raster){
+        plate=raster()
+        probe.add(plate.panel)
+        coast.visible=false
+      }
+      const eye=new T.PerspectiveCamera(70,16/9,.025,480)
+      eye.position.set(0,1.6,-28)
+      eye.updateMatrixWorld()
+      reflect(renderer,eye)
+    },
     update(time){uniforms.seconds.value=time},
     dispose(){
-      uncut?.dispose()
+      restore()
+      coast?.geometry.dispose()
       mirror.dispose()
       waves.dispose()
       sources.length=0

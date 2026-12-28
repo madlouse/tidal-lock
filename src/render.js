@@ -32,6 +32,14 @@ export async function createView(canvas,context,options,progress){
   if(software && sky)try{
     fast=await softwareLayer(renderer,scene,camera)
   }catch(e){console.warn('Using WebGL for opaque geometry',e)}
+  if(software){
+    try{level.prepareWater(renderer,low && fast?.shore)}catch(error){
+      if(!fast)throw error
+      level.restoreWater()
+      console.warn('Using WebGL for reflections',error)
+      level.prepareWater(renderer)
+    }
+  }
   const actors=createActors(scene,camera,{low,renderer,kits,software,port:fast?.probe})
   level.reflectActors(actors.instances)
   level.animateShadows()
@@ -43,6 +51,7 @@ export async function createView(canvas,context,options,progress){
     try{plate.render(prime)}catch(error){
       if(!fast)throw error
       console.warn('Using WebGL for opaque geometry',error)
+      level.restoreWater()
       fast.dispose()
       fast=null
       plate=backdrop(renderer,level,scene,camera)

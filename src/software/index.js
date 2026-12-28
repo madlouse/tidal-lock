@@ -19,21 +19,26 @@ export async function softwareLayer(renderer,scene,camera){
     colorMap.needsUpdate=depthMap.needsUpdate=true
   }
   refresh()
-  const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:{pixels:{value:colorMap},inverseZ:{value:depthMap},projection:{value:new T.Vector2()}},
-    vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:`
-      uniform sampler2D pixels,inverseZ;
-      uniform vec2 projection;
-      void main(){
-        ivec2 p=ivec2(gl_FragCoord.xy);
-        float r=texelFetch(inverseZ,p,0).r;
-        gl_FragDepth=r>0.?dot(projection,vec2(1.,r)):1.;
-        gl_FragColor=texelFetch(pixels,p,0);
-      }
-    `
-  }))
-  quad.frustumCulled=false
+  const geometry=new T.PlaneGeometry(2,2)
+  function surface(color,depth){
+    const pane=new T.Mesh(geometry,new T.ShaderMaterial({
+      uniforms:{pixels:{value:color},inverseZ:{value:depth},projection:{value:new T.Vector2()}},
+      vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader:`
+        uniform sampler2D pixels,inverseZ;
+        uniform vec2 projection;
+        void main(){
+          ivec2 p=ivec2(gl_FragCoord.xy);
+          float r=texelFetch(inverseZ,p,0).r;
+          gl_FragDepth=r>0.?dot(projection,vec2(1.,r)):1.;
+          gl_FragColor=texelFetch(pixels,p,0);
+        }
+      `
+    }))
+    pane.frustumCulled=false
+    return pane
+  }
+  const quad=surface(colorMap,depthMap)
   const paint=new WeakMap()
   function texture(map){
     if(!map)return 0
@@ -140,6 +145,51 @@ export async function softwareLayer(renderer,scene,camera){
   // the growable scratch memory. The actor materials own this texture.
   const textureCube=new T.CubeTexture(faces)
   textureCube.needsUpdate=true
+  // Shade the static shore with the same mesh and light as the player
+  // sees. The launch, lines and sky still draw over this depth buffer.
+  function shore(mesh){
+    const len=256*256
+    const at=alloc(8*len)
+    const color=new T.DataTexture(null,1,1)
+    color.colorSpace=T.SRGBColorSpace
+    const depth=new T.DataTexture(null,1,1,T.RedFormat,T.FloatType)
+    const panel=surface(color,depth)
+    panel.renderOrder=-10
+    const last=new T.Matrix4(),clip=new T.Matrix4()
+    const {ptr,index,v,count}=attributes(mesh.geometry)
+    panel.onBeforeRender=(gpu,scene,eye)=>{
+      const {width:w,height:h}=gpu.getRenderTarget()
+      clip.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse)
+      const resize=w!==color.image.width || h!==color.image.height
+      // A heap growth detaches both views, even for a stationary eye.
+      const detached=color.image.data?.buffer!==data
+      if(!resize && !detached && last.equals(clip))return
+      if(resize)for(const tex of [color,depth]){
+        tex.dispose()
+        tex.image.width=w
+        tex.image.height=h
+      }
+      eye.matrixWorld.toArray(uniforms)
+      const m=eye.projectionMatrix.elements
+      uniforms[16]=m[0];uniforms[17]=m[5]
+      uniforms[18]=eye.near;uniforms[19]=eye.far
+      mesh.matrixWorld.toArray(uniforms,32)
+      mesh.material.color.toArray(uniforms,48)
+      wasm.reflectCoast(w,h,at,at+len*4,ptr,v,index,count)
+      if(resize || detached){
+        color.image.data=new Uint8Array(data,at,w*h*4)
+        depth.image.data=new Float32Array(data,at+len*4,w*h)
+      }
+      color.needsUpdate=depth.needsUpdate=true
+      panel.material.uniforms.projection.value.set((1-m[10])*.5,m[14]*.5)
+      last.copy(clip)
+    }
+    return {panel,dispose(){
+      color.dispose()
+      depth.dispose()
+      panel.material.dispose()
+    }}
+  }
   function composite(){
     renderer.autoClear=true
     renderer.render(quad,camera)
@@ -147,6 +197,7 @@ export async function softwareLayer(renderer,scene,camera){
     renderer.render(scene,camera)
   }
   return {
+    shore,
     probe:{texture:textureCube,dispose:()=>textureCube.dispose()},
     render(prime){
       scene.updateMatrixWorld()

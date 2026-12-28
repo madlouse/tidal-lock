@@ -464,6 +464,11 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const screen=software?null:screenActors(scene,BLOCKS,low?null:sun)
   const opens = lids.map(()=>null)
   return {
+    prepareWater(renderer,raster){
+      root.updateMatrixWorld()
+      water.prepare(renderer,raster && (()=>raster(far)))
+    },
+    restoreWater:water.restore,
     reflectActors(list){wet.actors(list);screen?.actors(list)},
     prepare(camera){
       if(!software)return

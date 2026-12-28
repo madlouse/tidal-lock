@@ -25,6 +25,7 @@ export async function run(net,finish,trial,progress){
   const submit=submitter(display,index,!!net)
   const field=$('field')
   canvas.id='world'
+  canvas.dataset.requested=profile.quality
   field.append(canvas)
   const hud=makeHud(index,!!net)
   // Sample a fresh press at its own time. Charge the elapsed time once,

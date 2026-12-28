@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
+import { ocean } from '../src/ocean.js'
 import { BLOCKS } from '../src/map.js'
 import { headlands } from '../src/shore.js'
 import { gantry } from '../src/gantry.js'
@@ -566,4 +567,76 @@ test('the two pilot boats keep their shadow when only its far end reaches the ca
   dispose()
   hull.dispose()
   boat.material.dispose()
+})
+
+test('the inlet prepares in its own target and returns to a full mirrored mesh on fallback',()=>{
+  const bank=new T.Texture(),water=ocean(bank,true)
+  const mesh=new T.Mesh(new T.BoxGeometry(1,2,3),new T.MeshBasicMaterial())
+  const source=mesh.geometry.index.array,full=source.slice()
+  water.connect([mesh],[],mesh)
+  const panel=new T.Mesh(),prior=new T.WebGLRenderTarget(1,1)
+  let active=prior,face=4,mip=1,fail=false,draws=0,released=0
+  const records=[]
+  const renderer={
+    getDrawingBufferSize:s=>s.set(844,390),
+    getRenderTarget:()=>active,getActiveCubeFace:()=>face,getActiveMipmapLevel:()=>mip,
+    setRenderTarget:(target,f=0,m=0)=>{active=target;face=f;mip=m},
+    clear(){},
+    render(scene,eye){
+      draws++
+      assert.notEqual(active,prior)
+      assert.equal(active.width,256)
+      assert.equal(active.height,118)
+      assert.ok(eye.position.y < -1)
+      if(fail)throw Error('lost frame')
+      const visible=scene.children.filter(n=>n.visible)
+      assert.equal(visible.length,1)
+      records.push(visible[0])
+    }
+  }
+  const restored=()=>{
+    assert.equal(active,prior)
+    assert.equal(face,4)
+    assert.equal(mip,1)
+  }
+  const eye=new T.PerspectiveCamera()
+  function view(z,yaw=0){
+    eye.position.set(0,1.6,z)
+    eye.rotation.y=yaw
+    eye.updateMatrixWorld()
+    water.mesh.onBeforeRender(renderer,null,eye)
+    restored()
+    return water.mesh.material.uniforms.weight.value
+  }
+  water.prepare(renderer,()=>({panel,dispose(){released++}}))
+  assert.equal(records[0],panel)
+  restored()
+  assert.equal(view(32),0)
+  assert.equal(view(-25),0)
+  assert.equal(draws,1)
+  const gain=view(-25.1)
+  assert.ok(gain>0 && gain<.001)
+  assert.equal(records.at(-1),panel)
+  assert.equal(view(36,Math.PI),1)
+  assert.equal(records.at(-1),panel)
+  fail=true
+  assert.throws(()=>view(-33),/lost frame/)
+  restored()
+  fail=false
+  water.restore()
+  source.fill(0)
+  assert.equal(view(-34),1)
+  const copy=records.at(-1)
+  assert.notEqual(copy,panel)
+  assert.deepEqual(copy.geometry.index.array,full)
+  assert.equal(view(0),0)
+  assert.equal(draws,5)
+  water.dispose()
+  assert.equal(released,1)
+  for(const item of [panel,mesh,water.mesh]){
+    item.geometry.dispose()
+    item.material.dispose()
+  }
+  prior.dispose()
+  bank.dispose()
 })

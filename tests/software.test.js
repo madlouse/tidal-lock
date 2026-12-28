@@ -404,3 +404,56 @@ test('edge blending is bit exact across every tail width and leaves padding unto
     assert.equal(depth.findIndex((d,i)=>d!==z[i]),-1,'depth at width '+width)
   }
 })
+
+test('the mirror clips submerged fragments before depth and preserves the main recoil cache',async()=>{
+  const {cpu,begin,draw,save,depth,size}=await surface(10)
+  const memory=cpu.memory.buffer
+  const uniform=new Float32Array(memory,cpu.address(0),64)
+  const base=cpu.base()+1024,indices=base+8*48
+  const points=new Float32Array(memory,base,8*12)
+  // Eye 2.1 m under the deck. Two overlapping walls at z=-2 and -6.
+  // A ray just above the waterline on the far wall is still under
+  // water on the near wall. A depth-only clip would lose the far wall.
+  for(const [i,d] of [2,6].entries()){
+    for(const [j,[x,y]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
+      points.set([x*10,y*10,-d,0,0,1,.2,.4,.3,0,0,0],(4*i+j)*12)
+    }
+  }
+  new Uint32Array(memory,indices,12).set([0,1,2,0,2,3,4,5,6,4,6,7])
+  const color=indices+128,z=color+4*256*256
+  const pixels=new Uint32Array(memory,color,256*256),mirror=new Float32Array(memory,z,256*256)
+  const main=cpu.address(1),mainZ=cpu.address(2)
+  const frame=new Uint32Array(memory,main,size*size)
+  const turn=.021
+  begin(turn)
+  draw()
+  cpu.background()
+  const exact=depth.slice()
+  save()
+  const principal=depth.slice(),before=frame.slice()
+  uniform[13]=-2.1
+  for(const [w,h] of [[256,144],[73,93],[144,256],[73,93]]){
+    pixels.fill(21)
+    mirror.fill(31)
+    cpu.reflectCoast(w,h,color,z,base,8,indices,12)
+    assert.equal(cpu.address(1),main)
+    assert.equal(cpu.address(2),mainZ)
+    assert.deepEqual(frame,before)
+    assert.deepEqual(depth,principal)
+    for(let y=0;y<h;y++){
+      const ray=2*(y+.5)/h-1
+      const want=2*ray>1.044 ? .5 : 6*ray>1.044 ? 1/6 : 0
+      for(let x=0;x<w;x++){
+        const i=y*w+x
+        assert.ok(Math.abs(mirror[i]-want)<1e-6)
+        assert.equal(pixels[i]>>>24,want ? 255 : 0)
+      }
+    }
+    assert.equal(pixels[w*h],21)
+    assert.equal(mirror[w*h],31)
+  }
+  begin(turn)
+  assert.equal(cpu.restoreDock(0),1)
+  for(let i=0;i<depth.length;i++)assert.ok(Math.abs(depth[i]-exact[i])<1e-5)
+  assert.throws(()=>cpu.reflectCoast(256,257,color,z,base,8,indices,12),WebAssembly.RuntimeError)
+})

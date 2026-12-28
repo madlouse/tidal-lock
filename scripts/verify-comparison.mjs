@@ -137,6 +137,48 @@ try{
     await file(variable({...varying,...patch},'invalid-scale'))
     await expect($('status')).toContainText('格式')
   }
+  // Manual timelines retain interrupted segments, even on an unarmed
+  // walk. Initial frames and returns from pause stay out of the peak.
+  const walk={...records[0],range:false,auto:false,activeMs:2844,ticks:148,
+    gaps:[[920,920],[945,25],[966,21],[1754.4,788.4],[1780,25.6],[2150.3,370.3],[2410.8,260.5],[2620,209.2],[2670,50]],
+    inputs:[],breaks:[[3,966]]}
+  delete walk.complete
+  delete walk.scales
+  await file(variable(walk,'empty-lane'),variable(walk,'other-lane'))
+  await expect($('flags')).toContainText('扣除暂停')
+  await expect($('shots')).toBeHidden()
+  const peaks=$('peaks').locator('button')
+  await expect(peaks).toHaveCount(2)
+  for(const btn of await peaks.all())await expect(btn).toContainText('370.3 ms')
+  await $('cursor').fill('1100')
+  await peaks.nth(1).click()
+  await expect($('cursor')).toHaveValue('2150.3')
+  await expect($('instant')).toContainText('370.3 ms')
+  await expect(peaks.nth(1)).toHaveAttribute('aria-pressed','true')
+  await $('cursor').press('ArrowLeft')
+  assert.ok(+await $('cursor').inputValue()<2150)
+  await expect(peaks.nth(1)).toHaveAttribute('aria-pressed','false')
+  await fit(320,568,'walk')
+  const match={...walk,inputs:Array.from({length:37},(_,i)=>({
+    held:'ar',kind:'fire',at:500+i*60,hud:6,receipt:40,drawn:47
+  }))}
+  await file(variable(match,'match'),upload(1,'range'))
+  await expect($('flags')).toContainText('固定试射与手动实战')
+  await expect(buttons).toHaveCount(37)
+  await buttons.last().click()
+  await expect($('response')).toContainText('无对应输入')
+  await peaks.first().click()
+  await expect($('cursor')).toHaveValue('2150.3')
+  const chartTop=await $('chart').evaluate(node=>node.getBoundingClientRect().top)
+  assert.ok(chartTop>=0)
+  await fit(844,390,'raid')
+  await fit(352,735,'raid')
+  for(const breaks of [[[2,951],[1,950]],[[2,2000]],[[0,-1]],[[3,966],[3,977]],[{}]]){
+    await file(variable({...walk,breaks},'bad-segment'))
+    await expect($('status')).toContainText('格式')
+  }
+  await file(variable({...walk,resized:true},'orientation'))
+  await expect($('status')).toContainText('窗口不变')
   await $('restore').click()
   assert.equal(await $('pickA').locator('option').count(),n)
   assert.equal(await $('status').textContent(),'')
