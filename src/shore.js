@@ -289,7 +289,10 @@ function lighthouse(batch,sign,low,rand) {
 export function headlands(batch,low,rand) {
   for(const far of [true,false])batch.add(range(far,low,rand),0xffffff,0,0,0,1,1,1)
   batch.add(spurs(low),0xffffff,0,0,0,1,1,1)
-  for(const sign of [1,-1])lighthouse(batch,sign,low,rand)
+  for(const sign of [1,-1]){
+    batch.nextSection()
+    lighthouse(batch,sign,low,rand)
+  }
 }
 
 export function launch(batch,noise,bank,low){

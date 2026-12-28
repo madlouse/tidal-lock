@@ -46,6 +46,7 @@ export function quay(batch,low){
   const tape=new T.TorusGeometry(.32,.081,low?5:9,5,.452)
   const rope=new T.TorusGeometry(.436,.012,4,26)
   for(const [side,yaw] of angles.entries()){
+    batch.nextSection()
     const {box,post,pipe,place}=structure(batch,-sin(yaw)*radius,-cos(yaw)*radius,yaw,low)
     const half=side<2?42.72:42
     box(0,-1.1,0,2*half,2,.687,0x505651,9)

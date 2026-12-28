@@ -79,10 +79,17 @@ async function* frames() {
     }
     return {frame,calls,triangles,split,live:{...renderer.info.memory},...info}
   }
-  // Compare the exact same pose before advancing the simulation. Only
-  // bypass the actor and moving-shadow filters. Both draws keep the
-  // same LOD, static index ranges, light, reflections and projections.
-  const compare=options.has('compare-shadows')
+  // Redraw before advancing the simulation. Bypass either or both
+  // families of cullers, keeping the same lights, LODs and projections.
+  const shadows=options.has('compare-shadows'),port=options.has('compare-port')
+  const fixed=['Freight','Shore','Supply cases'].map(name=>scene.getObjectByName(name))
+  check(fixed.every(o=>o?.isMesh),'missing port batches')
+  const hooks=['onBeforeRender','onAfterRender','onBeforeShadow','onAfterShadow']
+  const normal=fixed.map(mesh=>hooks.map(key=>mesh[key]))
+  function filterPort(active){
+    for(const [i,mesh] of fixed.entries())for(const [j,key] of hooks.entries())
+      mesh[key]=active?normal[i][j]:T.Mesh.prototype[key]
+  }
   const light=scene.getObjectsByProperty('isDirectionalLight',true).find(light=>light.castShadow)
   const gl=renderer.getContext()
   const sample=()=>{
@@ -94,17 +101,21 @@ async function* frames() {
   }
   const render=(camera,frame,info)=>{
     const actual=pass(camera,frame,info)
-    if(!compare || frame==='warm' || frame==='other')return actual
+    if(!(shadows || port) || frame==='warm' || frame==='other')return actual
     const latest=sample()
     const area=light.shadow.getFrustum(),test=area.intersectsObject
     const before=scene.onBeforeRender,after=scene.onAfterRender
     if(!low)check(test!==T.Frustum.prototype.intersectsObject,'moving shadow filter missing')
     let full
     try{
-      area.intersectsObject=T.Frustum.prototype.intersectsObject
-      scene.onBeforeRender=scene.onAfterRender=()=>{}
+      if(shadows){
+        area.intersectsObject=T.Frustum.prototype.intersectsObject
+        scene.onBeforeRender=scene.onAfterRender=()=>{}
+      }
+      if(port)filterPort(false)
       full=pass(camera,frame)
     }finally{
+      if(port)filterPort(true)
       area.intersectsObject=test
       scene.onBeforeRender=before
       scene.onAfterRender=after
@@ -117,7 +128,10 @@ async function* frames() {
     }
     check(changed===0,frame+' differs in '+changed+' channels, max delta '+maxDelta)
     const calls=full.calls-actual.calls,triangles=full.triangles-actual.triangles
-    check(calls>=0 && triangles>=0,frame+' increased actor work')
+    // Skipping interior stretches trades at most nine extra draws per
+    // large static mesh for fewer triangles. Never upload new indices.
+    check(calls>=(port?-18:0) && triangles>=0,frame+' exceeded draw budget')
+    if(port)check(fixed.every(m=>m.geometry.index.version===0),'static indices rewritten')
     actual.saved={calls,triangles,changed,maxDelta}
     return actual
   }
@@ -306,6 +320,35 @@ async function* frames() {
   observer.updateProjectionMatrix()
   yield render(observer,'encirclement')
   clear()
+  if(options.has('shore')){
+    // Direct views over the water, across the rails, along seams in
+    // the freight yard and under the crane. Exercise the independent
+    // mirror at a grazing angle and change the phase of the two boats.
+    const stations=[
+      [0,1.59,37],[-38,1.67,37],[-39,1.54,21],[-37,1.01,-28],
+      [34,1.64,-37],[39,1.27,-14],[13,.91,-40],[-1.6,1.62,-41],
+      [0,1.62,32],[0,1.2,0],[4.15,1.61,23],[-4.15,1.64,16],
+      [3.77,1.01,11],[-16.45,1.65,26],[11.67,1.69,20],[-16,1.49,-20],
+      [32,1.23,-15],[-4.32,1.59,-22],[0,3.91,-12],[12,6.14,9],
+    ]
+    const views=[[70,1.77,-.166,.147],[47,1.45,.093,-.505],[17,2.164,-.064,.147],[77,.686,-.331,-.8888]]
+    let reflected=0
+    for(const [k,[x,y,z]] of stations.entries()){
+      const bearing=k<8?Math.atan2(-x,-z):k*.635
+      observer.position.set(x,y,z)
+      for(const [i,[fov,aspect,pitch,offset]] of views.entries()){
+        observer.fov=fov
+        observer.aspect=aspect
+        observer.rotation.set(pitch,bearing+offset,0,'YXZ')
+        observer.updateProjectionMatrix()
+        level.update(k*1.11+i*.067,new Set(),0)
+        const result=render(observer,'quay-'+k+'-'+i)
+        if(result.split.reflections.calls>wet.split.reflections.calls)reflected++
+        yield result
+      }
+    }
+    check(reflected>=16,'missing water views')
+  }
   level.dispose()
   const {geometries,textures}=renderer.info.memory
   check(geometries===1 && textures===0,'only the shared sprite should remain '+geometries+' / '+textures)

@@ -24,11 +24,13 @@ const unitBox = new T.BoxGeometry()
 // meshes can skip long runs of indices that fall outside the player view.
 class Batch {
   shapes = new Map()
+  section = 0
+  nextSection(){this.section++}
 
   add(source, color, x, y, z, w, h, d, rotation, surface=0) {
     if (!this.shapes.has(source)) this.shapes.set(source, [])
     const transform = new T.Matrix4().compose(pos.set(x,y,z), rotation || identity, size.set(w,h,d))
-    this.shapes.get(source).push({ transform, color, surface })
+    this.shapes.get(source).push({ transform, color, surface, section:this.section })
   }
 
   box(x, y, z, w, h, d, color, yaw = 0, surface=0) {
@@ -42,12 +44,19 @@ class Batch {
       diameter, length, diameter, turn.setFromUnitVectors(up, dir.normalize()))
   }
 
-  mesh(material) {
+  mesh(material, groupBySection=false) {
+    // A cargo door, its paint and its hardware share one range. Only
+    // the index order changes. Keep the order of overlapping faces in
+    // each section, and the original order for the reflection proxies
+    // and the CPU renderer, which filter their own index buffers.
+    const offsets=groupBySection?new Uint32Array(this.section+2):null
     let count = 0, indices = 0
     for (const [g,pieces] of this.shapes) {
       count += g.attributes.position.count*pieces.length
       indices += g.index.count*pieces.length
+      if(offsets)for(const piece of pieces)offsets[piece.section+1]+=g.index.count
     }
+    if(offsets)for(let i=1;i<offsets.length;i++)offsets[i]+=offsets[i-1]
     const g = new T.BufferGeometry()
     const attr = (name,n) => {
       const buffer = new T.BufferAttribute(new Float32Array(count*n),n)
@@ -63,7 +72,7 @@ class Batch {
     let base = 0, next = 0
     for (const [shape, pieces] of this.shapes) {
       const {position,normal,uv,color:tones} = shape.attributes
-      for (const {transform,color,surface} of pieces) {
+      for (const {transform,color,surface,section} of pieces) {
         normalMatrix.getNormalMatrix(transform)
         tint.set(color)
         for (let i=0; i<position.count; i++) {
@@ -92,7 +101,9 @@ class Batch {
             }else tex.setXY(base+i,-1,-1)
           }
         }
+        if(offsets)next=offsets[section]
         for (const i of shape.index.array) idx[next++] = i+base
+        if(offsets)offsets[section]=next
         base+=position.count
       }
     }
@@ -281,7 +292,9 @@ function coast(batch,low) {
   headlands(batch,low,randomStream(358))
   quay(batch,low)
   for(const sign of [1,-1]){
+    batch.nextSection()
     gantry(batch,-24*sign,-54*sign,sign===1?-.15:PI-.15,sign===1?0xb94729:0xb45532,low,false,lines)
+    batch.nextSection()
     gantry(batch,55*sign,2*sign,-sign*PI*.5,sign===1?0xc7862f:0x416870,low,true,lines)
   }
   return lines.build()
@@ -378,15 +391,18 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const cargo = new Batch(), horizon = new Batch(), cases = new Batch()
   let serial=0
   BLOCKS.forEach(block=>{
+    cargo.nextSection()
     if (block.type==='wall') barricade(cargo,block,low)
     else for (let i=0; i<Math.round(block.h/3.05); i++) freight(cargo,block,i,serial++,low)
   })
   const stays=coast(horizon,low)
   wet.connect(floor,dome,horizon,new Batch(),SUN)
   const plain = shoreMaterial(noise,bank)
-  const holds = cargo.mesh(dock('enamel',{map:painted(sheet,freightAtlas,low)}))
+  const holds = cargo.mesh(dock('enamel',{map:painted(sheet,freightAtlas,low)}),!software)
+  holds.name='Freight'
   holds.castShadow = holds.receiveShadow = true
-  const far=horizon.mesh(plain)
+  const far=horizon.mesh(plain,!software)
+  far.name='Shore'
   far.castShadow=far.receiveShadow=!low
   root.add(holds,far,stays)
   if(software && low){
@@ -421,6 +437,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const caches = CACHES.map(cache => lootCase(cases,cache,crate))
   const lids = caches.map(cache => cache.lid)
   const boxes = cases.mesh(crate)
+  boxes.name='Supply cases'
   boxes.castShadow = boxes.receiveShadow = true
   root.add(boxes,...lids)
   const exits = EXITS.map(exitBeacon)

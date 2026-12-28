@@ -181,10 +181,10 @@ test('the main port draw skips only offscreen blocks and preserves the static in
       assert.ok(count>=0 && (count===Infinity || count%3===0))
       end=start+count
     }
-    assert.ok(submitted.length<=8)
+    assert.ok(submitted.length<=10)
     return submitted
   }
-  assert.equal(view().length,8)
+  assert.equal(view().length,10)
   assert.equal(submitted[0].start,256*12*3)
   assert.equal(submitted.at(-1).count,256*3)
   for(const angle of [0,.43,1.2,-1.3,Math.PI,0]){
@@ -203,7 +203,7 @@ test('the main port draw skips only offscreen blocks and preserves the static in
   eye.rotation.y=Math.PI
   assert.deepEqual(view(),[{start:0,count:0}])
   m.rotation.y=Math.PI
-  assert.equal(view().length,8)
+  assert.equal(view().length,10)
   m.material.wireframe=true
   assert.deepEqual(view(),[full])
   m.material.wireframe=false
@@ -418,7 +418,7 @@ test('the three headlands close the channel horizon within the triangle and rand
     let seed=358
     const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
     const rocks=[]
-    headlands({box(){},beam(){},add(geometry){
+    headlands({nextSection(){},box(){},beam(){},add(geometry){
       if(geometry.userData.rock)rocks.push(geometry)
     }},low,rand)
     assert.equal(rocks.length,3)
@@ -447,4 +447,123 @@ test('the three headlands close the channel horizon within the triangle and rand
       }
     }
   }
+})
+
+test('diagonal slivers in the single-sample sun map keep all plausible pixel centres',()=>{
+  // Here one world unit is exactly one shadow pixel.
+  const sun=new T.DirectionalLight(),s=sun.shadow,eye=s.camera
+  sun.position.set(0,0,20)
+  sun.updateMatrixWorld()
+  Object.assign(eye,{left:-32,right:32,bottom:-32,top:32,near:1,far:40})
+  eye.updateProjectionMatrix()
+  s.mapSize.setScalar(64)
+  s.updateMatrices(sun)
+  const pos=[],faces=[]
+  function triangle(...points){
+    faces.push(points)
+    for(const [x,y] of points)pos.push(x-32,y-32,0)
+  }
+  // The first two boxes both cover (10.5,10.5). Only the second
+  // triangle may cover that sample within the subpixel allowance.
+  triangle([10.02,10.02],[10.02,10.65],[10.62,10.02])
+  triangle([10.02,10.02],[10.02,10.93],[10.93,10.02])
+  triangle([18,11],[18,13],[20,11])
+  let seed=76
+  const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+  for(let i=0;i<4000;i++){
+    const x=2+rand()*58,y=2+rand()*58,d=.09+rand()*1.92
+    const point=()=>[x+d*(rand()-.5),y+d*(rand()-.5)]
+    triangle(point(),point(),point())
+  }
+  const g=new T.BufferGeometry()
+  const mesh=new T.Mesh(g,new T.MeshBasicMaterial())
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setIndex(Array.from({length:pos.length/3},(_,i)=>i))
+  const main=g.index.count
+  sunFaces(mesh,sun)
+  const gl={getParameter:()=>4}
+  function draw(){
+    mesh.onBeforeShadow({getContext:()=>gl},mesh,null,eye,g,{side:T.BackSide})
+    const {start,count}=g.drawRange
+    mesh.onAfterShadow()
+    assert.deepEqual(g.drawRange,{start:0,count:main})
+    return new Set(Array.from(g.index.array.slice(start,start+count)).filter(i=>i%3===0).map(i=>i/3))
+  }
+  const subset=draw()
+  assert.ok(!subset.has(0))
+  assert.ok(subset.has(1))
+  assert.ok(subset.has(2))
+  assert.ok(subset.size<faces.length*.5)
+  let covered=0,nearEdge=0
+  const orient=([x,y],[u,v],[s,t])=>(u-x)*(t-y)-(v-y)*(s-x)
+  for(const [i,tri] of faces.entries()){
+    // Perturb each projected vertex independently. Use a direct
+    // edge test at half-pixel centres, not the culler's slack test.
+    for(let n=0;n<24;n++){
+      const [a,b,c]=tri.map(pair=>pair.map(x=>n?x+(rand()-.5)*.178:x))
+      if(orient(a,b,c)>=0)continue
+      for(let j=Math.floor(a[1])-2;j<=Math.floor(a[1])+2;j++)
+        for(let k=Math.floor(a[0])-2;k<=Math.floor(a[0])+2;k++){
+          const p=[k+.5,j+.5]
+          if(orient(a,b,p)>0||orient(b,c,p)>0||orient(c,a,p)>0)continue
+          covered++
+          if(n && tri.some((q,l)=>orient(q,tri[(l+1)%3],p)>0))nearEdge++
+          assert.ok(subset.has(i),'missing face '+i)
+        }
+    }
+  }
+  assert.ok(covered>2000 && nearEdge>300)
+  s.map={samples:4}
+  assert.equal(draw().size,faces.length)
+  g.dispose()
+  mesh.material.dispose()
+})
+
+test('the two pilot boats keep their shadow when only its far end reaches the camera',()=>{
+  const scene=new T.Scene(),sun=new T.DirectionalLight(),eye=new T.PerspectiveCamera(17,1.6,.025,480)
+  const light=sun.shadow,frustum=light.getFrustum(),original=frustum.intersectsObject
+  const gpu={shadowMap:{type:T.PCFShadowMap,enabled:true}}
+  Object.assign(light.camera,{left:-61,right:61,bottom:-61,top:61,near:1,far:147})
+  light.mapSize.setScalar(2048)
+  light.camera.updateProjectionMatrix()
+  sun.position.set(-37,21,-53)
+  sun.updateMatrixWorld()
+  light.updateMatrices(sun)
+  const dispose=sunView(scene,sun,42)
+  const hull=new T.BufferGeometry()
+  hull.boundingSphere=new T.Sphere(new T.Vector3(.12435,2.6935,0),6.624)
+  const boat=new T.Mesh(hull,new T.MeshLambertMaterial())
+  const screen=new T.Frustum(),matrix=new T.Matrix4(),target=new T.Vector3()
+  const point=new T.Vector3()
+  let outside=0,hidden=0,lit=0
+  for(const sign of [1,-1])for(let i=0;i<48;i++){
+    const t=i*Math.PI/24
+    boat.position.set(-sign*4.03,-1.05+.071*Math.sin(t),-sign*49.6)
+    boat.rotation.set(0,(sign===1?0:Math.PI)-.315,.012*Math.sin(t+.56))
+    boat.updateMatrixWorld()
+    assert.ok(original.call(frustum,boat))
+    eye.position.set(35*Math.sin(t),1.64,36*Math.cos(t))
+    // Aim at the mast shadow on a hypothetical receiver just below
+    // the water. A visible receiver must keep the whole caster.
+    point.set(-.24,6.45,0).applyMatrix4(boat.matrixWorld)
+    target.copy(point).addScaledVector(sun.position,-(point.y+1.22)/21)
+    eye.lookAt(target)
+    eye.updateMatrixWorld()
+    screen.setFromProjectionMatrix(matrix.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))
+    assert.ok(screen.containsPoint(target))
+    if(!screen.intersectsObject(boat))outside++
+    scene.onBeforeRender(gpu,scene,eye,null)
+    assert.equal(frustum.intersectsObject(boat),true)
+    lit++
+    eye.lookAt(eye.position.clone().multiplyScalar(2))
+    eye.updateMatrixWorld()
+    scene.onBeforeRender(gpu,scene,eye,null)
+    if(!frustum.intersectsObject(boat))hidden++
+    scene.onBeforeRender(gpu,scene,eye,{})
+    assert.equal(frustum.intersectsObject(boat),true)
+  }
+  assert.ok(lit===96 && outside>10 && hidden>30)
+  dispose()
+  hull.dispose()
+  boat.material.dispose()
 })

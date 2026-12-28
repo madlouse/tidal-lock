@@ -11,8 +11,10 @@ const fixture = process.argv.includes('--audio') ? 'audio' :
   process.argv.includes('--backdrop') ? 'backdrop' : 'scene'
 const turn = process.argv.includes('--turn')
 const fire = process.argv.includes('--passing-shot')
-const compare = process.argv.includes('--compare-shadows')
-if(compare)assert.equal(fixture,'encounter','--compare-shadows requires --combat')
+const shadows = process.argv.includes('--compare-shadows')
+const port = process.argv.includes('--compare-port')
+const shore = process.argv.includes('--shore')
+if (shadows || port || shore) assert.equal(fixture,'encounter','Pass comparisons and shore views require --combat')
 const out = process.env.EVIDENCE_DIR
 if (out) mkdirSync(out, {recursive:true})
 const server = await createServer({
@@ -39,7 +41,7 @@ try {
     page.on('pageerror', e=>errors.push(e.message))
     page.on('console', m=>{if (m.type()==='error'||(m.type()==='warning' && m.text().includes('Using WebGL for opaque geometry'))) errors.push(m.text())})
     await page.goto(server.resolvedUrls.local[0]+'tests/'+fixture+'.html?quality='+quality+
-      (turn?'&turn':'')+(fire?'&fire':'')+(compare?'&compare-shadows':''))
+      (turn?'&turn':'')+(fire?'&fire':'')+(shadows?'&compare-shadows':'')+(port?'&compare-port':'')+(shore?'&shore':''))
     const output = page.locator('output')
     for (;;) {
       await page.locator('output:not(:empty)').waitFor({state:'attached'})
@@ -56,11 +58,11 @@ try {
       if (out) await page.locator('canvas').screenshot({path:join(out,quality+'-'+data.frame+'.png')})
       await page.getByRole('button', {name:'Next'}).click()
     }
-    if(compare){
+    if(shadows || port){
       assert.ok(samples.every(s=>s.saved?.changed===0))
       assert.ok(samples.some(s=>s.saved.triangles>0))
       const mean=key=>samples.reduce((n,s)=>n+s.saved[key],0)/samples.length
-      console.log(samples.length,'identical pairs. Average savings',mean('triangles'),'triangles and',mean('calls'),'calls')
+      console.log(samples.length,'identical pairs. Mean reference minus optimized',mean('triangles'),'triangles and',mean('calls'),'calls')
     }
     assert.deepEqual(errors, [])
     await page.close()

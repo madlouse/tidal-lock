@@ -105,6 +105,12 @@ node scripts/verify-field-probe.mjs
 GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../windows node scripts/verify-devices.mjs
 ```
 
+要查同一标签页反复进场后的变化，在单独的空目录保留一组[连续试射记录](docs/10-devices.md#连续试射十分钟)。三个参数分别为窗口、轮数和画质。每轮通过界面开火六次，导出 JSON 并核对正式存档。
+
+```sh
+GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../series node scripts/verify-sessions.mjs phone 34 auto
+```
+
 查看本机细节时，点 **看曲线**。时间轴标出每次按下到收到画面的区间。重测后能查看最近两轮完整的固定试射。
 
 跨设备复查时，先在电脑上打开[实战读数](https://tidal-lock.vercel.app/devices.html)，用手机或 iPad 扫码。各自跑完一轮，点 **导出**。支持文件分享的浏览器还可以点 **分享**，把 JSON 发到电脑上。网页不会主动发送文件。离线时用玩家包的 **对比试射记录**，也可以运行下面的第一条命令生成空白对照页。导入两份文件，选择第几次按下扳机，依次核对弹数变化、游戏回执和 WebGL 绘制确认。各项都从按下时计时，不含屏幕扫描。数据只在页面内存里处理，重置会清空导入的记录。优先比较同版本、同分辨率的完整试射。受省电模式、刷新率及机身温度影响，同一设备也会有差别。
@@ -181,7 +187,7 @@ node scripts/check-clearance.mjs
 node scripts/check-clearance.mjs --near
 EVIDENCE_DIR=../port node scripts/verify-scene.mjs
 EVIDENCE_DIR=../combat node scripts/verify-scene.mjs --combat
-EVIDENCE_DIR=../passing node scripts/verify-scene.mjs --combat --turn --passing-shot --compare-shadows
+EVIDENCE_DIR=../passing node scripts/verify-scene.mjs --combat --turn --passing-shot --compare-shadows --compare-port --shore
 EVIDENCE_DIR=../depth node scripts/verify-scene.mjs --backdrop
 node scripts/verify-scene.mjs --audio
 npm run build
@@ -194,7 +200,7 @@ GAME_URL=http://127.0.0.1:3000 node scripts/verify-release.mjs
 
 若要复核本机构建，可在构建后运行 `npm run preview`，另开终端执行 `GAME_URL=http://127.0.0.1:3000 npm run e2e`。Playwright 访问 localhost、127.0.0.1 和 ::1 时直接连接本机，访问公网测试地址时沿用 HTTPS_PROXY 配置。
 
-`check-peer.mjs` 核对搜索、起身和转向时另一位玩家头盔的可见位置与命中区域。`check-response.mjs` 检查搜箱、开包、快速松手重按和包扎时手与道具的位置。`--compare-shadows` 在相同镜头下逐字节比较开启和关闭角色阴影与货柜遮挡优化的画面。
+`check-peer.mjs` 核对搜索、起身和转向时另一位玩家头盔的可见位置与命中区域。`check-response.mjs` 检查搜箱、开包、快速松手重按和包扎时手与道具的位置。`--compare-shadows` 在相同镜头下逐字节比较开启和关闭动态投影与货柜遮挡优化的画面。`--compare-port` 对照港区绘制范围与固定投影。`--shore` 额外取 20 个位置、80 个镜头覆盖船只、海面、护栏和货柜夹道。
 
 `verify-scene.mjs --combat` 在指定的证据目录内另存 `low-passes.json` 和 `full-passes.json`。每帧分列环境、世界角色与场内特效、手持武器、两类阴影和反射的绘制次数与三角形数，另记退出后的几何体和贴图计数。绘制次数用来比较工作量，实时帧间隔由独立的试射测试采集。
 

@@ -119,6 +119,24 @@ export function launchFaces(geometry){
   return {submit,restore}
 }
 
+// If every projected vertex moves by at most slack per axis, any
+// covered pixel centre is within that same distance of the original
+// triangle. Test both orientations because a thin sliver can flip.
+// Large faces are kept without scanning the whole shadow texture.
+function mayCover(x,y,u,v,s,t,x0,x1,y0,y1,slack){
+  if((x1-x0+1)*(y1-y0+1)>4)return true
+  const ab=(Math.abs(u-x)+Math.abs(v-y))*slack
+  const bc=(Math.abs(s-u)+Math.abs(t-v))*slack
+  const ca=(Math.abs(x-s)+Math.abs(y-t))*slack
+  for(let j=y0+.5;j<=y1+.5;j++)for(let i=x0+.5;i<=x1+.5;i++){
+    const a=(u-x)*(j-y)-(v-y)*(i-x)
+    const b=(s-u)*(j-v)-(t-v)*(i-u)
+    const c=(x-s)*(j-t)-(y-t)*(i-s)
+    if((a<=ab && b<=bc && c<=ca) || (a>=-ab && b>=-bc && c>=-ca))return true
+  }
+  return false
+}
+
 // The port, crates and sun do not move. Their depth pass repeats whenever
 // an actor moves. Append one static list of potential shadow samples and
 // leave the original range intact for reflections and camera rendering.
@@ -146,10 +164,15 @@ export function sunFaces(mesh,sun){
     if(clip[a]&clip[b]&clip[c]&15)continue
     if(!(clip[a]|clip[b]|clip[c])){
       const x=X[a],y=Y[a],u=X[b],v=Y[b],s=X[c],t=Y[c]
-      if(Math.floor(Math.min(x,u,s)+.5-slack)>Math.floor(Math.max(x,u,s)-.5+slack)
-         || Math.floor(Math.min(y,v,t)+.5-slack)>Math.floor(Math.max(y,v,t)-.5+slack))continue
+      const left=Math.min(x,u,s),bottom=Math.min(y,v,t),right=Math.max(x,u,s),top=Math.max(y,v,t)
+      const x0=Math.ceil(left-.5-slack),x1=Math.floor(right-.5+slack)
+      const y0=Math.ceil(bottom-.5-slack),y1=Math.floor(top-.5+slack)
+      if(x0>x1 || y0>y1)continue
+      // The sum of absolute edge deltas is twice the extent on
+      // each axis. Also allow for products of two rounding errors.
       const winding=(u-x)*(t-y)-(v-y)*(s-x)
-      if(winding>slack*2*(Math.abs(u-x)+Math.abs(t-y)+Math.abs(v-y)+Math.abs(s-x)+4*slack))continue
+      if(winding>slack*2*(right-left+top-bottom+4*slack))continue
+      if(!mayCover(x,y,u,v,s,t,x0,x1,y0,y1,slack))continue
     }
     extra[n++]=a;extra[n++]=b;extra[n++]=c
   }
@@ -162,7 +185,7 @@ export function sunFaces(mesh,sun){
   g.drawRange=main
   let precise
   mesh.onBeforeShadow=(renderer,object,camera,light,geometry,material)=>{
-    if(light!==eye || material.side!==T.BackSide || !size.equals(shadow.mapSize) ||
+    if(light!==eye || shadow.map?.samples>0 || material.side!==T.BackSide || !size.equals(shadow.mapSize) ||
        !view.equals(eye.matrixWorldInverse) || !projection.equals(eye.projectionMatrix) ||
        !world.equals(mesh.matrixWorld))return
     const gl=renderer.getContext()
@@ -179,7 +202,7 @@ export function sunFaces(mesh,sun){
 export function portView(mesh){
   const g=mesh.geometry,main=g.drawRange
   const count=Math.min(g.index.count,main.count)
-  const batch=3*256,minimumGap=3*3072,maxGaps=7
+  const batch=3*128,minimumGap=3*1536,maxGaps=9
   if(count<minimumGap || main.start!==0)return
   const p=g.attributes.position.array,indices=g.index.array
   const bounds=[],point=new T.Vector3()
@@ -275,11 +298,12 @@ export function sunView(scene,sun,pier,cover){
     sphere.copy(bounds).applyMatrix4(mesh.matrixWorld)
     const p=sphere.center
     // 45 cm covers the PCF kernel (122 m / 1024 pixels), receiver
-    // bias and rounding. Keep the big static batches intact.
+    // bias and rounding. Include the two moving pilot boats (~6.63 m
+    // bounding radius) but leave the big static batches intact.
     // The playing area has solid pavement down to y=0. Account for the
     // hulls and the lower shoreline if the swept sphere reaches an edge.
     const r=sphere.radius+.45
-    if(r>3)return true
+    if(r>8)return true
     const drop=Math.max(0,p.y+r)
     end.copy(p).addScaledVector(ray,drop)
     if(Math.max(Math.abs(p.x),Math.abs(p.z),Math.abs(end.x),Math.abs(end.z))+r>pier-1)
