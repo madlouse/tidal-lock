@@ -209,10 +209,13 @@ for(const [width,height] of [[568,320],[844,390],[1180,820]]){
       // Playwright's tap() cannot express a held finger. Route contacts through
       // Chromium's touch input interface with positions from the visible controls.
       const session=await page.context().newCDPSession(page)
-      const contact=(type,point)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]})
-      async function hold(selector) {
+      const contact=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
+      async function point(selector,id) {
         const box=await page.locator(selector).boundingBox()
-        const center={x:box.x+box.width/2,y:box.y+box.height/2,id:7}
+        return {x:box.x+box.width/2,y:box.y+box.height/2,id}
+      }
+      async function hold(selector) {
+        const center=await point(selector,7)
         await contact('touchStart',center)
         return center
       }
@@ -252,11 +255,29 @@ for(const [width,height] of [[568,320],[844,390],[1180,820]]){
       await contact('touchEnd')
       await page.locator('#aimBtn').tap()
       await turn(10)
+      // Stay at a sprint while crossing the exposed lane. Watch the actual
+      // HUD range on each paint so a slow test runner cannot skip a turn.
+      const approach=metres=>page.waitForFunction(limit=>{
+        const label=document.querySelector('#distance')?.textContent
+        const range=label?.match(/· (\d+) m/)
+        return range && Number(range[1])<=limit
+      },metres,{timeout:24000})
+      const heal=await point('[data-input=heal]',8)
       const center=await hold('#pad')
-      await contact('touchMove',{...center,y:center.y-44})
-      await expect(page.locator('#distance')).toHaveText(/· (1[0-5]|[0-9]) m/,{timeout:24000})
-      await contact('touchMove',{...center,y:center.y-26})
-      await expect(page.locator('#distance')).toHaveText(/· [0-2] m/,{timeout:10000})
+      const steer=(dx,dy)=>({...center,x:center.x+dx,y:center.y-dy})
+      await contact('touchMove',steer(0,44))
+      await approach(18)
+      await contact('touchMove',steer(14,40))
+      await approach(13)
+      await contact('touchMove',steer(-14,40))
+      await approach(8)
+      const walk=steer(0,32)
+      await contact('touchMove',walk)
+      // Start treatment with the other thumb on approach. Holding it
+      // also covers arriving unhurt and taking damage near the circle.
+      await approach(4)
+      await contact('touchStart',walk,heal)
+      await approach(2)
       await contact('touchEnd')
       await expect(page.locator('#hint')).toContainText('撤离中')
       await page.locator('[data-input=heal]').tap()
