@@ -4,7 +4,7 @@ import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
 import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
 import { coordinate, advance, turn, regroup, alertBanks } from './squad.js'
 
-import { SLOTS, SWAP, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
+import { SLOTS, SWAP, SCOPE_RETURN, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
 import { caseContact, caseGuard, LID_TRAVEL } from './cases.js'
 import { rangeTick } from './range.js'
 import { riseAt, strideWeight, searchBend } from './footing.js'
@@ -546,7 +546,7 @@ function tickPlayer(game, p, input, dt, lids) {
   const forward = clamp(finite(input.forward), -1, 1)
   const right = clamp(finite(input.right), -1, 1)
   const free = !p.swap && !p.reload && !p.heal
-  const scopeRecover=w.id==='sr' && p.cycle>.27 && p.cycle<w.interval-.08
+  const scopeRecover=w.id==='sr' && p.cycle>SCOPE_RETURN && p.cycle<w.interval-.08
   p.aiming = free && !!input.ads && !(input.search && p.near && !input.fire)
   p.ads = p.aiming && !scopeRecover
   p.steady=p.ads?Math.min(1,p.steady+dt/w.raise):0

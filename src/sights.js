@@ -42,16 +42,19 @@ export function impactPosition(frame,point,width,height){
 // that same subject, never acquire an identity from the shot itself.
 export function scopeReading(index){
   let previous,locked,until=0
-  return (t,frame,events,subject)=>{
+  return (t,frame,events,subject,untilReturn=0)=>{
     if(!frame?.scoped){
       previous=locked=null
       return
     }
+    // A busy worker can leave the last sighted frame up well beyond the
+    // simulated kick. Keep the confirmed reading on that glass only. A
+    // new aiming cycle must never inherit an old name or distance.
     if(t>=until)locked=null
     for(const e of events)if(e.type==='shot' && e.who===index){
       const match=e.weapon==='sr' && e.target!=null && e.target===previous?.subject?.id
       locked=match && t>=previous.at && t-previous.at<.15?previous:null
-      until=t+.14
+      until=t+Math.max(.14,untilReturn)
     }
     previous={subject,distance:frame.distance,at:t}
     return locked||previous

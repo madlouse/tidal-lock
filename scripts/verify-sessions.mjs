@@ -78,6 +78,8 @@ try{
     assert.ok(activeMs>=18000 && entryMs>=0 && summary.sceneHz>0 && summary.p95>0)
     const fire=inputs.filter(x=>x.kind==='fire')
     const ack=fire.filter(x=>x.receipt!=null),done=fire.filter(x=>x.drawn!=null)
+    assert.deepEqual(fire.map(e=>e.held),['ar','ar','smg','smg','sr','sr'])
+    assert.ok(fire.every(e=>Number.isFinite(e.hud) && e.hud>=0 && e.hud<=e.receipt))
     assert.ok(ack.length && done.length)
     assert.ok(done.every(e=>e.drawn>=e.receipt && e.receipt>=0))
     assert.deepEqual(errors,[])

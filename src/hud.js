@@ -5,7 +5,7 @@ import { fmt,clock } from './profile.js'
 import { dispatch, burstTiming, gearCues, spatialCue, sniperWarning, reflections } from './dispatch.js'
 import { magazineReadout } from './presentation.js'
 import { sound as playSound } from './audio.js'
-import { weapon, SLOTS, SWAP, ROLE_LABEL, reloadProgress } from './weapons.js'
+import { weapon, SLOTS, SWAP, SCOPE_RETURN, ROLE_LABEL, reloadProgress } from './weapons.js'
 import { LEVELS } from './challenge.js'
 import { riseAt } from './footing.js'
 import { scopeReading, scopeGlass, silhouette, missedBy, impactPosition, hitResponse } from './sights.js'
@@ -114,7 +114,7 @@ export function makeHud(index,online,sound=playSound){
     $('rangeValue').hidden=!frame?.scoped
     const sight=focusing && frame?.identified!=null &&
       game.bots.find(b=>b.id===frame.identified && b.hp>0)
-    const read=sampleGlass(t,frame,events,sight)
+    const read=sampleGlass(t,frame,events,sight,w.id==='sr'?me.cycle-SCOPE_RETURN:0)
     const subject=read?.subject||sight
     if(read)set('rangeValue','4×  '+(read.distance>99?'—':Math.round(read.distance))+' M')
     const eyepiece=frame?.eyeGuard,shade=$('eyeGuard')

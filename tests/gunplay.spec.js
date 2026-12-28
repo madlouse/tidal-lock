@@ -77,11 +77,35 @@ test('J7 · 长镜标识、单发复进、肩位记忆、滚轮切换和中断�
   await expect(page.locator('#identify')).toBeVisible()
   await expect(page.locator('#identify')).toHaveText(/巡卫.*AR-30/)
   await capture(page,'sighted')
+  // Watch the complete interval. The game clock can advance several times
+  // while a worker still presents the last frame through the long sight.
+  const glass=await page.evaluateHandle(()=>{
+    const el=id=>document.getElementById(id)
+    const scope=el('scope'),label=el('identify'),range=el('rangeValue')
+    const seen={initial:range.textContent,label:label.textContent,changes:[],closed:false}
+    const watch=new MutationObserver(()=>{
+      if(scope.hidden){
+        seen.closed=true
+        watch.disconnect()
+      }else if(label.hidden || range.hidden || seen.label!==label.textContent || seen.initial!==range.textContent){
+        seen.changes.push([label.hidden,range.hidden,label.textContent,range.textContent])
+      }
+    })
+    for(const node of [scope,label,range])watch.observe(node,{
+      attributes:true,attributeFilter:['hidden'],childList:true,subtree:true,characterData:true
+    })
+    return seen
+  })
   await page.keyboard.down('Space')
   await expect(page.locator('#ammo')).toHaveText('4')
   await expect(page.locator('#message')).toContainText('击倒守卫')
   await expect(page.locator('#hint')).toHaveText('复进')
   await page.waitForTimeout(1310)
+  const observed=await glass.jsonValue()
+  await glass.dispose()
+  expect(observed.initial).toMatch(/17 M/)
+  expect(observed.closed).toBe(true)
+  expect(observed.changes).toEqual([])
   await page.keyboard.up('Space')
   await expect(page.locator('#ammo')).toHaveText('4')
   await shown(page,'camera','scope')

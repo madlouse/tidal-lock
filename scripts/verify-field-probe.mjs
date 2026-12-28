@@ -64,6 +64,27 @@ try{
     assert.equal(summary.p95,gaps.map(e=>e[1]).sort((a,b)=>a-b)[Math.ceil(.95*gaps.length)-1])
     return record
   }
+  // Start an independent timer before the test page installs any listeners
+  // for this round. A quick trigger can update the HUD during keydown.
+  const counter=await page.evaluateHandle(()=>{
+    const rows=[]
+    function watch(event){
+      if(event.code!=='Space')return
+      const mag=document.getElementById('ammo'),rounds=Number(mag.textContent)
+      const started=performance.now()
+      const row={rounds}
+      rows.push(row)
+      const change=new MutationObserver(()=>{
+        if(Number(mag.textContent)>=rounds)return
+        row.elapsed=performance.now()-started
+        change.disconnect()
+      })
+      change.observe(mag,{childList:true,subtree:true,characterData:true})
+      if(rows.length===6)removeEventListener('keydown',watch,true)
+    }
+    addEventListener('keydown',watch,true)
+    return rows
+  })
   await $('testQuality').selectOption('low')
   await $('testAuto').click()
   await $('world').waitFor()
@@ -82,7 +103,15 @@ try{
   if(onPage)assert.ok(complete.some(e=>e.drawn>e.receipt))
   assert.ok(complete.every(e=>e.drawn>=e.receipt && (exercise.thread!=='worker'||e.receipt===e.drawn)))
   await expect($('eventInfo')).toContainText('按下到绘制确认')
-  assert.ok(shots.some(e=>e.hud>=0 && e.receipt>0))
+  const measured=await counter.jsonValue()
+  await counter.dispose()
+  assert.equal(measured.length,6)
+  assert.deepEqual(shots.map(x=>x.held),['ar','ar','smg','smg','sr','sr'])
+  console.log('Counter observer / report',measured.map((r,i)=>[r.elapsed,shots[i].hud]))
+  for(const [i,shot] of shots.entries()){
+    assert.ok(shot.receipt>0 && shot.hud>=0 && shot.hud<=shot.receipt)
+    assert.ok(Math.abs(measured[i].elapsed-shot.hud)<4)
+  }
   for(const k of ['turn','aim','swap'])assert.ok(exercise.inputs.some(r=>r.kind===k))
   assert.deepEqual(exercise.resolution,[1280,720])
   assert.deepEqual(exercise.buffer,[640,360])

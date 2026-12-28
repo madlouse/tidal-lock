@@ -414,9 +414,12 @@ $('saveSample').onclick=()=>{
 // as manual play. A lost focus, a modal, or a real key cancels the routine.
 function sequence(world){
   const queue=[]
+  // A real keyboard event has a target below window. Keep our capture
+  // listener ahead of the game even in engines that run same-target
+  // listeners in registration order. The game can fire synchronously.
   const key=(t,code,length=24)=>{
-    queue.push([t,()=>dispatchEvent(new KeyboardEvent('keydown',{code}))])
-    queue.push([t+length,()=>dispatchEvent(new KeyboardEvent('keyup',{code}))])
+    queue.push([t,()=>world.dispatchEvent(new KeyboardEvent('keydown',{code,bubbles:true,cancelable:true}))])
+    queue.push([t+length,()=>world.dispatchEvent(new KeyboardEvent('keyup',{code,bubbles:true}))])
   }
   function sight(t,ms){
     queue.push([t,()=>world.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:2}))])
@@ -482,7 +485,7 @@ function monitor(world,fixed){
     data.interrupted=true
     plans.length=0
     for(const code of ['KeyD','KeyA','ArrowRight','ArrowLeft','Space'])
-      dispatchEvent(new KeyboardEvent('keyup',{code}))
+      world.dispatchEvent(new KeyboardEvent('keyup',{code,bubbles:true}))
     dispatchEvent(new MouseEvent('mouseup',{button:2}))
     timer.hidden=true
   }

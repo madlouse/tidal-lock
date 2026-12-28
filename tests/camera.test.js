@@ -618,6 +618,30 @@ test('scope samples only a visible subject and clears the range on the first uns
   }
 })
 
+test('an occupied worker cannot drop the last confirmed distance before the glass lowers',()=>{
+  const read=scopeReading(0),subject={id:2},aim={scoped:true,distance:16.8}
+  const shot={type:'shot',who:0,weapon:'sr',target:2}
+  const skyline={scoped:true,distance:100}
+  for(const lag of [.16,.24,.36,.56]){
+    read(1,aim,[],subject)
+    read(1.02,aim,[shot],null,.84)
+    for(const now of [1.05,1.15,1+lag]){
+      const result=read(now,skyline,[],null,1.86-now)
+      assert.equal(result.subject,subject)
+      assert.equal(result.distance,16.8)
+    }
+    assert.equal(read(1+lag+.01,{scoped:false},[],null,.25),undefined)
+    assert.equal(read(1+lag+.02,skyline,[],null,.25).distance,100)
+  }
+  read(2,aim,[],subject)
+  read(2.02,skyline,[shot],null,.83)
+  // A stall could skip all unscoped frames. Never leak a previous label.
+  assert.equal(read(2.88,skyline,[]).distance,100)
+  read(3,aim,[],subject)
+  read(3.01,skyline,[{...shot,target:null}],null,.84)
+  assert.equal(read(3.04,skyline,[],null,.8).subject,null)
+})
+
 test('raising a barrel over a live clasp keeps the shoulder clear at both banks',()=>{
   for(const hz of [24,30,60,120])for(const side of [-1,1])for(const weapon of ['ar','smg','sr']){
     const g=createGame(2,321,{loadout:[weapon,weapon]}),eye=camera()
