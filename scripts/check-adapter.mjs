@@ -30,8 +30,31 @@ try{
     if(!low){
       const tint=await page.evaluate(()=>window.inspectShade())
       console.log('Edge shade',tint)
-      assert.equal(tint.length,3)
+      assert.deepEqual(tint.map(x=>x.lens),[false,true,true,false,true,false])
       for(const {mean,peak} of tint)assert.ok(mean<.6 && peak<=2)
+      const glass=await page.evaluate(()=>window.inspectGlass())
+      console.log('Glass',glass)
+      const {width,height}=page.viewportSize()
+      assert.deepEqual(glass,[width,height])
+      // An oversized display defers the first raster. Returning to a
+      // small, rotated viewport still needs one fresh, centred bitmap.
+      await page.setViewportSize({width:2400,height:1700})
+      const held=await page.evaluate(async()=>{
+        const {scopeGlass}=await import('/src/sights.js')
+        const sheet=Object.assign(document.createElement('canvas'),{hidden:true})
+        const raise=scopeGlass(sheet,true)
+        window.showLens=scoped=>{
+          raise({scoped})
+          return [sheet.width,sheet.height,sheet.hidden]
+        }
+        return [sheet.width,sheet.height,sheet.hidden]
+      })
+      assert.deepEqual(held,[300,150,true])
+      assert.deepEqual(await page.evaluate(()=>window.showLens(true)),[2400,1700,false])
+      await page.setViewportSize({width:390,height:844})
+      assert.deepEqual(await page.evaluate(()=>window.showLens(true)),[390,844,false])
+      assert.deepEqual(await page.evaluate(()=>window.showLens(false)),[390,844,true])
+      await page.setViewportSize({width,height})
       const frames=await page.evaluate(()=>window.inspectStudio())
       console.log('Studio',frames)
       assert.deepEqual(errors,[])

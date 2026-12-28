@@ -63,17 +63,13 @@ export function scopeReading(index){
 
 // The glass is a screen-space sight only after the real camera has narrowed
 // its field of view. The rendered world, collisions and glint remain live.
-export function scopeGlass(canvas){
+export function scopeGlass(canvas,prepare=false){
   const ctx=canvas.getContext('2d')
   let last=''
-  return frame=>{
-    if(!frame?.scoped){
-      if(!canvas.hidden)canvas.hidden=true
-      return
-    }
-    canvas.hidden=false
+  function paint(eager=false){
     const dpr=Math.min(devicePixelRatio,2)
     const w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr)
+    if(eager && w*h>4000000)return
     const stamp=w+'.'+h
     if(last===stamp)return
     last=stamp
@@ -139,6 +135,15 @@ export function scopeGlass(canvas){
     ring(12,0,2*Math.PI,1.25,'#ff773d')
     ring(2,0,2*Math.PI,3.5,'#18110c')
     ring(1,0,2*Math.PI,2.4,'#ff572d')
+  }
+  // Avoid rasterising the full glass on the first magnified frame.
+  // Limit eager work to a single RGBA bitmap under 16 MiB. Larger
+  // windows still paint the sight on demand at their usual density.
+  if(prepare)paint(true)
+  return frame=>{
+    const hidden=!frame?.scoped
+    if(!hidden)paint()
+    if(canvas.hidden!==hidden)canvas.hidden=hidden
   }
 }
 

@@ -54,7 +54,9 @@ export function makeHud(index,online,sound=playSound){
         <button data-input="search" aria-label="搜索">${icon('PackageOpen')}</button>
       </div>
     </div>`)
-  const scope=scopeGlass($('scope')),sampleGlass=scopeReading(index)
+  const screen=$('world')?.dataset
+  const prepareGlass=screen?.thread==='page' && (screen.compat==='true'||screen.software==='true')
+  const scope=scopeGlass($('scope'),prepareGlass),sampleGlass=scopeReading(index)
   const map=chart($('radar'),index)
   let targets,woundedFrom=0,previousHp=100,engaged=false
   let impact,glassHit=false,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
@@ -118,7 +120,7 @@ export function makeHud(index,online,sound=playSound){
     const subject=read?.subject||sight
     if(read)set('rangeValue','4×  '+(read.distance>99?'—':Math.round(read.distance))+' M')
     const eyepiece=frame?.eyeGuard,shade=$('eyeGuard')
-    shade.hidden=!eyepiece||frame.scoped
+    shade.hidden=!eyepiece||frame.scoped||frame.shaded
     if(!shade.hidden){
       const {x,y,r,fade}=eyepiece
       const size=Math.min(r*innerHeight,Math.min(innerWidth,innerHeight)*.456)

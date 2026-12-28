@@ -7,7 +7,7 @@ const pages=['Tidal-Lock','Tidal-Lock-test','Tidal-Lock-devices','Tidal-Lock-rev
   'Tidal-Lock-motion','Tidal-Lock-formation','Tidal-Lock-handling','Tidal-Lock-quality','index']
 const files=new Map([
   ...pages.map(name=>['/'+name+'.html','text/html; charset=utf-8']),
-  ...['salvage','harbor','crew'].map(name=>['/Tidal-Lock-'+name+'.mp4','video/mp4']),
+  ...['salvage','harbor','crew','live'].map(name=>['/Tidal-Lock-'+name+'.mp4','video/mp4']),
   ['/'+encodeURIComponent('使用说明.txt'),'text/plain; charset=utf-8'],
   ['/Tidal-Lock-radio.wav','audio/wav'],['/Tidal-Lock-radio.mp3','audio/mpeg']
 ])

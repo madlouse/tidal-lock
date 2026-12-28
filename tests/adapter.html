@@ -11,9 +11,52 @@ import {studioLight} from '../src/kit/studio-light.js'
 import {studio} from '../src/kit/studio.js'
 import {loadWeather} from '../src/weather.js'
 import {edgeShade} from '../src/backdrop.js'
+import {scopeGlass} from '../src/sights.js'
 
-// Compare the scene-buffer shade at pixel centres with both CSS gradient
-// stops, including a portrait/landscape change on the same GL context.
+// Draw the eager and on-demand variants on the same device. The glass
+// must stay hidden during the approach and retain its bitmap on re-entry.
+window.inspectGlass=()=>{
+  const canvas=()=>Object.assign(document.createElement('canvas'),{hidden:true})
+  const early=canvas(),normal=canvas()
+  const enter=scopeGlass(early,true),defer=scopeGlass(normal)
+  const width=Math.round(innerWidth*Math.min(devicePixelRatio,2))
+  const height=Math.round(innerHeight*Math.min(devicePixelRatio,2))
+  if(!early.hidden || !normal.hidden || early.width!==width ||
+     early.height!==height || normal.width!==300)throw Error('Glass prepared on wrong path')
+  let writes=0
+  const ctx=early.getContext('2d'),fill=ctx.fillRect.bind(ctx)
+  ctx.fillRect=(...args)=>{writes++;return fill(...args)}
+  const same=()=>{
+    const rgba=el=>el.getContext('2d').getImageData(0,0,width,height).data
+    const a=rgba(early),b=rgba(normal)
+    if(!a.every((v,i)=>v===b[i]))throw Error('Engraving changed')
+    const k=4*(Math.floor(height/2)*width+Math.floor(width/2))
+    if(a[k]<200 || a[k+2]>90 || a[k+3]<200 || a[3]<235)throw Error('Missing centre or rim')
+  }
+  for(const open of [false,true,false,true]){
+    enter({scoped:open})
+    defer({scoped:open})
+    if(early.hidden===open || normal.hidden===open)throw Error('Glass exposed out of turn')
+    if(open)same()
+  }
+  if(writes!==0)throw Error('Glass repainted without a resize')
+  return [width,height]
+}
+
+// Evaluate the CSS stops at pixel centres, independently from the shader.
+// Interpolate in premultiplied sRGB before applying the element opacity.
+const glassStops=[
+  [.58,0,0,0,0],[.79,7,19,34,40],[.90,8,14,20,136],
+  [.99,7,16,25,224],[1.08,4,8,11,250]
+]
+function throughRim(rgb,k,r,fade){
+  let i=1
+  while(i<glassStops.length-1 && r>glassStops[i][0])i++
+  const a=glassStops[i-1],b=glassStops[i]
+  const t=Math.min(1,Math.max(0,(r-a[0])/(b[0]-a[0])))
+  const start=(1-t)*fade*a[4]/255,end=t*fade*b[4]/255
+  return rgb*(1-start-end)+a[k+1]*start+b[k+1]*end
+}
 window.inspectShade=()=>{
   const renderer=new T.WebGLRenderer({antialias:false})
   const gl=renderer.getContext()
@@ -21,11 +64,17 @@ window.inspectShade=()=>{
   const tint=[202,162,110]
   const result=[]
   try{
-    for(const [w,h] of [[640,444],[296,640],[768,432]]){
+    // Move the exit pupil and rotate with the sight up. Check the next
+    // clear frame too, so a stale uniform cannot darken an unaimed view.
+    for(const [w,h,bell] of [
+      [640,444],[640,444,{x:.62,y:.55,r:.376,fade:.61}],
+      [296,640,{x:.46,y:.43,r:.48,fade:1}],[296,640],
+      [768,432,{x:.51,y:.475,r:.59,fade:.94}],[768,432]
+    ]){
       renderer.setSize(w,h,false)
       gl.clearColor(...tint.map(c=>c/255),1)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      shade.draw()
+      shade.draw(bell,w/h)
       if(!renderer.autoClear)throw Error('Colour clearing left disabled')
       const pixels=new Uint8Array(w*h*4)
       gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
@@ -36,15 +85,18 @@ window.inspectShade=()=>{
         const corner=56/255*Math.min(1,Math.max(0,(distance-.54)/.46))
         const top=68/255*Math.max(0,1-v/.12)
         const bottom=85/255*Math.max(0,(v-.85)/.15)
+        const radius=bell && Math.hypot(w*(u-bell.x),h*(v-bell.y))/
+          Math.min(bell.r*h,.456*Math.min(w,h))
         for(let k=0;k<3;k++){
           const band=(1-top-bottom)*tint[k]+top*[9,21,28][k]+bottom*[8,21,27][k]
-          const rgb=(1-corner)*band+corner*[6,18,30][k]
+          const base=(1-corner)*band+corner*[6,18,30][k]
+          const rgb=bell?throughRim(base,k,radius,bell.fade):base
           const diff=Math.abs(pixels[(x+y*w)*4+k]-Math.round(rgb))
           peak=Math.max(peak,diff)
           total+=diff
         }
       }
-      result.push({w,h,peak,mean:total/(w*h*3)})
+      result.push({w,h,lens:!!bell,peak,mean:total/(w*h*3)})
     }
   }finally{
     shade.dispose()

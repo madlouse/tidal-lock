@@ -79,7 +79,11 @@ export async function createView(canvas,context,options,progress){
           try{render()}finally{release()}
         }
         render(warm && fast && actors.prime)
-        shade?.draw()
+        if(shade){
+          const bell=framing.scoped?null:framing.eyeGuard
+          shade.draw(bell,camera.aspect)
+          if(bell)framing.shaded=true
+        }
         warm=false
         gate.submitted()
       }

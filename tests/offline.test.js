@@ -42,7 +42,7 @@ test('the player pack opens on the handbook and supports seeking in a local clip
   await copyFile(new URL('../scripts/start-review.mjs',import.meta.url),launcher)
   for(const [name,content] of Object.entries({
     'index.html':'行动手册','Tidal-Lock-devices.html':'实战读数','Tidal-Lock-lite.html':'逐帧复盘','使用说明.txt':'长按 E 搜索',
-    'Tidal-Lock-crew.mp4':'0123456789','Tidal-Lock-radio.wav':'abc'
+    'Tidal-Lock-live.mp4':'live','Tidal-Lock-crew.mp4':'0123456789','Tidal-Lock-radio.wav':'abc'
   }))await writeFile(join(dir,name),content)
   const child=spawn(process.execPath,[launcher,'0'],{stdio:['ignore','pipe','inherit']})
   const result=once(child,'exit')
@@ -56,6 +56,10 @@ test('the player pack opens on the handbook and supports seeking in a local clip
     assert.equal(guide.headers.get('content-type'),'text/plain; charset=utf-8')
     assert.equal(await guide.text(),'长按 E 搜索')
     assert.equal(await (await fetch(url+'Tidal-Lock-devices.html')).text(),'实战读数')
+    const clip=await fetch(url+'Tidal-Lock-live.mp4',{headers:{Range:'bytes=1-'}})
+    assert.equal(clip.status,206)
+    assert.equal(clip.headers.get('content-type'),'video/mp4')
+    assert.equal(await clip.text(),'ive')
     const media=url+'Tidal-Lock-crew.mp4'
     const details=await fetch(media,{method:'HEAD'})
     assert.equal(details.headers.get('content-type'),'video/mp4')

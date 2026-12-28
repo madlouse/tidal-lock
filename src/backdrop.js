@@ -67,8 +67,13 @@ export function backdrop(renderer,level,scene,camera) {
 // magnitude on a high-DPI software compositor. Draw the same edge falloff
 // in the scene buffer, after the glass and smoke, before the crisp HUD.
 // CSS gradients interpolate premultiplied colours in display space.
+// Screen-space eye relief shares the vignette pass on software adapters.
+// The radius is a fraction of the viewport height, centred on the moving
+// exit pupil. Only the out-of-focus falloff is drawn at scene resolution.
 export function edgeShade(renderer,camera){
+  const guard=new T.Vector4(0,0,0,0)
   const mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms:{guard:{value:guard},aspect:{value:1}},
     transparent:true,premultipliedAlpha:true,depthTest:false,depthWrite:false,
     vertexShader:`
       varying vec2 at;
@@ -79,6 +84,19 @@ export function edgeShade(renderer,camera){
     `,
     fragmentShader:`
       varying vec2 at;
+      uniform vec4 guard;
+      uniform float aspect;
+      vec4 ink(float r,float g,float b,float a){
+        return vec4(r,g,b,255.)*(a/(255.*255.));
+      }
+      vec4 eyepiece(float t){
+        vec4 b=ink(7.,19.,34.,40.), c=ink(8.,14.,20.,136.);
+        vec4 d=ink(7.,16.,25.,224.), e=ink(4.,8.,11.,250.);
+        vec4 tint=b*clamp((t-.58)/.21,0.,1.);
+        tint=mix(tint,c,clamp((t-.79)/.11,0.,1.));
+        tint=mix(tint,d,clamp((t-.90)/.09,0.,1.));
+        return mix(tint,e,clamp((t-.99)/.09,0.,1.));
+      }
       void main(){
         float d=length(at/vec2(.5,.54)-1.)*.70710678;
         float corner=clamp((d-.54)/.46,0.,1.)*56./255.;
@@ -86,13 +104,23 @@ export function edgeShade(renderer,camera){
         float foot=max(1.-at.y/.15,0.)*85./255.;
         vec4 rim=vec4(6.,18.,30.,255.)*corner;
         vec4 band=vec4(9.,21.,28.,255.)*top+vec4(8.,21.,27.,255.)*foot;
-        gl_FragColor=(rim+(1.-corner)*band)/255.;
+        vec4 color=(rim+(1.-corner)*band)/255.;
+        if(guard.w>0.){
+          float t=length((at-guard.xy)*vec2(aspect,1.))/guard.z;
+          vec4 tint=eyepiece(t)*guard.w;
+          color=tint+(1.-tint.a)*color;
+        }
+        gl_FragColor=color;
       }
     `
   }))
   mesh.frustumCulled=false
   return {
-    draw(){
+    draw(bell,aspect=1){
+      if(bell?.fade>0 && bell.r>0){
+        mesh.material.uniforms.aspect.value=aspect
+        guard.set(bell.x,1-bell.y,Math.min(bell.r,.456*Math.min(aspect,1)),bell.fade)
+      }else guard.w=0
       const clear=renderer.autoClear
       renderer.autoClear=false
       try{renderer.render(mesh,camera)}finally{renderer.autoClear=clear}
