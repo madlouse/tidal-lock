@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<title>Tidal Lock · frame budget</title>
+<style>body{margin:0}canvas{display:block;width:800px;height:450px}</style>
+<canvas></canvas>
+<button>Next</button><output></output>
+<script type="module">
+import {createGame,step} from '../src/sim.js'
+import {createView} from '../src/render.js'
+import {encodedModels} from '../src/models.js'
+import {aimAmount} from '../src/weapons.js'
+import {takes} from './scenarios.js'
+
+let canvas=document.querySelector('canvas')
+const low=new URLSearchParams(location.search).get('quality')==='low'
+const check=(ok,why)=>{if(!ok)throw Error(why)}
+// Drive a standard raid twice with the same 60 Hz simulation. The
+// reported frame interval is artificial. Only the renderer sees it.
+const script=takes.salvage
+const compareTime=new URLSearchParams(location.search).has('timings')
+const chosen=compareTime ? new Set([0,1,2,3,14,30,49,50,52,76,107,108,111,143,166,185,200,245,288,321])
+  : new Set([30,47,48,49,50,51,52,53,54,55,70,104,105,106,107,108,109,110,111,112,113,114,143,200,288,321])
+async function* run(auto,baseline,results,width,buffers){
+  const game=createGame(1,script.seed,script)
+  const ctx=canvas.getContext('webgl2',{antialias:!low,preserveDrawingBuffer:true})
+  const display=await createView(canvas,ctx,{low,auto,buffers:buffers??await encodedModels(low)})
+  let ads=0,id=0,i=0,old=0
+  const p=game.players[0],sizes=[],ms=[],pixel=new Uint8Array(4)
+  for(let n=0;n<=(compareTime?321:338);n++){
+    while(i<3*n)step(game,[script.input(++i/60)])
+    const elapsed=n ? .05 : 0
+    const events=game.events.filter(e=>e.id>id)
+    if(events.length)id=events.at(-1).id
+    ads=aimAmount(p,ads,elapsed)
+    const {third,side}=script.input(n/20)
+    const shots=events.filter(e=>e.type==='shot')
+    const draw=chosen.has(n)
+    const start=compareTime && draw?performance.now():0
+    const scene=display.draw({state:game,index:0,yaw:p.yaw,pitch:p.pitch,third,side,
+      ads,shots,elapsed,interval:elapsed,w:1280,h:720,dpr:compareTime?width/1280:2},draw)
+    if(compareTime){
+      if(!draw)continue
+      // Include one synchronous pixel read in each measurement. This is
+      // deliberately confined to the test and never used for gameplay.
+      ctx.readPixels(canvas.width/2,canvas.height/2,1,1,ctx.RGBA,ctx.UNSIGNED_BYTE,pixel)
+      if(n>=4)ms.push([n,+(performance.now()-start).toFixed(2)])
+      check(canvas.width===width && !ctx.isContextLost() && ctx.getError()===ctx.NO_ERROR,'WebGL frame '+n)
+      await new Promise(requestAnimationFrame)
+      continue
+    }
+    const key=JSON.stringify([scene,p.mag,p.kills,p.value,p.hp,p.status,events])
+    if(!auto)baseline.push(key)
+    else check(baseline[n]===key,'camera, shot or outcome changed on frame '+n)
+    if(canvas.width!==old){
+      sizes.push([n,canvas.width,canvas.height])
+      old=canvas.width
+    }
+    if(!draw)continue
+    check(canvas.width*9===canvas.height*16,'aspect')
+    check(!ctx.isContextLost() && ctx.getError()===ctx.NO_ERROR,'WebGL error '+n)
+    // Detect empty frames, including the first draw at each new size.
+    const sample=new Uint8Array(128*128*4)
+    ctx.readPixels(canvas.width/2-64,canvas.height/2-64,128,128,ctx.RGBA,ctx.UNSIGNED_BYTE,sample)
+    let lo=255,hi=0
+    for(let k=0;k<sample.length;k+=4){
+      lo=Math.min(lo,sample[k])
+      hi=Math.max(hi,sample[k])
+    }
+    check(hi-lo>30,'empty frame '+n)
+    yield {frame:(auto?'auto':'fixed')+'-'+n,w:canvas.width,h:canvas.height,contrast:hi-lo}
+  }
+  if(compareTime){
+    results.push({width,ms})
+    display.dispose()
+    return
+  }
+  check(p.status==='escaped','expected extraction')
+  const expected=low?[640]:auto?[1600,1280,1024]:[1600]
+  check(expected.join()===sizes.map(s=>s[1]).join(),'scales '+JSON.stringify(sizes))
+  results.push({sizes,hp:p.hp,value:p.value,kills:p.kills})
+  display.dispose()
+}
+function renew(){
+  // createView releases the WebGL context. Each pass starts on a fresh canvas.
+  const next=document.createElement('canvas')
+  canvas.replaceWith(next)
+  canvas=next
+}
+async function* frames(){
+  const baseline=[],results=[]
+  if(compareTime){
+    const buffers=await encodedModels(false)
+    for(const width of [1600,1280,1024,1024,1280,1600]){
+      if(results.length)renew()
+      yield* run(false,baseline,results,width,buffers)
+      yield {timing:results.at(-1)}
+    }
+    return {passes:results.length}
+  }
+  yield* run(false,baseline,results)
+  renew()
+  yield* run(true,baseline,results)
+  return {ticks:baseline.length,results}
+}
+const output=document.querySelector('output')
+const sequence=frames()
+async function next(){
+  output.textContent=''
+  try{
+    const {done,value}=await sequence.next()
+    output.textContent=JSON.stringify({...value,done})
+  }catch(error){output.textContent=JSON.stringify({error:error.message})}
+}
+document.querySelector('button').onclick=next
+next()
+</script>

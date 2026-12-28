@@ -26,6 +26,7 @@ for(const root of sources){
     const shape=['base','auto','complete','range','activeMs','ticks','requested','quality','thread','software','compat','entryMs','dpr']
     const data=Object.fromEntries(shape.map(k=>[k,r[k]]))
     for(const key of ['buffer','resolution'])data[key]=r[key].slice(0,2)
+    if(r.scales)data.scales=r.scales.map(([at,width,height])=>[at,width,height])
     data.gaps=r.gaps.map(([t,gap])=>[t,gap])
     data.inputs=r.inputs.map(({at,kind,hud,receipt,drawn,held})=>({at,kind,hud,receipt,drawn,held}))
     assert.ok(data.inputs.some(v=>v.kind==='fire' && v.receipt!=null))

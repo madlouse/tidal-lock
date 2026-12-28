@@ -77,7 +77,7 @@ try{
       let count=0
       for(const touch of [true,false]){
         let priorX
-        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
           'pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
@@ -134,6 +134,18 @@ try{
               if(sounds.filter(x=>x===event).length!==Number(expected))
                 issues.push({title,problem:'unexpected '+event+' sound count'})
             }
+          }
+          if(label==='lost-heal' && (!document.getElementById('treatment').hidden ||
+            document.getElementById('capacity').hidden || document.getElementById('hp').textContent!=='0' ||
+            !document.getElementById('lastHit').textContent.includes('SM-36')))
+            issues.push({title,problem:'dressing survived defeat'})
+          if(label==='moving-heal'){
+            const hint=document.getElementById('hint')
+            if(hint.parentElement.hidden || !hint.textContent.includes('可移动') ||
+              document.getElementById('firstAid').hasAttribute('hidden') ||
+              !document.getElementById('treatment').hidden ||
+              Math.abs(parseFloat(document.getElementById('meter').style.width)-35)>.01)
+              issues.push({title,problem:'missing move while treating cue'})
           }
           if(label==='treat' || label==='bridge' || label==='dressed'){
             const treating=label!=='dressed'
@@ -212,7 +224,7 @@ try{
       record.count++
       record.sizes.add(size)
     }
-    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','peer-late','peer-scope','peer-loot','crossfire','double-lock','extract','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
+    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','peer-late','peer-scope','peer-loot','crossfire','double-lock','extract','lost-heal','moving-heal','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
       await page.evaluate(label=>window.layout(label,true),view)
       await page.screenshot({path:join(out,(width===320 && height===640?'320x640':size)+'-'+view+'.png')})
     }

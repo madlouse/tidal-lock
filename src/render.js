@@ -5,7 +5,7 @@ import { loadWeather } from './weather.js'
 import { createLevel } from './level.js'
 import { createActors } from './actors.js'
 import { decodeModels } from './kit/tiers.js'
-import { frameGate, sceneScale } from './quality.js'
+import { frameGate, sceneScale, adaptiveScale } from './quality.js'
 import { combatCamera } from './camera.js'
 
 // The same renderer runs on the main thread or a dedicated OffscreenCanvas.
@@ -50,11 +50,15 @@ export async function createView(canvas,context,options,progress){
       plate.render()
     }
   }
+  const adapt=adaptiveScale(options)
   let width,height,scale
   return {
     ready:gate.ready,
-    draw({state,index,yaw,pitch,third,side,fall,reduced,ads,shots,elapsed,w,h,dpr,turn},present=true){
-      const ratio=sceneScale(w,h,dpr,options,limit)
+    draw({state,index,yaw,pitch,third,side,fall,reduced,ads,shots,elapsed,w,h,dpr,turn,interval},present=true){
+      const player=state.players[index]
+      const base=sceneScale(w,h,dpr,options,limit)
+      const ratio=adapt?adapt(w,h,base,interval,ads>.01||player.ads||player.aiming||player.swap||player.reload,
+        shots.some(e=>e.who===index || e.target===index)):base
       if(width!==w || height!==h || scale!==ratio){
         width=w
         height=h
@@ -62,7 +66,6 @@ export async function createView(canvas,context,options,progress){
         renderer.setDrawingBufferSize(w,h,ratio)
         camera.aspect=w/h
       }
-      const player=state.players[index]
       const framing=compose(state,index,{yaw,pitch,third,side,fall,reduced},ads,elapsed)
       level.update(state.time,new Set(state.opened),state.range?-1:index,state.openedAt,framing.throughGlass,player)
       const footfalls=actors.update(elapsed,state,index,ads,shots,player,framing)

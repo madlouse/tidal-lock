@@ -110,7 +110,7 @@ export async function startDisplay(mode,state,index,lost,pose={},progress=()=>tr
   const release=()=>context.getExtension('WEBGL_lose_context')?.loseContext()
   const first=packet(state,index,{...state.players[index],...pose},0,0,[])
   try {
-    const options={low,software,compat,fine:mode==='high',buffers:await encodedModels(low)}
+    const options={low,software,compat,auto:mode==='auto',fine:mode==='high',buffers:await encodedModels(low)}
     progress('decode')
     if(software && typeof Worker!=='undefined' && canvas.transferControlToOffscreen){
       try {
@@ -152,7 +152,7 @@ export function submitter(display,index,online=false){
   const interpolate=online && roomMotion(index)
   let previous=performance.now()
   const poses=presentation(index)
-  return (state,view,ads,events,now,cue=false)=>{
+  return (state,view,ads,events,now,cue=false,playing=true)=>{
     poses.observe(state.players[index],events)
     if(cue || !display.ready())return false
     const elapsed=Math.max(0,(now-previous)*.001)
@@ -166,6 +166,7 @@ export function submitter(display,index,online=false){
     const me=players[index]
     const zoom=elapsed>.16 && me.weapon!=='sr'?Number(me.ads):ads
     const frame=packet(shown,index,view,zoom,dt,shots)
+    frame.interval=playing?elapsed:0
     frame.state.players=players
     display.draw(frame)
     return true

@@ -286,6 +286,24 @@ test('J4: two players cannot claim the same cache, remaining player can extract'
   assert.equal(a.status, 'abandoned')
 })
 
+test('J3: a fatal hit during treatment interrupts just the active dressing',()=>{
+  for(const complete of [false,true]){
+    const g=quiet(2),b=g.players[1]
+    step(g,[],5)
+    b.hp=5
+    step(g,[{},{heal:true}],complete?2:1.85)
+    assert.equal(b.meds,complete?1:2)
+    assert.equal(b.hp,complete?55:5)
+    step(g,[{fire:true}],.3)
+    assert.equal(b.status,'dead')
+    assert.equal(!!b.defeatedBy.interruptedHeal,!complete)
+    assert.equal(b.meds,complete?1:2)
+    assert.equal(b.heal,0)
+    assert.equal(b.healPose,0)
+    assert.equal(g.players[0].kills,1)
+  }
+})
+
 test('J4: PvP damage and one-time kill accounting, dead player cannot act', () => {
   const g = quiet(2), [a,b] = g.players
   step(g, [], 5)

@@ -170,12 +170,20 @@ test('J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵�
   await page.waitForTimeout(450)
   await page.keyboard.up('ArrowDown')
   await expect(page.locator('#hp')).not.toHaveText('100',{timeout:24000})
-  await page.keyboard.press('q')
-  await expect(page.locator('#hint')).toContainText('治疗中')
-  await expect(page.locator('#firstAid')).toBeVisible()
-  await expect(page.locator('#crosshair')).toBeHidden()
-  await capture(page,'guard-advance')
-  await expect(page.locator('#meds')).toHaveText('1')
+  // A two-second dressing in the lane under three guns is not safe.
+  // Move left as soon as damage appears. Complete the kit under fire,
+  // then release the key and observe the squad closing on the new spot.
+  await page.keyboard.down('a')
+  try {
+    await page.keyboard.press('q')
+    await expect(page.locator('#hint')).toHaveText('治疗中 · 可移动')
+    await expect(page.locator('#firstAid')).toBeVisible()
+    await expect(page.locator('#crosshair')).toBeHidden()
+    await capture(page,'guard-advance')
+    await expect(page.locator('#meds')).toHaveText('1')
+  } finally {
+    await page.keyboard.up('a')
+  }
   await expect(page.locator('#firstAid')).toBeHidden()
   await expect(page.locator('#crosshair')).toBeVisible()
   await expect(page.locator('#contact')).toContainText('多名守卫锁定',{timeout:31000})

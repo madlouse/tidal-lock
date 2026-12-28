@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { graphics, frameGate, sceneScale, chooseGraphics, workload } from '../src/quality.js'
+import { graphics, frameGate, sceneScale, chooseGraphics, workload, adaptiveScale } from '../src/quality.js'
 
 function adapter(t,label) {
   const requests=[]
@@ -157,4 +157,67 @@ test('TL-05: expensive generic WebGL retains the requested setting and releases 
   assert.equal(programs,0)
   assert.equal(fences,0)
   assert.equal(mock.abandoned(),4)
+})
+
+// A clip is evaluated in wall time. We deliberately feed both irregular
+// and fixed cadences to distinguish a slow run from a single long compile.
+function frames(width=1600,height=900,dpr=1){
+  const adapt=adaptiveScale({auto:true}),base=sceneScale(width,height,dpr,{})
+  return (n,dt,held=false,shot=false)=>{
+    let pixels
+    for(let j=0;j<n;j++)pixels=adapt(width,height,base,dt,held,shot)*Math.max(width,height)
+    return Math.round(pixels)
+  }
+}
+
+test('TL-07: sustained load affects only full-detail automatic scene pixels',()=>{
+  for(const mode of [{},{fine:true},{auto:true,software:true},{auto:true,low:true},{auto:true,fine:true}]){
+    assert.equal(adaptiveScale(mode),null)
+  }
+  const play=frames()
+  assert.equal(play(210,1/30),1600)
+  assert.equal(play(1,.62),1600)
+  assert.equal(play(43,.02),1600)
+  assert.equal(play(14,.1),1600)
+  assert.equal(play(12,.1),1280)
+  assert.equal(play(9,.1),1280)
+  assert.equal(play(24,.1),1024)
+  assert.equal(play(100,.06),1024)
+  assert.equal(play(360,1/60),1024)
+  assert.equal(play(112,1/60),1280)
+  assert.equal(play(250,1/60),1280)
+  assert.equal(play(265,1/60),1600)
+  // A source narrower than the floor or only a few pixels above a
+  // budget should never pay for a resize that barely saves anything.
+  for(const [w,h,dpr,last] of [[568,320,2,852],[1180,820,2,1024],[844,390,2,1024],
+    [1280,720,1,1024],[1290,720,1,1024],[1005,1045,1,1045],[900,1600,1,1024]]){
+    assert.equal(frames(w,h,dpr)(240,.045),last)
+  }
+})
+
+test('TL-07: pause, rotation, ADS and live shots do not trigger a resize',()=>{
+  const play=frames()
+  for(let i=0;i<12;i++){
+    assert.equal(play(19,.06),1600)
+    assert.equal(play(1,i%2?0:12),1600)
+  }
+  assert.equal(play(100,.06,true),1600)
+  assert.equal(play(48,.06,false,true),1600)
+  assert.equal(play(3,.06),1600)
+  assert.equal(play(1,.06),1280)
+  assert.equal(play(74,.06,true),1280)
+  assert.equal(play(1,0),1280)
+  assert.equal(play(10,.06),1280)
+  const heavy=frames()
+  assert.equal(heavy(11,1.23),1600)
+  assert.equal(heavy(2,1.23),1280)
+  assert.equal(heavy(22,.85),1024)
+  const measure=adaptiveScale({auto:true})
+  for(let i=0;i<110;i++)measure(1600,900,1,.06,false,false)
+  assert.equal(measure(1600,900,1,.06),.64)
+  assert.equal(measure(900,1600,1,.06),1)
+  assert.equal(measure(768,1024,1.5,.06),1.5)
+  for(let i=0;i<110;i++)measure(768,1024,1.5,.06)
+  assert.equal(measure(768,1024,1.5,.06),1)
+  assert.equal(measure(768,1024,1.25,.06),1.25)
 })

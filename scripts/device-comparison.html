@@ -287,6 +287,18 @@ function parse(data,title,builtin=false){
     typeof requested!=='string'||!Object.hasOwn(modes,requested)||!['low','high'].includes(quality)||
     !['worker','page'].includes(thread)||typeof compat!=='boolean'||typeof software!=='boolean'||(software&&compat)||
     !Array.isArray(inputs)||!Array.isArray(gaps)||!gaps.length||gaps.length>50000||inputs.length>100)problem()
+  if(data.scales!=null){
+    const {scales}=data
+    if(!Array.isArray(scales) || scales.length<2 || scales.length>120 ||
+      requested!=='auto' || quality!=='high' || software || compat || thread!=='page')problem()
+    let last=-1
+    for(const point of scales){
+      if(!Array.isArray(point)||point.length!==3||!pair(point.slice(1))||
+        !valid(point[0],activeMs)||point[0]<last)problem()
+      last=point[0]
+    }
+    if(scales[0][0]!==0 || scales.at(-1)[1]!==buffer[0] || scales.at(-1)[2]!==buffer[1])problem()
+  }
   let prev=0
   for(const e of gaps){
     if(!Array.isArray(e)||e.length!==2||!valid(e[0],activeMs+.11)||e[0]<prev||!valid(e[1],activeMs+.11)||
@@ -366,7 +378,8 @@ function detail(box,r){
   const {data:d,hz,ui,p95}=r
   const top=box.querySelector('.detail')
   top.replaceChildren(el('strong',r.builtin?'云电脑':r.trial?'本机试射':'本地导入'),'　'+r.path+'　/　'+(d.thread==='worker'?'独立线程':'主线程'),
-    el('br'),'窗口 '+size(d.resolution)+'　·　场景 '+size(d.buffer)+' px')
+    d.scales?'　/　调整 '+(d.scales.length-1)+' 次':'',
+    el('br'),'窗口 '+size(d.resolution)+'　·　'+(d.scales?'末帧':'场景')+' '+size(d.buffer)+' px')
   box.querySelectorAll('dd').forEach((n,i)=>{
     n.textContent=format([hz,ui,p95][i])
     if(i===2)n.append(el('small','ms'))
@@ -409,13 +422,15 @@ function refresh(){
     builtin?' 手机、平板表示模拟窗口。实际设备的帧率需要单独测量。':' 设备名称沿用你选择的文件名，页面不会判断硬件型号。')
   if(current.some(r=>r.trial))$('source').textContent='本页保留最近两轮完整试射。导入的文件只在本机读取，返回读数时清除。'
   const flags=[]
+  const varying=current.some(r=>r.data.scales)
+  if(varying)flags.push('试射过程中自动调整了场景分辨率。拖动时间轴可查看每次变化。')
   if(one)flags.push(records.length===1?'只有一份记录。再试射一轮或导入另一份即可对比。':'当前两栏为同一份记录。')
   else{
     if(a.data.base!==b.data.base)flags.push('两份入口文件不同，可能是不同版本或离线包。')
     if(size(a.data.resolution)!==size(b.data.resolution)||a.data.dpr!==b.data.dpr)
       flags.push('窗口尺寸或像素比不同，不能只凭读数判断画质档位的影响。')
-    else if(size(a.data.buffer)!==size(b.data.buffer))flags.push('场景分辨率不同，绘制开销也会变化。')
-    else flags.push('两次试射的窗口、像素比和场景尺寸相同。')
+    else if(!varying && size(a.data.buffer)!==size(b.data.buffer))flags.push('场景分辨率不同，绘制开销也会变化。')
+    else if(!varying)flags.push('两次试射的窗口、像素比和场景尺寸相同。')
   }
   $('flags').textContent=flags.join(' ')
   $('key').textContent=current.slice(0,records.length).map((r,i)=>'AB'[i]+' 入口摘要　'+r.data.base).join('　/　')
@@ -519,6 +534,10 @@ function paint(){
     const cell=el('div',null,i?'b':'a')
     const d=bins[i][selected]
     cell.append(el('b','AB'[i]+'　'),d==null?'未收到新画面':ms(d))
+    if(r.data.scales){
+      const point=r.data.scales.findLast(s=>s[0]<=t)
+      cell.append(' · '+point[1]+'×'+point[2])
+    }
     return cell
   })
   $('instant').replaceChildren(...rows)

@@ -440,6 +440,9 @@ function shoot(game,actor,yaw,pitch,lids) {
       if (!ai) actor.kills++
       if(target.id<2)target.defeatedBy={
         role:actor.role||'player',weapon:actor.weapon,distance:Math.round(range),
+        // finish() clears action timers. Preserve an unfinished dressing
+        // for the debrief, excluding the gap after a kit took effect.
+        ...(target.heal>0?{interruptedHeal:true}:{}),
       }
       target.fellAt=game.time
       target.moving = false

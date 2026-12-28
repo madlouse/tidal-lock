@@ -48,6 +48,7 @@ export async function run(net,finish,trial,progress){
     }
   }
   function freeze(){
+    settling=true
     frozen=true
     if(!net)silence()
     input.reset()
@@ -114,7 +115,7 @@ export async function run(net,finish,trial,progress){
   // Avoid repainting a covered 3D scene at full rate on a CPU. Never
   // throttle input, room messages, health, warning sounds or the countdown.
   const software=canvas.dataset.software==='true'||canvas.dataset.compat==='true'
-  let lastDraw=0,lastBehind=0,waiting=false
+  let lastDraw=0,lastBehind=0,waiting=false,settling=false
   function draw(now,cue=false){
     // A new room snapshot may arrive between input polls. Consume it
     // immediately. Only simulate() can enter the terminal state.
@@ -130,7 +131,9 @@ export async function run(net,finish,trial,progress){
     if(fallAt!=null)view.fall=Math.min(1,Math.max(0,now-fallAt)/780)
     ads=fallAt==null?aimAmount(player,ads,elapsed):0
     if(!frozen || !software || now-lastBehind>=320){
-      waiting=!submit(state,view,ads,events,now,cue)
+      const playing=!frozen && fallAt==null && !document.hidden
+      waiting=!submit(state,view,ads,events,now,cue,playing && !settling)
+      if(!waiting && playing)settling=false
       if(frozen)lastBehind=now
     }
     hud(state,events,view.yaw,canvas.dataset.weapon==='sighted',display.footfalls(),display.reloadPhase(),canvas.framing,view)

@@ -174,3 +174,59 @@ export function frameGate(gl,paced) {
     dispose
   }
 }
+
+// Only the automatic full-detail preset can trade scene pixels for
+// frame time. The regular and scoped cameras keep their CSS aspect,
+// lens, actor LODs and sight marks. Never resize a hot muzzle or sight.
+export function adaptiveScale({auto,low,software,fine}){
+  if(!auto || fine || low || software)return null
+  let sides=[]
+  let width,height,native,step=0,desired=0,last=2
+  let hold=0,period=0,count=0,slow=0,fast=0,over=0,clear=0,guard=0
+  function reset(){
+    period=count=slow=fast=over=clear=0
+    desired=step
+  }
+  return (w,h,base,seconds,aiming,fired)=>{
+    if(w!==width || h!==height || base!==native){
+      width=w;height=h;native=base
+      // A narrow native buffer is already within the smallest budget.
+      const side=Math.max(w,h)*base
+      sides=[side]
+      for(const cap of [1280,1024])if(cap<=side*.92)sides.push(cap)
+      last=sides.length-1
+      step=guard=0
+      hold=.65
+      reset()
+    }
+    if(!last)return base
+    // A severely overloaded visible frame may itself take over 800 ms.
+    // Credit one sample per frame. Pauses pass zero from the game loop.
+    const valid=seconds>0 && seconds<4
+    if(valid)guard=fired ? .22 : Math.max(0,guard-seconds)
+    if(!valid){
+      reset()
+      hold=Math.max(hold,.4)
+    }else if(hold>0)hold-=seconds
+    else{
+      period+=seconds
+      count++
+      if(seconds>.037)slow++
+      if(seconds<.022)fast++
+      // Count frames, not lost milliseconds. A compile or a single
+      // long browser task cannot produce a slow evaluation window.
+      if(period>=.9 && count>=6){
+        over=slow>=count*.56?over+1:0
+        clear=fast>=count*.9?clear+1:0
+        period=count=slow=fast=0
+        desired=over>=2?Math.min(last,step+1):clear>=7?Math.max(0,step-1):step
+      }
+      if(desired!==step && !aiming && !guard){
+        step=desired
+        hold=1.1
+        reset()
+      }
+    }
+    return step?Math.min(base,sides[step]/Math.max(w,h)):base
+  }
+}

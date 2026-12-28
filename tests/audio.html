@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <title>Tidal Lock · stereo mix checks</title>
 <link rel="icon" href="data:,">
+<button hidden>Start silent audio check</button>
 <output></output>
 <script type="module">
 import {audioMixer} from '../src/audio.js'
@@ -11,7 +12,79 @@ import {profile} from '../src/profile.js'
 const result=document.querySelector('output')
 const check=(ok,why)=>{if(!ok)throw new Error(why)}
 const rate=44100
-async function render(play){
+const liveMode=new URLSearchParams(location.search).has('live')
+const useLive=liveMode || typeof OfflineAudioContext.prototype.suspend!=='function'
+let device
+async function openDevice(){
+  // Unlock a real-time AudioContext on a user gesture. Rendering and
+  // measurement stay in this browser, with silent output from the meter.
+  const button=document.querySelector('button')
+  button.hidden=false
+  await new Promise((resolve,reject)=>button.onclick=()=>{
+    button.hidden=true
+    const timeout=setTimeout(()=>reject(Error('No audio clock. Provide an audio output or a virtual sink.')),8000)
+    try{
+      device=new AudioContext({sampleRate:rate})
+      device.resume().then(resolve,reject).finally(()=>clearTimeout(timeout))
+    }catch(error){
+      clearTimeout(timeout)
+      reject(error)
+    }
+  })
+  await device.audioWorklet.addModule('./meter.js')
+}
+const cuts=[]
+async function liveCut(play){
+  const meter=new AudioWorkletNode(device,'meter',{channelCount:2,channelCountMode:'explicit',outputChannelCount:[2]})
+  meter.connect(device.destination)
+  try{
+    // The fixture's scheduled times are relative to the first sample.
+    const mix=audioMixer(device,meter)
+    await mix.field(fieldAudio)
+    profile.volume=true
+    await mix.prepare('sr')
+    const hz=device.sampleRate,first=Math.ceil((device.currentTime+.4)*hz/128)*128
+    const trigger=play({...mix,sound:(name,pan,gain,id,t=0)=>mix.sound(name,pan,gain,id,first/hz+t)})
+    const count=cuts.length
+    const channels=await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>reject(Error('no audio output clock')),9000)
+      meter.onprocessorerror=()=>reject(Error('live meter failed'))
+      meter.port.onmessage=({data})=>{
+        if(data==='stop'){
+          const at=device.currentTime-first/hz
+          cuts.push(+at.toFixed(4))
+          trigger()
+        }else{
+          clearTimeout(timeout)
+          resolve(data)
+        }
+      }
+      meter.port.postMessage({first,stop:first+Math.floor(.23*hz),length:2*hz})
+    })
+    check(cuts.length===count+1,'missing interrupt notification')
+    const at=cuts.at(-1)
+    // The worklet notifies us at .23. On some engines currentTime
+    // advances a whole output buffer before the page can respond. A
+    // second queued report at .51 must still be cancelled on all engines.
+    check(at>=.21 && at<.46,'late stop on live clock '+at)
+    return measure(channels,hz,Math.max(.24,at+.012))
+  }finally{
+    meter.disconnect()
+    meter.port.close()
+  }
+}
+function measure(channels,hz,silenceAt=0){
+  const level=(start=0,stop=2)=>channels.map(samples=>{
+    const data=samples.subarray(Math.floor(start*hz),Math.floor(stop*hz))
+    let power=0
+    for(const value of data)power+=value*value
+    return +Math.sqrt(power/data.length).toFixed(7)
+  })
+  level.silenceAt=silenceAt
+  return level
+}
+async function render(play,cut=false){
+  if(cut && useLive)return liveCut(play)
   const ctx=new OfflineAudioContext(2,rate*2,rate)
   const mixer=audioMixer(ctx)
   await mixer.field(fieldAudio)
@@ -22,12 +95,7 @@ async function render(play){
     return ctx.resume()
   })
   const buffer=await ctx.startRendering()
-  return (start=0,stop=2)=>[0,1].map(channel=>{
-    const data=buffer.getChannelData(channel).subarray(Math.floor(start*rate),Math.floor(stop*rate))
-    let power=0
-    for(const value of data)power+=value*value
-    return +Math.sqrt(power/data.length).toFixed(7)
-  })
+  return measure([buffer.getChannelData(0),buffer.getChannelData(1)],rate)
 }
 
 // The entry path warms exactly once. No first-shot work, pre-play,
@@ -130,6 +198,7 @@ async function firstTrigger(){
 }
 
 try{
+  if(useLive)await openDevice()
   const prepared=await startup(false)
   const raced=await firstTrigger()
   const fallback=await startup(true)
@@ -161,8 +230,8 @@ try{
     m.sound('radio',0,1,1,0)
     m.sound('switch')
     return ()=>m.stop()
-  })
-  check(channel(.13,.22).every(v=>v>.003) && channel(.24).every(v=>v===0),'radio stop')
+  },true)
+  check(channel(.13,.22).every(v=>v>.003) && channel(Math.max(.24,channel.silenceAt)).every(v=>v===0),'radio stop')
   const stopped=await render(m=>{
     m.sound('tide',.21,.95)
     m.sound('radio',0,1,0,0)
@@ -186,15 +255,17 @@ try{
     // the currently audible burst.
     m.sound('shot',0,1,'smg',.194)
     m.sound('shot',0,1,'smg',.194+1/15)
+    m.sound('shot',0,1,'smg',.51)
     return ()=>{
       profile.volume=false
       m.stop()
       m.sound('shot',0,1,'smg')
     }
-  })
+  },true)
   check(active(0,.22).every(v=>v>.01),'missing active mix before mute')
-  check(active(.25).every(v=>v===0),'lingering audio after live mute')
-  result.textContent=JSON.stringify({prepared,raced,fallback,stereo,early:echo(.046,.1),boot:boot(0,.07),clicks,muted,afterStop:stopped(.4),
-    beforeMute:active(0,.22),afterMute:active(.25),done:true})
+  check(active(Math.max(.25,active.silenceAt)).every(v=>v===0),'lingering audio after live mute')
+  result.textContent=JSON.stringify({cuts,prepared,raced,fallback,stereo,early:echo(.046,.1),boot:boot(0,.07),clicks,muted,afterStop:stopped(.4),
+    beforeMute:active(0,.22),afterMute:active(Math.max(.25,active.silenceAt)),done:true})
 }catch(error){result.textContent=JSON.stringify({error:error.message})}
+finally{device?.close().catch(()=>{})}
 </script>

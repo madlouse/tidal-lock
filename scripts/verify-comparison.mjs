@@ -118,6 +118,24 @@ try{
   await expect($('status')).toContainText('格式')
   await file({...upload(0,'mixed'),buffer:Buffer.from(JSON.stringify({...records[0],base:'0'.repeat(64)}))})
   await expect($('flags')).toContainText('入口文件不同')
+  // Synthetic resolution changes exercise the reader on software-only CI.
+  // Real device timing and weapon events still come from the two exports.
+  const varying={...records[0],requested:'auto',quality:'high',thread:'page',software:false,compat:false,
+    resolution:[1280,720],buffer:[1024,576],dpr:2,scales:[[0,1600,900],[5500,1280,720],[10800,1024,576]]}
+  const variable=(obj,key)=>({...upload(0,key),buffer:Buffer.from(JSON.stringify(obj))})
+  await file(variable(varying,'changed'))
+  await expect($('flags')).toContainText('自动调整')
+  await expect($('slotB').locator('.detail')).toContainText('调整 2 次')
+  for(const [t,dims] of [['1100','1600×900'],['5500','1280×720'],['11100','1024×576']]){
+    await $('cursor').fill(t)
+    await expect($('instant').locator('>div').nth(1)).toContainText(dims)
+  }
+  await fit(320,568,'variable')
+  await fit(844,390,'variable')
+  for(const patch of [{buffer:[1023,576]},{quality:'low'},{scales:[[0,1600,900],[1,1280,720],[-1,1024,576]]}]){
+    await file(variable({...varying,...patch},'invalid-scale'))
+    await expect($('status')).toContainText('格式')
+  }
   await $('restore').click()
   assert.equal(await $('pickA').locator('option').count(),n)
   assert.equal(await $('status').textContent(),'')

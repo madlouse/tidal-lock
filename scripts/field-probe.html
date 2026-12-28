@@ -201,7 +201,7 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
       <div class="results">
         <table><thead><tr><th>设置</th><th>场景像素</th><th>每秒更新</th><th>P95</th><th>开火回执</th></tr></thead><tbody id="previous"></tbody></table>
       </div>
-      <p class="fine">同尺寸、同像素比的完整试射，每档保留最近一次。时间单位为毫秒，开火回执取中位数。刷新页面后清空。</p>
+      <p class="fine">同尺寸、同像素比的完整试射，每档保留最近一次。尺寸旁的 * 表示本轮有动态调整，表中为结束时的尺寸。时间单位为毫秒，开火回执取中位数。刷新页面后清空。</p>
     </div>
     <div id="eventInfo"></div>
     <details><summary>逐次输入与测量方法</summary>
@@ -250,7 +250,7 @@ function remember(data){
   // comparable too. The smaller summary table still keeps one per mode.
   curves.set(id,structuredClone({...data,activeMs:round(data.activeMs)}))
   while(curves.size>2)curves.delete(curves.keys().next().value)
-  historyByMode.set(requested,{id,requested,quality,resolution,buffer,dpr,...describe(data)})
+  historyByMode.set(requested,{id,requested,quality,resolution,buffer:[...buffer],dpr,adaptive:!!data.scales,...describe(data)})
 }
 function compare(data){
   const records=[...historyByMode.values()].filter(r=>r.dpr===data.dpr &&
@@ -260,7 +260,7 @@ function compare(data){
   for(const r of records){
     const row=table.insertRow()
     if(r.id===data.sampleId && !data.resumed)row.className='now'
-    for(const item of [modes[r.requested],r.buffer.join('×'),r.sceneHz,r.p95,r.median.fire]){
+    for(const item of [modes[r.requested],r.buffer.join('×')+(r.adaptive?' *':''),r.sceneHz,r.p95,r.median.fire]){
       row.insertCell().textContent=item??'—'
     }
   }
@@ -306,7 +306,7 @@ function open(data){
     const {resolution,buffer,dpr,quality,requested,thread,software}=data
     const scheme=requested==='auto'?'自动 → '+modes[quality]:modes[quality]
     $('sampleInfo').textContent=title+' / '+scheme+' · '+(software?'软件绘制':data.compat?'兼容绘制':'WebGL 2')
-    const facts=['场景 '+buffer.join(' × ')+' px','窗口 '+resolution.join(' × '),'像素比 '+round(dpr)]
+    const facts=[(data.scales?'末帧场景 ':'场景 ')+buffer.join(' × ')+' px','窗口 '+resolution.join(' × '),'像素比 '+round(dpr)]
     if(data.entryMs!=null)facts.push('进场 '+ms(data.entryMs))
     facts.push('界面 '+stat.uiHz+' 次/秒',thread==='worker'?'独立线程':'主线程')
     $('sampleSize').replaceChildren(...facts.map(text=>{
@@ -340,10 +340,15 @@ function open(data){
         :'有些场景间隔超过 33 毫秒。可再测另一档，比较举镜和开火。'
       lines.append(show(tip,'small'))
     }
+    if(data.scales?.length){
+      const [first,...rest]=data.scales
+      lines.append(show('自动调整场景分辨率，从 '+first.slice(1).join(' × ')+' 开始。'+
+        rest.map(([t,w,h])=>(t/1000).toFixed(2)+' 秒切到 '+w+' × '+h).join('，')+'。'))
+    }
     if(!data.inputs.length)lines.append(show('本段尚未观察到开火、举镜、换枪或转向。'))
     if(data.complete && !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))
       lines.append(show('没有可确认的开火画面。本轮不参与对比，建议使用节能档重测。','small'))
-    if(data.resized)lines.append(show('采样中窗口大小改变，显示的是开始时的尺寸。','small'))
+    if(data.resized)lines.append(show('窗口或像素比改变。保留原窗口和变化前的场景尺寸，本轮不参与对比。','small'))
     if(data.interrupted)lines.append(show('试射在中途停止，读数只覆盖实际进行的片段。'))
     const rows=$('receipts')
     rows.replaceChildren()
@@ -548,10 +553,7 @@ function monitor(world,fixed){
     if(!tick)tick=prev=current
     if(current>tick)data.ticks++
     data.activeMs+=current-tick
-    if(!data.resized && world.width && world.height){
-      data.buffer[0]=world.width
-      data.buffer[1]=world.height
-    }
+    recordSize(data,world,innerWidth,innerHeight,devicePixelRatio)
     tick=current
     observe()
     if(seen!==world.framing){

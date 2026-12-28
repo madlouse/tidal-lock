@@ -40,3 +40,17 @@ export function completionProbe(canvas,now){
   }
   return {sample,cancel(){for(const row of pending)release(row)}}
 }
+
+// A different drawing buffer on the same display is a quality change.
+// Do not compare across browser zoom, rotation or a moved window.
+export function recordSize(data,world,w,h,dpr) {
+  if(data.resolution[0]!==w || data.resolution[1]!==h || data.dpr!==dpr)data.resized=true
+  if(data.resized || !world.width || !world.height)return
+  if(world.width===data.buffer[0] && world.height===data.buffer[1])return
+  if(data.requested==='auto' && data.quality==='high' && data.thread==='page' &&
+    !data.software && !data.compat){
+    data.scales??=[[0,...data.buffer]]
+    data.scales.push([Math.round(data.activeMs*10)/10,world.width,world.height])
+  }
+  data.buffer=[world.width,world.height]
+}

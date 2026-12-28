@@ -227,6 +227,10 @@ export function makeHud(index,online,sound=playSound){
       set('hp',0)
       $('life').style.width=$('wound').style.width='0%'
       $('whiz').hidden=true
+      // The final pose can persist after a fatal hit interrupts a
+      // dressing. Never keep its timer running beside zero health.
+      $('treatment').hidden=true
+      $('capacity').hidden=false
       if(me.defeatedBy){
         const {role,weapon:id,distance}=me.defeatedBy
         set('lastHit',(ROLE_LABEL[role]||'对手')+'　/　'+weapon(id).name+'　·　'+distance+' m')
@@ -337,7 +341,7 @@ export function makeHud(index,online,sound=playSound){
     if(me.inExit){
       hint=me.bag.length?'撤离中 · 保持在圈内 '+Math.ceil(3-me.extract*3)+'s':'空背包 · 请先搜索物资'
       progress=me.extract
-    }else if(treating){hint='治疗中';progress=1-me.heal/2}
+    }else if(treating){hint='治疗中 · 可移动';progress=1-me.heal/2}
     else if(me.reload){hint='更换弹匣';progress=reloadProgress(me)}
     else if(me.swap){hint='切换至 '+weapon(me.next||me.weapon).name;progress=1-me.swap/SWAP}
     else if(me.cycle>0 && w.id==='sr'){hint='复进';progress=1-me.cycle/w.interval}

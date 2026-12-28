@@ -14,8 +14,9 @@ function afterAction(game,player){
       sentry:'趁两轮点射之间转移，提防侧翼增援。',
       player:'离开主路，尝试借集装箱绕到侧翼。',
     }
+    const advice=by.interruptedHeal?'包扎还没完成。治疗时可以移动，尽量靠近掩体。':hint[by.role]
     review='<div class="loss">击倒者　'+(ROLE_LABEL[by.role]||'对手')+' · '+weapon(by.weapon).name+
-      ' · '+by.distance+' m<small>'+hint[by.role]+'</small></div>'
+      ' · '+by.distance+' m<small>'+advice+'</small></div>'
   }
   return '<div class="report">'+stats+review+'</div>'
 }

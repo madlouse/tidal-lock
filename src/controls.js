@@ -1,6 +1,7 @@
 import { $, toast, touchControls } from './ui.js'
 import { profile, save } from './profile.js'
 import { SLOTS } from './weapons.js'
+import { recoverAudio } from './audio.js'
 
 export function controls(canvas,player,menu,bag,trial,onTrigger){
   const abort=new AbortController()
@@ -12,6 +13,10 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
     for(const value of down.values())if(value===key)return true
     return false
   }
+  // A headset change or call need not blur the page. A touch release
+  // can restore audio even if a touch control suppresses its click.
+  on(window,'pointerup',recoverAudio)
+  on(window,'keydown',recoverAudio)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const view={yaw:player.yaw,pitch:player.pitch,third:trial?.third??profile.third,side:profile.side,reduced:reduced.matches}
   on(reduced,'change',()=>{view.reduced=reduced.matches})

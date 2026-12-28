@@ -84,6 +84,10 @@ try{
     assert.equal(await profile(),before)
     const row={sampleId,thread,software,compat,buffer,activeMs,entryMs,sceneHz:summary.sceneHz,p95:summary.p95,
       shots:fire.length,receipts:ack.length,confirmed:done.length,fireMs:summary.median.fire,drawMs:summary.drawn}
+    if(data.scales){
+      assert.deepEqual(data.scales.at(-1).slice(1),buffer)
+      row.scales=data.scales
+    }
     console.log(JSON.stringify(row))
     rows.push(row)
   }

@@ -88,6 +88,8 @@ node dist-offline/serve-offline.mjs
 
 先选 **自动**，点 **试射采样 · 18 秒**，保持前台和窗口尺寸不变。报告中再选一档，点 **结束本轮并重测**。对照表保留相同窗口和像素比下每档最近一次完整试射的结果。中断、窗口变化或缺少有效开火画面时，不纳入对比。一次开火也没有确认时建议重测。刷新页面会清空读数，导出 JSON 只保存在本机。想自己操作，可以从测试大厅选 **本机测试 → 手动实战**，暂停看本机表现。
 
+自动档使用完整模型时，会随持续负载调整 3D 画面尺寸。字号、准星、命中判定和模型不变。试射中发生过调整时，报告会列出时间，跨设备对照时可拖动时间轴回看各时刻的尺寸。见[连续交火时的画质调整](docs/10-devices.md#连续交火时的画质调整)。
+
 看清准星和动靶分别跟得上多快。**场景更新 / 秒** 只数收到新场景的回调，**界面** 统计浏览器动画回调。看 **帧间隔 P95** 判断卡顿，95% 的场景间隔不超过这个值。开火后先看弹数变化，再看对应场景的画面回执。两项都不包含屏幕本身的显示延迟。进场时间另列，从按下出发到游戏场景就绪。
 
 建议在手机、平板和电脑上分别测。手机横屏，用双手完成换肩、开镜、射击，试一次旋转后继续操作。电脑还可以按 F 锁定鼠标。移动设备尽量保持同一浏览器、亮度和供电状态，在连续两局后再测一次。分享结果时可附设备型号、浏览器版本、读数与卡顿发生的位置。页面不会自动上传这些信息。
@@ -190,6 +192,7 @@ EVIDENCE_DIR=../combat node scripts/verify-scene.mjs --combat
 EVIDENCE_DIR=../passing node scripts/verify-scene.mjs --combat --turn --passing-shot --compare-shadows --compare-port --shore
 EVIDENCE_DIR=../depth node scripts/verify-scene.mjs --backdrop
 node scripts/verify-scene.mjs --audio
+EVIDENCE_DIR=../scale node scripts/verify-scene.mjs --adaptive
 npm run build
 EVIDENCE_DIR=../fallbacks node scripts/check-fallbacks.mjs
 GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../timing node scripts/sample-combat.mjs auto

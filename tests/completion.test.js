@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { frameGate } from '../src/quality.js'
-import { completionProbe } from '../scripts/shot-completion.mjs'
+import { completionProbe, recordSize } from '../scripts/shot-completion.mjs'
 
 function driver(){
   const alive=new Set()
@@ -97,5 +97,34 @@ test('TL-07: failed, late, cancelled and lost completion signals never look like
     assert.deepEqual(item,{receipt:68})
     assert.equal(d.active(),0)
     gl.isContextLost=()=>false
+  }
+})
+
+test('TL-09: frame budget history excludes display changes and worker initialization',()=>{
+  const begin=()=>({resolution:[1280,720],buffer:[1600,900],dpr:2,requested:'auto',quality:'high',
+    thread:'page',activeMs:1245.456})
+  const at=(data,width=1280,height=720,dpr=2)=>recordSize(data,{width,height},1280,720,dpr)
+  const trial=begin()
+  at(trial,0,0)
+  at(trial)
+  at(trial)
+  trial.activeMs=4930
+  at(trial,1024,576)
+  trial.activeMs=13213.9
+  at(trial)
+  assert.deepEqual(trial.scales,[[0,1600,900],[1245.5,1280,720],[4930,1024,576],[13213.9,1280,720]])
+  for(const patch of [{requested:'high'},{quality:'low'},{thread:'worker'},{software:true},{compat:true}]){
+    const other={...begin(),...patch}
+    at(other)
+    assert.deepEqual(other.buffer,[1280,720])
+    assert.equal(other.scales,undefined)
+  }
+  for(const [w,h,dpr] of [[720,1280,2],[1280,720,1.5],[1278,720,2]]){
+    const changed=begin()
+    recordSize(changed,{width:w,height:h},w,h,dpr)
+    at(changed)
+    assert.ok(changed.resized)
+    assert.equal(changed.scales,undefined)
+    assert.deepEqual(changed.buffer,[1600,900])
   }
 })

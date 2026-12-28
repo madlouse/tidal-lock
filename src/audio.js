@@ -2,34 +2,71 @@ import {profile} from './profile.js'
 import {weapon} from './weapons.js'
 import {kitSounds,synthesize} from './shot-sound.js'
 
-let ctx,mix
+let ctx,mix,assets,opening,confirmation
+function prepare(){
+  if(!profile.volume || !mix || !assets || ctx.state==='closed')return
+  // The sea may be unavailable on a browser without an MP3 decoder.
+  mix.field(assets).catch(()=>{})
+  mix.prepare(opening)?.catch(()=>{})
+}
 export function unlock(){
   if(!profile.volume)return silence()
   if(!window.AudioContext)return
   try{
-    if(!ctx){
-      ctx=new AudioContext()
-      mix=audioMixer(ctx)
+    // Resume an OS interruption on a gesture. A closed device requires
+    // a fresh graph and its own sample rate, but no replay of old cues.
+    if(!ctx || ctx.state==='closed'){
+      const opened=new AudioContext()
+      try{mix=audioMixer(opened)}catch{
+        opened.close().catch(()=>{})
+        return
+      }
+      ctx=opened
+      opened.onstatechange=()=>{
+        if(ctx!==opened)return
+        if(ctx.state==='running' && confirmation){
+          const {type,at}=confirmation
+          confirmation=null
+          if(performance.now()-at<=160)sound(type)
+        }
+        if(ctx.state==='interrupted'||ctx.state==='suspended')silence()
+      }
+      prepare()
     }
-    if(ctx.state==='suspended')ctx.resume().catch(()=>{})
-  } catch {}
+    if(ctx.state!=='closed')recoverAudio()
+  }catch{}
 }
 
-export function silence(){mix?.stop()}
-export function equipAudio(assets,first){
-  // The sea is optional on browsers without a working MP3 decoder.
-  if(!profile.volume || !mix)return
-  mix.field(assets).catch(()=>{})
-  // Audio warm-up must not prevent a raid when the browser lacks a codec.
-  mix.prepare(first)?.catch(()=>{})
+export function recoverAudio(){
+  if(!profile.volume || !ctx)return
+  if(ctx.state==='closed')return unlock()
+  if(ctx.state==='suspended'||ctx.state==='interrupted'){
+    try{ctx.resume().catch(()=>{})}catch{}
+  }
+}
+export function silence(){
+  confirmation=null
+  if(ctx?.state!=='closed')mix?.stop()
+}
+export function equipAudio(bank,first){
+  assets=bank
+  opening=first
+  prepare()
 }
 export function sound(type,pan,gain,id,delay=0){
-  mix?.sound(type,pan,gain,id,ctx.currentTime+delay)
+  // Do not queue old gunfire and voice replies on a stopped clock.
+  if(ctx?.state==='running'){
+    confirmation=null
+    mix.sound(type,pan,gain,id,ctx.currentTime+delay)
+  }else if(profile.volume && ctx?.state==='suspended' && (type==='select'||type==='unmute')){
+    // First tap sometimes precedes the context's first running event.
+    confirmation={type,at:performance.now()}
+  }
 }
 
 // Reuse the audio device and noise buffer between raids. Sources include
 // delayed actions such as the two clicks following a magazine change.
-export function audioMixer(ctx){
+export function audioMixer(ctx,output=ctx.destination){
   const voices=new Set(),actions=new Set(),samplesByKey=new Map()
   let samplesIn,water,bed
   async function field(assets){
@@ -84,7 +121,7 @@ export function audioMixer(ctx){
   }
   const bus=ctx.createWaveShaper()
   bus.curve=Float32Array.from({length:65537},(_,i)=>.93*Math.tanh((i/32768-1)*1.36))
-  bus.connect(ctx.destination)
+  bus.connect(output)
   // Give consonants a narrow pocket in the player's gun report. Keep
   // the low pressure thump, nearby feet, glints and hit cues independent.
   const reports=ctx.createBiquadFilter()
