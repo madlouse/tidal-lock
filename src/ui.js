@@ -7,6 +7,10 @@ export function icon(name) {
   el.setAttribute('aria-hidden','true')
   return el.outerHTML
 }
+export function roomStatus(){
+  return '<span class="roomStatus">'+icon('Timer')+'<b id="roomTime" aria-label="剩余时间"></b>'+
+    '<span id="roomVitals">'+icon('Cross')+'<b id="roomHealth" aria-label="生命值"></b></span></span>'
+}
 export function touchGuide(trial=false) {
   const keys=[['Target','按住开火'],['Focus','点按瞄准'],['RotateCw','换弹'],
     ['View','切换视角'],['ArrowLeftRight','越肩换边']]

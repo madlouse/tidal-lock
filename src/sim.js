@@ -5,9 +5,9 @@ import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
 import { coordinate, advance, turn, regroup, alertBanks } from './squad.js'
 
 import { SLOTS, SWAP, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
-import { caseContact } from './cases.js'
+import { caseContact, caseGuard, LID_TRAVEL } from './cases.js'
 import { rangeTick } from './range.js'
-import { riseAt, strideWeight } from './footing.js'
+import { riseAt, strideWeight, searchBend } from './footing.js'
 import { difficulty, LEVELS } from './challenge.js'
 
 export const EYE = 1.55
@@ -56,6 +56,11 @@ export function createGame(count = 1, seed = 1, options = {}) {
     role:roles[i], weapon:WEAPON_BY_ROLE[roles[i]], cycle:0, lock:0,
     intent: 'patrol', reload:0, _rounds:i>=4?5:6+2*(i%3), _follow:false, _fireAt:0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
   }))
+  // The second post in a solo game covers the left edge of the main
+  // lane. Two stationary guards on one bearing looked like one person
+  // and a burst through the first helmet could also clear the far post.
+  // In a room both banks keep the same opening angle to their own guard.
+  if(count===1)bots[1].x=-1.95
   if(level==='lockdown'){
     // A visible, flankable marksman covers the long alley on the hardest
     // solo route. Pick between surveyed clear posts without consuming loot RNG.
@@ -71,7 +76,7 @@ function finish(game, p, status) {
   if (!p || p.status !== 'alive') return
   p.status = status
   p.moving = p.sprint = p.ads = p.aiming = false
-  p.stowed = p.swap = p.cycle = p.reload = p.heal = p.healPose = p.search = 0
+  p.stowed = p.swap = p.cycle = p.reload = p.heal = p.healPose = p.bend = p.search = 0
   p.next = null
   p.near = null
   if (status !== 'escaped') p.extract = 0
@@ -197,7 +202,8 @@ function loot(game, p, source) {
     alertBanks(game)
   } else {
     game.opened.push(source.index)
-    game.openedAt[source.index]=game.time
+    game.openedAt[source.index]=game.time-LID_TRAVEL
+    game._unlatched?.delete(source.index)
   }
   // The exposed flank crates and defeated guards have a higher rare-item chance.
   const roll = random(game) * (!body && source.index < 2 ? 1.7 : 1)
@@ -226,6 +232,23 @@ function searchSource(game, p, held) {
   return source
 }
 
+// Both players can be searching one case. Follow the leading hand,
+// spring back if it lets go, and never give the trailing player credit
+// for time spent by the leader. The lid, decals, rays and camera all use
+// the same timestamp, including during a return to the locked position.
+function hinges(game,dt){
+  if(!game._unlatched?.size)return
+  for(const i of game._unlatched){
+    let lead=0
+    for(const p of game.players)if(p._searchId==='cache'+i)lead=Math.max(lead,p.search)
+    const start=game.openedAt[i]
+    const returning=start==null?0:game.time-start-2*dt
+    const phase=Math.max(lead-(1-LID_TRAVEL),returning)
+    game.openedAt[i]=phase>EPS?game.time-phase:null
+    if(phase<=EPS)game._unlatched.delete(i)
+  }
+}
+
 function interact(game, p, held, free, dt) {
   const source = searchSource(game, p, held)
   if (!held || !free || !source || p.releaseSearch || p.bag.length >= 6) {
@@ -236,6 +259,14 @@ function interact(game, p, held, free, dt) {
   if (p._searchId !== source.id) p.search = 0
   p._searchId = source.id
   p.search += dt
+  if (source.kind==='cache' && p.search>1-LID_TRAVEL+EPS) {
+    const i=source.index
+    if(game.openedAt[i]==null && !game._unlatched?.has(i)){
+      emit(game,p.id,'unlock',{caseId:i})
+      game._unlatched??=new Set()
+      game._unlatched.add(i)
+    }
+  }
   if (p.search >= 1-EPS) {
     loot(game, p, source)
     p.search = 0
@@ -273,6 +304,26 @@ function crown(along,lateral,slope,{radius,top,bottom},eye) {
   return b+h<0?Infinity:Math.max(0,(b-h)/a)
 }
 
+// A pack sits below the reader. The helmet travels down and forward
+// from the hips during a sweep. Fit its path to the mesh in both poses,
+// sharing the same time, return and crowding weights with the rig.
+function reachPose(a,crowd){
+  const bend=a.bend??searchBend(a,0)
+  if(!bend)return 0
+  return bend*(1-crowd)*(1-(a.walk??strideWeight(a)))
+}
+function dropAt(bend){
+  return bend<0?-.055*bend:bend*(.226+.16*bend)
+}
+export function eyeAt(a,world){
+  // Keep the ray inside the player's own cover radius, even while
+  // leaning toward a pack on the far side of a narrow opening.
+  const y=EYE+riseAt(a,world)
+  if(a.id>=2 || !a.bend && !a.search)return y
+  const crowd=world?Math.max(tuck(a,world),caseGuard(a,world)):0
+  return y-dropAt(reachPose(a,crowd))
+}
+
 // Portable proxy for the rendered helmet. These offsets come from the
 // three detail levels in patrol, braced aim and advancing pose. Keeping the
 // proxies in the simulation prevents LOD, frame rate or screen size from
@@ -280,7 +331,14 @@ function crown(along,lateral,slope,{radius,top,bottom},eye) {
 export function helmetProfile(a,crowd=0) {
   if(a.id<2){
     const top=a.moving?1.71:1.775
-    return {x:a.x,z:a.z,top,bottom:Math.min(1.48,top-.272),radius:.21}
+    const bend=reachPose(a,crowd)
+    if(!bend)return {x:a.x,z:a.z,top,bottom:Math.min(1.48,top-.272),radius:.21}
+    const g=Math.abs(bend), yaw=a.bodyYaw??a.yaw
+    const s=Math.sin(yaw),c=Math.cos(yaw)
+    const x=(.02+(bend>0?.096:.02)*g)*(1-.43*crowd)
+    const z=.09-.206*crowd+(bend>0?(.36-.126*g)*g:-.009*g)
+    const y=1.585-dropAt(bend)-.061*(a.walk||0)
+    return {x:a.x+s*z+c*x,z:a.z-c*z+s*x,top:y+.166,bottom:y-.142,radius:.176}
   }
   const raider=a.role==='raider', hood=a.role==='marksman'
   const walk=strideWeight(a)
@@ -297,8 +355,12 @@ export function helmetProfile(a,crowd=0) {
   const height=raider?blend(1.589-.075*run,1.526-.077*run):
     blend(1.591-.047*run,(hood?1.555:1.53)-.036*run)
   // Draw the head back as two bodies pass at arm's reach.
-  const z=forward-.211*crowd-.034*stow, x=(side-.041*stow)*(1-.79*crowd)
-  const y=height+(.041*aim+.013)*crowd-.015*walk+.029*stow
+  const z=forward-.211*crowd-.034*stow
+  // A raider lifts the shoulder and straightens up as the stock
+  // clears a passing body. The running lean also unwinds here.
+  const x=(side-.041*stow)*(1-.79*crowd)-(raider?.017*aim*crowd:0)
+  const upright=raider?(.016+.035*run)*crowd:0
+  const y=height+(.041*aim+.013)*crowd-.015*walk+.029*stow+upright
   const yaw=a.bodyYaw??a.yaw, s=Math.sin(yaw),c=Math.cos(yaw)
   return {x:a.x+s*z+c*x,z:a.z-c*z+s*x,
     bottom:y-(hood?.155:.138),top:y+(hood?.166:.148)+.009*walk,
@@ -307,21 +369,25 @@ export function helmetProfile(a,crowd=0) {
 
 // No random sampling or mutation. The shoulder reticle projects this very
 // same line, including blocked targets and the two-player grace period.
-export function traceAim(game, actor, yaw, pitch) {
+export function traceAim(game, actor, yaw, pitch, lids=game) {
   const ai = actor.id >= 2
   const dx = Math.sin(yaw), dz = -Math.cos(yaw), slope = Math.tan(pitch)
   const surface={}, limit=100*Math.cos(pitch)
-  const eye=EYE+riseAt(actor,game)
+  const eye=eyeAt(actor,game)
   let distance = blockDistance(actor, dx, dz, slope, limit, surface,eye)
-  const box=caseContact(game,actor,eye,dx,slope,dz,distance)
+  const box=caseContact(lids,actor,eye,dx,slope,dz,distance)
   if(box)distance=box.distance
   let target = null, head = false
   function test(candidate) {
     if (candidate === actor || !candidate.hp || (candidate.status && candidate.status !== 'alive')) return
     const x = candidate.x-actor.x, z = candidate.z-actor.z
     const along = x*dx + z*dz, lateral = Math.abs(x*dz-z*dx)
-    if(lateral>.45 || along<-.45 || along>distance+.45)return
-    const pose=helmetProfile(candidate,candidate.id<2?0:tuck(candidate,game))
+    const leaning=candidate.id<2 && (candidate.bend || candidate.search)
+    const margin=leaning?.56:.45
+    if(lateral>margin || along< -margin || along>distance+margin)return
+    const crowd=leaning?Math.max(tuck(candidate,game),caseGuard(candidate,game)):
+      candidate.id<2?0:tuck(candidate,game)
+    const pose=helmetProfile(candidate,crowd)
     const relativeEye=eye-riseAt(candidate,game)
     const hx=pose.x-actor.x,hz=pose.z-actor.z
     const depth=hx*dx+hz*dz, across=Math.abs(hx*dz-hz*dx)
@@ -354,9 +420,9 @@ export function traceAim(game, actor, yaw, pitch) {
   return {x,y,z,hit,nx,ny,nz,target:target?.id??null,head}
 }
 
-function shoot(game,actor,yaw,pitch) {
+function shoot(game,actor,yaw,pitch,lids) {
   const ai=actor.id>=2
-  const result=traceAim(game,actor,yaw,pitch)
+  const result=traceAim(game,actor,yaw,pitch,lids)
   const target=result.target==null?null:
     result.target<2?game.players[result.target]:game.bots.find(b=>b.id===result.target)
   let damage=0
@@ -386,7 +452,7 @@ function shoot(game,actor,yaw,pitch) {
   }
   emit(game, actor.id, 'shot', {
     ...result, damage, kill: target?.hp === 0, weapon:actor.weapon,
-    fromX:actor.x, fromY:EYE+riseAt(actor,game), fromZ:actor.z,
+    fromX:actor.x, fromY:eyeAt(actor,game), fromZ:actor.z,
   })
   if (target?.status && !target.hp) finish(game, target, 'dead')
 }
@@ -423,12 +489,12 @@ function select(game,p,request,dt) {
 
 // A separate sequence leaves guard decisions and loot rolls independent of
 // accuracy. One dispersed line per round, shared with both clients.
-function firePlayer(game,p,w) {
+function firePlayer(game,p,w,lids) {
   const {yaw,pitch}=sightline(p)
   const i=++p._round+23*p.id
   const angle=2.39996323*i
   const radius=Math.sqrt((i*.75487767)%1)*spread(p)
-  shoot(game,p,yaw+Math.cos(angle)*radius,clamp(pitch+Math.sin(angle)*radius,-1.5,1.5))
+  shoot(game,p,yaw+Math.cos(angle)*radius,clamp(pitch+Math.sin(angle)*radius,-1.5,1.5),lids)
   const rise=w.kick*(1+.91*p.bloom)*(p.ads?.73:1)
   p.kickY=Math.min(.056,p.kickY+rise)
   p.kickX=clamp(p.kickX+Math.sin(i*1.46)*rise*.46,-.018,.018)
@@ -440,15 +506,27 @@ function firePlayer(game,p,w) {
   p._shotPending=true
 }
 
-function tickPlayer(game, p, input, dt) {
+function tickPlayer(game, p, input, dt, lids) {
   if (p.status !== 'alive') return
+  // A pack can carry the helmet more than a head-width off axis. Track
+  // the delayed turn here, so a quick pivot does not put the target on
+  // the opposite side of the helmet for either participant in the room.
+  const facing=p.bodyYaw??p.yaw
   if (Number.isFinite(input.yaw)) p.yaw = input.yaw % (2*Math.PI)
+  if(facing!==p.yaw){
+    const turn=p.yaw-facing
+    const lag=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.exp(-22*dt)
+    p.bodyYaw=Math.abs(lag)<.0001?undefined:p.yaw-lag
+  }
   if (Number.isFinite(input.pitch)) p.pitch = clamp(input.pitch, -1.5, 1.5)
   p.cycle=Math.max(0,p.cycle-dt)
   p._cooldown=p._cooldown>EPS?p._cooldown-dt:0
   const release=Math.exp(-dt*(p._held?7:11))
   p.kickX*=release
   p.kickY*=release
+  // Settle on the original axis once both angles are below a tenth of a
+  // microradian. Otherwise the idle camera never rests after a burst.
+  if(Math.abs(p.kickX)<1e-7 && Math.abs(p.kickY)<1e-7)p.kickX=p.kickY=0
   p.bloom=Math.max(0,p.bloom-dt*(p._held?.85:2.8))
   select(game,p,input.weapon,dt)
   const w=weapon(p.weapon)
@@ -482,9 +560,14 @@ function tickPlayer(game, p, input, dt) {
   if (Math.hypot(p.x, p.z-(p.id ? -32 : 32)) > 4) p._advanced = true
 
   if (free && input.fire && (w.id!=='sr' || !p._held) && p._cooldown<=EPS && p.mag>0)
-    firePlayer(game,p,w)
+    firePlayer(game,p,w,lids)
   p._held=!!input.fire
   interact(game, p, input.search, free && !input.fire, dt)
+  if(p.moving || p.walk){
+    p.walk=(p.moving?1:0)+((p.walk||0)-(p.moving?1:0))*Math.exp(-16*dt)
+    if(p.walk<.0001)p.walk=0
+  }
+  if(p.search || p.bend)p.bend=searchBend(p,dt)
   if (p.reload && (p.reload -= dt) <= EPS) {
     const n = Math.min(w.mag-p.mag, p.reserve)
     p.mag += n
@@ -612,6 +695,12 @@ function tick(game, inputs, dt) {
     if(a.moving || a.stepDrive)a.stepDrive=clamp((a.stepDrive||0)+(a.moving?6:-5.25)*dt,0,1)
   }
   if(game.range)return rangeTick(game,inputs[0],dt,tickPlayer,finish)
+  // When either player fires during a scan, sample the last presented
+  // lid before advancing the clock. The second player can complete the
+  // same search on this tick. Neither input order nor the returning
+  // spring should move that surface through an already fired round.
+  const lids=game._unlatched?.size && inputs.some(p=>p?.fire)?
+    {time:game.time,openedAt:game.openedAt.slice()}:undefined
   game.time = Math.min(DURATION, game.time + dt)
   game.left = DURATION - game.time
   if (game.left < EPS) {
@@ -620,7 +709,8 @@ function tick(game, inputs, dt) {
     for (const p of game.players) finish(game, p, 'timeout')
     return
   }
-  for (const p of game.players) tickPlayer(game, p, inputs[p.id] ?? {}, dt)
+  for (const p of game.players) tickPlayer(game, p, inputs[p.id] ?? {}, dt, lids)
+  hinges(game,dt)
   coordinate(game,visible,emit)
   // A guard can change heading while still shouldering the rifle. Match
   // the rig's angular lag, in seconds, without reading a render clock.

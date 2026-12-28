@@ -1,3 +1,5 @@
+import { reader, searchMotion } from './reader.js'
+import { dressing } from './dressing.js'
 import * as T from 'three'
 import { eyepiece } from './eyepiece.js'
 import { portShade } from './shadow.js'
@@ -35,6 +37,7 @@ export function viewWeapon(camera,parts,material) {
   camera.add(mount)
   const weapon=handWeapon(parts,material,mount)
   const gun=weapon.root
+  const treat=dressing(mount,material),scanner=reader(mount,material)
   const magazine=gun.getObjectByName('Magazine')
   const spare=component(parts,material,gun,'Magazine')
   spare.name='Spare'
@@ -49,6 +52,7 @@ export function viewWeapon(camera,parts,material) {
     mark.rotation.x=.31
     spare.add(mark)
   }
+  const reaching=searchMotion()
   const carry=new T.Vector3(),inverse=new T.Quaternion()
   let fresh=false,exchanged=false
   const arms=['ForeL','ForeR'].map(name=>component(parts,material,mount,name))
@@ -96,7 +100,9 @@ export function viewWeapon(camera,parts,material) {
     const reload=smooth(r,0,.19)-smooth(r,.77,1)
     changing=reload>.01
     const heal=p.healPose ?? (p.heal?Math.min(1,p.heal*4,(2-p.heal)*4):0)
-    const lower=Math.max(heal,fall*2.5,sin((p.search||0)*PI),drawAmount(p)*1.98)
+    const scan=reaching(p.search,dt,hidden || heal || r || p.swap || shot || fall || p.ads)
+    const check=smooth(scan.time,0,.193)-smooth(scan.time,.808,1)
+    const lower=Math.max(heal,fall*2.5,.625*check,drawAmount(p)*1.98)
     // Centre the long glass before the field of view narrows to the full
     // reticle. The housing stays opaque throughout the motion.
     const zoom=(long?smooth(ads,0,.84):ads)*(1-reload)*Math.max(0,1-lower)
@@ -139,6 +145,13 @@ export function viewWeapon(camera,parts,material) {
       loose*.175*side+reload*.12+sprint*.201+.012*lagX*drift,
       -loose*.07-reload*1.05+bob*1.23+sprint*.14+.68*cycle-.21*lower-.032*lagX*drift-.06*flinch,'YXZ'
     )
+    // Sling the stock to the left after the trigger hand has released.
+    // The same registration point is used going into a shoulder view.
+    const useKit=heal && !fall && !r && !p.swap && !shot && !hidden?heal:0
+    const elapsed=2-(p.heal||0)
+    const sheath=useKit*(smooth(elapsed,.31,.535)-smooth(elapsed,1.67,1.89))
+    gun.position.x-=.115*sheath
+    gun.position.y-=.31*sheath
     // A short hit on the deck may project well below the centre of an
     // offset camera. Aim the compact pose along that ray, too, before
     // blending with the shouldered stock. It never changes the shot.
@@ -201,6 +214,9 @@ export function viewWeapon(camera,parts,material) {
     carry.set((.015-.094*smooth(r,.426,.523))*stow,-.214*stow,.086*stow)
       .applyQuaternion(inverse.copy(gun.quaternion).invert()).multiplyScalar(1-weight)
     weapon.update(r,kick,carry,p)
+    treat.update(weapon,elapsed,useKit,flinch,weight?unit.bandage?.():null,weight,fromRig,mount.scale.x)
+    const other=weight?unit.reader?.()?.poseHand:null
+    scanner.update(weapon,scan,check,lagX,flinch,other?.amount?other:null,weight,fromRig,mount.scale.x,p.search)
     spare.position.copy(magazine.position)
     spare.visible=fresh
     magazine.visible=!fresh

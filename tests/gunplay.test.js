@@ -301,3 +301,54 @@ test('a fresh trigger edge is never backdated across a slow frame, including a c
     assert.equal(trial.shots.length,1)
   }
 })
+
+test('firing and waiting restores the exact idle axis at each simulation rate',()=>{
+  for(const id of SLOTS)for(const hz of [24,30,60,120]){
+    const {p,play}=practice(id)
+    const axis={yaw:-.35,pitch:.064}
+    play({...axis,fire:true},1/hz)
+    const x=p.kickX,y=p.kickY
+    assert.ok(y>1e-4)
+    for(let i=1;i<2*hz;i++){
+      play(axis,1/hz)
+      // Long inputs are subdivided. The held rate applies for just the
+      // first slice after the player has let go of the trigger.
+      const decay=Math.exp(-(11*i-4/Math.ceil(30/hz))/hz)
+      near(p.kickX,x*decay,1e-7)
+      near(p.kickY,y*decay,1e-7)
+    }
+    assert.deepEqual([p.kickX,p.kickY],[0,0])
+    assert.deepEqual(sightline(p),axis)
+  }
+})
+
+test('a shot interrupting the search hits the lid as presented on the previous tick',()=>{
+  for(const hz of [24,30,60,120])for(const id of [0,1]){
+    const game=createGame(2,741)
+    game.bots=[]
+    const p=game.players[id],box=CACHES[id],dir=1-2*id
+    p.x=box.x
+    p.z=box.z+dir*2
+    const inputs=[]
+    inputs[id]={search:true,pitch:Math.atan((1.36-EYE)/2)}
+    step(game,inputs,.821)
+    const previous=traceAim(game,p,p.yaw,p.pitch)
+    assert.ok(previous.lid && previous.angle<-.9)
+    inputs[id]={fire:true}
+    step(game,inputs,Math.min(1/30,1/hz))
+    const shot=game.events.find(e=>e.type==='shot')
+    assert.ok(shot.lid && shot.caseId===id)
+    near(shot.angle,previous.angle)
+    assert.ok(!p.value && !p.search && !game.opened.length)
+    assert.ok(traceAim(game,p,p.yaw,p.pitch).angle>previous.angle)
+  }
+})
+
+test('a threshold rounded within a nanosecond plays the latch only once',()=>{
+  const game=createGame(1,741)
+  game.bots=[]
+  const inputs=[{search:true}]
+  step(game,inputs,.5840000001)
+  step(game,inputs,.082)
+  assert.equal(game.events.filter(e=>e.type==='unlock').length,1)
+})

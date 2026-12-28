@@ -4,7 +4,7 @@ import {open} from 'node:fs/promises'
 import {pipeline} from 'node:stream/promises'
 
 const pages=['Tidal-Lock','Tidal-Lock-test','Tidal-Lock-devices','Tidal-Lock-review','Tidal-Lock-lite',
-  'Tidal-Lock-motion','Tidal-Lock-formation','Tidal-Lock-handling','index']
+  'Tidal-Lock-motion','Tidal-Lock-formation','Tidal-Lock-handling','Tidal-Lock-quality','index']
 const files=new Map([
   ...pages.map(name=>['/'+name+'.html','text/html; charset=utf-8']),
   ...['salvage','harbor','crew'].map(name=>['/Tidal-Lock-'+name+'.mp4','video/mp4']),

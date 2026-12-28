@@ -24,7 +24,7 @@ try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
   const page=await browser.newPage()
   const failures={},errors=[]
-  let total=0
+  let total=0,bags=0
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(server.resolvedUrls.local[0]+'tests/hud.html')
   await page.waitForFunction(()=>window.layout!=null)
@@ -33,6 +33,38 @@ try{
     const insets={left,top,right,bottom}
     await page.setViewportSize({width,height})
     await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets})
+    // Hit-test BEFORE a tap. An automation click could scroll a clipped
+    // resume control into view and hide an unusable phone layout.
+    bags+=await page.evaluate(({top,bottom,left,right})=>{
+      const d=document.querySelector('#modal')
+      let n=0
+      for(const online of [false,true])for(const count of [0,1,6]){
+        window.pack(count,online)
+        const name=[innerWidth,innerHeight,online,count].join('/')
+        const check=(el,what)=>{
+          const b=el.getBoundingClientRect()
+          if(b.width<1||b.height<1||b.x<left-.5||b.y<top-.5||
+             b.right>innerWidth-right+.5||b.bottom>innerHeight-bottom+.5||
+             !el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))
+            throw Error('clipped '+name+' '+what+' '+JSON.stringify(b))
+        }
+        if(d.scrollHeight>d.clientHeight+1||d.scrollWidth>d.clientWidth+1)throw Error('scrolling dialog '+name)
+        for(const selector of ['#resume','#close','.packStats','.packRule',...(online?['#roomTime','#roomHealth']:[])])
+          check(d.querySelector(selector),selector)
+        const list=d.querySelector('.packList')
+        if(list.scrollWidth>list.clientWidth+1)throw Error('overflowing cargo '+name)
+        if(count!==d.querySelectorAll('.entry').length)throw Error('wrong item count')
+        for(const el of list.querySelectorAll('.entry,p')){
+          el.scrollIntoView({block:'nearest'})
+          check(el,el.textContent)
+        }
+        check(document.querySelector('#resume'),'after last item')
+        document.querySelector('#close').click()
+        if(d.open)throw Error('failed to close '+name)
+        n++
+      }
+      return n
+    },insets)
     const {issues,count}=await page.evaluate(insets=>{
       const probe=document.createElement('div')
       probe.style.padding='env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'
@@ -96,6 +128,15 @@ try{
             const expected=label==='bridge'?'100':'70'
             const treatment=document.getElementById('treatment')
             const progress=document.getElementById('treatmentBar')
+            const aid=document.getElementById('firstAid').getBoundingClientRect()
+            const timer=document.getElementById('task').getBoundingClientRect()
+            if((aid.width>0)!==treating || document.getElementById('crosshair').hidden!==treating ||
+              treating && (aid.width<28 || aid.height<28 || aid.width>40 || aid.height>40 ||
+              Math.hypot(aid.x+aid.width/2-innerWidth/2,aid.y+aid.height/2-innerHeight/2)<33 ||
+              aid.left<0 || aid.top<0 || aid.bottom>innerHeight || aid.right>innerWidth ||
+              (aid.right>timer.left && aid.left<timer.right && aid.top<timer.bottom && aid.bottom>timer.top) ||
+              Number(document.getElementById('aidArc').getAttribute('stroke-dashoffset'))!==100-Number(expected)))
+              issues.push({title,problem:'incorrect healing reticle'})
             if(!document.getElementById('hint').innerText.includes('撤离中') ||
               Math.abs(parseFloat(document.getElementById('meter').style.width)-78)>.01 ||
               treatment.hidden===treating || document.getElementById('capacity').hidden!==treating ||
@@ -164,7 +205,7 @@ try{
       await page.screenshot({path:join(out,(width===320 && height===640?'320x640':size)+'-'+view+'.png')})
     }
   }
-  console.log('checked',total,'HUD layouts')
+  console.log('checked',total,'HUD layouts and',bags,'backpacks')
   for(const [key,v] of Object.entries(failures)){
     console.log(key,v.count,[...v.sizes].join(','),v.example)
   }

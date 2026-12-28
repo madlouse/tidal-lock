@@ -1,3 +1,4 @@
+import { clearLane } from '../tests/lane-input.js'
 import {chromium} from '@playwright/test'
 import {existsSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -80,9 +81,7 @@ const file=resolve(process.argv[2]||'dist-offline/Tidal-Lock.html')
  await page.waitForSelector('#bagCount:text-is("1")')
  await page.keyboard.up('e')
  console.log('loot',await page.innerText('#value'))
- await page.keyboard.down('Space')
- await page.waitForFunction(()=>/击倒守卫\s*×\s*2/.test(document.getElementById('message').textContent))
- await page.keyboard.up('Space')
+ await clearLane(page)
  console.log('shot feedback',await page.innerText('#message'))
  if(process.env.OFFLINE_CAPTURE)await page.screenshot({path:process.env.OFFLINE_CAPTURE})
  await page.keyboard.down('Shift')

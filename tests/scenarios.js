@@ -14,7 +14,7 @@ export const takes={
   lookout:{
     seconds:5.87,seed:23281*11,weapon:'sr',difficulty:'lockdown',
     input(t){
-      const yaw=Math.atan2(2.65,38)*move(t,.24,.42)*(1-move(t,1.52,.49))
+      const yaw=Math.atan2(2.65,38)*move(t,.24,.42)*(1-move(t,1.52,.49))-Math.atan2(1.95,47)*move(t,1.52,.49)
       return {yaw,ads:between(t,.38,3.13),fire:between(t,1.07,1.17)||between(t,2.78,2.86),
         reload:between(t,3.18,3.26)}
     },
@@ -42,7 +42,8 @@ export const takes={
     input(t){
       const wall=move(t,.17,.47)-move(t,1.87,.5)
       const ground=move(t,1.08,.36)-move(t,1.87,.5)
-      return {yaw:-.72*wall,pitch:-.46*ground,ads:between(t,2.33,3.05),
+      const track=move(t,5.21,.4)
+      return {yaw:-.72*wall-.0447*track,pitch:-.46*ground,ads:between(t,2.33,3.05),
         fire:between(t,.67,.92)||between(t,1.46,1.65)||between(t,2.61,2.83)||between(t,5.73,6.12),
         reload:between(t,3.09,3.19)||between(t,6.14,6.22),weapon:t>=4.79?'smg':undefined,
         forward:between(t,4.99,5.67)?1:0}
@@ -103,10 +104,15 @@ export const takes={
       const i=Math.round(t*60)
       const search=i<=64 || i>234 && i<=298 || i>522 && i<=586 || i>720 && i<=784
       const walk=i>112 && i<=840 && !search
-      const pitch=-.69*(move(t,3.41,.55)-move(t,4.67,.52))-.36*(move(t,8.16)-move(t,9.15))
-      const yaw=.96*(move(t,12)-move(t,12.68))+.58*move(t,14,.28)-.45*move(t,14.49,.82)
-      return {yaw,pitch,third:t>1.92 && t<11.66,side:1,search,fire:i>64 && i<=76 || i>88 && i<=100,
-        forward:walk?1:0,sprint:walk && i<=658,heal:i>840}
+      const pitch=-.565*(move(t,3.41,.55)-move(t,4.85,.5))-.513*(move(t,8.14,.494)-move(t,9.694,.468))
+      const pan=move(t,1.25,.21)-move(t,1.68,.18)
+      const rear=move(t,8.08,.61)-move(t,9.699,.583)
+      const aimPack=move(t,3.36,.609)-move(t,4.846,.568)
+      const yaw=-.0414*pan-.659*rear+.462*aimPack+.96*(move(t,12)-move(t,12.68))+.58*move(t,14,.28)-.45*move(t,14.49,.82)
+      const stride=yaw+(t<5?0:t<9?.024:-.042)
+      return {yaw,pitch,third:t>1.92 && t<11.66,side:t>3.23 && t<10.02?-1:1,search,fire:i>64 && i<=76 || i>88 && i<=100,
+        // Strafe during the turn so the run stays parallel to the dock.
+        forward:walk?Math.cos(stride):0,right:walk?-Math.sin(stride):0,sprint:walk && i<=658,heal:i>840}
     },
   },
 }

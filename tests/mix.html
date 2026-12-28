@@ -47,10 +47,19 @@ try{
   check(join.every(ch=>ch.peak<.10 && ch.rms>.0006),'loop join')
   rows.surf={near,quiet,join}
   await save('wash',wash.pcm)
-  const supply=await mix([[0,'cache']],.88)
-  const [release,stop]=[supply.window(0,.096),supply.window(.33,.51)]
+  const pack=await mix([[0,'heal']],2.14)
+  const lift=pack.window(.1,.45),pull=pack.window(.8,1.156),stow=pack.window(1.34,1.66)
+  for(const part of [lift,pull,stow])check(part.every(c=>c.peak>.006 && c.peak<.25),'dressing foley')
+  check(pull[0].rms>pull[1].rms,'pull should follow the left hand')
+  check(pack.window(1.92).every(ch=>ch.peak===0),'stale treatment cue')
+  const ended=await mix([[0,'heal'],[.28,'switch','ar']],1.8)
+  check(ended.window(.79).every(ch=>ch.peak===0),'peel continued after cancellation')
+  rows.dressing={lift,pull,stow}
+  await save('dressing',pack.pcm)
+  const supply=await mix([[0,'unlock'],[.416,'cache']],.98)
+  const [release,stop]=[supply.window(0,.096),supply.window(.416,.61)]
   check(release.every(ch=>ch.peak>.036) && stop.every(ch=>ch.peak>.012),'missing lock or stop')
-  check(supply.window(.63).every(ch=>ch.peak===0),'case rattle after opening')
+  check(supply.window(.77).every(ch=>ch.peak===0),'case rattle after opening')
   await save('cache',supply.pcm)
   const seal=await mix([[0,'loot'],[0,'seal'],[.76,'seal']],1.35)
   // A click or noise burst alone must not pass as the radio carrier.

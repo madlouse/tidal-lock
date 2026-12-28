@@ -14,7 +14,7 @@ try{
   const page=await browser.newPage()
   await page.route('**/review-mix/*',async route=>{
     const id=route.request().url().split('/').at(-1)
-    assert.match(id,/^((ar|sr|smg)(-reload)?|cache|seal|demo|quay|watch|exchange|wash|radio)$/)
+    assert.match(id,/^((ar|sr|smg)(-reload)?|cache|seal|dressing|demo|quay|watch|exchange|wash|radio)$/)
     await writeFile(resolve(out,id+'.wav'),route.request().postDataBuffer())
     await route.fulfill({status:200,body:'ok'})
   })

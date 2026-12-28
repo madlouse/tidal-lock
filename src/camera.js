@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { riseAt } from './footing.js'
-import { EYE,traceAim } from './sim.js'
+import { EYE,eyeAt,traceAim } from './sim.js'
 import { caseContact } from './cases.js'
 import { COVER } from './routing.js'
 import { BOUNDS } from './map.js'
@@ -10,8 +10,7 @@ const margin=.17
 
 // Sweep the camera centre from the eye inside an expanded solid. This
 // protects the entire near plane, including a shallow diagonal at a corner.
-export function freeFraction(p, dx,dy,dz,state={}) {
-  const height=EYE+riseAt(p,state)
+export function freeFraction(p, dx,dy,dz,state={},height=eyeAt(p,state)) {
   let clear=1
   if(dy<0)clear=Math.min(clear,(margin-height)/dy)
   for(const [origin,delta] of [[p.x,dx],[p.z,dz]]) {
@@ -43,15 +42,15 @@ export function freeFraction(p, dx,dy,dz,state={}) {
 
 export function combatCamera(camera){
   const eye=new T.Vector3(),offset=new T.Vector3(),axis=new T.Vector3(),point=new T.Vector3()
-  const clip=new T.Matrix4(),rise=new T.Vector3()
+  const clip=new T.Matrix4(),rise=new T.Vector3(),carry=new T.Vector3()
   const {smoothstep:smooth,damp}=T.MathUtils
-  let boom,wide,lastTime,blocked=false,close=false,behind=false
+  let detail=0,scan=0,boom,wide,lastTime,blocked=false,close=false,behind=false
   let previousHand,handSpeed=0
 
   return (state,index,view,ads,dt)=>{
     const p=state.players[index],w=weapon(p.weapon)
     const {yaw,pitch}=sightline({yaw:view.yaw,pitch:view.pitch,kickX:p.kickX,kickY:p.kickY})
-    eye.set(p.x,EYE+riseAt(p,state),p.z)
+    eye.set(p.x,eyeAt(p,state),p.z)
     const sin=Math.sin(yaw),cos=Math.cos(yaw)
     axis.set(sin*Math.cos(pitch),Math.sin(pitch),-cos*Math.cos(pitch))
     const fall=p.status==='dead'?T.MathUtils.smoothstep(view.fall||0,.02,.96):0
@@ -63,7 +62,7 @@ export function combatCamera(camera){
     boom??=shoulder?1:0
     wide??=view.third?1:0
     let external=false
-    const limitArm=(x,y,z)=>freeFraction(p,x,y,z,state)
+    const limitArm=(x,y,z)=>freeFraction(p,x,y,z,state,eye.y)
     // Stage the camera on its way into the stock. Finish traversing the
     // shoulder before the eye sees the collimator or the exit pupil.
     const travel=Math.min(.154,w.raise*.91)
@@ -88,15 +87,24 @@ export function combatCamera(camera){
           handSpeed=0
         }
       }
-      const aside=previousHand*Math.min(.78,camera.aspect*.77)
+      const reaching=!view.reduced && p.search && p.near==='body'?smooth(p.search,0,.38)-smooth(p.search,.66,1):0
+      detail=damp(detail,reaching,22,elapsed)
+      if(detail<.0001)detail=0
+      const aside=previousHand*Math.min(.78+.52*detail,camera.aspect*.77)
+      // Carry the boom on the player's shoulders. The weapon kicks the
+      // line of sight, not the whole orbit around the player's head.
+      const bodySin=Math.sin(view.yaw),bodyCos=Math.cos(view.yaw)
+      const bodyPitch=view.pitch
+      const reachCos=Math.cos(bodyPitch)
+      carry.set(bodySin*reachCos,Math.sin(bodyPitch),-bodyCos*reachCos)
       // The impact on the ground is much closer than the convergence
       // plane. Rise clear of the helmet and rifle while looking down.
-      const height=.39+.336*smooth(-pitch,.14,.88)
-      const tilt=Math.min(0,pitch)
-      rise.set(-sin*Math.sin(tilt),Math.cos(tilt),cos*Math.sin(tilt))
-      offset.copy(axis).multiplyScalar(-2.15)
-      offset.x+=cos*aside
-      offset.z+=sin*aside
+      const height=.39+.39*detail+.062*smooth(-previousHand,0,1)+.336*smooth(-bodyPitch,.14,.88)
+      const tilt=Math.min(0,bodyPitch)
+      rise.set(-bodySin*Math.sin(tilt),Math.cos(tilt),bodyCos*Math.sin(tilt))
+      offset.copy(carry).multiplyScalar(-2.15)
+      offset.x+=bodyCos*aside
+      offset.z+=bodySin*aside
       offset.addScaledVector(rise,height)
       const room=limitArm(offset.x,offset.y,offset.z)*offset.length()
       const steep=Math.abs(pitch)
@@ -106,7 +114,25 @@ export function combatCamera(camera){
       const length=w.butt+w.muzzle+.34
       const far=length+1.43
       const dx=axis.x+.13*cos/length,dz=axis.z+.13*sin/length
-      const space=limitArm(dx*far,axis.y*far,dz*far)*far
+      // A search rotates the rifle upright. Following the unraised
+      // bore here let the swinging clasps pull the eye into and back
+      // out of first person for a few frames. Only lift the forward
+      // sweep. The sight, shot and camera collision stay on their rays.
+      const reachingCase=p.search && p.near==='cache'?
+        smooth(p.search,0,.578)-smooth(p.search,.788,1):0
+      scan=damp(scan,reachingCase,18,dt)
+      if(scan<.001)scan=0
+      // The eye descends toward a pack, while the rifle rolls out of
+      // the way. Its return needs clearance at the shoulder, not a
+      // sight line through the ground under the player's own boots.
+      const shoulderY=p.bend?EYE+riseAt(p,state):eye.y
+      let space=freeFraction(p,dx*far,axis.y*far,dz*far,state,shoulderY)*far
+      if(scan){
+        // Blend the clearance distances. Rotating the probe itself can
+        // jump from one side of a thin clasp to clear air in one tick.
+        const lifted=freeFraction(p,dx*far,Math.max(axis.y,.12)*far,dz*far,state,shoulderY)*far
+        space=T.MathUtils.lerp(space,lifted,scan)
+      }
       close=space<length+(close?.19:0)
       const vertical=Math.max(smooth(-pitch,.67,.992),smooth(pitch,.89,1.1))
       const blend=Math.min(smooth(space,length-.41,far),smooth(room,.47,2.23),1-vertical)
@@ -119,9 +145,9 @@ export function combatCamera(camera){
       // the angle as we move closer would briefly reverse a long zoom.
       if(shoulder)wide=Math.min(blend,Math.max(wide,boom))
       const arc=1-(1-boom)**2.16
-      offset.copy(axis).multiplyScalar(-2.15*boom*(.35+.65*boom))
-      offset.x+=cos*aside*arc
-      offset.z+=sin*aside*arc
+      offset.copy(carry).multiplyScalar(-(2.15-0.47*detail)*boom*(.35+.65*boom))
+      offset.x+=bodyCos*(aside*arc)
+      offset.z+=bodySin*(aside*arc)
       offset.addScaledVector(rise,(height+.092*Math.sin(boom*Math.PI))*(1-(1-boom)**6.3))
       offset.multiplyScalar(limitArm(offset.x,offset.y,offset.z))
       external=!blocked && !close && boom>(behind?.47:.51) && offset.length()>.53
@@ -131,7 +157,7 @@ export function combatCamera(camera){
       previousHand=hand
       handSpeed=0
       offset.set(0,0,0)
-      boom=0
+      boom=detail=scan=0
     }
     const displaced=offset.lengthSq()>1e-8
     camera.position.copy(eye)
@@ -139,7 +165,7 @@ export function combatCamera(camera){
       camera.position.add(offset)
       // Converge gradually toward the deck, without following foreground
       // hits. A hard change of target depth must never wrench the view.
-      const depth=13*Math.min(0,axis.y)/(EYE+.48)
+      const depth=13*Math.min(0,axis.y)/(EYE+.48-.89*detail)
       point.copy(eye).addScaledVector(axis,13/Math.sqrt(1+depth*depth))
       point.y-=sink*3.14
       camera.lookAt(point)
@@ -180,6 +206,9 @@ export function combatCamera(camera){
     // NDC offsets and radius survive high-DPI rendering and canvas resizing.
     return {clip:clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).toArray(),
       external,passing,link,scoped,throughGlass:long?smooth(ads,.13,.58):0,
+      // Move the stock and eye with the same spring. A second tap
+      // reverses both gestures with their remaining momentum.
+      offhand:smooth(-previousHand,-.35,.97),
       fall,x,y,nearCover,distance,identified,side:hand,fov:camera.fov,
       cone:Math.tan(spread(p))/Math.tan(camera.fov*Math.PI/360)}
   }

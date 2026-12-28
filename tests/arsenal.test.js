@@ -584,3 +584,206 @@ test('the low muzzle and the helmet leave the reticle clear over the deck in lan
   }
   actors.dispose()
 })
+
+test('hip fire keeps a compact core without reducing the sighted plume or a guard’s flash',()=>{
+  function sample(weapon,ads,local=true,scope=false){
+    const world=new T.Scene(),fx=effects(world),port=new T.Group(),muzzle=new T.Object3D()
+    port.name=weapon
+    port.scale.setScalar(local?.32:1)
+    port.add(muzzle)
+    world.add(port)
+    fx.fire({weapon,id:1,who:local?0:2,t:0,x:0,y:0,z:-20,hit:'air'},muzzle,local,ads,false,scope,0,1/30)
+    fx.update(1/30,new T.Vector3(0,0,local?.45:10),{time:0},scope)
+    const core=world.children.find(o=>o.name==='Muzzle flash' && o.visible)
+    return {width:core?.scale.x||0,light:fx.burstLight.intensity}
+  }
+  for(const [id,gain] of [['ar',1],['smg',.81],['sr',1.38]]){
+    const hip=sample(id,0),aim=sample(id,1),between=sample(id,.5)
+    assert.ok(hip.width/gain>.067 && hip.width/gain<.073)
+    assert.ok(aim.width/gain>.046 && aim.width/gain<.052)
+    assert.ok(hip.width>between.width && between.width>aim.width)
+    assert.ok(hip.light>0 && hip.light===aim.light)
+    assert.ok(sample(id,0,false).width/gain>.5)
+  }
+  assert.equal(sample('sr',1,true,true).width,0)
+})
+
+test('warming the shot materials leaves the live chamber, camera and particle pools untouched',()=>{
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(65,16/9,.01,500)
+  scene.add(camera)
+  camera.add(new T.Group())
+  const fx=effects(scene)
+  const snapshot=()=>{
+    const state=[]
+    scene.updateMatrixWorld()
+    scene.traverse(o=>state.push([o.uuid,o.visible,o.matrixWorld.toArray(),o.count,
+      o.instanceMatrix?.array.slice(),o.instanceColor?.array.slice()]))
+    return state
+  }
+  const original=snapshot()
+  for(let i=0;i<2;i++){
+    const release=fx.prime(camera)
+    const overlay=camera.children.at(-1)
+    assert.equal(overlay.children.length,6)
+    const disposed=[]
+    for(const sample of overlay.children){
+      assert.equal(sample.visible,true)
+      const live=scene.children.find(o=>o.material && o.material===sample.material)
+      assert.ok(live && live!==sample)
+      if(!sample.isInstancedMesh)continue
+      assert.notEqual(sample.instanceMatrix.array,live.instanceMatrix.array)
+      sample.addEventListener('dispose',()=>disposed.push(sample))
+    }
+    release()
+    assert.equal(overlay.parent,null)
+    assert.equal(disposed.length,2)
+    assert.deepEqual(snapshot(),original)
+  }
+  const textures=new Set(),disposed=[]
+  const renderer={
+    compile(group,eye,world){
+      assert.equal(world,scene)
+      assert.equal(eye,camera)
+      assert.equal(group.parent,null)
+      assert.deepEqual(snapshot(),original)
+      assert.equal(group.children.length,6)
+      for(const piece of group.children)if(piece.isInstancedMesh){
+        piece.addEventListener('dispose',()=>disposed.push(piece))
+        if(piece.name==='Traces')assert.ok(piece.instanceColor)
+      }
+    },
+    initTexture(map){
+      assert.ok(scene.children.some(o=>o.material?.map===map))
+      assert.ok(!textures.has(map))
+      textures.add(map)
+    }
+  }
+  fx.prepare(renderer,camera,scene)
+  assert.equal(textures.size,4)
+  assert.equal(disposed.length,2)
+  assert.deepEqual(snapshot(),original)
+  renderer.initTexture=()=>{throw Error('texture unavailable')}
+  assert.throws(()=>fx.prepare(renderer,camera,scene),/texture unavailable/)
+  assert.equal(disposed.length,4)
+  assert.deepEqual(snapshot(),original)
+})
+
+test('the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch',async()=>{
+  for(const low of [true,false]){
+    const {g,actors,p,draw,visible,scene}=await create(low)
+    g.bots=[]
+    Object.assign(p,{meds:2,hp:10})
+    const kit=scene.getObjectByName('Dressing')
+    const use=(heal,extra={},external=false)=>{
+      step(g,[{heal,...extra}],1/60)
+      draw([],external)
+    }
+    const had=[]
+    let before=null
+    for(let i=1;i<=244;i++){
+      const shoulder=i>=56 && i<68
+      use(true,{},shoulder)
+      if(!p.heal)assert.equal(visible('Dressing').length,0)
+      if(shoulder){
+        assert.equal(visible('Sling').length,1)
+        assert.deepEqual(visible('Dressing'),[actors.instances[0].bandage().kit])
+        assert.ok(!kit.visible)
+      }
+      if([46,69,168,197].includes(i)){
+        assert.deepEqual(visible('Dressing'),[kit])
+        had.push(p.meds)
+      }
+      if(i===120)before=scene.getObjectByName('Dressing').parent.getObjectByName('Cradle')
+        .getWorldPosition(new T.Vector3())
+      if(i===121){
+        const after=kit.parent.getObjectByName('Cradle').getWorldPosition(new T.Vector3())
+        assert.ok(after.distanceTo(before)<.002)
+      }
+    }
+    assert.deepEqual(had,[2,2,1,1])
+    assert.equal(p.hp,100)
+    Object.assign(p,{meds:1,hp:48})
+    for(let i=0;i<50;i++)use(true)
+    assert.ok(kit.visible)
+    use(true,{weapon:'smg'})
+    for(let i=0;i<125;i++)use(false)
+    assert.equal(p.weapon,'smg')
+    assert.equal(visible('Dressing').length,0)
+    assert.equal(visible('Pull tab').length,0)
+    assert.equal(p.meds,0)
+    actors.dispose()
+  }
+})
+
+test('a single dressing stays in the grip as the camera passes over either shoulder',async()=>{
+  for(const low of [false,true]){
+    const {g,p,actors,scene,visible,eye}=await create(low)
+    g.bots=[]
+    const compose=combatCamera(eye)
+    const aim=()=>({yaw:p.yaw,pitch:p.pitch})
+    eye.aspect=16/9
+    eye.near=.025
+    eye.far=480
+    Object.assign(p,{hp:36,meds:1})
+    const phases=new Set()
+    for(let tick=0;tick<240;tick++){
+      if(!(tick%2))step(g,[{heal:true}])
+      const third=tick>=67 && tick<110 || tick>=138
+      const frame=compose(g,0,{...aim(),third,side:tick<134?1:-1},0,1/120)
+      actors.update(1/120,g,0,0,[],p,frame)
+      scene.updateMatrixWorld()
+      if(tick<64 || tick>177)continue
+      const [kit,...duplicates]=visible('Dressing')
+      assert.ok(kit && !duplicates.length)
+      const [hand]=visible('Cradle').filter(h=>h.parent.parent===kit.parent)
+      const grip=kit.getWorldPosition(new T.Vector3())
+      const handBox=new T.Box3().setFromObject(hand,true)
+      assert.ok(handBox.containsPoint(grip),'support glove lost the roll')
+      if(tick>=97 && tick<=171){
+        const tab=kit.getObjectByName('Pull tab').localToWorld(new T.Vector3(.5,0,0))
+        const scale=kit.parent.getWorldScale(new T.Vector3()).x
+        for(const [finger,offset] of [['TriggerIndex',[.005,-.122,-.014]],['TriggerThumb',[-.021,-.13,.01]]]){
+          const tip=kit.parent.getObjectByName(finger).localToWorld(new T.Vector3(...offset))
+          assert.ok(tab.distanceTo(tip)/scale<.015,finger+' missed at '+tick)
+        }
+      }
+      if(frame.external)phases.add('back')
+      else if(frame.link)phases.add(tick<134?'right':'left')
+      else phases.add('eye')
+    }
+    assert.equal(phases.size,4)
+    actors.dispose()
+  }
+})
+
+test('one access key tracks the support palm through both camera hand-offs',async()=>{
+  for(const low of [false,true])for(const side of [1,-1]){
+    const {g,p,actors,scene,visible,eye}=await create(low)
+    g.bots=[]
+    const compose=combatCamera(eye),views=new Set(),lights=new Set()
+    for(let tick=0;tick<150;tick++){
+      if(!(tick%2))step(g,[{search:true}])
+      const third=tick>=40 && tick<66
+      const frame=compose(g,0,{yaw:p.yaw,pitch:p.pitch,third,side},0,1/120)
+      actors.update(1/120,g,0,0,[],p,frame)
+      scene.updateMatrixWorld()
+      const keys=visible('Access key')
+      const tag=[low,side,tick].join(' ')
+      assert.ok(keys.length<=1,tag+' duplicate')
+      if(tick>=35 && tick<83){
+        const [key]=keys
+        assert.ok(key,tag+' missing')
+        const palm=key.parent.getObjectByName('Cradle')
+        const grip=key.getWorldPosition(new T.Vector3())
+        assert.ok(new T.Box3().setFromObject(palm,true).containsPoint(grip),tag+' loose')
+        views.add(frame.external?'third':frame.link?third?'out':'in':'first')
+      }
+      if(keys.length)lights.add(visible('Access status')[0].geometry.drawRange.count/36)
+    }
+    assert.equal(views.size,4)
+    assert.equal(lights.size,7)
+    assert.equal(visible('Access key').length,0)
+    assert.equal(p.bag.length,1)
+    actors.dispose()
+  }
+})

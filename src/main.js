@@ -127,7 +127,8 @@ document.addEventListener('click',e=>{if(e.target.id==='understood')hide()})
 $('settings').onclick=()=>{
   const host=document.documentElement
   const check=host.hasAttribute('data-hosted') && !host.hasAttribute('data-local-test')
-    ?'<a href="/check.html" id="testLink">本机实战测试 · 18 秒 '+icon('ChevronRight')+'</a>':''
+    ?'<div class="displayTests"><a href="/check.html" id="testLink">本机试射 · 18 秒'+icon('ChevronRight')+'</a>'+
+      '<a href="/compare.html" id="qualityLink">同帧画质对照'+icon('ChevronRight')+'</a></div>':''
   const options=[['auto','自动'],['high','精细'],['low','节能']]
   const quality=options.map(([id,title])=>
     '<label><input type="radio" name="quality" id="'+id+'" value="'+id+'" aria-label="'+title+'画质" '+
@@ -135,7 +136,7 @@ $('settings').onclick=()=>{
   show('行动设置','<label class="line">音效<input id="enableSound" type="checkbox" '+(p.volume?'checked':'')+'></label>'+
     '<label class="line">灵敏度 <output id="pct">'+p.sensitivity+'%</output><input id="sens" type="range" min="30" max="200" value="100"></label>'+
     '<div class="line"><span>画质</span><div class="quality" role="radiogroup" aria-label="画质">'+quality+'</div></div>'+
-    '<p>精细增强近景细节，硬件加速下最高支持 2560 × 1440。若转向或开镜不流畅，请用自动或节能。</p>'+check+
+    '<p>精细档可增强近景细节，硬件加速下最高 <span>2560&nbsp;×&nbsp;1440</span>。转向或开镜不流畅时，可试试节能档。</p>'+check+
     '<p id="storageNote" role="status" hidden>浏览器存储不可用，设置仅在当前页面有效。</p>'+action('done','完成'))
   $('sens').value=p.sensitivity
   $('sens').oninput=()=>{p.sensitivity=Number($('sens').value);$('pct').value=p.sensitivity+'%';store()}

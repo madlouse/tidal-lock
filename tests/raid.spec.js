@@ -1,3 +1,4 @@
+import { clearLane, confirmPost } from './lane-input.js'
 import {test,expect} from '@playwright/test'
 import {join} from 'node:path'
 import {watchReload} from './reload-observer.js'
@@ -30,9 +31,7 @@ test.use({viewport:{width:960,height:540}})
 test('J1 · 搜箱、击倒、带出、持久化和下一局重置',async({page})=>{
   await deploy(page)
   await search(page)
-  await page.keyboard.down('Space')
-  await expect(page.locator('#message')).toContainText(/击倒守卫\s*×\s*2/)
-  await page.keyboard.up('Space')
+  await clearLane(page)
   const value=await page.locator('#value.credits').innerText()
   expect(Number(value.replaceAll(',',''))).toBeGreaterThan(0)
   await page.keyboard.down('Shift')
@@ -113,9 +112,7 @@ test('J2 · 搜索中断、背包、暂停、主动放弃与失败记录',async(
 test('J2 · 带货冲进绿圈、退出清零并重新守满三秒',async({page})=>{
   await deploy(page)
   await search(page)
-  await page.keyboard.down('Space')
-  await expect(page.locator('#message')).toContainText(/击倒守卫\s*×\s*2/)
-  await page.keyboard.up('Space')
+  await clearLane(page)
   // Use the game's visible bar rather than a stopwatch. A single slow
   // browser poll could miss the entire pass through a six-metre circle.
   const enter=()=>page.waitForFunction(()=>{
@@ -175,8 +172,12 @@ test('J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵�
   await expect(page.locator('#hp')).not.toHaveText('100',{timeout:24000})
   await page.keyboard.press('q')
   await expect(page.locator('#hint')).toContainText('治疗中')
+  await expect(page.locator('#firstAid')).toBeVisible()
+  await expect(page.locator('#crosshair')).toBeHidden()
   await capture(page,'guard-advance')
   await expect(page.locator('#meds')).toHaveText('1')
+  await expect(page.locator('#firstAid')).toBeHidden()
+  await expect(page.locator('#crosshair')).toBeVisible()
   await expect(page.locator('#contact')).toContainText('多名守卫锁定',{timeout:31000})
   await capture(page,'guard-pincer')
   await expect(page.locator('#modalTitle')).toHaveText('行动阵亡',{timeout:65000})
@@ -201,50 +202,88 @@ test.describe('触屏',()=>{
   })
 })
 
-test.describe('完整触屏行动',()=>{
-  test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
-  test('J6 · 长按搜箱和射击，摇杆冲刺后撤离',async({page})=>{
-    // Playwright's tap() cannot express a held finger. Route contacts through
-    // Chromium's touch input interface with positions from the visible controls.
-    const session=await page.context().newCDPSession(page)
-    const contact=(type,point)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]})
-    async function hold(selector) {
-      const box=await page.locator(selector).boundingBox()
-      const center={x:box.x+box.width/2,y:box.y+box.height/2,id:7}
-      await contact('touchStart',center)
-      return center
-    }
-    await deploy(page)
-    await hold('[data-input=search]')
-    await expect(page.locator('#bagCount')).toHaveText('1')
-    await contact('touchEnd')
-    await hold('[data-input=fire]')
-    await expect(page.locator('#message')).toContainText(/击倒守卫\s*×\s*2/)
-    await contact('touchEnd')
-    const center=await hold('#pad')
-    await contact('touchMove',{...center,y:center.y-44})
-    await expect(page.locator('#distance')).toHaveText(/· (1[0-5]|[0-9]) m/,{timeout:24000})
-    await contact('touchMove',{...center,y:center.y-26})
-    await expect(page.locator('#distance')).toHaveText(/· [0-2] m/,{timeout:10000})
-    await contact('touchEnd')
-    await expect(page.locator('#hint')).toContainText('撤离中')
-    await page.locator('[data-input=heal]').tap()
-    await capture(page,'touch-exit')
-    await expect(page.locator('#modalTitle')).toHaveText('撤离成功')
-    await page.locator('#back').tap()
-    await expect(page.locator('#balance')).not.toHaveText('0')
-    await session.detach()
+for(const [width,height] of [[568,320],[844,390],[1180,820]]){
+  test.describe('完整触屏行动 '+width+'×'+height,()=>{
+    test.use({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2})
+    test('J6 · 长按搜箱和射击，摇杆冲刺后撤离',async({page})=>{
+      // Playwright's tap() cannot express a held finger. Route contacts through
+      // Chromium's touch input interface with positions from the visible controls.
+      const session=await page.context().newCDPSession(page)
+      const contact=(type,point)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]})
+      async function hold(selector) {
+        const box=await page.locator(selector).boundingBox()
+        const center={x:box.x+box.width/2,y:box.y+box.height/2,id:7}
+        await contact('touchStart',center)
+        return center
+      }
+      await deploy(page)
+      await hold('[data-input=search]')
+      await expect(page.locator('#bagCount')).toHaveText('1')
+      await contact('touchEnd')
+      // Narrow phones hide the value beside the counter. Inspect the actual
+      // backpack, then compare the visible item through settlement and reload.
+      await page.locator('#bagBtn').tap()
+      await expect(page.locator('#modalTitle')).toHaveText('行动背包')
+      const item=page.locator('.entry')
+      await expect(item).toHaveCount(1)
+      await expect(item).toBeInViewport({ratio:.95})
+      const cargo=await item.locator('.credits').innerText()
+      const description=await item.locator('span').innerText()
+      expect(Number(cargo.replaceAll(',',''))).toBeGreaterThan(0)
+      await expect(page.locator('#resume')).toBeInViewport({ratio:.99})
+      expect(await page.locator('#modal').evaluate(d=>d.scrollHeight-d.clientHeight)).toBeLessThanOrEqual(1)
+      await capture(page,'touch-pack-'+width)
+      await page.locator('#resume').tap()
+      const turn=async dx=>{
+        const start={x:Math.round(width/2),y:Math.round(height/2),id:7}
+        await contact('touchStart',start)
+        await contact('touchMove',{...start,x:start.x+dx*3})
+        await contact('touchMove',{...start,x:start.x+dx})
+        await contact('touchEnd')
+      }
+      await hold('[data-input=fire]')
+      await confirmPost(page,1)
+      await contact('touchEnd')
+      await turn(-10)
+      await page.locator('#aimBtn').tap()
+      await page.waitForTimeout(270)
+      await hold('[data-input=fire]')
+      await confirmPost(page,2)
+      await contact('touchEnd')
+      await page.locator('#aimBtn').tap()
+      await turn(10)
+      const center=await hold('#pad')
+      await contact('touchMove',{...center,y:center.y-44})
+      await expect(page.locator('#distance')).toHaveText(/· (1[0-5]|[0-9]) m/,{timeout:24000})
+      await contact('touchMove',{...center,y:center.y-26})
+      await expect(page.locator('#distance')).toHaveText(/· [0-2] m/,{timeout:10000})
+      await contact('touchEnd')
+      await expect(page.locator('#hint')).toContainText('撤离中')
+      await page.locator('[data-input=heal]').tap()
+      await capture(page,width===844?'touch-exit':'touch-exit-'+width)
+      await expect(page.locator('#modalTitle')).toHaveText('撤离成功')
+      await expect(item.locator('.credits')).toHaveText(cargo)
+      await expect(item.locator('span')).toHaveText(description)
+      await capture(page,'touch-brought-back-'+width)
+      await page.locator('#back').tap()
+      await expect(page.locator('#balance')).toHaveText(cargo)
+      await page.reload()
+      await expect(page.locator('#balance')).toHaveText(cargo)
+      await page.locator('#stash').tap()
+      await expect(item).toHaveCount(1)
+      await expect(item.locator('.credits')).toHaveText(cargo)
+      await expect(item.locator('span')).toContainText(description)
+      await session.detach()
+    })
   })
-})
+}
 
 test('J13 · 守卫背包先提示风险，取消保留物资，取得后才报警',async({page})=>{
   await deploy(page)
   await search(page)
   const alert=page.locator('#contact')
   await expect(alert).not.toContainText('背包报警')
-  await page.keyboard.down('Space')
-  await expect(page.locator('#message')).toContainText(/击倒守卫\s*×\s*2/)
-  await page.keyboard.up('Space')
+  await clearLane(page)
   const hint=page.locator('#hint')
   await page.keyboard.down('w')
   try {

@@ -34,22 +34,29 @@ try{
   await p.goto(origin)
   const n=await $('pickA').locator('option').count()
   const upload=(index,key)=>({name:key+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(records[index]))})
-  const fit=async(width,height)=>{
+  const fit=async(width,height,label="")=>{
     await p.setViewportSize({width,height})
     const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,...Array.from(
-      document.querySelectorAll('.slot,dd,th,td,.columns>section,.panel,.actions,#response>div,#triggers,details[open]'))
+      document.querySelectorAll('.slot,dd,th,td,.columns>section,.panel,.actions,#bridge,#bridge .lead,#response>div,#triggers,details[open]'))
       .filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>n.tagName+':'+n.textContent.slice(0,24))])
     console.log('size',...dims)
-    if(out)await p.screenshot({fullPage:true,path:join(out,name+'-'+width+'.png')})
+    if(out)await p.screenshot({fullPage:true,path:join(out,name+'-'+label+width+'.png')})
     assert.deepEqual(dims,[width,width])
   }
   if(!n){
     await expect($('slots')).toBeHidden()
     await expect($('charts')).toBeHidden()
     await expect($('source')).toContainText('导出 JSON')
+    await expect($('bridge')).toBeVisible()
+    await expect($('bridge').locator('a')).toHaveAttribute('href','https://tidal-lock.vercel.app/check.html')
+    for(const width of [320,390,568,844,1180])await fit(width,820,'qr-')
     await file(upload(0,'书桌'))
     await expect($('slots')).toBeVisible()
-    await expect($('flags')).toContainText('同一份')
+    await expect($('flags')).toContainText('只有一份')
+    await expect($('bridge')).toBeHidden()
+    await $('pairing').click()
+    await expect($('bridge')).toBeVisible()
+    await expect($('pairing')).toHaveAttribute('aria-expanded','true')
     await $('restore').click()
     await expect($('slots')).toBeHidden()
     await expect($('key')).toHaveText('')
@@ -72,8 +79,8 @@ try{
     assert.equal(await d.nth(2).textContent(),summary.p95+'ms')
     assert.ok((await box.locator('.pair').textContent()).includes(summary.median.fire+' ms'))
   }
-  await expect(p.locator('#compare tr')).toHaveCount(5)
   const shots=records.map(r=>r.inputs.filter(e=>e.kind==='fire'))
+  await expect(p.locator('#compare tr')).toHaveCount(shots.flat().some(s=>s.drawn!=null)?6:5)
   const buttons=$('triggers').locator('button')
   assert.equal(await buttons.count(),Math.max(...shots.map(r=>r.length)))
   const format=n=>n==null?'—':n+' ms'
@@ -83,7 +90,11 @@ try{
     for(const [i,list] of shots.entries()){
       const cell=$('response').locator('>div').nth(i)
       const s=list[j]
-      if(s)assert.deepEqual(await cell.locator('strong').allTextContents(),[format(s.hud),format(s.receipt)])
+      if(s){
+        const values=[format(s.hud),format(s.receipt)]
+        if(shots.some(a=>a[j]?.drawn!=null))values.push(format(s.drawn))
+        assert.deepEqual(await cell.locator('strong').allTextContents(),values)
+      }
       else await expect(cell).toHaveText(/无对应/)
     }
   }
@@ -99,6 +110,11 @@ try{
   await file({...upload(0,'short'),buffer:Buffer.from(JSON.stringify({...records[0],resized:true}))})
   await expect($('status')).toContainText('窗口不变')
   await file({...upload(0,'fake'),buffer:Buffer.from(JSON.stringify({...records[0],gaps:[[10,270]]}))})
+  await expect($('status')).toContainText('格式')
+  const invalid=structuredClone(records[0])
+  const round=invalid.inputs.find(e=>e.kind==='fire'&&e.receipt!=null)
+  round.drawn=round.receipt-1
+  await file({...upload(0,'backwards'),buffer:Buffer.from(JSON.stringify(invalid))})
   await expect($('status')).toContainText('格式')
   await file({...upload(0,'mixed'),buffer:Buffer.from(JSON.stringify({...records[0],base:'0'.repeat(64)}))})
   await expect($('flags')).toContainText('入口文件不同')

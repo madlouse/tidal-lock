@@ -532,3 +532,69 @@ EX(restoreDock) int restoreDock(int steady){
   frozen=settled=1;
   return 1;
 }
+
+// Only blend high-contrast corners on the current frame. Use untouched
+// neighbours, keeping linework and thin details sharp. Never filter depth.
+#include <wasm_simd128.h>
+typedef unsigned short shade;
+INLINE int lightness(word a){
+  return (int)((a&255)+((a>>7)&510)+((a>>16)&255));
+}
+INLINE void luma(const word *in,shade *out){
+  int i=0;
+  for(;i+8<=width;i+=8){
+    v128_t a=wasm_v128_load(in+i),b=wasm_v128_load(in+i+4);
+    v128_t rb=wasm_i8x16_shuffle(a,b,0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30);
+    v128_t g=wasm_i8x16_shuffle(a,b,1,5,9,13,17,21,25,29,0,0,0,0,0,0,0,0);
+    wasm_v128_store(out+i,wasm_i16x8_add(wasm_u16x8_extadd_pairwise_u8x16(rb),
+      wasm_i16x8_shl(wasm_u16x8_extend_low_u8x16(g),1)));
+  }
+  for(;i<width;i++)out[i]=(shade)lightness(in[i]);
+  // Tail lanes are masked off. Initialise the padding for narrow buffers.
+  wasm_v128_store(out+width,wasm_i16x8_splat(0));
+}
+INLINE v128_t axisContrast(v128_t a,v128_t b,v128_t center){
+  v128_t from=wasm_i16x8_abs(wasm_i16x8_sub(a,center));
+  v128_t to=wasm_i16x8_abs(wasm_i16x8_sub(b,center));
+  v128_t threshold=wasm_i16x8_max(wasm_i16x8_splat(74),
+    wasm_i16x8_shl(wasm_i16x8_min(from,to),1));
+  return wasm_i16x8_gt(wasm_i16x8_max(from,to),threshold);
+}
+INLINE int delta(int a,int b){int d=a-b;return d<0?-d:d;}
+EX(edges) void edges(void){
+  if(width<4||height<4||inspecting)return;
+  word rows[2][LIMIT];
+  shade values[3][LIMIT+8];
+  shade *n=values[0],*m=values[1],*s=values[2];
+  __builtin_memcpy(rows[0],pixels,width*sizeof(word));
+  luma(pixels,n);
+  luma(pixels+width,m);
+  for(int y=1;y<height-1;y++){
+    const word *north=rows[(y-1)&1],*south=pixels+(y+1)*width;
+    word *line=pixels+y*width;
+    const word *row=rows[y&1];
+    __builtin_memcpy(rows[y&1],line,width*sizeof(word));
+    luma(south,s);
+    for(int i=1;i<width-1;i+=8){
+      v128_t center=wasm_v128_load(m+i);
+      v128_t across=axisContrast(wasm_v128_load(m+i-1),wasm_v128_load(m+i+1),center);
+      v128_t down=axisContrast(wasm_v128_load(n+i),wasm_v128_load(s+i),center);
+      word mask=wasm_i16x8_bitmask(wasm_v128_and(across,down));
+      if(i+8>=width)mask&=(1u<<(width-1-i))-1;
+      // Usually no qualifying corners in the group. Only compute blend
+      // weights and read full colour for the marked lanes.
+      for(;mask;mask&=mask-1){
+        int x=i+__builtin_ctz(mask),c=m[x];
+        int dl=delta(m[x-1],c),dr=delta(m[x+1],c),du=delta(n[x],c),dd=delta(s[x],c);
+        int xx=dl>dr?dl:dr,yy=du>dd?du:dd;
+        int j=x+(dl>dr?-1:1);
+        if((m[j]<c)==((du>dd?n[x]:s[x])<c)){
+          word other=pair(row[j],du>dd?north[x]:south[x],128);
+          int a=xx<yy?xx:yy;
+          line[x]=pair(row[x],other,a>168?56:((a-56)>>1));
+        }
+      }
+    }
+    shade *tmp=n;n=m;m=s;s=tmp;
+  }
+}

@@ -37,6 +37,27 @@ export function impactPosition(frame,point,width,height){
   return {x:dx,y:dy}
 }
 
+// A confirmed hit can lift the reticle onto the skyline one tick before
+// the bolt blocks the view. Retain only the last *visible* reading for
+// that same subject, never acquire an identity from the shot itself.
+export function scopeReading(index){
+  let previous,locked,until=0
+  return (t,frame,events,subject)=>{
+    if(!frame?.scoped){
+      previous=locked=null
+      return
+    }
+    if(t>=until)locked=null
+    for(const e of events)if(e.type==='shot' && e.who===index){
+      const match=e.weapon==='sr' && e.target!=null && e.target===previous?.subject?.id
+      locked=match && t>=previous.at && t-previous.at<.15?previous:null
+      until=t+.14
+    }
+    previous={subject,distance:frame.distance,at:t}
+    return locked||previous
+  }
+}
+
 // The glass is a screen-space sight only after the real camera has narrowed
 // its field of view. The rendered world, collisions and glint remain live.
 export function scopeGlass(canvas){
@@ -127,4 +148,15 @@ export function missedBy(e,p,lift=0) {
   if(!(t>0 && t<1))return Infinity
   const start=e.fromY??1.55
   return Math.hypot(ax-t*dx,az-t*dz,start+(e.y-start)*t-(1.30+lift))
+}
+
+// The cross is a receipt for one shot. Keep its lifetime shorter than the
+// rifle cycle. A later miss can only leave a fading damage number behind.
+export function hitResponse(age,missed) {
+  if(age<0 || age>=.36)return null
+  const pulse=missed?0:Math.max(0,Math.min(1,(.098-age)/.056))
+  const held=Math.min(1,(.36-age)/.19)
+  const opacity=missed?Math.min(.58,Math.max(0,(.285-age)/.245)):held
+  if(!opacity)return null
+  return {pulse,opacity,lift:12*(1-(1-age/.36)**2)}
 }

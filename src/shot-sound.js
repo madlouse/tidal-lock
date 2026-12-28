@@ -9,12 +9,45 @@ function sampleAt(report,t){
 // samples at the device rate. Keep live Web Audio nodes on the page.
 export const kitSounds=[
   'ar','smg','sr','brass','latch','seat','cloth','strap','slide','weave','drawBox','charge',
-  'boot0','boot1','boot2','boot3',
+  'boot0','boot1','boot2','boot3','peel',
 ]
 
 export function synthesize(rate,key,report){
+  if(key==='peel')return [[key,peel(rate)]]
   if(key==='ar'||key==='smg'||key==='sr')return impulse(rate,key,report)
   return [[key,key.startsWith('boot')?step(rate,report):action(rate,key,report)]]
+}
+
+// A rough cloth seal lifts from the paper backing. A succession of small,
+// irregular releases, accelerating with the pull, ends at the thumb stop.
+// This is a single prepared effect, with no per-fibre Web Audio timers.
+function peel(rate){
+  const data=new Float32Array(Math.ceil(.405*rate))
+  let seed=30835
+  function unit(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    return seed/4294967296
+  }
+  let low=0,high=0,body=0,burst=0,next=.006
+  const alpha=hz=>1-Math.exp(-Math.PI*2*hz/rate)
+  const a=alpha(820),b=alpha(6870),c=alpha(355)
+  const damp=Math.exp(-1/(rate*.0023))
+  for(let i=0;i<data.length;i++){
+    const t=i/rate,n=unit()*2-1
+    if(t>=next && t<.344){
+      burst=.5+unit()*.84
+      next=t+(.003+.014*unit())*(1-t*1.57)
+    }
+    burst*=damp
+    low+=a*(n-low)
+    high+=b*(n-high)
+    body+=c*(n-body)
+    const tension=Math.min(1,t*34)*Math.max(0,Math.min(1,(.365-t)*19))
+    const pull=(.6+.34*Math.sin(21*t+.8))*(.125+burst)*tension
+    const stop=Math.exp(-(((t-.348)/.012)**2))
+    data[i]=Math.tanh((high-low)*pull+(.31*tension+.88*stop)*body)
+  }
+  return data
 }
 
 function impulse(sampleRate,id,report) {

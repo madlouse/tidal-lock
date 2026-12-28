@@ -34,12 +34,25 @@ export async function createView(canvas,context,options,progress){
   const actors=createActors(scene,camera,{low,renderer,kits,software,port:fast?.probe})
   level.reflectActors(actors.instances)
   level.animateShadows()
-  if(software)actors.prime(renderer)
+  let warm=!!software
   let plate=fast||(software?backdrop(renderer,level,scene,camera):null)
+  function render(prime){
+    if(!plate)return renderer.render(scene,camera)
+    if(!fast)level.prepare(camera)
+    try{plate.render(prime)}catch(error){
+      if(!fast)throw error
+      console.warn('Using WebGL for opaque geometry',error)
+      fast.dispose()
+      fast=null
+      plate=backdrop(renderer,level,scene,camera)
+      level.prepare(camera)
+      plate.render()
+    }
+  }
   let width,height,scale
   return {
     ready:gate.ready,
-    draw({state,index,yaw,pitch,third,side,fall,reduced,ads,shots,elapsed,w,h,dpr},present=true){
+    draw({state,index,yaw,pitch,third,side,fall,reduced,ads,shots,elapsed,w,h,dpr,turn},present=true){
       const ratio=sceneScale(w,h,dpr,options,limit)
       if(width!==w || height!==h || scale!==ratio){
         width=w
@@ -50,24 +63,19 @@ export async function createView(canvas,context,options,progress){
       }
       const player=state.players[index]
       const framing=compose(state,index,{yaw,pitch,third,side,fall,reduced},ads,elapsed)
-      level.update(state.time,new Set(state.opened),state.range?-1:index,state.openedAt,framing.throughGlass)
+      level.update(state.time,new Set(state.opened),state.range?-1:index,state.openedAt,framing.throughGlass,player)
       const footfalls=actors.update(elapsed,state,index,ads,shots,player,framing)
       framing.eyeGuard=actors.eyeGuard()
+      if(turn)framing.turn=turn
       // Review samples still advance every joint, decaying recoil,
       // unspent particles and the camera at the gameplay clock.
       if(present){
-        if(!fast)level.prepare(camera)
-        if(plate){
-          try{plate.render()}catch(error){
-            if(!fast)throw error
-            console.warn('Using WebGL for opaque geometry',error)
-            fast.dispose()
-            fast=null
-            plate=backdrop(renderer,level,scene,camera)
-            level.prepare(camera)
-            plate.render()
-          }
-        }else renderer.render(scene,camera)
+        if(warm && !fast){
+          const release=actors.prime()
+          try{render()}finally{release()}
+        }
+        render(warm && fast && actors.prime)
+        warm=false
         gate.submitted()
       }
       return {framing,held:player.weapon,shot:shots.findLast(e=>e.who===index)?.id,steps:footfalls.map(({x,z})=>({x,z})),weapon:actors.weaponPose(),

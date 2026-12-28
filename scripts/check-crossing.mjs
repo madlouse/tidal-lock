@@ -1,4 +1,4 @@
-// Measure against the actual GLB triangles, each of the 66 case parts and
+// Measure against the actual GLB triangles, every part of the case and
 // the last pose of a fallen guard. The simulation's radius alone cannot
 // detect a plated knee, raised toe, or an open lid through an ankle.
 import * as T from 'three'
@@ -8,7 +8,7 @@ import { operator } from '../src/kit/pose.js'
 import { createActors } from '../src/actors.js'
 import { createGame, step } from '../src/sim.js'
 import { CACHES } from '../src/map.js'
-import { angleAt, drawCase, releaseAt, PIN_Y, PIN_Z } from '../src/cases.js'
+import { angleAt, caseGuard, drawCase, releaseAt, PIN_Y, PIN_Z } from '../src/cases.js'
 import { combatCamera } from '../src/camera.js'
 import { aimAmount } from '../src/weapons.js'
 import { takes } from '../tests/scenarios.js'
@@ -173,6 +173,52 @@ for(const brake of name==='pressure'?stops:[null]){
     assert.ok(longest<4,'both feet airborne for over a tenth of a second')
   }
   actors.dispose()
+}
+// The lid can move while the stock and the support hand are moving too.
+// Walk the hinge edge, front lip, corners and release radius on each bank.
+// Use the actual shoulder camera so close-wall fallback is respected.
+if(!edges){
+  const material=new T.MeshStandardMaterial()
+  const camera=new T.PerspectiveCamera(70,16/9,.025,480)
+  const stops=[[0,1.022],[0,-1.022],[-1.215,0],[1.215,0],[-1.21,-1.05],[1.21,-1.05],[1.25,1.95]]
+  let runs=0,visible=0,grip=0,opened=0
+  for(const bank of [0,1])for(const weapon of ['ar','smg','sr'])for(const side of [-1,1])
+  for(const pitch of [0,-.48,.54])for(const [u,v] of stops){
+    const box=boxes[bank], sign=bank?-1:1
+    const g=createGame(1,7,{weapon}), p=g.players[0]
+    g.bots=[]
+    const yaw=Math.atan2(-sign*u,sign*v)
+    Object.assign(p,{x:box.x+sign*u,z:box.z+sign*v,yaw,pitch})
+    const compose=combatCamera(camera),unit=operator(surface,material,true)
+    const root=unit.root
+    const tag=[weapon,bank,u,v,side,pitch].join(' ')
+    for(let n=-6;n<=40;n++){
+      const dt=1/30
+      if(n>0)step(g,[{search:n<=30}],dt)
+      const frame=compose(g,0,{third:true,side,yaw,pitch},0,dt)
+      const lift=caseGuard(p,g)
+      unit.update(dt,n*dt,{...p,ads:!p.search,offhand:frame.offhand,caseLift:lift},lift)
+      if(n<0)continue
+      root.updateMatrixWorld(true)
+      const key=root.getObjectByName('Access key')
+      if(key?.visible){
+        const palm=root.getObjectByName('Cradle')
+        assert.ok(overlaps(key,palm),tag+' dropped the key at '+n)
+        grip++
+      }
+      if(!frame.external)continue
+      box.update(g)
+      const parts=[]
+      root.traverseVisible(o=>{if(o.isMesh)parts.push(o)})
+      contact(n,parts,box.parts,tag+' vs lid')
+      visible++
+    }
+    if(g.openedAt[bank]!=null)opened++
+    runs++
+  }
+  console.log('unlock',{runs,visible,grip,opened,parts:boxes[0].parts.length})
+  assert.ok(visible>runs*15 && grip>runs*8 && opened===runs,'unused angles in the unlock sweep')
+  material.dispose()
 }
 assert.equal(overlapsSeen.length,0,'contact pairs above')
 

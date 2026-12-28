@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { caseGuard } from './cases.js'
 import { tuck } from './routing.js'
 import { viewWeapon } from './kit/view.js'
 import { operator } from './kit/pose.js'
@@ -73,6 +74,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   const world=new T.Group()
   scene.add(world)
   const fx=effects(world)
+  if(renderer && !software)fx.prepare(renderer,camera,scene)
   const pickup=new T.MeshBasicMaterial({color:0xffc347,wireframe:true})
   const instances=[]
   let external=false,scoped=false
@@ -157,14 +159,27 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
       }
       const distance=Math.hypot(a.x-viewer.x,a.z-viewer.z)
       let pose=a
-      if(a.id<2)pose={...a,...sightline(a),ads:a.ads || (local && !a.sprint && !a.swap && !a.search && !a.heal && !a.healPose)}
-      unit.update(dt,state.time,pose,scoped?distance*.41:distance,ads,local?[]:footfalls,tuck(a,state),fallen)
+      if(a.id<2)pose={...a,...sightline(a),caseLift:caseGuard(a,state),offhand:local?framing.offhand:0,
+        ads:a.ads || (local && !a.sprint && !a.swap && !a.search && !a.heal && !a.healPose)}
+      unit.update(dt,state.time,pose,scoped?distance*.41:distance,ads,local?[]:footfalls,
+        Math.max(tuck(a,state),pose.caseLift||0),fallen)
       if(local){
         // Keep the helmet and carrier until the eye has passed them.
         // The moving stock and both forearms are rendered only once.
         if(link && !framing.passing)unit.root.visible=unit.shadow.visible=false
+        if(link && unit.reader())unit.reader().key.visible=false
+        if(link && unit.bandage()){
+          const {kit,sling}=unit.bandage()
+          kit.visible=sling.visible=false
+        }
         unit.weapon.root.visible=!link
         for(const limb of unit.limbs)limb.fore.visible=limb.upper.visible=!link
+      }
+      if(unit.pickup.visible){
+        const reading=viewer.search && viewer.near==='body' && distance<=2.501
+        const size=reading?1-T.MathUtils.smoothstep(viewer.search,0,.21):1
+        unit.pickup.visible=size>0
+        unit.pickup.scale.setScalar(size)
       }
       unit.glass?.(a,playerIndex,state.time,scoped?distance*.41:distance)
       if(!a.hp && a.fellAt!=null)fallen.push(pose)
@@ -202,5 +217,5 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   // crosshair until the actual collimator is on screen.
   const weaponPose=()=>scoped?'scope':gun.dot.visible?'sighted':magazine.position.y<-.045?'magazine-out':
     magazine.position.y<0?'magazine-moving':gun.reloading()?'loading':'ready'
-  return {update,dispose,weaponPose,instances,eyeGuard:gun.eyeGuard,prime:r=>fx.prime(r,scene)}
+  return {update,dispose,weaponPose,instances,eyeGuard:gun.eyeGuard,prime:()=>fx.prime(camera)}
 }

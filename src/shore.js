@@ -14,8 +14,9 @@ const up=V(0,1,0)
 // and south. A second, taller layer is well behind them. Smooth the
 // silhouettes over a metre and put the rock detail in the surface instead.
 function range(far,low,rand) {
-  const count=low?(far?413:527):(far?827:1277)
-  const rows=low?6:11
+  const count=low?(far?826:527):(far?1516:1277)
+  const strata=low?6:11
+  const rows=far?Math.ceil(strata/2):strata
   const positions=[],colors=[],index=[]
   const moss=new T.Color(0x2c453e),granite=new T.Color(0x777367)
   const shade=new T.Color(0x182c34),color=new T.Color()
@@ -26,18 +27,25 @@ function range(far,low,rand) {
     const channel=Math.min(1,(far?.69:0)+Math.abs(Math.cos(a+.095))*2.43)
     return ((far?49:19)*land+rock*(far?4.7:1.93))*channel
   }
-  const values=Float32Array.from({length:count},()=>rand()-.5)
+  // Keep a fixed random sample budget per preset. Each column
+  // has one notch and one height sample per row except its buried edge.
+  // Changing skyline density must not move the lighthouse footings.
+  const size=far?(low?413:827):count
+  const values=Float32Array.from({length:size},()=>rand()-.5)
+  const noise=Float32Array.from({length:size*strata},()=>rand()-.5)
   for(let i=0;i<count;i++){
     const a=tau*i/count+(far?.942:0)
     const foot=(far?158:83)+9.7*sin(5*a+.77)+4.3*cos(11*a)+1.79*sin(37*a)
-    const notch=values[i]+values[(i+1)%count]*.8+values[(i+count-1)%count]*.8
+    const u=Math.floor(i*size/count)
+    const notch=values[u]+values[(u+1)%size]*.8+values[(u+size-1)%size]*.8
     for(let j=0;j<=rows;j++){
       const t=j/rows
       const theta=a+.045*t+.018*sin(13*a)*t+.009*cos(12*a-5*t)
       const ramp=1-Math.pow(1-Math.min(.999,t*1.09),1.36)
       const crest=ridge(theta+.013*sin(4*a+3*t))
       const fract=.43*sin(34*a+2*t)+.26*cos(57*a-4*t)+.14*sin(123*a+3*t)
-      const y=j===rows?-4:-2.28+ramp*crest+(rand()-.5)*.37+notch*.39+fract*(far?2:1)
+      const nick=.158*sin(181*a+3*t)+.092*sin(397*a-3*t)+.058*sin(739*a+sin(187*a))
+      const y=j===rows?-4:-2.28+ramp*crest+noise[i*rows+j]*(far?.23:.27)+notch*(far?.16:.26)+fract*(far?2:1)+nick
       const r=foot+(far?51:26)*t+1.5*fract+1.19*cos(23*a+3*t)+notch*.72
       positions.push(cos(a)*r,y,sin(a)*r)
       const exposed=Math.min(1,Math.max(0,.44+.37*sin(29*a+3*t)+.33*notch+fract*.4))
@@ -67,23 +75,30 @@ function ridgeMesh(positions,colors,index){
 // One nearer spur on each side of the channel, below the main range.
 // Carry the same fault lines across the top and down the scree fans.
 function spurs(low) {
-  const count=low?348:696,rows=low?5:8
+  const count=low?580:1856,rows=3
   const positions=[],colors=[],indices=[]
   const slope=new T.Color(0x233835),cut=new T.Color(0x75756a),tone=new T.Color()
   for(let i=0;i<count;i++)for(let j=0;j<=rows;j++){
-    const t=j/rows,a=i*tau/count
+    const t=j===rows?1.03:j/(rows-.72),a=i*tau/count
     const valley=a+.012*sin(13*a-t*3)+.019*t
     const ledge=.5+.24*cos(5*valley+1.8)+.18*sin(9*valley)+.12*sin(14*valley+.6)
     const rib=.84*cos(31*a-3*t)+.32*sin(63*a+3*t)+.15*sin(161*a-t)+.091*cos(237*a+4*t)
-    const ramp=1-(1-t)**1.33
+    const ramp=1-(1-Math.min(t,1))**1.47
     const crest=cos(6*a-.86)+.33*sin(13*a+1.84)
     const r=117+9.1*cos(5*a+.4)+3.7*sin(8*a)+1.73*crest+20*t-2.12*rib
-    const spine=.21*cos(219*a-.73*t)+.4*sin(123*a-2*t)+.28*sin(63*a+.53*t)
+    // Offset overlapping shoulders at different scales. Only the upper
+    // edge needs frequencies that will still register through the scope.
+    const g=a+.014*cos(11*a)+.0035*sin(43*a+2.44*t)
+    const spine=.108*cos(219*g-.73*t)+.238*sin(123*g-2*t)+.23*sin(63*g+.53*t)
+      +.077*sin(342*g+4.43*t)+.059*cos(537*g+sin(49*a)*1.9)+.071*sin(811*a+2.16*t)
     const shoulder=sin(a)**8*8.76*sin(cos(a)*9.34+.34)+spine
-    const y=j===rows?-3.44:-1.98+ramp*Math.max(.5,6.14+13.7*ledge+3.58*crest+rib*1.79+shoulder)
-    positions.push(cos(a)*r,y,sin(a)*r)
-    const rock=Math.max(0,Math.min(.81,.57*rib+.086*cos(7*a+6*t)+.19*t))
-    tone.copy(slope).lerp(cut,rock).multiplyScalar(.51+.24*t+.176*rib)
+    const teeth=sin(473*a+sin(122*a)*2.4+1.3*t)*.046+.094*cos(791*a+7.36*t)
+    const crown=Math.max(.001,Math.sin(127*a-.12)+.19)
+    const y=j===rows?-3.44:-1.98+teeth+(.116+.074*sin(52*a))*crown+ramp*Math.max(.5,6.14+13.7*ledge+3.19*crest+rib*1.38+shoulder)
+    const az=a+.0046*cos(8.41*t+18*a)+.0012*sin(63*a-12.55*t)+.00047*sin(715*a)
+    positions.push(cos(az)*r,y,sin(az)*r)
+    const rock=Math.max(0,Math.min(.81,.27*rib+.11*cos(17*a+6*t)+.19*t))
+    tone.copy(slope).lerp(cut,rock).multiplyScalar(.51+.24*t+.13*rib)
     colors.push(tone.r,tone.g,tone.b)
     if(j<rows){
       const p=i*(rows+1)+j,q=((i+1)%count)*(rows+1)+j
@@ -311,16 +326,22 @@ export function shoreMaterial(noise,bank) {
         vec3 solar=normalize(vec3(-37.,21.,-53.));
         float salt=smoothstep(-1.12,-.48,c.y);
         float horizon=pow(max(.0,1.-abs(dot(V,N))),4.);
-        vec2 q=vec2(modelPoint.x*.732+modelPoint.z*.861,
-          modelPoint.y+.154*modelPoint.x-.167*modelPoint.z);
-        q.x+=.56*sin(modelPoint.z*.54+modelPoint.x*.15+modelPoint.y*.11)+.19*grain(modelPoint.yz*.97);
-        q.y+=.97*grain(modelPoint.xz*.77)+.66*grain(modelPoint.xy*.98)+.25*grain(modelPoint.zy*2.23);
-        float chips=grain(q*10.4);
-        float stains=grain(q*vec2(4.35,.78));
         vec3 ref=reflect(-V,N);
         float glint=max(.0,dot(ref,solar));
         #ifndef PILOT_ONLY
         if(shore>.5 && shore<1.5){
+          // A radial projection with elevation as the second axis
+          // keeps the scale of a single ledge constant around the inlet.
+          float radius=length(c.xz);
+          vec2 radial=c.xz/radius;
+          // Give shallow shelves a consistent texture density too. The
+          // climb flattens at the crest, where a projection based on
+          // height alone would smear the last strip of scree.
+          vec2 base=radial*(55.+.887*c.y+.534*radius);
+          vec2 q=base+vec2(.12,-.16)*grain(base*1.66)
+            +vec2(.13,-.07)*grain(c.xz*2.4);
+          float chips=grain(q*8.6);
+          float stains=grain(q*vec2(3.7,1.4));
           float beds=grain(q*vec2(.72,.39))*.43+grain(q*vec2(1.73,3.8))*.33
             +.16*grain(q*vec2(.95,11.14))+.08*chips;
           float vein=smoothstep(.57,.77,beds+.12*(stains-.5));
@@ -329,7 +350,7 @@ export function shoreMaterial(noise,bank) {
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.054,.096,.059),moss*.83);
           float fault=grain(q*vec2(2.13,10.42));
           float bed=grain(q*vec2(.34,1.36));
-          float ledge=smoothstep(.15,.65,N.y);
+          float ledge=smoothstep(.27,.79,N.y+.67*(chips-.5));
           float crag=smoothstep(.32,.79,.38*fault+.32*chips+.31*stains);
           diffuseColor.rgb*=.13+.65*beds+.51*chips+.21*stains;
           diffuseColor.rgb*=.47+.69*crag+.15*bed;
@@ -341,31 +362,44 @@ export function shoreMaterial(noise,bank) {
           diffuseColor.rgb+=vec3(.067,.082,.083)*spray;
           // Exposed rock catches the sun in broken planes above the
           // dark scrub. Keep the long contours visible in the sea haze.
-          float distanceBand=smoothstep(51.,113.,length(c.xz));
-          vec2 spurs=vec2(c.x*.93+c.z*.35-.325*c.y,c.z*.97-c.x*.515-.63*c.y);
+          float distanceBand=smoothstep(51.,113.,radius);
+          float gull=grain(base*.39)+.44*grain(base*.93);
+          vec3 worn=vColor.rgb*(.35+.21*bed+.24*vein);
+          diffuseColor.rgb=mix(diffuseColor.rgb,worn,.41+.22*smoothstep(85.,160.,radius));
+          vec2 spurs=radial*(59.+1.27*c.y+.43*radius)+vec2(gull*.82,0.63*stains);
           float gullies=grain(spurs*.218)+.355*grain(spurs*.638);
           float face=smoothstep(.38,.97,gullies+.15*chips+.21*N.y);
           float shoulder=smoothstep(.45,9.7,c.y);
-          float flank=smoothstep(104.,121.,length(c.xz))*(1.-smoothstep(148.,162.,length(c.xz)));
-          float lip=pow(max(0.,dot(N,solar)),.82)*(1.-.55*flank);
+          float flank=smoothstep(104.,121.,radius)*(1.-smoothstep(148.,162.,radius));
+          float lip=pow(max(0.,dot(N,solar)),.82)*(1.-.55*flank)*(.54+.84*crag);
           diffuseColor.rgb*=mix(1.,.51+.72*face+.29*lip,distanceBand);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.348,.289,.22),distanceBand*shoulder*face*(.026+.33*lip));
           // Pale scarps break through cool brush. The ridges carry
           // more reflected skylight than the hollows between them.
-          float ridge=smoothstep(99.,147.,length(c.xz));
+          float ridge=smoothstep(62.,179.,radius);
           vec2 swale=vec2(c.x*.235-c.z*.088-.072*c.y,c.y*.283+.06*c.x+.084*c.z);
           swale+=vec2(.21+.69*grain(swale*1.24),.23*stains);
           float outcrop=smoothstep(.5,.80,grain(swale*.53)*.51+.33*grain(swale*1.09)+.16*bed);
-          float scar=smoothstep(.37,.62,.31*fault+.48*chips+.21*crag);
-          float shelf=ridge*shoulder*outcrop*scar*(.63+.37*face);
+          float scar=smoothstep(.24,.81,.31*fault+.42*chips+.27*crag);
+          outcrop=mix(outcrop,smoothstep(.54,.96,gull+.19*fault),.57);
+          float talus=smoothstep(.32,.72,.24*grain(q*6.1)+.34*grain(q*3.5)+.38*grain(base*1.93));
+          float shelf=ridge*shoulder*outcrop*scar*(.57+.43*face);
           diffuseColor.rgb+=vec3(.094,.11,.115)*shelf;
+          diffuseColor.rgb*=.66+.77*talus;
+          totalEmissiveRadiance+=vec3(.023,.032,.026)*talus*(.44+.56*outcrop);
           float crown=flank*smoothstep(5.,13.,c.y);
           diffuseColor.rgb*=mix(vec3(1.),vec3(.483,.656,.689),crown);
           totalEmissiveRadiance+=vec3(.073,.059,.034)*shelf*(.57+lip);
           totalEmissiveRadiance+=vec3(.032,.052,.062)*horizon*(1.-salt)*(.5+fault);
           totalEmissiveRadiance+=vec3(.040,.031,.018)*distanceBand*face*shoulder*lip;
-        }else
+        }else{
         #endif
+        vec2 q=vec2(modelPoint.x*.732+modelPoint.z*.861,
+          modelPoint.y+.154*modelPoint.x-.167*modelPoint.z);
+        q.x+=.56*sin(modelPoint.z*.54+modelPoint.x*.15+modelPoint.y*.11)+.19*grain(modelPoint.yz*.97);
+        q.y+=.97*grain(modelPoint.xz*.77)+.66*grain(modelPoint.xy*.98)+.25*grain(modelPoint.zy*2.23);
+        float chips=grain(q*10.4);
+        float stains=grain(q*vec2(4.35,.78));
         if(shore>1.5 && shore<2.5){
           // Look through the wheelhouse at the opposite reveal. Move
           // the reflected sky across the pane independently of the fittings.
@@ -549,6 +583,7 @@ export function shoreMaterial(noise,bank) {
           float stain=smoothstep(.41,.84,.4*stains+.35*chips+.25*grain(q*.99));
           diffuseColor.rgb*=.79+.31*chips+.18*stains;
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.085,.046,.029),stain*.32);
+        }
         #endif
         }
       `).replace('#include <colorspace_fragment>',`
@@ -580,6 +615,8 @@ export function shoreMaterial(noise,bank) {
           vec3 scatter=mix(vec3(.36,.454,.49),vec3(.789,.592,.341),beam);
           fogged+=depthBand*vec3(-.045,-.021,.002)*(1.-.61*shelf)*(.73+.27*bank);
           fogged+=vec3(.017,.022,.019)*shelf*(.7+.3*plume);
+          fogged=mix(fogged,mix(vec3(.094,.144,.177),vec3(.358,.261,.183),beam),
+            depthBand*(.19+.17*shelf));
           fogged=mix(fogged,scatter,.365*cloud);
         }
         #endif

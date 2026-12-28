@@ -30,6 +30,15 @@ try{
     // the scene, so these are hit tests, never a substitute for device FPS.
     const emulate=process.env.TIDAL_INSETS==='1' && ['phone','tablet'].includes(id)
     if(emulate)assert.equal(name,'chromium','Safe-area overrides require Chromium')
+    // Test the space used by the third action without invoking a share
+    // sheet or sending a file. This extra pass is reported separately.
+    const sharing=touch && process.env.TIDAL_TEST_SHARE==='1'
+    if(sharing)await page.addInitScript(()=>{
+      Object.defineProperties(navigator,{
+        canShare:{value:({files})=>files.length===1},
+        share:{value:async({files})=>{window.testShare=await files[0].text()}}
+      })
+    })
     const cdp=emulate?await context.newCDPSession(page):null
     let bounds={left:0,right:0,top:0,bottom:0}
     async function insets(portrait=false){
@@ -163,15 +172,98 @@ try{
       await expect($('sampleInfo')).toContainText(software?'软件绘制':compat?'兼容绘制':'WebGL 2')
       await expect($('sampleSize')).toContainText('场景 '+buffer.join(' × ')+' px')
       await expect(page.locator('#receipts tr')).toHaveCount(inputs.length)
+      const completed=inputs.filter(e=>e.drawn!=null)
+      assert.ok(completed.length,'no WebGL completion observed')
+      for(const e of completed){
+        assert.equal(e.kind,'fire')
+        assert.ok(e.receipt>=0 && e.drawn>=e.receipt && e.drawn<=3000)
+        if(thread==='worker')assert.equal(e.drawn,e.receipt)
+      }
+      const ms=completed.map(e=>e.drawn).sort((a,b)=>a-b)
+      assert.equal(summary.drawn,ms[Math.ceil(ms.length*.5)-1])
+      console.log(prefix,'confirmed',ms.length,summary.drawn)
+      await expect(page.locator('#eventInfo')).toContainText('按下到绘制确认')
+      await expect($('readSample')).toHaveText('看曲线')
+      await unobstructed('#readSample,#saveSample,#shareSample')
+      if(sharing){
+        await expect($('shareSample')).toBeInViewport({ratio:.98})
+        await tap('shareSample')
+        await page.waitForFunction(()=>window.testShare)
+        assert.deepEqual(JSON.parse(await page.evaluate(()=>window.testShare)),record)
+      }
+      await tap('readSample')
+      const reader=page.frameLocator('#readFrame')
+      await expect(reader.locator('#slots')).toBeVisible()
+      await expect(reader.locator('#slotB')).toBeHidden()
+      await expect(reader.locator('#pickA option')).toHaveCount(1)
+      await expect(reader.locator('#slotA')).toContainText('本机试射')
+      await expect(reader.locator('#slotA dd').first()).toContainText(String(summary.sceneHz))
+      await expect(reader.locator('#triggers button')).toHaveCount(inputs.filter(i=>i.kind==='fire').length)
+      await unobstructed('#readDialog,#closeReader')
+      await expect(reader.locator('#chart')).toBeInViewport({ratio:.87})
+      await shot('trace')
+      const excess=await reader.locator('html').evaluate(el=>el.scrollWidth-el.clientWidth)
+      assert.ok(excess<=1,'overflow '+excess)
+      await press(reader.locator('#triggers button').last())
+      await expect(reader.locator('#triggers button').last()).toHaveAttribute('aria-pressed','true')
+      await tap('closeReader')
+      await expect($('readDialog')).toBeHidden()
       if(touch){
         await rotate(true)
         await fits('localLab')
         await unobstructed('#localLab,#testAuto')
+        await expect($('testReturn')).toBeInViewport({ratio:.97})
+        if(sharing){
+          await unobstructed('#readSample,#saveSample,#shareSample')
+          await expect($('shareSample')).toBeInViewport({ratio:.98})
+        }
         await shot('report')
         await rotate(false)
       }
       await tap('testReturn')
+      await expect($('localLab')).toBeHidden()
+      await expect($('resume')).toBeVisible()
+      await expect($('localReport')).toBeInViewport({ratio:.98})
+      await expect($('abandon')).toBeInViewport({ratio:.98})
+      await unobstructed('#localReport,#abandon,#resume')
+      await shot('test-pause')
+      if(touch && name==='chromium'){
+        // Continue after the automatic trial. A vertical pan used to be
+        // invisible to the timing page. No game state is injected.
+        const touchSession=cdp||await context.newCDPSession(page)
+        await tap('resume')
+        await expect($('modal')).toBeHidden()
+        const turn=await $('world').evaluate(el=>el.framing?.turn??0)
+        const touchAt=(type,y)=>touchSession.send('Input.dispatchTouchEvent',{type,
+          touchPoints:y==null?[]:[{x:Math.round(width*.55),y:Math.round(height*y),id:1}]})
+        await touchAt('touchStart',.52)
+        await touchAt('touchMove',.41)
+        await touchAt('touchMove',.37)
+        await touchAt('touchEnd')
+        await page.waitForFunction(n=>document.querySelector('#world').framing?.turn>n,turn)
+        await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+        await tap('pause')
+        await expect($('resume')).toBeVisible()
+        const remaining=await $('time').textContent()
+        await tap('localReport')
+        await expect($('readSample')).toBeHidden()
+        const report=page.waitForEvent('download')
+        await tap('saveSample')
+        const live=JSON.parse(await readFile(await (await report).path(),'utf8'))
+        const extra=live.inputs.slice(inputs.length)
+        assert.ok(live.resumed && extra.length===1 && extra[0].kind==='turn' && extra[0].receipt>0,JSON.stringify(extra))
+        assert.ok(!/clientX|clientY|pointerId|yaw|pitch/.test(JSON.stringify(live)))
+        console.log(prefix,'manual vertical swipe confirmed',extra[0].receipt)
+        await tap('testReturn')
+        await expect($('localLab')).toBeHidden()
+        await expect($('abandon')).toBeVisible()
+        await expect($('time')).toHaveText(remaining)
+        if(!cdp)await touchSession.detach()
+      }
       await tap('abandon')
+      await expect($('back')).toBeInViewport({ratio:.97})
+      await expect($('localReport')).toBeInViewport({ratio:.98})
+      await shot('test-end')
       await tap('back')
       await $('home').waitFor()
       await shot('lobby')
@@ -218,11 +310,56 @@ try{
         await expect($('message')).toContainText('击倒')
         await tap('pause')
         await expect(page.locator('.touchGuide')).toBeVisible()
+        const path=await $('world').evaluate(c=>[c.width,c.height,c.dataset.software,c.dataset.compat])
+        await expect($('raidQuality')).toContainText(path.slice(0,2).join(' × '))
+        await expect($('raidQuality')).toContainText(path[2]==='true'?'软件绘制':path[3]==='true'?'兼容绘制':'WebGL 2')
         await expect(page.locator('.gestures svg')).toHaveCount(5)
         await unobstructed('.pauseActions button')
         await expect($('resume')).toBeInViewport({ratio:.98})
         await expect($('abandon')).toBeInViewport({ratio:.98})
         await shot('pause')
+        // A real resize can happen while *both* thumbs are still down.
+        // Use Chromium's multi-contact input on the running range, check a
+        // live timer as well as the stopped controls, then take another shot.
+        if(name==='chromium'){
+          const session=cdp||await context.newCDPSession(page)
+          const point=async(el,id)=>{
+            const box=await el.boundingBox()
+            assert.ok(box)
+            return {id,x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2)}
+          }
+          const contact=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
+          await tap('resume')
+          await tap('weapon')
+          await state('held','ar')
+          await expect($('ammo')).toHaveText('30')
+          await state('motion','still')
+          const trigger=page.locator('[data-input=fire]')
+          const pad=await point($('pad'),1),fire=await point(trigger,2)
+          const walk={...pad,y:pad.y-21}
+          await contact('touchStart',pad)
+          await contact('touchMove',walk)
+          await contact('touchStart',walk,fire)
+          await state('motion','moving')
+          await expect($('ammo')).not.toHaveText('30')
+          await rotate(true)
+          await state('motion','still')
+          await expect($('pad')).not.toHaveClass(/outer/)
+          await contact('touchCancel')
+          const left=Number(await $('ammo').innerText())
+          assert.ok(left>0 && left<30)
+          const clock=await $('time').innerText()
+          await expect($('time')).not.toHaveText(clock)
+          await expect($('ammo')).toHaveText(String(left))
+          await shot('released')
+          await trigger.tap()
+          await expect($('ammo')).toHaveText(String(left-1))
+          await rotate(false)
+          await playable()
+          await tap('pause')
+          if(!cdp)await session.detach()
+          console.log(prefix,'turned mid-burst, stopped both inputs, tapped again',left,left-1)
+        }
         await tap('abandon')
         await tap('back')
         await $('home').waitFor()

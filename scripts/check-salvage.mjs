@@ -39,12 +39,12 @@ function play(seed,collect,heal){
   hold(32,{search:true})
   assert.equal(p.bag.length,1)
   const first=p.value
-  // Take two measured pairs on the same bearing. Allow the actual
-  // recoil to settle between them. Keep the original 0.8 s on this spot.
+  // Two measured pairs and a deliberate turn between them. The rear
+  // sentry is now visible to the left. Recenter before leaving cover.
   hold(6,{fire:true})
-  hold(6,{})
-  hold(6,{fire:true})
-  hold(6,{})
+  hold(6,{yaw:-.0414})
+  hold(6,{fire:true,yaw:-.0414})
+  hold(6,{yaw:0})
   assert.equal(p.kills,2)
   let wait=0
   // Always face the original heading. Read the rounded HUD distance,

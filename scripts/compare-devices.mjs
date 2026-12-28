@@ -27,7 +27,7 @@ for(const root of sources){
     const data=Object.fromEntries(shape.map(k=>[k,r[k]]))
     for(const key of ['buffer','resolution'])data[key]=r[key].slice(0,2)
     data.gaps=r.gaps.map(([t,gap])=>[t,gap])
-    data.inputs=r.inputs.map(({at,kind,hud,receipt,held})=>({at,kind,hud,receipt,held}))
+    data.inputs=r.inputs.map(({at,kind,hud,receipt,drawn,held})=>({at,kind,hud,receipt,drawn,held}))
     assert.ok(data.inputs.some(v=>v.kind==='fire' && v.receipt!=null))
     samples.push({title:browsers[engine]+' · '+devices[device],data})
     console.log(file,r.base.slice(0,12),r.summary.sceneHz,r.summary.p95)

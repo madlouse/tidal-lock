@@ -58,6 +58,9 @@ export async function softwareLayer(renderer,scene,camera){
   const groups=Array.from({length:11},()=>[])
   const fixed=Array.from({length:6},()=>[])
   const previous=new T.Matrix4()
+  const stationary=new T.Vector3(),lastLook=new T.Vector3()
+  const look=new T.Vector3()
+  let lens
   const skip=[],frustum=new T.Frustum(),view=new T.Matrix4(),size=new T.Vector2()
   let kit=null,sky=false
   function collect(o){
@@ -99,7 +102,11 @@ export async function softwareLayer(renderer,scene,camera){
         mat.userData.pupil.value.toArray(uniforms,52)
         uniforms[55]=mat.userData.sunShade?.value||0
       }
-      wasm.draw(id,ptr,v,index,count,tex,mat.map?.image.width||0)
+      // Shared equipment can expose just the lit part of a display.
+      // Keep its full, immutable index buffer resident between draws.
+      const range=o.geometry.drawRange
+      const start=range.start,n=Math.min(range.count,count-start)
+      if(n>0)wasm.draw(id,ptr,v,index+start*4,n,tex,mat.map?.image.width||0)
     }
     if(!keep)list.length=0
   }
@@ -133,9 +140,15 @@ export async function softwareLayer(renderer,scene,camera){
   // the growable scratch memory. The actor materials own this texture.
   const textureCube=new T.CubeTexture(faces)
   textureCube.needsUpdate=true
+  function composite(){
+    renderer.autoClear=true
+    renderer.render(quad,camera)
+    renderer.autoClear=false
+    renderer.render(scene,camera)
+  }
   return {
     probe:{texture:textureCube,dispose:()=>textureCube.dispose()},
-    render(){
+    render(prime){
       scene.updateMatrixWorld()
       camera.updateMatrixWorld()
       frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
@@ -144,6 +157,15 @@ export async function softwareLayer(renderer,scene,camera){
       const w=size.x,h=size.y
       const resize=w!==colorMap.image.width || h!==colorMap.image.height
       const repeat=!resize && view.equals(previous)
+      // A burst can move the view every frame without moving the eye.
+      // Once the zoom settles, keep a fresh static projection for small
+      // rotations, even while the weapon is still returning to centre.
+      look.setFromMatrixColumn(camera.matrixWorld,2)
+      const hold=repeat || (!resize && lens===camera.fov && stationary.equals(camera.position) &&
+        lastLook.distanceToSquared(look)<.0004)
+      lens=camera.fov
+      stationary.copy(camera.position)
+      lastLook.copy(look)
       if(!repeat)previous.copy(view)
       if(resize){
         for(const map of [colorMap,depthMap]){
@@ -161,20 +183,27 @@ export async function softwareLayer(renderer,scene,camera){
       if(wasm.restoreDock(repeat)){
         for(const list of fixed)list.length=0
       }else{
-        if(repeat)wasm.expand()
+        if(hold)wasm.expand()
         for(let i=1;i<=5;i++)draw(i,fixed[i])
-        if(repeat)wasm.storeDock()
+        if(hold)wasm.storeDock()
       }
       for(let i=1;i<=9;i++)draw(i)
       wasm.skyline()
       draw(10)
       wasm.resolveDock()
+      wasm.edges()
       quad.material.uniforms.projection.value.set((1-m[10])*.5,m[14]*.5)
       colorMap.needsUpdate=depthMap.needsUpdate=true
-      renderer.render(quad,camera)
-      renderer.autoClear=false
+      // The two presentation passes share the same opaque colour and depth,
+      // so warming WebGL never advances the dock cache or the simulation.
       for(const o of skip)o.layers.disable(0)
-      try{renderer.render(scene,camera)}finally{
+      try{
+        if(prime){
+          const release=prime()
+          try{composite()}finally{release()}
+        }
+        composite()
+      }finally{
         for(const o of skip)o.layers.enable(0)
         skip.length=0
         renderer.autoClear=true

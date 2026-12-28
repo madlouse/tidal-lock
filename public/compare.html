@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1419">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>画质对照 · 潮汐禁区</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:dark;
+  --paper:#ecf3f1;--mist:#adc2c9;--dim:#8fa7b0;--line:#2a414a;--deep:#060e12;
+  --mint:#78eed3;--amber:#ffa248;--well:#0e2028;--bg:#0b171d;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --n:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:16px/1.6 var(--sans);font-variant-numeric:tabular-nums;color:var(--paper);background:var(--deep)
+}
+*{box-sizing:border-box}
+body{margin:0;min-width:0;background:radial-gradient(ellipse at 26% 0%,#152c34,transparent 72vw),linear-gradient(145deg,#0a161d,transparent 80%);
+  padding:0 max(14px,env(safe-area-inset-right),3.2vw) env(safe-area-inset-bottom,0px) max(14px,env(safe-area-inset-left),3.2vw)}
+body,h1,h2,h3,p,figure{margin:0}
+button,input,a,summary{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer;color:inherit}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #ffbd74;outline-offset:3px}
+[hidden]{display:none!important}
+.button,.brand,header,footer,.group,.key,.tools,.step,.pick,.spot,.cap,.toggle,.section-title,.entry,.levels,.numbers{display:flex;align-items:center}
+header,footer,.section-title,.levels,.cap,.tools{justify-content:space-between}
+main,header,footer{width:min(100%,1460px);margin:auto}
+header{padding:max(17px,env(safe-area-inset-top)) 0 17px;border-bottom:1px solid var(--line);gap:14px}
+.brand{gap:14px;white-space:nowrap}
+.brand svg{width:42px}
+.brand strong{font-size:21px;font-weight:900;letter-spacing:.1em}
+.brand small{font:700 11px/1 var(--n);letter-spacing:.22em;margin-left:2px;color:var(--mist);border-left:1px solid #56717a;padding:2px 0 2px 19px}
+.group{gap:16px}
+.button{justify-content:center;gap:8px;padding:0 18px;min-height:45px;font-weight:750;font-size:15px;text-align:center}
+.button.hot{background:var(--amber);color:#091419;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.button.hot:focus-visible{box-shadow:inset 0 0 0 4px white}
+.button.hot:hover{background:#ffb363;text-decoration:none}
+.button svg,.key svg,.step svg,.toggle svg,.pick svg,.section-title svg{width:20px;height:20px;flex:none}
+svg{display:block}
+button[aria-pressed=false] .stop,button[aria-pressed=true] .start{display:none}
+header .button:not(.hot){color:var(--paper)}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) clamp(224px,21.4vw,315px);gap:clamp(20px,2.5vw,42px);
+  grid-template-areas:"screen rail" "caption rail";grid-template-rows:auto 1fr;padding:clamp(18px,2.4vw,42px) 0 29px;row-gap:21px}
+.rail{grid-area:rail;padding-top:3px;min-width:0}
+.screen{grid-area:screen;min-width:0;align-self:start}
+.legend{grid-area:caption;min-width:0}
+.rail>p,.legend p,.reading p,.method p,.notes,footer{color:var(--mist);text-wrap:pretty}
+.kicker{font:700 11px/1.4 var(--n);letter-spacing:.16em;color:var(--amber);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:23px;height:11px;transform:skew(-23deg);background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px);margin-left:3px}
+h1{font-size:clamp(27px,2.65vw,42px);letter-spacing:.03em;font-weight:850;line-height:1.2;margin:9px 0 11px}
+h2{font-size:clamp(20px,1.8vw,27px);line-height:1.4;letter-spacing:.025em}
+h3{font-size:17px}
+.rail>p{font-size:14px}
+.picks{margin:clamp(14px,1.65vw,24px) 0 0;display:grid;gap:9px}
+.pick{position:relative;gap:clamp(10px,.9vw,13px);text-align:left;line-height:1.4;width:100%;padding:10px;font-weight:700;
+  background:linear-gradient(110deg,#172c35d9,#102128a6);border:1px solid transparent;min-height:64px}
+.pick svg{margin-left:auto;width:16px;color:#78929c}
+.pick:hover,.tools button:hover,.step button:hover,.levels button:hover{background-color:#243943}
+.pick[aria-pressed=true]{border-color:#ffa24899;background:linear-gradient(100deg,#58362687,#251e1aa8)}
+.pick[aria-pressed=true] svg,.pick[aria-pressed=true] small{color:var(--amber)}
+.pick[aria-pressed=true]:before{position:absolute;content:"";left:-1px;width:3px;background:var(--amber);top:0;bottom:0}
+.pick span{display:block;min-width:0;font-size:15px}
+.pick small{display:block;color:var(--dim);font:600 11px/1.1 var(--n);letter-spacing:.05em;margin-bottom:6px}
+.pick img{width:clamp(66px,6.5vw,104px);aspect-ratio:1.5;object-fit:cover;flex-shrink:0}
+#gesture{font-size:13px;color:var(--mist);padding:15px 0 4px}
+.spot{gap:10px;flex-wrap:wrap;justify-content:start;border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.spot a{display:inline-flex;gap:7px;align-items:center;min-height:44px;font-size:14px;font-weight:700}
+.spot svg{width:17px;height:17px}
+.cap{padding:0 0 6px;gap:20px}
+.numbers{color:#b8cfd6;font:600 13px/1.4 var(--n);gap:15px;white-space:nowrap}
+.numbers em{font-style:normal;color:var(--amber)}
+.legend p{font-size:15px;max-width:52em}
+.frame{position:relative;display:grid;place-items:center;background:#04090d;aspect-ratio:16/9;overflow:hidden;isolation:isolate;box-shadow:0 12px 40px #0003}
+.stage{--split:38%;--z:1;--cx:50%;--cy:57%;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;cursor:ew-resize;-webkit-user-select:none;outline-offset:-3px}
+.stage[data-zoom=true]{--z:2.4}
+.stage[data-motion=true]{aspect-ratio:704/622;height:100%;width:auto;max-width:100%;--cy:49%;--cx:49%;--z:1}
+.stage[data-motion=true][data-zoom=true]{--z:1.65}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.layer img{width:100%;height:100%;display:block;transform-origin:var(--cx) var(--cy);transform:scale(var(--z))}
+#leftSide{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.divider{position:absolute;pointer-events:none;top:0;bottom:0;left:var(--split);transform:translateX(-50%);width:2px;background:#e8f7f4;box-shadow:0 0 5px #0008}
+.handle{display:grid;position:absolute;place-items:center;top:75%;left:50%;transform:translate(-50%,-50%);width:43px;height:43px;background:#07171ded;
+  border:2px solid #e8f7f4;border-radius:50%;box-shadow:0 2px 15px #0004}
+.handle svg{width:28px;height:28px}
+.stage[data-edge=true] .divider{opacity:0}
+.stage:focus-visible{outline:3px solid #ffd699}
+.frame[data-ready=false] .stage{visibility:hidden}
+.wait{position:absolute;display:flex;gap:12px;align-items:center;justify-content:center;background:#0c1b22ed;padding:8px 18px;color:#fbede0;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;font-size:14px;box-shadow:0 0 24px #0005}
+.wait button{min-height:44px;min-width:50px;color:var(--amber);font-weight:700}
+.panel{position:relative;border:1px solid #38505a;background:#0a171e}
+.toolbar{background:#0c1b22}
+.levels{gap:6px;border-bottom:1px solid var(--line)}
+.key,.toggle{min-height:46px;justify-content:center;gap:9px;font-weight:700;font-size:14px;line-height:1.2}
+.key{padding:0 14px}
+.key .dot{width:8px;height:8px;background:var(--color);clip-path:polygon(30% 0,100% 0,70% 100%,0% 100%)}
+.key.low{--color:var(--amber)}.key.fine{--color:var(--mint)}
+.key small{font:500 13px var(--n);color:var(--mist)}
+.key[aria-pressed=true]{color:var(--color);background:#ffffff0c}
+.toggle{padding:0 10px;color:var(--mist);font-size:13px}
+.toggle svg{width:17px}
+.tools{gap:5px;padding:0 6px 0 14px;min-height:48px}
+.tools .group{gap:4px;margin-left:auto}
+.tools .vital{font-size:13px;color:#aac1c8;line-height:1.3}
+.vital strong{color:var(--paper);font:600 14px var(--n)}
+.tools .toggle[aria-pressed=true]{color:var(--amber)}
+.step{gap:8px;min-width:0;flex:1;max-width:530px}
+.step button{height:44px;min-width:36px;display:grid;place-items:center}
+.step input{min-width:40px;flex:1;width:100%;accent-color:var(--amber);cursor:ew-resize;height:32px;margin:0 3px}
+.step output{font:600 13px var(--n);color:var(--amber);min-width:4ch;white-space:nowrap}
+.step button:disabled{color:#445a64;cursor:default}
+.step label{display:flex;align-items:center;min-width:0;flex:1}
+.step #slow{display:flex;align-items:center;justify-content:center;font-weight:650;font-size:13px;gap:6px}
+.tools:has(.step:not([hidden])){padding-left:8px}
+.sections{border-top:1px solid var(--line);padding:clamp(24px,3vw,46px) 0}
+.reading{display:grid;grid-template-columns:1fr auto;gap:26px 7%;align-items:center}
+.reading h2,.media h2{margin-bottom:11px}
+.reading p{max-width:52em;font-size:15px;line-height:1.8}
+.entry{gap:24px;flex-wrap:wrap;margin-top:20px}
+.entry>a:not(.hot){font-size:15px;font-weight:700;display:flex;align-items:center;min-height:44px;gap:7px}
+.entry svg{width:18px}
+.scan{display:flex;gap:clamp(15px,2.1vw,29px)}
+.scan a{display:grid;justify-items:center;gap:9px;color:var(--paper);font-size:14px}
+.scan img{display:block;width:clamp(104px,9vw,130px);image-rendering:pixelated}
+.method{margin:0;border-top:1px solid var(--line)}
+.method details{padding:15px 0}
+summary{display:flex;min-height:44px;align-items:center;gap:10px;font-size:15px;color:var(--mist);font-weight:600;list-style:none}
+summary::after{content:"+";margin-left:auto;font:22px var(--n);color:var(--mist)}
+details[open] summary:after{content:"−"}
+summary::-webkit-details-marker{display:none}
+.method p{font-size:14px;max-width:75em;margin:10px 0}
+footer{padding:18px 0 26px;font-size:13px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+footer a{min-height:44px;display:flex;align-items:center;gap:5px}
+footer svg{width:15px;height:15px}
+body.expanded{overflow:hidden;overscroll-behavior:none}
+.expanded .screen{position:fixed;inset:0;z-index:40;background:#010608;display:grid;place-items:center;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.expanded .panel{width:100%;max-width:max(636px,var(--limit));border:0;background:transparent}
+.expanded .frame{width:100%;max-width:var(--limit);margin:auto;box-shadow:none}
+.expanded .tools{background:var(--bg)}
+.expanded .frame:has(.stage[data-motion=true]){aspect-ratio:704/622}
+.expanded .stage[data-motion=true]{width:100%;height:auto}
+.expanded .levels{border-top:1px solid var(--line)}
+@media(max-width:1110px) and (min-width:901px){
+  .rail .kicker{font-size:10px}.rail h1{margin-top:7px}
+  .pick{padding:7px;gap:9px}.pick img{width:62px}.pick span{font-size:14px}
+  #gesture{padding-top:10px}.spot{padding-top:5px;margin-top:6px}
+  .legend p{font-size:14px}.tools .vital{font-size:12px}
+}
+@media(max-width:900px){
+  .deck{grid-template-areas:"rail" "screen" "caption";grid-template-columns:minmax(0,1fr);row-gap:16px;padding:18px 0 23px}
+  .rail{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:0}
+  .rail h1{font-size:23px;margin:0}
+  .rail .kicker,.rail .intro,.rail .spot{display:none}
+  .rail .picks{order:3;flex:1 1 100%;margin:0;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pick{padding:7px 9px;min-height:49px;gap:9px}.pick img{width:51px}
+  .pick small{font-size:10px;margin-bottom:3px}.pick span{font-size:14px}
+  #gesture{padding:0;font-size:13px;margin-left:auto}
+  .button{font-size:14px;padding:0 13px}
+  .brand{gap:10px}.brand small{display:none}
+  .reading{grid-template-columns:1fr;gap:18px}
+  .scan{justify-content:flex-start}
+}
+@media(max-width:680px){
+  header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+  .brand strong{font-size:17px;letter-spacing:.04em}.brand svg{width:29px}.brand{gap:7px}
+  .group{gap:7px}
+  .deck{row-gap:13px;padding-top:16px}.rail h1{font-size:21px}
+  .pick{padding:6px 4px;text-align:center;justify-content:center}
+  .pick span{font-size:14px}.pick svg,.pick img{display:none}
+  .key{gap:6px;font-size:13px;padding-inline:10px}
+  .key small{font-size:11px}.toggle{gap:4px;padding:0 7px;font-size:13px}
+  .levels{gap:0}.key,.toggle{min-height:44px}.handle{width:34px;height:34px}.handle svg{width:21px}
+  .button{padding:0 10px;gap:5px;font-size:14px}
+  .tools{padding-inline:8px 2px;min-height:44px}
+  .tools .vital{font-size:12px}.vital strong{font-size:12px}
+  .tools .group{gap:2px}
+  .tools:has(.step:not([hidden])){flex-wrap:wrap;gap:0;padding:0 3px}
+  .step{gap:1px;flex:1 1 100%;max-width:none;min-width:0;padding-left:6px}
+  .step button{min-width:38px}.step #slow{padding:0 4px}
+  .tools:has(.step:not([hidden])) .group{border-top:1px solid var(--line);width:100%;justify-content:end}
+  .legend p,.reading p{font-size:14px}.numbers{font-size:12px;gap:8px}
+  .cap{gap:6px}.cap h2{font-size:19px}
+  .scan img{width:112px}.scan{gap:26px}
+  .entry{gap:16px}.entry a{font-size:14px}
+  .reading h2{font-size:20px}
+}
+@media(max-width:470px){
+  #gesture{font-size:12px}.rail{gap:9px 0}
+  .key{display:grid;grid-template-columns:auto 1fr;padding-inline:8px;gap:0 6px;align-content:center;justify-items:start}
+  .key .dot{grid-row:1/3}.key small{display:block;margin-top:3px}.key.fine{justify-items:end}
+  .key.fine .dot{grid-column:2}
+  .button svg,.vital .cut{display:none}
+  .stage[data-motion=true]{width:100%;height:auto}
+  .frame:has(.stage[data-motion=true]){aspect-ratio:704/622}
+  .tools .vital{white-space:nowrap}.tools .toggle{padding:0 6px}
+  .button{padding:0 7px}.group{gap:3px}
+}
+@media(max-width:382px){
+  .brand strong{font-size:15px}.brand svg{width:24px}.brand{gap:5px}
+  header{gap:5px}.button{font-size:13px}.rail h1{font-size:19px}
+  #gesture{font-size:11px}.pick span{font-size:13px}
+  .tools .vital{font-size:11px}.tools .toggle{font-size:12px}
+  .cap h2{font-size:17px}.numbers em{display:none}
+  .levels .toggle svg{display:none}
+  .step #slow{font-size:12px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  header{padding-block:4px}
+  .deck{padding-top:8px;row-gap:8px}.rail{gap:6px}
+  .rail h1,.rail #gesture{display:none}
+  .pick{min-height:44px;padding-block:4px}.pick img{width:43px}
+  .expanded .tools:has(.step:not([hidden])){flex-wrap:nowrap}
+  .expanded .tools:has(.step:not([hidden])) .group{width:auto;white-space:nowrap;border-top:none}
+  .expanded .tools .step{min-width:38%}
+  .expanded .tools .group{margin-left:12px}
+}
+@media(max-height:510px) and (max-width:528px) and (orientation:landscape){
+  .expanded .tools .toggle span,.expanded .tools #slow span{display:none}
+  .expanded .tools .toggle{min-width:39px}
+  .expanded .tools .group{margin-left:6px}
+  .expanded .tools .step button{min-width:34px}
+}
+@media(forced-colors:active){.pick[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}.divider{background:CanvasText}.key[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 54"><path d="M0 7h35l-6 10H6zm10 16h16l-6 10h-4zm12 16L43 3h13L29 51z" fill="#ff902e"/><path d="M66 7L45 43H33L54 7zM47 49l15-26v14L55 49z" fill="#f5fbfc"/></svg>
+<strong>潮汐禁区</strong><small>TIDAL LOCK</small></div>
+  <nav class="group" aria-label="进入游戏">
+    <a class="button" href="/">进大厅</a>
+    <a class="button hot" href="/check.html">试射 18 秒 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section class="deck" aria-labelledby="heading">
+    <aside class="rail">
+      <div class="kicker">FIELD TEST</div>
+      <h1 id="heading">画质对照</h1>
+      <p class="intro">同一场交火，两种画质。把分界线拖过守卫的头盔，看看边缘和反光。</p>
+      <div class="picks" role="group" aria-label="交火片段">
+        <button class="pick" data-scene="155" aria-pressed="true">
+          <img src="frames/155-1.webp" alt=""><span><small>F155</small>近身交火</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button class="pick" data-scene="41" aria-pressed="false">
+          <img src="frames/41-1.webp" fetchpriority="low" alt=""><span><small>F041</small>右肩点射</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button class="pick" data-scene="179" aria-pressed="false">
+          <img src="frames/179-1.webp" fetchpriority="low" alt=""><span><small>F179–188</small>侧步慢放</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p id="gesture">左右拖动分界线，或点选单档查看</p>
+      <div class="spot"><a href="/devices.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg> 对比试射记录 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    </aside>
+
+    <div class="screen" aria-label="双画质分屏" role="group">
+      <div class="panel">
+        <div class="toolbar">
+          <div class="levels">
+            <button class="key low" id="low" aria-pressed="false" aria-label="只看节能画面">
+              <span class="dot"></span>节能<small>640 × 360</small>
+            </button>
+            <button class="toggle" id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 5H3v14h5m8 0h5V5h-5"/></svg>还原分屏</button>
+            <button class="key fine" id="fine" aria-pressed="false" aria-label="只看精细画面">
+              <span class="dot"></span>精细<small>2560 × 1440</small>
+            </button>
+          </div>
+        </div>
+        <figure id="frame" class="frame" data-ready="false">
+          <div class="stage" id="stage" tabindex="0" role="slider" aria-label="左侧节能画面占比" aria-describedby="sceneInfo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38">
+            <div class="layer" id="rightSide"></div>
+            <div class="layer" id="leftSide"></div>
+            <div class="divider"><div class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-12-4-4 4 4 4m8-8 4 4-4 4"/></svg></div></div>
+          </div>
+          <div class="wait" id="wait" role="status"><span id="status">正在对齐画面…</span><button id="retry" hidden>重试</button></div>
+        </figure>
+        <div class="tools">
+          <div class="vital" id="vital"><span class="cut"><strong>SM-36</strong>　/　</span>生命 <strong id="hp">85</strong>　余弹 <strong id="mag">36</strong></div>
+          <div class="step" id="step" hidden>
+            <button id="slow" aria-pressed="false" aria-label="以六分之一速度循环播放">
+              <svg aria-hidden="true" class="start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg><svg aria-hidden="true" class="stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14m10 0V5"/></svg><span>慢放</span>
+            </button>
+            <button id="prev" aria-label="上一帧"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14m14-14L9 12l10 7z"/></svg></button>
+            <label><input type="range" id="scrub" aria-label="侧步帧号" min="179" max="188" value="179"></label>
+            <button id="next" aria-label="下一帧"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button>
+            <output for="scrub" id="count" aria-live="off">F179</output>
+          </div>
+          <div class="group">
+            <button class="toggle" id="zoom" aria-label="放大中心细节" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6M7 10h6M10 7v6"/></svg><span>看细节</span></button>
+            <button class="toggle" id="expand" aria-label="大图" aria-pressed="false"><svg aria-hidden="true" class="start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg><svg aria-hidden="true" class="stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg><span>大图</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend" aria-live="polite">
+      <div class="cap"><h2 id="sceneName">第一人称 · 近身交火</h2>
+        <div class="numbers"><em id="stamp">F155</em><span id="time">05.17 s</span></div>
+      </div>
+      <p id="sceneInfo">白盔突击手从箱角探出。拖过面罩、枪口焰和冲锋枪顶上的导轨，比较轮廓、透光和金属磨痕。</p>
+    </div>
+  </section>
+
+  <section class="sections reading" aria-labelledby="devices">
+    <div>
+      <h2 id="devices">这台设备能跑多快？</h2>
+      <p>上面是固定时刻的游戏截图。测流畅度时，先用自动档试射，再保持屏幕方向和窗口大小不变，测一次精细档。看战场画面每秒更新多少次，再看帧间隔 P95。这个数值越低，遇到慢帧时通常等得越短。</p>
+      <p>同一页面试射两轮后，点对比查看每次开火。换设备时，各自导出试射记录，再把两份 JSON 导入同一页。读数只在本机处理。</p>
+      <div class="entry">
+        <a class="button hot" href="/check.html">在本机试射 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a href="/devices.html">对比试射记录 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="scan">
+      <a href="https://tidal-lock.vercel.app/check.html" aria-label="正式站试射，扫描二维码或打开链接"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQMAAADRyf5aAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAExSURBVGiB7dXBDsIwDAPQ/P9PG7TYSbp2giMSLmhjyxsHK+kC36ywsrKy+k0Vud4X1ynPdddqU4xOhldYgVUfMlMWKZe7Vgd1Zcpgw+qjStLJWj2p5QGg61Yn1W+F+Xl+d/y50uK8Mtm1YNUqsqJpZZhRPWm1qmw5yKr/uOVZ3VWGx1CBDJi7Haw2xQ680kSlufyN1VRsQPBVUBuddjurRYX2N1Sq+WUvWq1qQGib0/NWu8oC2H/6CaZrdVecVlBkmtHZWt0VyUySz1rtqgADvcAI1WpVwupDhKbW6qhUyemdP6xOCroIdaUasm9YlaokoSPqDKtdKVPUxDLVCaxaBXe44j3EVo+qL6olD6latdKYgo0YVkdVhVAtYx0lq1bjrcBBDbag1UF9XFZWVla/p17VadytEeMlPgAAAABJRU5ErkJggg==" alt="">扫码试射</a>
+      <a href="https://tidal-lock.vercel.app/" aria-label="正式站大厅，扫描二维码或打开链接"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQMAAADRyf5aAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAE2SURBVGiB7dZLcsMwDANQ3P/SbEcgKIlmPsss4DRqLD5ngSHtIL45YGVlZfWbCjzWWX74X2rXqitFd9Vq1+qhVorBJZJo1+qlIkAaq09q/WUvWr1RZfmRZ4+ptcol72zt1Z8KVgq0ktx5DgWrc2o5r5ky12pKq0tdYQLVgNhfY3UoxBFrZVmZWnUFpQr9hx6nVk+l3xlRNeSVCKtBBQvn7W2abavqQnagJhW68kzV6kg1I0SOrdrxmlqrI79VqGz3NFtNSukqX1618rUaVYbKW1x1Yk/ViguHVWVtqW71UODkRnYgw8XwlLDaR+4CWaC06grQeT0GFK0utzqVMt0vJXv1qtU1tRzaUFl7Vi8V72u7HVsXWvVUWULFClhNKlf02Q2rSWWAetcyPjusPh5WVlZWv6f+AKkA9JU//jgKAAAAAElFTkSuQmCC" alt="">扫码进大厅</a>
+    </div>
+  </section>
+  <section class="method">
+    <details>
+      <summary>分屏画面怎么来的？</summary>
+      <p>封锁港实战回放，模拟每秒 60 步，每两步记录一帧。两遍回放使用相同输入，核对了全段 270 帧的位置、生命、弹药和交火事件。近身与右肩保留全画面。侧步取连续十帧的同一区域，点击慢放后每秒播放 5 帧。</p>
+      <p>左边用软件节能路径绘制 640 × 360 场景，右边用 WebGL 2 精细路径绘制 2560 × 1440 场景。界面在另一层合成，再一起压成 WebP。放大后可能看到压缩痕迹。滑动分界线、切档和放大都不会改变游戏设置。</p>
+      <p>采集环境是 Linux 上的 Chromium，使用软件适配器并强制两条路径逐帧渲染。实际游戏会根据设定、浏览器和屏幕限制像素数。软件适配器选精细时长边也只到 768 像素。图中的分辨率和回放速度都不能预测手机、iPad 或电脑的表现。</p>
+    </details>
+  </section>
+</main>
+<footer>
+  <span>潮汐禁区　/　封锁港</span>
+  <a href="https://github.com/madlouse/tidal-lock/blob/main/docs/09-shift.md" target="_blank" rel="noreferrer">查看验证记录 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const screenView=document.querySelector('.screen')
+const picks=Array.from(document.querySelectorAll('.pick'))
+const stage=$('stage')
+const ranges={
+  155:{name:'第一人称 · 近身交火',hp:85,mag:36,desc:$('sceneInfo').textContent},
+  41:{name:'第三人称 · 右肩点射',hp:100,mag:35,
+    desc:'越过背包瞄准巡卫。看准星旁的头盔、背包织带和远处吊机的细钢索，比较斜线的清晰度。'},
+  179:{name:'突击手 · 连续十帧',hp:80,mag:36,
+    desc:'画面取自同一块局部。慢放时留意靴底落地、护木上的手和枪口方向，暂停后用左右两键逐帧查看。'}
+}
+let scene=155,index=155,split=38,zoom=false,expanded=false,playing=false
+let active=null,timer,token=0
+const cache=new Map()
+const asset=path=>path
+function pair(n){
+  if(cache.has(n))return cache.get(n)
+  const load=Promise.all([0,1].map(async variant=>{
+    const pic=new Image()
+    pic.alt=''
+    pic.draggable=false
+    pic.decoding='async'
+    pic.src=asset('frames/'+n+'-'+variant+'.webp')
+    await pic.decode()
+    return pic
+  }))
+  cache.set(n,load)
+  load.catch(()=>cache.delete(n))
+  return load
+}
+
+function divide(value){
+  split=Math.min(100,Math.max(0,Math.round(value)))
+  stage.style.setProperty('--split',split+'%')
+  stage.dataset.edge=split===0||split===100
+  stage.setAttribute('aria-valuenow',split)
+  stage.setAttribute('aria-valuetext','节能 '+split+'%，精细 '+(100-split)+'%')
+  $('low').setAttribute('aria-pressed',split===100)
+  $('fine').setAttribute('aria-pressed',split===0)
+}
+function drag(event){
+  if(event.pointerId!==active)return
+  const box=stage.getBoundingClientRect()
+  divide((event.clientX-box.left)*100/box.width)
+}
+stage.onpointerdown=event=>{
+  if(event.button!==0||active!==null||!event.isPrimary)return
+  active=event.pointerId
+  stage.setPointerCapture(active)
+  drag(event)
+}
+stage.onpointermove=drag
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=event=>{
+  if(event.pointerId===active)active=null
+}
+stage.onkeydown=event=>{
+  const delta=event.shiftKey?10:2
+  const move={ArrowLeft:split-delta,ArrowDown:split-delta,ArrowRight:split+delta,
+    ArrowUp:split+delta,PageUp:split+10,PageDown:split-10,Home:0,End:100}
+  if(!Object.hasOwn(move,event.key))return
+  divide(move[event.key])
+  event.preventDefault()
+}
+$('low').onclick=()=>divide(100)
+$('fine').onclick=()=>divide(0)
+$('reset').onclick=()=>divide(38)
+
+function button(id,on,label){
+  $(id).setAttribute('aria-pressed',on)
+  $(id).querySelector('span').textContent=label
+}
+$('zoom').onclick=()=>{
+  zoom=!zoom
+  stage.dataset.zoom=zoom
+  button('zoom',zoom,zoom?'原比例':'看细节')
+  $('zoom').setAttribute('aria-label',zoom?'恢复原比例':'放大中心细节')
+}
+function fit(){
+  if(!expanded)return
+  const css=getComputedStyle(screenView)
+  const space=screenView.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
+    -document.querySelector('.tools').offsetHeight-document.querySelector('.levels').offsetHeight
+  const ratio=scene===179?704/622:16/9
+  screenView.style.setProperty('--limit',Math.floor(Math.max(96,space)*ratio)+'px')
+}
+function expand(on){
+  expanded=on
+  for(const el of document.querySelectorAll('header,footer,.rail,.legend,.reading,.method'))el.inert=on
+  screenView.setAttribute('role',on?'dialog':'group')
+  screenView.setAttribute('aria-modal',on)
+  document.body.classList.toggle('expanded',on)
+  button('expand',on,on?'退出':'大图')
+  $('expand').setAttribute('aria-label',on?'退出大图':'大图')
+  fit()
+  $('expand').focus({preventScroll:on})
+  if(!on)screenView.scrollIntoView({block:'nearest'})
+}
+$('expand').onclick=()=>expand(!expanded)
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&expanded)expand(false)
+})
+window.addEventListener('resize',fit)
+function pause(){
+  playing=false
+  clearTimeout(timer)
+  button('slow',false,'慢放')
+  $('slow').setAttribute('aria-label','以六分之一速度循环播放')
+}
+function queue(){
+  clearTimeout(timer)
+  if(playing)timer=setTimeout(()=>show(index===188?179:index+1),200)
+}
+function note(message,failed=false){
+  $('wait').hidden=!message
+  $('status').textContent=message
+  $('retry').hidden=!failed
+}
+async function show(n){
+  index=n
+  const id=++token
+  if(scene===179){
+    $('prev').disabled=n===179
+    $('next').disabled=n===188
+    $('scrub').value=n
+    $('count').textContent='F'+n
+  }
+  // Keep the last valid pair visible while both sides decode. A late
+  // response must never advance a paused frame or undo a scene change.
+  const pending=setTimeout(()=>{if(id===token)note('正在对齐画面…')},150)
+  try{
+    const [a,b]=await pair(n)
+    if(id!==token)return
+    $('leftSide').replaceChildren(a)
+    $('rightSide').replaceChildren(b)
+    stage.dataset.frame=n
+    $('frame').dataset.ready=true
+    note('')
+    queue()
+    if(scene===179)warm()
+  }catch{
+    if(id!==token)return
+    pause()
+    $('frame').dataset.ready=false
+    note('画面未能载入',true)
+  }finally{clearTimeout(pending)}
+}
+let warming=false
+async function warm(){
+  if(warming||cache.size===12)return
+  warming=true
+  try{
+    for(let next=179;next<=188&&scene===179;next++)await pair(next)
+  }catch{
+    // Drawing that frame will retry the request and offer manual recovery.
+  }finally{warming=false}
+}
+function select(key,n=key){
+  pause()
+  const movement=key===179
+  scene=key
+  for(const pick of picks)pick.setAttribute('aria-pressed',Number(pick.dataset.scene)===key)
+  const {name,hp,mag,desc}=ranges[key]
+  $('sceneName').textContent=name
+  $('sceneInfo').textContent=desc
+  $('stamp').textContent=movement?'F179–188':'F'+String(key).padStart(3,'0')
+  $('time').textContent=movement?'1/6 ×':(key/30).toFixed(2).padStart(5,'0')+' s'
+  $('hp').textContent=hp
+  $('mag').textContent=mag
+  $('step').hidden=!movement
+  $('vital').hidden=movement
+  $('frame').dataset.ready=false
+  stage.dataset.motion=movement
+  note('正在对齐画面…')
+  fit()
+  show(n)
+}
+$('retry').onclick=()=>{note('正在对齐画面…');show(index)}
+$('slow').onclick=()=>{
+  if(playing)return pause()
+  playing=true
+  button('slow',true,'暂停')
+  $('slow').setAttribute('aria-label','暂停慢放')
+  queue()
+}
+$('prev').onclick=()=>{pause();show(Math.max(179,index-1))}
+$('next').onclick=()=>{pause();show(Math.min(188,index+1))}
+$('scrub').onpointerdown=pause
+$('scrub').onkeydown=e=>{
+  if(/^(?:Arrow(?:Left|Right|Up|Down)|Home|End|PageUp|PageDown)$/.test(e.key))pause()
+}
+$('scrub').oninput=()=>{pause();show(Number($('scrub').value))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+for(const pick of picks)pick.onclick=()=>{
+  const key=Number(pick.dataset.scene)
+  if(scene!==key||!$('retry').hidden)select(key)
+}
+const start=Number(location.hash.slice(1))
+divide(split)
+if(Number.isInteger(start)&&start>=179&&start<=188)select(179,start)
+else select(start===41?41:155)
+</script>
+</body>
+</html>

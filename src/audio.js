@@ -37,7 +37,7 @@ export function audioMixer(ctx){
     water=await assets.surf(ctx)
   }
   let warming
-  const report=key=>key==='brass'?null:samplesIn?.report(key)
+  const report=key=>key==='brass'||key==='peel'?null:samplesIn?.report(key)
   function store(bank){
     for(const [key,pcm] of bank){
       if(samplesByKey.has(key))continue
@@ -313,15 +313,17 @@ export function audioMixer(ctx){
         }else detail(close,.248,1.384*speed-.201/(1.25*key),1.25*key,.23)
         break
       }
-      case 'cache':
-        // Two locks spring clear, then the damper reaches its stop.
+      case 'unlock':
+        // Start with the clasps. No confirmation tone if interrupted.
         // This belongs to the case and survives a weapon change.
         detail('latch',.184,0,1.16,-.25,false)
         detail('latch',.151,.028,.97,.22,false)
         detail('strap',.091,.091,.71,.08,false)
-        detail('seat',.097,.302,.72,0,false)
-        play(1700,.039,.18,.084)
-        play(4400,.076,.14,.124,true)
+        break
+      case 'cache':
+        detail('seat',.097,0,.72,0,false)
+        play(1700,.039,.18,.012)
+        play(4400,.076,.14,.052,true)
         break
       case 'unmute':play(1700,.065,.2);play(4400,.18,.2,.05,true);break
       case 'loot':
@@ -376,7 +378,15 @@ export function audioMixer(ctx){
         detail('boot'+(tracks++%4),.218*proximity,0,.86+.079*Math.sin(now*9),pan,false)
         play(377,.044*proximity,.123,.014,true,pan)
         break
-      case 'heal':play(750,.28,.38,0,true);break
+      case 'heal':
+        // The support hand brings up the roll. Its seal only starts to
+        // open as the thumb catches it. A fall can cancel all four cues.
+        stop(true)
+        detail('cloth',.097,0,.96,-.18)
+        detail('strap',.068,.349,1.31,-.26)
+        detail('peel',.148,.795,1,-.154)
+        detail('weave',.084,1.327,.97,-.12)
+        break
       default:play(2400,.13,.08,0,true)
     }
   }

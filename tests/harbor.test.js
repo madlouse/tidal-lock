@@ -2,11 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import { BLOCKS } from '../src/map.js'
+import { headlands } from '../src/shore.js'
 import { gantry } from '../src/gantry.js'
 import { rigging } from '../src/rigging.js'
 import { angleAt, releaseAt } from '../src/cases.js'
 import { markings } from '../src/freight.js'
-import { visibleTriangles, launchFaces, sunFaces, portView } from '../src/static-faces.js'
+import { visibleTriangles, launchFaces, sunFaces, sunView, portView } from '../src/static-faces.js'
 
 test('each pressed container has its own code and a valid check digit',()=>{
   const rows=BLOCKS.filter(b=>b.type==='container').reduce((n,b)=>n+Math.round(b.h/3.05),0)
@@ -290,4 +291,160 @@ test('only small, single-sample camera views omit subpixel fittings on shared pi
   other.updateMatrixWorld()
   assert.deepEqual(draw(undefined,{},other),indices)
   assert.deepEqual(draw(),subset)
+})
+
+test('the shadow pass keeps offscreen threats that still shade visible ground',()=>{
+  const scene=new T.Scene(),sun=new T.DirectionalLight(),eye=new T.PerspectiveCamera(54,1,.025,480)
+  const initial=scene.onBeforeRender,area=sun.shadow.getFrustum(),original=area.intersectsObject
+  const gpu={shadowMap:{type:T.PCFShadowMap,enabled:true}}
+  const s=sun.shadow
+  Object.assign(s.camera,{left:-61,right:61,bottom:-61,top:61,near:1,far:147})
+  s.mapSize.setScalar(2048)
+  s.camera.updateProjectionMatrix()
+  sun.position.set(37,21,-53)
+  sun.updateMatrixWorld()
+  s.updateMatrices(sun)
+  eye.position.y=1.6
+  eye.updateMatrixWorld()
+  const dispose=sunView(scene,sun,42)
+  const gear=new T.Mesh(new T.BoxGeometry(.16,.19,.6),new T.MeshBasicMaterial())
+  gear.geometry.computeBoundingSphere()
+  const visible=(x,y,z)=>{
+    gear.position.set(x,y,z)
+    gear.updateMatrixWorld()
+    return area.intersectsObject(gear)
+  }
+  const prepare=(target=null)=>scene.onBeforeRender(gpu,scene,eye,target)
+  prepare()
+  assert.equal(visible(0,.27,-6),true)
+  assert.equal(visible(-20,1,-6),false)
+  assert.ok(original.call(area,gear))
+  assert.equal(visible(6,2,-10),true)
+  const clip=new T.Frustum().setFromProjectionMatrix(
+    new T.Matrix4().multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))
+  assert.equal(clip.intersectsObject(gear),false)
+  assert.ok(clip.containsPoint(new T.Vector3(6-2*37/21,0,-10+2*53/21)))
+  // A second eye must not inherit the last view. Neither a probe nor
+  // a wider kernel may use the PCF bounds used for the gameplay camera.
+  eye.lookAt(-20,1,-6)
+  eye.updateMatrixWorld()
+  prepare()
+  assert.equal(visible(-20,1,-6),true)
+  eye.rotation.set(0,0,0)
+  eye.updateMatrixWorld()
+  prepare({})
+  assert.equal(visible(-20,1,-6),true)
+  s.radius=2
+  prepare()
+  assert.equal(visible(-20,1,-6),true)
+  s.radius=1
+  prepare()
+  assert.equal(visible(-20,1,-6),false)
+  // Here the entire projection to pier height is out of view. Its
+  // continuation crosses the lens below the rim, close to a boat.
+  const p=new T.Vector3(39.6,1,40)
+  const receiver=p.clone().addScaledVector(sun.position,-2.4/21)
+  eye.fov=16
+  eye.position.set(33,1.6,41.6)
+  eye.lookAt(receiver)
+  eye.updateProjectionMatrix()
+  eye.updateMatrixWorld()
+  prepare()
+  clip.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))
+  assert.ok(clip.containsPoint(receiver))
+  const padded=gear.geometry.boundingSphere.radius+.45
+  const pavement=p.clone().addScaledVector(sun.position,-(1+padded)/21)
+  assert.ok(clip.planes.some(plane=>Math.max(plane.distanceToPoint(p),plane.distanceToPoint(pavement)) < -padded))
+  assert.equal(visible(p.x,p.y,p.z),true)
+  assert.equal(visible(125,1,-40),false)
+  dispose()
+  assert.equal(scene.onBeforeRender,initial)
+  assert.equal(area.intersectsObject,original)
+  assert.equal(visible(-20,1,-6),true)
+})
+
+test('sun frustum never clips an actor with a visible receiver in a moving camera',()=>{
+  const scene=new T.Scene(),light=new T.DirectionalLight()
+  const view=new T.PerspectiveCamera(70,1,.025,480)
+  const s=light.shadow,area=s.getFrustum(),original=area.intersectsObject
+  const gpu={shadowMap:{type:T.PCFShadowMap,enabled:true}}
+  Object.assign(s.camera,{left:-61,right:61,bottom:-61,top:61,near:1,far:147})
+  s.mapSize.setScalar(2048)
+  s.camera.updateProjectionMatrix()
+  light.position.set(-37,21,-53)
+  light.updateMatrixWorld()
+  s.updateMatrices(light)
+  const dispose=sunView(scene,light,42)
+  const gear=new T.Mesh(new T.BoxGeometry(.14,.32,.69),new T.MeshBasicMaterial())
+  gear.geometry.computeBoundingSphere()
+  const receiver=new T.Vector3(),point=new T.Vector3(),areaSeen=new T.Frustum(),matrix=new T.Matrix4()
+  let samples=0,retained=0,culled=0,edge=0
+  for(let frame=0;frame<240;frame++){
+    const t=frame/240*Math.PI*2
+    view.position.set(Math.sin(t)*32,1.4,Math.cos(t*3)*34)
+    view.rotation.set(-.41*Math.sin(3*t),-4*t,.088*Math.sin(7*t),'YXZ')
+    view.aspect=[9/16,16/9,2.17,1][frame%4]
+    view.fov=[70,16,60][frame%3]
+    view.updateMatrixWorld()
+    view.updateProjectionMatrix()
+    areaSeen.setFromProjectionMatrix(matrix.multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse))
+    scene.onBeforeRender(gpu,scene,view,null)
+    for(let i=0;i<96;i++){
+      gear.rotation.set(i*.7,-t*i,i*.081)
+      gear.position.set(41*Math.cos(i*7+3*t),.2+.19*(i%10),41*Math.sin(i*3-t))
+      gear.updateMatrixWorld()
+      if(!original.call(area,gear))continue
+      samples++
+      const kept=area.intersectsObject(gear)
+      if(!kept)culled++
+      point.set(.07,.16,.33).applyMatrix4(gear.matrixWorld)
+      for(let drop=0;drop<=point.y+1.45;drop+=.25){
+        receiver.copy(point).addScaledVector(light.position,-drop/21)
+        if(receiver.y<0 && Math.max(Math.abs(receiver.x),Math.abs(receiver.z))<=42)continue
+        if(areaSeen.containsPoint(receiver)){
+          assert.ok(kept,'missing receiver at '+receiver.toArray())
+          if(receiver.y<0)edge++
+          retained++
+        }
+      }
+    }
+  }
+  assert.ok(samples>16000 && culled>5000 && retained>3000 && edge>20)
+  dispose()
+})
+
+test('the three headlands close the channel horizon within the triangle and random budgets',()=>{
+  for(const low of [true,false]){
+    let seed=358
+    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+    const rocks=[]
+    headlands({box(){},beam(){},add(geometry){
+      if(geometry.userData.rock)rocks.push(geometry)
+    }},low,rand)
+    assert.equal(rocks.length,3)
+    // The landings and stairs continue the stream that shapes the mountains.
+    assert.equal(seed,low?3985960902:44388634)
+    const budget=low?14760:57424
+    assert.ok(rocks.reduce((n,g)=>n+g.index.count/3,0)<=budget)
+    for(const g of rocks){
+      const {position,color,normal}=g.attributes
+      for(const a of [position,color,normal]){
+        assert.equal(a.count,position.count)
+        assert.ok(a.array.every(Number.isFinite))
+      }
+      const indices=g.index.array
+      assert.ok(indices.every(i=>i<position.count))
+      // The final strip must join column zero. Open rims are buried below sea level.
+      const rows=indices.length/6
+      const columns=position.count-rows
+      const stride=position.count/columns
+      assert.ok(Number.isInteger(stride) && stride>=4)
+      assert.equal(indices.at(-5),stride-2)
+      assert.equal(indices.at(-1),stride-1)
+      for(let i=0;i<position.count;i+=stride){
+        assert.ok(position.getY(i)<0)
+        assert.ok(position.getY(i+stride-1)<0)
+      }
+    }
+  }
 })

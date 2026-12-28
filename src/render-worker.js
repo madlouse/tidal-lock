@@ -24,7 +24,7 @@ self.onmessage=async({data})=>{
     if(data.canvas)progress('present')
     // Acknowledge only a finished frame so a slow device has at most one
     // outstanding snapshot. The client always sends its newest pose next.
-    while(!closed && !view.ready())await new Promise(resolve=>setTimeout(resolve,5))
+    while(!closed && !view.ready(rendered))await new Promise(resolve=>setTimeout(resolve,5))
     if(!closed)self.postMessage(rendered)
   } catch(error) {
     self.postMessage({error:error.message})

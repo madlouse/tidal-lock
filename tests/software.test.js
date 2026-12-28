@@ -332,3 +332,75 @@ test('opaque equipment with heavy overlap matches drawing each triangle separate
     assert.deepEqual(render(indices.length,kind,hole),render(3,kind,hole))
   }
 })
+
+test('software edge pass softens corners once without smearing linework or modifying depth',async()=>{
+  const {cpu,begin,depth,size}=await surface()
+  begin()
+  const cells=size*size
+  const px=new Uint32Array(cpu.memory.buffer,cpu.address(1),cells)
+  const dark=0xff101010,light=0xffeeeeee
+  const pos=(x,y)=>y*size+x
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    px[pos(x,y)]=(x<24||y<32||x===64)?light:dark
+    depth[pos(x,y)]=(x+y)/2048
+  }
+  const original=px.slice(),z=depth.slice()
+  cpu.edges()
+  const corner=pos(24,32),out=px.slice()
+  assert.ok(out[corner]>dark && out[corner]<light)
+  assert.equal(out[corner]>>>24,255)
+  for(let i=0;i<cells;i++)if(i!==corner && i!==pos(63,32) && i!==pos(65,32))assert.equal(out[i],original[i],String(i))
+  assert.deepEqual(depth,z)
+  px.set(original)
+  cpu.edges()
+  assert.deepEqual(px,out)
+  // Mirror across both axes so neither scan direction can bias the result.
+  px.set(original.reverse())
+  cpu.edges()
+  assert.deepEqual(px,out.reverse())
+})
+
+// Compare the shipped SIMD module with an independent per-channel version.
+// The last group can have any number of valid lanes on a phone rotation.
+test('edge blending is bit exact across every tail width and leaves padding untouched',async()=>{
+  const {cpu,begin}=await surface()
+  let seed=5803
+  const random=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0
+  function blend(a,b,t){
+    let pixel=0
+    for(const bit of [0,8,16,24]){
+      const value=((a>>>bit&255)*(256-t)+(b>>>bit&255)*t)>>>8
+      pixel|=value<<bit
+    }
+    return pixel>>>0
+  }
+  const light=p=>(p&255)+2*((p>>>8)&255)+(p>>>16&255)
+  for(const width of [3,4,5,6,7,8,9,10,11,12,13,15,16,31,129,389,568,640,767,768,777,800]){
+    const height=width%11+7,count=width*height
+    begin(0,0,1,width,height)
+    const px=new Uint32Array(cpu.memory.buffer,cpu.address(1),count+16)
+    const depth=new Uint32Array(cpu.memory.buffer,cpu.address(2),count+16)
+    for(let i=0;i<px.length;i++){
+      px[i]=random()|0xff000000
+      depth[i]=random()
+    }
+    const z=depth.slice(),expected=px.slice()
+    const axis=(n,offset)=>{
+      const l=light(px[n])
+      const lo=light(px[n-offset])-l,hi=light(px[n+offset])-l
+      const a=Math.abs(lo),b=Math.abs(hi)
+      if(Math.max(a,b)<=Math.max(Math.min(a,b)*2,74))return
+      return a>b?[px[n-offset],lo]:[px[n+offset],hi]
+    }
+    if(width>=4)for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+      const i=y*width+x
+      const a=axis(i,1),b=axis(i,width)
+      if(!a || !b || Math.sign(a[1])!==Math.sign(b[1]))continue
+      const k=Math.min(Math.abs(a[1]),Math.abs(b[1]))
+      expected[i]=blend(px[i],blend(a[0],b[0],128),Math.min(56,Math.floor((k-56)/2)))
+    }
+    cpu.edges()
+    assert.equal(px.findIndex((p,i)=>p!==expected[i]),-1,'colour at width '+width)
+    assert.equal(depth.findIndex((d,i)=>d!==z[i]),-1,'depth at width '+width)
+  }
+})

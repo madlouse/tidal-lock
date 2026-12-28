@@ -268,11 +268,15 @@ export function effects(world) {
         const scale=data.mount.getWorldScale(offset).x
         const seat=T.MathUtils.clamp((scale-.32)/.68,0,1)
         data.mount.getWorldQuaternion(rotation)
-        const vent=scale*(.078-.034*seat)*data.power*data.radius
+        // The compact first-person mount is close enough for the
+        // projected hot core to cover a whole target at hip level.
+        // Tighten only that plume. Keep the room pulse and lit receiver.
+        const hip=(1-seat)*(1-data.ads)
+        const vent=scale*(.078-.034*seat-.042*hip)*data.power*data.radius
         data.plumeAxis.set(0,0,-vent).applyQuaternion(rotation)
         const distance=eye?sprite.position.distanceToSquared(eye):1
         const range=T.MathUtils.smoothstep(distance,2.25,55)
-        const diameter=T.MathUtils.lerp(.159-.11*data.ads,.325+.206*range,seat)
+        const diameter=T.MathUtils.lerp(.07-.021*data.ads,.325+.206*range,seat)
         sprite.scale.setScalar(diameter*data.power*Math.sqrt(strength)*data.radius)
         sprite.material.opacity=(.75+.21*range)*data.glow
         if(distance<closest){
@@ -373,29 +377,50 @@ export function effects(world) {
     rays.visible = count > 0
     if (count) rays.instanceMatrix.needsUpdate = rays.instanceColor.needsUpdate = true
   }
-  // Warm the actual surface permutations in the initial, unattached
-  // canvas. Discard the copies. No gameplay cue, pool or clock advances.
-  function prime(renderer,scene){
-    const sample=new T.Scene()
-    sample.fog=scene.fog
-    scene.traverse(o=>{if(o.isLight)sample.add(o.clone())})
-    const eye=new T.PerspectiveCamera(60,2,.05,8)
-    eye.position.z=4
-    const preview=[flares[0].sprite,smoke[0].puff,cases[0].mesh,rays,mark.mesh]
-    for(const [index,source] of preview.entries()){
+  // Run the firing materials with the same camera, lighting, depth
+  // and target as the first frame. Do not sample the live particle pools
+  // or fire a dummy round. A spent case and at least two wisps exercise
+  // both the opaque and overlapping transparent paths.
+  function samplesForShot(){
+    const overlay=new T.Group()
+    const samples=[flares[0].sprite,smoke[0].puff,smoke[1].puff,cases[0].mesh,rays,mark.mesh]
+    for(const [index,source] of samples.entries()){
       const piece=source.clone()
       piece.visible=true
-      piece.position.x=2*(index-2)
-      if(source===cases[0].mesh)piece.scale.setScalar(55)
+      piece.frustumCulled=false
+      piece.position.set((index-2)*.062,0,-.36-index*.021)
+      piece.scale.setScalar(source===cases[0].mesh?3:.068)
       if(source===rays)piece.rotation.x=.7
       if(piece.isInstancedMesh){
-        piece.count=1
-        if(source===rays)piece.setColorAt(0,new T.Color())
+        piece.count=source===rays?15:1
+        for(let i=0;i<piece.count;i++){
+          piece.setMatrixAt(i,new T.Matrix4().makeTranslation(i*.14,.05*i,0))
+          if(source===rays)piece.setColorAt(i,new T.Color())
+        }
       }
-      sample.add(piece)
+      overlay.add(piece)
     }
-    renderer.render(sample,eye)
-    for(const o of sample.children)if(o.isInstancedMesh)o.dispose()
+    return overlay
   }
-  return {update,follow,fire,burstLight,prime,shapes}
+  function release(overlay){
+    overlay.removeFromParent()
+    for(const piece of overlay.children)if(piece.isInstancedMesh)piece.dispose()
+  }
+  function prime(camera){
+    const overlay=samplesForShot()
+    camera.add(overlay)
+    return ()=>release(overlay)
+  }
+  // Full WebGL can compile just the firing materials against the scene's
+  // actual lights, fog and shadow settings. No second render of the port,
+  // reflection or sun pass. Keep all sample geometry off the live camera.
+  function prepare(renderer,camera,scene){
+    const overlay=samplesForShot()
+    try{
+      renderer.compile(overlay,camera,scene)
+      const maps=new Set(overlay.children.map(o=>o.material.map))
+      for(const map of maps)if(map)renderer.initTexture(map)
+    }finally{release(overlay)}
+  }
+  return {update,follow,fire,burstLight,prime,prepare,shapes}
 }

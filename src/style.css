@@ -19,12 +19,19 @@ button:disabled{opacity:.6;cursor:wait}
 button:hover{color:var(--orange)}
 svg{width:1.32em;height:1.32em;flex:none;stroke-width:1.9}
 #home,#field{position:fixed;inset:0;overflow:hidden}
-#home{isolation:isolate;background:#0a181b url('/port.webp') center 28% / cover no-repeat}
+/* Keep the helmet behind the glass edge and the visor below the
+   navigation bar, even on extra-wide phones and inset displays. */
+#home{isolation:isolate;--bar:clamp(66px,9.7vh,100px);--overlap:min(2.8vw,5vh);--anchor:50%;background:#061316}
+#home:after{content:"";position:absolute;inset:calc(var(--bar) + var(--safe-top) - var(--overlap)) 0 0;z-index:-2;background:url('/port.webp') var(--anchor) top / cover no-repeat}
 #home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#031012aa,transparent 19%,transparent 65%,#021013a1),linear-gradient(85deg,#04131789,transparent 64%)}
+@media(orientation:portrait){
+  #home{--anchor:83%;--overlap:4.1vh}
+  #home:before{background-image:linear-gradient(88deg,#031012bd,transparent 80%)}
+}
 header,nav,.tools{display:flex;align-items:center}
-header{--bar:clamp(66px,9.7vh,100px);--edge:4.1%;
+header{--edge:4.1%;
   padding:var(--safe-top) max(var(--edge), var(--safe-right)) 0 max(var(--edge), var(--safe-left));
-  height:calc(var(--bar) + var(--safe-top));background:linear-gradient(180deg,#08141991,#0b151a33);border-bottom:1px solid #c8f6ff33;backdrop-filter:blur(6px)}
+  height:calc(var(--bar) + var(--safe-top));background:linear-gradient(180deg,#081419,#081419ae);border-bottom:1px solid #c8f6ff33;backdrop-filter:blur(6px)}
 header img{width:clamp(44px,4vw,66px);margin-right:clamp(32px,5vw,110px)}
 nav{height:100%;gap:clamp(22px,3.6vw,76px);font-size:clamp(16px,1.2vw,23px);font-weight:650;color:#c4d1d4}
 nav button{position:relative;height:100%;letter-spacing:.06em}
@@ -81,9 +88,16 @@ dialog::backdrop{background:#020b0fa8;backdrop-filter:blur(7px)}
 #sheet h2{font-size:23px;letter-spacing:.07em;border-bottom:1px solid var(--line);padding-bottom:17px}
 #sheet h2 button{width:36px;height:36px;font-size:17px;color:#c5d1d3}
 #sheet p,.muted{color:var(--muted);font-size:14px;line-height:1.85}
-#testLink{color:var(--mint);display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;border-block:1px solid var(--line)}
-#testLink svg{width:17px;height:17px;margin-left:auto}
-#testLink:hover,#testLink:focus-visible{color:white}
+.displayTests{display:grid;grid-template-columns:1.07fr 1fr;gap:16px;border-block:1px solid var(--line)}
+.displayTests a{color:var(--mint);display:flex;align-items:center;gap:4px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none}
+.displayTests svg{width:17px;height:17px;margin-left:auto;flex-shrink:0}
+.displayTests a+a{border-left:1px solid var(--line);padding-left:16px}
+.displayTests a:hover,.displayTests a:focus-visible{color:white}
+@media(max-width:405px){
+ .displayTests{gap:7px}
+ .displayTests a{font-size:13px}
+ .displayTests a+a{padding-left:7px}
+}
 #sheet #storageNote{border-left:3px solid var(--orange);padding-left:12px;color:#ffd19f}
 #sheet .cta,#sheet .secondary{height:54px;min-height:48px;font-size:17px}
 #sheet .cta{letter-spacing:.08em}
@@ -117,12 +131,12 @@ input[type=text]{background:#112125;width:100%;height:54px;border:1px solid var(
 #toast{position:fixed;bottom:max(6%, var(--safe-bottom));left:50%;transform:translateX(-50%);padding:12px 20px;width:max-content;max-width:min(90vw, 100vw - 2 * max(var(--safe-left), var(--safe-right)));background:#132529;border-left:3px solid var(--orange);z-index:100}
 @media(max-width:760px){
  :root{--inset:6vw;--bottom:6vh}
- header{--edge:4%;--bar:60px}
+ header{--edge:4%}
  header img{width:39px;margin-right:6vw}
  nav{font-size:14px;gap:4vw}
  nav svg,.tools #assets{display:none}
  .tools{gap:1vw;font-size:15px}
- #home{background-position:62% 25%}
+ #home{--bar:60px}
  .brand{top:30%}
  h1{font-size:12vw}
  .brand p{font-size:13px;letter-spacing:.1em}
@@ -134,8 +148,9 @@ input[type=text]{background:#112125;width:100%;height:54px;border:1px solid var(
  #sheet{padding:17px;gap:13px}
 }
 @media(max-width:600px) and (orientation:portrait){
- #home{background-position:75% top;background-size:auto 78%;background-color:#061316}
- #home:before{background:linear-gradient(180deg,#03101299,transparent 17%,transparent 28%,#061316 76%)}
+ #home{--anchor:74%;--overlap:4vh}
+ #home:after{background-size:auto 78%}
+ #home:before{background:linear-gradient(180deg,transparent 25%,#061316 79%),linear-gradient(85deg,#03101299,transparent 72%)}
  h1{font-size:16.9vw}
  .brand p{font-size:3.4vw}
  .brand p span{margin:0 .84em}
@@ -150,7 +165,7 @@ input[type=text]{background:#112125;width:100%;height:54px;border:1px solid var(
 }
 @media(max-height:620px) and (orientation:landscape){
  :root{--bottom:7vh}
- header{--bar:48px}
+ #home{--bar:48px}
  header img{width:37px}
  .brand{top:22%}
  .brand p{margin-top:7px;font-size:13px}
@@ -305,6 +320,9 @@ dialog:has(.finalActions){max-height:min(94dvh,var(--dialog-h))}
 .pauseActions{display:grid;gap:12px;grid-template-columns:1.17fr 1fr}
 .pauseSound{font-size:14px;min-height:44px;border-top:1px solid var(--line)}
 .pauseSound input{width:18px;height:18px}
+.pauseSound label{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;cursor:pointer}
+.pauseSound small{color:#aec6cd;font-size:12px;line-height:1.42;font-variant-numeric:tabular-nums;text-wrap:balance;word-break:keep-all}
+@media(max-width:480px){.pauseSound{gap:6px}.pauseSound small{font-size:11px}}
 #sheet:has(.pauseGoal) h2 button,#sheet:has(.moreControls) h2 button{width:44px;height:44px}
 @media(max-height:565px) and (min-width:480px) {
   dialog:has(.pauseGoal,.moreControls){width:min(610px,96vw,var(--dialog-w));max-height:min(96dvh,var(--dialog-h))}
@@ -411,4 +429,49 @@ dialog:has(.finalActions){background:linear-gradient(118deg,#13272dfc,#08171bf9)
 }
 @media(max-height:420px){
   #sheet:has(.finalActions) h2:before{height:16px;width:15px}
+}
+
+/* In a live room only the list can scroll. The clock and return button
+   remain visible even with six items on a short landscape phone. */
+dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
+#sheet:has(.packList){
+  max-height:calc(min(94dvh,var(--dialog-h)) - 2px);
+  grid-template-rows:auto auto minmax(0,1fr) auto auto
+}
+#sheet:has(.packList) h2 button{width:44px;height:44px}
+.packList{overflow:auto;overscroll-behavior:contain}
+.packList:focus-visible{outline-offset:-2px}
+.packList .entry{padding:9px 2px}
+.packList .entry:first-child{border-top:1px solid var(--line)}
+.packStats b{font-variant-numeric:tabular-nums}
+@media(max-height:610px),(max-width:480px){
+  #sheet:has(.packList){padding:7px 16px 13px;gap:10px}
+  #sheet:has(.packList) h2{font-size:19px;padding-bottom:0}
+  #sheet:has(.packList) p{font-size:13px;line-height:1.5}
+  #sheet:has(.packList) #resume{height:46px;min-height:46px;font-size:16px}
+  .packStats b{font-size:20px;line-height:1.3}
+  .packList .entry{padding-block:6px;font-size:14px}
+}
+@media(max-height:465px) and (min-width:480px){
+  dialog:has(.packList){width:min(578px,96vw,var(--dialog-w))}
+  #sheet:has(.packList){padding:1px 15px 10px;gap:7px}
+  .packStats span{display:flex;gap:10px;align-items:center}
+  .packList section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+  .packList .entry{padding-block:4px}
+  .packList .entry:first-child{border-top:0}
+  .packList .entry:only-child{grid-column:1/-1}
+}
+
+/* Landscape controls share one row. Keep the save action visible on short phones. */
+@media(max-height:535px) and (min-width:480px) and (orientation:landscape){
+  dialog:has(#enableSound){width:min(625px,94vw,var(--dialog-w));max-height:var(--dialog-h)}
+  #sheet:has(#enableSound){grid-template-columns:auto 1fr;gap:4px 22px;padding:8px 17px 10px}
+  #sheet:has(#enableSound)>:not(label){grid-column:1/-1}
+  #sheet:has(#enableSound) h2{font-size:19px;padding-bottom:4px}
+  #sheet:has(#enableSound) p{font-size:13px;line-height:1.4}
+  #sheet:has(#enableSound) .line{font-size:14px;min-height:40px;gap:10px}
+  #sheet:has(#enableSound) .quality{flex:1}
+  #sheet:has(#enableSound) .quality label{flex:1}
+  #sheet:has(#enableSound) #sens{max-width:min(34vw,210px)}
+  #sheet:has(#enableSound) #done{min-height:44px;height:44px}
 }

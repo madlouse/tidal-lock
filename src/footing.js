@@ -5,6 +5,19 @@ function smooth(x,start,end){
   const t=Math.max(0,Math.min(1,(x-start)/(end-start)))
   return t*t*(3-2*t)
 }
+// Carry the pose briefly through an interrupted search. Positive reach
+// is the deep bend to a pack, negative the shallower turn to a reader.
+export function reachWeight(t){
+  return smooth(t,0,.292)-smooth(t,.704,1)
+}
+export function searchBend(a,dt){
+  const bend=a.bend||0
+  const target=a.search?reachWeight(a.search)*(a.near==='body'?1:-1):0
+  // A re-press starts an empty meter immediately. The player still
+  // has to straighten up before changing the direction of the reach.
+  const rate=bend<0?4.4:6
+  return Math.max(bend-rate*dt,Math.min(bend+6*dt,target))
+}
 // Round off the start and end while limiting the centre slope. At sprint
 // speed, the camera must move less than 12 cm vertically per 30 Hz frame.
 function support(x){
@@ -15,7 +28,7 @@ function support(x){
 // Lighter kits roll over one hip on landing. Keep the standing
 // surface and dropped model aligned in local play and on both clients.
 export function restTurn(actor){
-  const turn=actor.role==='raider'?-.35:actor.role==='marksman'?.265:0
+  const turn=actor.role==='raider'?-.79:actor.role==='marksman'?.265:0
   return actor.id%2?-turn:turn
 }
 // A fallen operator is searchable and never blocks a route. In the final

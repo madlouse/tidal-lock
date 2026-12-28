@@ -1,7 +1,7 @@
 // Chart colors, weathering and waterline in world coordinates.
 static v3 harborColor(const Face *f,v3 p,v3 ray,float u,float v,float depth){
   v3 c=f->base,normal=f->n;
-  float stone=f->stone;
+  float stone=f->stone,radius=0;
   int type=f->type;
   float range=depth*(258/fy);
   if(f->map && u>=0){
@@ -31,20 +31,74 @@ static v3 harborColor(const Face *f,v3 p,v3 ray,float u,float v,float depth){
   }else if(type==CASE){
     c*=.96f+.05f*(grain(p.x*.632f,p.y*.372f)-.5f);
   }else if(type==COAST){
+    int rock=stone>.5f && stone<1.5f;
     float x=(p.x*.732f+p.z*.861f)/256.f,y=(p.y+.154f*p.x-.167f*p.z)/256.f;
-    float chips=grain(x*10.4f,y*10.4f);
-    float stains=grain(x*4.35f,y*.78f);
-    if(stone>.5f && stone<1.5f){
-      float beds=grain(x*.72f,y*.39f)*.43f+grain(x*1.73f,y*3.8f)*.33f+
-        .16f*grain(x*.95f,y*11.14f)+.08f*chips;
-      float vein=smooth(.57f,.77f,beds+.12f*(stains-.5f));
+    if(rock){
+      // Keep the headland grain attached as the surface turns. A fixed
+      // planar projection stretches into stripes on the opposite bank.
+      radius=sqrtf32(p.x*p.x+p.z*p.z);
+      float scale=(55.f+.887f*p.y+.534f*radius)/(__builtin_fmaxf(radius,1.f)*256.f);
+      x=p.x*scale;y=p.z*scale;
+      float cut=grain(x*1.66f,y*1.66f);
+      x+=.12f*cut/256;y-=.16f*cut/256;
+    }
+    float chips=rock?grain(x*6.1f,y*6.1f):grain(x*10.4f,y*10.4f);
+    float stains=rock?grain(x*3.7f,y*1.4f):grain(x*4.35f,y*.78f);
+    if(rock){
+      float bed=grain(x*.34f,y*1.36f),seam=grain(x*1.73f,y*3.8f);
+      float crag=smooth(.32f,.79f,.36f*seam+.32f*chips+.32f*stains);
       float moss=smooth(.36f,.65f,grain(p.x*.001914f,p.z*.001914f)+.12f*stains-.067f*p.y);
-      c=mix(c,V(.054f,.096f,.059f),moss*.83f);
-      c*=.39f+beds*.47f+chips*.41f+stains*.18f;
-      c=mix(c,V(.26f,.24f,.20f),vein*.62f);
-      c*=.46f+.61f*smooth(.15f,.43f,stains*.71f+.29f*chips);
+      float shoulder=smooth(.45f,9.7f,p.y);
+      float talus=smooth(.32f,.72f,.3f*chips+.34f*stains+.36f*grain(x*1.93f,y*1.93f));
+      float flank=smooth(104,121,radius)*(1-smooth(148,162,radius));
+      float lip=clamp(dot(normal,sun))*(.54f+.84f*crag)*(1-.56f*flank);
+      float outcrop=smooth(.54f,.96f,grain(x*.39f,y*.39f)+.44f*grain(x*.93f,y*.93f)+.19f*seam);
+      float ridge=smooth(62,179,radius)*shoulder*outcrop*(.17f+.58f*crag);
+      c=mix(c,V(.031f,.062f,.038f),moss*.68f);
+      c*=.35f+.43f*bed+.38f*chips+.19f*stains;
+      c*=.49f+.68f*crag+.14f*bed;
+      c=mix(c,V(.217f,.184f,.146f),(.057f+.34f*lip)*shoulder*(.31f+.54f*crag));
+      c+=V(.094f,.11f,.115f)*ridge;
+      c*=.792f+.45f*talus;
+      c+=V(.023f,.032f,.026f)*talus*(.44f+.56f*outcrop);
+      c+=V(.073f,.059f,.034f)*ridge*(.46f+lip);
+      c*=mix(V(1,1,1),V(.493f,.667f,.69f),flank*smooth(5,13,p.y));
       c*=.37f+.63f*smooth(-.47f,.33f,p.y-.38f*stains);
       c+=V(.067f,.082f,.083f)*(1-smooth(0,.24f,absf(p.y+.57f+.17f*chips)));
+    }else if(stone>12.5f && stone<13.5f){
+      // Broken mortar and salt along the footing of the beacon.
+      float a=p.x<0?-1.f:1.f;
+      float q=angle(p.x-14*a,p.z+65*a),course=p.y*2.55f;
+      float joint=q*1.61f+.5f*floor32(course);
+      float seam=smooth(.44f,.51f,absf(course-floor32(course)-.5f))+
+        smooth(.47f,.49f,absf(joint-floor32(joint)-.5f));
+      float tide=smooth(.45f,.77f,.64f*grain(q*44/256,p.y*1.4f/256)+.36f*stains);
+      c*=.904f-.119f*seam+.246f*chips-.256f*tide;
+      c*=.55f+.45f*smooth(5.72f,7.342f,p.y-.3f*chips);
+    }else if(stone>11.5f && stone<12.5f){
+      // Exposed blocks at the base of the light. Resolve the large
+      // weathered ledges even at the lower sample density.
+      float a=(absf(normal.y)>.63f || absf(normal.z)>.61f?p.x:p.z)/256;
+      float b=(absf(normal.y)>.63f?p.z:p.y)/256;
+      float l=.83f*a-.56f*b,m=.56f*a+.83f*b;
+      float scab=grain(l*8.3f,m*8.3f),grit=grain(l*13.7f,m*13.7f);
+      float salt=grain(a*6.21f,b*9.78f);
+      float band=(p.y+.295f*p.x-.18f*p.z+.338f*grain(p.x*.95f/256,p.z*.95f/256))/256;
+      float seam=grain(.71f*(p.x+p.z)/256,band*4.61f);
+      float bed=grain(.327f*(p.z-p.x)/256,band*1.17f);
+      float split=1.59f*band*256+.71f*bed;
+      float cut=1-smooth(0,.089f,absf(split-floor32(split)-.5f));
+      float wet=smooth(-1.13f,-.29f,p.y-.28f*grit);
+      float fleck=smooth(.56f,.795f,.32f*salt+.42f*grit+.26f*chips);
+      float rake=smooth(-.58f,.79f,dot(normal,V(-.58f,.71f,-.39f)));
+      float ledge=smooth(.12f,.74f,normal.y+.33f*(scab-.5f));
+      c*=V(.92f,.96f,1)*(.245f+1.28f*(.54f*bed+.43f*seam+.25f*scab));
+      c*=(.19f+.68f*scab+.68f*grit+.21f*fleck)*(1-.55f*cut)*(.42f+.84f*rake);
+      c=mix(c,V(.21f,.207f,.166f),fleck*ledge*.27f);
+      c*=V(.57f,.77f,.84f)+V(.26f,.12f,.13f)*ledge;
+      c*=.27f+.73f*wet;
+      c+=V(.064f,.083f,.091f)*ledge*(.148f+.41f*fleck+.219f*salt)
+        +V(.122f,.083f,.035f)*rake*fleck*ledge;
     }else if(stone>10.5f && stone<11.5f){
       float a=p.x<0?-1.f:1.f;
       v3 f=unit(V(p.x-a*14,0,p.z+a*65));
@@ -80,19 +134,10 @@ static v3 harborColor(const Face *f,v3 p,v3 ray,float u,float v,float depth){
     v3 fogged=mix(c,air,1-(1-mist)*(shadow*.98f+.02f))
       +V(.68f,.29f,.11f)*p32(light)*p8(light)*p4(light)*light*(1-shadow)*.73f;
     if(rock){
-      float radius=sqrtf32(p.x*p.x+p.z*p.z);
       float spur=smooth(86,150,radius),shelf=smooth(151,182,radius);
-      if(spur>0){
-        // Sample broad rock beds with the same world-space orientation
-        // and cool the near ridge after integrating the haze, as in shore.js.
-        float g=(p.x*.93f+p.z*.35f-.325f*p.y)/256;
-        float h=(p.z*.97f-p.x*.515f-.63f*p.y)/256;
-        float bed=grain(g*.218f,h*.218f)+.355f*grain(g*.638f,h*.638f);
-        float lip=clamp(dot(normal,sun));
-        float relief=smooth(.38f,.97f,bed+.21f*normal.y)*smooth(.45f,9.7f,p.y);
-        fogged+=V(.039f,.033f,.022f)*spur*relief*(.47f+lip);
-        fogged+=V(-.045f,-.021f,.002f)*spur*(1-.61f*shelf)*(.73f+.27f*bank);
-      }
+      fogged+=V(-.045f,-.021f,.002f)*spur*(1-.61f*shelf)*(.73f+.27f*bank);
+      v3 across=mix(V(.094f,.144f,.177f),V(.358f,.261f,.183f),p4(light)*sq(light)*light);
+      fogged=mix(fogged,across,spur*(.19f+.17f*shelf));
       if(shelf>0){
         float x=(.824f*p.x-.578f*p.z)/256,y=(.831f*p.z+.579f*p.x)/256;
         float plume=grain(x*.043f+.004f*p.y/256,y*.043f+.004f*p.y/256);

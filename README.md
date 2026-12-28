@@ -1,12 +1,14 @@
 # 潮汐禁区 · TIDAL LOCK
 
-[正式站点](https://tidal-lock.vercel.app/) · [设备试射](https://tidal-lock.vercel.app/check.html) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [枪战设计](docs/08-combat.md) · [换防验收](docs/09-shift.md) · [上一版](docs/07-verification.md) · [首版记录](docs/05-validation.md)
+[正式站点](https://tidal-lock.vercel.app/) · [画质对照](https://tidal-lock.vercel.app/compare.html) · [设备试射](https://tidal-lock.vercel.app/check.html) · [对比读数](https://tidal-lock.vercel.app/devices.html) · [产品需求](docs/01-prd.md) · [行动剧本](docs/06-encounter.md) · [交互设计](docs/02-ux.md) · [技术选型](docs/03-architecture.md) · [工作项](docs/04-issues.md) · [GitHub Issues](https://github.com/madlouse/tidal-lock/issues) · [枪战设计](docs/08-combat.md) · [换防验收](docs/09-shift.md) · [设备与性能](docs/10-devices.md) · [上一版](docs/07-verification.md) · [首版记录](docs/05-validation.md)
 
 三分钟一局的中文 3D 搜撤游戏。默认第一人称，随时切换左右越肩。你可以独自对付六名守卫，也可以邀请一位朋友从对岸进入同一个封锁港，竞争物资和撤离机会。美术、地图、装备与界面采用独立设计。
 
 ![封锁港实战，回收员从右肩视角接近首哨](docs/media/shift-boarding.jpg)
 
-第一次玩，打开 **单人行动 → 出战配置 · 试射 → 试射 30 秒**。先看左上角三个目标的生命和距离。先按 F 锁定鼠标，按住右键瞄准中间的巡卫。扣下扳机才计时。近靶开始移动后按 2 换冲锋枪追枪，再按 3 用长镜找右侧披肩。试射不计战绩和物资。
+手机或 iPad 建议横屏。想先看设备能呈现多少细节，打开[同一帧画质对照](https://tidal-lock.vercel.app/compare.html)，在近身交火和越肩点射间切换，拖动分界线。连续十帧可以暂停，放大看白盔突击手的脚步。页面使用游戏实录，实时流畅度请在[本机试射](https://tidal-lock.vercel.app/check.html)中验证。
+
+第一次玩，打开 **单人行动 → 出战配置 · 试射 → 试射 30 秒**。看左上角三个目标的生命和距离。按 F 锁定鼠标，按住右键瞄准中间的巡卫。扣下扳机才计时。近靶开始移动后按 2 换冲锋枪追枪，再按 3 用长镜找右侧披肩。试射不计战绩和物资。
 
 [逐段看交火和复核结果](docs/09-shift.md) · [查看生产版本与发布记录](https://github.com/madlouse/tidal-lock/issues/10)
 
@@ -38,7 +40,7 @@
 ## 第一局怎么打
 
 1. 选单人行动后开始。出生点左下方有一只橙色箱子，原地长按 E 一秒搜索。
-2. 用步枪瞄准正前方的守卫。先打两发，松手等准星回落，再对准后排点射。沿主路冲过港区最快。想多拿些，可以绕去侧翼搜箱，或搜倒下的守卫。**搜完守卫背包会报警**，空闲守卫会去补防出口。右上角可以看背包。
+2. 用步枪瞄准正前方的守卫。先打两发，松手等准星回落。单人局再往左瞄，找约 47 米外的第二名巡卫。打完第二组再回正。沿主路冲过港区最快。想多拿些，可以绕去侧翼搜箱，或搜倒下的守卫。**搜完守卫背包会报警**，空闲守卫会去补防出口。右上角可以看背包。
 3. 看左上角地图和顶部绿色方向箭头。携带至少一件物品，在对岸绿色圈内停留三秒即可带回仓库。离开圆圈会重新计时。阵亡、超时、掉线或主动放弃都会失去本局未带出的物品。
 4. 选在线对战 → 进入房间 → 创建房间，把六位码分享给一位朋友。朋友在相同页面输入房间码加入。可等待 90 秒。满员后等双方载入，各自的装载阶段会显示在屏幕上。进入战场后若还在等对手，行动倒计时会停在 03:00。前五秒真人之间无法互相造成伤害，之后可以互相击倒。任何持码人都可能先加入，请只发给对手。
 
@@ -82,7 +84,7 @@ node dist-offline/serve-offline.mjs
 
 ### 在自己的设备上测实战
 
-正式站在大厅右上角的 **设置 → 本机实战测试**，也可以[直接试射](https://tidal-lock.vercel.app/check.html)。测试页和游戏页加载同一批引擎模块、场景、人物与声音。测试大厅使用独立存档，关掉测试或返回正式大厅，原来的仓库、战绩和画质都不会变。离线包可打开 `Tidal-Lock-test.html` 或在包内运行 `node serve-offline.mjs --test`。
+打开正式站大厅右上角的 **设置 → 本机试射 · 18 秒**，也可以[直接试射](https://tidal-lock.vercel.app/check.html)。测试页和游戏页加载同一批引擎模块、场景、人物与声音。测试大厅使用独立存档，关掉测试或返回正式大厅，原来的仓库、战绩和画质都不会变。离线包可打开 `Tidal-Lock-test.html` 或在包内运行 `node serve-offline.mjs --test`。
 
 先选 **自动**，点 **试射采样 · 18 秒**，保持前台和窗口尺寸不变。报告中再选一档，点 **结束本轮并重测**。对照表保留相同窗口和像素比下每档最近一次完整试射的结果。中断、窗口变化或缺少有效开火画面时，不纳入对比。一次开火也没有确认时建议重测。刷新页面会清空读数，导出 JSON 只保存在本机。想自己操作，可以从测试大厅选 **本机测试 → 手动实战**，暂停看本机表现。
 
@@ -103,7 +105,9 @@ node scripts/verify-field-probe.mjs
 GAME_URL=http://127.0.0.1:3000 EVIDENCE_DIR=../windows node scripts/verify-devices.mjs
 ```
 
-要跨设备复查，把各次试射结束后导出的 JSON 放到一起。在玩家包点 **对比试射记录**，或运行下面的第一条命令生成空白对照页，用浏览器打开。导入两份文件，选择第几次按下扳机，看弹数和画面的响应各用了多久。数据只在页面内存里处理，重置会清空导入的记录。优先比较同版本、同分辨率的完整试射。受省电模式、刷新率及机身温度影响，同一设备也会有差别。
+查看本机细节时，点 **看曲线**。时间轴标出每次按下到收到画面的区间。重测后能查看最近两轮完整的固定试射。
+
+跨设备复查时，先在电脑上打开[实战读数](https://tidal-lock.vercel.app/devices.html)，用手机或 iPad 扫码。各自跑完一轮，点 **导出**。支持文件分享的浏览器还可以点 **分享**，把 JSON 发到电脑上。网页不会主动发送文件。离线时用玩家包的 **对比试射记录**，也可以运行下面的第一条命令生成空白对照页。导入两份文件，选择第几次按下扳机，依次核对弹数变化、游戏回执和 WebGL 绘制确认。各项都从按下时计时，不含屏幕扫描。数据只在页面内存里处理，重置会清空导入的记录。优先比较同版本、同分辨率的完整试射。受省电模式、刷新率及机身温度影响，同一设备也会有差别。
 
 ```sh
 node scripts/compare-devices.mjs ../Tidal-Lock-devices.html
@@ -164,6 +168,8 @@ node scripts/check-pivot.mjs --high
 node scripts/check-pivot.mjs --far
 node scripts/check-reticle.mjs --full
 node scripts/check-visor.mjs --full
+node scripts/check-peer.mjs --full
+node scripts/check-response.mjs --full
 node scripts/check-crossing.mjs
 node scripts/check-crossing.mjs --high
 node scripts/check-kit.mjs
@@ -173,7 +179,7 @@ node scripts/check-clearance.mjs
 node scripts/check-clearance.mjs --near
 EVIDENCE_DIR=../port node scripts/verify-scene.mjs
 EVIDENCE_DIR=../combat node scripts/verify-scene.mjs --combat
-EVIDENCE_DIR=../passing node scripts/verify-scene.mjs --combat --turn --passing-shot
+EVIDENCE_DIR=../passing node scripts/verify-scene.mjs --combat --turn --passing-shot --compare-shadows
 EVIDENCE_DIR=../depth node scripts/verify-scene.mjs --backdrop
 node scripts/verify-scene.mjs --audio
 npm run build
@@ -185,6 +191,8 @@ GAME_URL=http://127.0.0.1:3000 node scripts/verify-release.mjs
 最后两条命令需在另一个终端先运行 `npm run preview`。`sample-combat` 只接受本机服务，可选 `auto`、`high` 和 `low`，记录试射中界面、场景提交回执和三次扳机的时间。发布复核脚本在同一版本构建后执行。它会逐文件校验首页和 dist 的所有资源，然后通过两个 WebSocket 检查开箱、房主退出和另一人带货离场。测试房间只存活于本次运行。验证脚本通过 Web Crypto 读取文件摘要，使用 HTTPS 或本机回环地址。
 
 若要复核本机构建，可在构建后运行 `npm run preview`，另开终端执行 `GAME_URL=http://127.0.0.1:3000 npm run e2e`。Playwright 访问 localhost、127.0.0.1 和 ::1 时直接连接本机，访问公网测试地址时沿用 HTTPS_PROXY 配置。
+
+`check-peer.mjs` 核对搜索、起身和转向时另一位玩家头盔的可见位置与命中区域。`check-response.mjs` 检查搜箱、开包、快速松手重按和包扎时手与道具的位置。`--compare-shadows` 在相同镜头下逐字节比较开启和关闭角色阴影与货柜遮挡优化的画面。
 
 `verify-scene.mjs --combat` 在指定的证据目录内另存 `low-passes.json` 和 `full-passes.json`。每帧分列环境、世界角色与场内特效、手持武器、两类阴影和反射的绘制次数与三角形数，另记退出后的几何体和贴图计数。绘制次数用来比较工作量，实时帧间隔由独立的试射测试采集。
 

@@ -1,8 +1,9 @@
-import { $, action, stat, show, hide, touchGuide, icon } from './ui.js'
+import { $, action, show, hide, touchGuide, roomStatus } from './ui.js'
 import { startDisplay, submitter } from './display.js'
 import { setUpRange } from './range.js'
 import { step, createGame } from './sim.js'
-import { inventory, fmt, profile, save, clock } from './profile.js'
+import { profile, save, clock } from './profile.js'
+import { backpackContents } from './backpack.js'
 import { controls } from './controls.js'
 import { aimAmount } from './weapons.js'
 import { silence, unlock, equipAudio } from './audio.js'
@@ -26,14 +27,15 @@ export async function run(net,finish,trial,progress){
   canvas.id='world'
   field.append(canvas)
   const hud=makeHud(index,!!net)
-  const input=controls(canvas,state.players[index],pause,backpack,trial)
+  // Sample a fresh press at its own time. Charge the elapsed time once,
+  // leaving repeat fire, cooldowns and held input on the normal clock.
+  // Rooms keep their fixed message cadence and server-side authority.
+  const input=controls(canvas,state.players[index],pause,backpack,trial,net?null:()=>{
+    if(!frozen && !ended && fallAt==null && !document.hidden)simulate(true)
+  })
   // In a room the other player and the guards keep moving behind the
   // dialog. Show time and HP on the sheet, including the leave confirmation.
-  function onlineBar(){
-    if(!net)return ''
-    return '<span class="roomStatus">'+icon('Timer')+'<b id="roomTime" aria-label="剩余时间"></b>'+
-      '<span id="roomVitals">'+icon('Cross')+'<b id="roomHealth" aria-label="生命值"></b></span></span>'
-  }
+  const onlineBar=()=>net?roomStatus():''
   function syncStatus(){
     const hp=$('roomHealth')
     if(!hp)return
@@ -69,10 +71,14 @@ export async function run(net,finish,trial,progress){
       (trial?'':'　长按 E 搜索　Q 治疗　Tab 背包')+'</p>'
     show(trial?'试射暂停':net?'在线行动'+onlineBar():'行动暂停',
       '<p class="pauseGoal">'+goal+'</p>'+controlsHelp+
-      '<label class="line pauseSound">游戏声音<input type="checkbox" id="raidSound" '+(profile.volume?'checked':'')+'></label>'+
+      '<div class="line pauseSound"><small id="raidQuality"></small><label>游戏声音<input type="checkbox" id="raidSound" '+(profile.volume?'checked':'')+'></label></div>'+
       '<div class="pauseActions">'+action('resume',trial?'继续试射':'继续行动')+
       action('abandon',trial?'结束试射':'放弃行动',true)+'</div>',resume)
     if(net)syncStatus()
+    const {software:cpu,compat,quality}=canvas.dataset
+    const mode=cpu==='true'?'软件绘制':compat==='true'?'兼容绘制':'WebGL 2'
+    const detail=(profile.quality==='auto'?'自动 · ':'')+(quality==='low'?'节能':'精细')
+    $('raidQuality').textContent=detail+' / '+mode+'　'+canvas.width+' × '+canvas.height
     $('raidSound').onchange=e=>{
       profile.volume=e.target.checked
       if(profile.volume){unlock();equipAudio(fieldAudio,state.players[index].weapon)}
@@ -92,9 +98,7 @@ export async function run(net,finish,trial,progress){
     if(ended || fallAt!=null || trial)return
     freeze()
     const p=state.players[index]
-    show('行动背包'+onlineBar(),'<div class="stats">'+stat('容量',p.bag.length+' / 6')+stat('价值',fmt(p.value))+stat('击倒',p.kills)+'</div>'+
-      (p.bag.length?inventory(p.bag):'<p>这里还是空的。长按搜索物资箱或倒下的守卫。</p>')+
-      '<p>'+(net?'在线行动仍在计时。':'行动已暂停。')+'成功撤离后物资才会进入仓库。</p>'+action('resume','继续行动'),resume)
+    show('行动背包'+onlineBar(),backpackContents(p,!!net),resume)
     if(net)syncStatus()
     $('resume').onclick=resume
   }
@@ -110,8 +114,8 @@ export async function run(net,finish,trial,progress){
   // Avoid repainting a covered 3D scene at full rate on a CPU. Never
   // throttle input, room messages, health, warning sounds or the countdown.
   const software=canvas.dataset.software==='true'||canvas.dataset.compat==='true'
-  let lastDraw=0,lastBehind=0
-  function draw(now){
+  let lastDraw=0,lastBehind=0,waiting=false
+  function draw(now,cue=false){
     // A new room snapshot may arrive between input polls. Consume it
     // immediately. Only simulate() can enter the terminal state.
     const latest=net?.connection.state
@@ -126,14 +130,20 @@ export async function run(net,finish,trial,progress){
     if(fallAt!=null)view.fall=Math.min(1,Math.max(0,now-fallAt)/780)
     ads=fallAt==null?aimAmount(player,ads,elapsed):0
     if(!frozen || !software || now-lastBehind>=320){
-      submit(state,view,ads,events,now)
+      waiting=!submit(state,view,ads,events,now,cue)
       if(frozen)lastBehind=now
     }
     hud(state,events,view.yaw,canvas.dataset.weapon==='sighted',display.footfalls(),display.reloadPhase(),canvas.framing,view)
   }
   // Do not wait for animation frames to sample input or keep a room alive.
   const background=canvas.dataset.thread==='worker'
-  function simulate(){
+  // While the worker was occupied we may have sampled a newer pose.
+  // Present only that one. Leave input, room messages and the simulation
+  // on their own clock, even when a renderer can finish in a single tick.
+  if(background)display.onPresent=()=>{
+    if(waiting && !ended && !frozen && !document.hidden)draw(performance.now())
+  }
+  function simulate(press=false){
     if(ended)return
     const now=performance.now()
     const dt=Math.max(0,Math.min(.35,(now-previous)/1000))
@@ -162,10 +172,13 @@ export async function run(net,finish,trial,progress){
       return
     }
     if(background && (!frozen||net))draw(now)
+    // On a hardware adapter leave the draw on requestAnimationFrame.
+    // Give the HUD and the sound the same immediate cue as the worker.
+    else if(press)draw(now,true)
   }
   function tick(now){
     if(ended)return
-    if(!frozen||net)draw(now)
+    if(!frozen||net)draw(Math.max(now,lastDraw))
     frame=requestAnimationFrame(tick)
   }
   hud(state,[],input.view.yaw,false)

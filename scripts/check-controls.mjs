@@ -25,7 +25,8 @@ try{
     const trigger=document.querySelector('[data-input=fire]')
     trigger.addEventListener('pointerdown',e=>window.triggerIds.add(e.pointerId))
     surface.addEventListener('gotpointercapture',e=>window.triggerIds.delete(e.pointerId))
-    window.input=controls(surface,{yaw:0,pitch:0,weapon:'ar'},()=>{},()=>{},{third:false})
+    window.presses=0
+    window.input=controls(surface,{yaw:0,pitch:0,weapon:'ar'},()=>{},()=>{},{third:false},()=>window.presses++)
   })
   const read=()=>page.evaluate(()=>window.input.sample(0))
   const results={}
@@ -41,6 +42,7 @@ try{
   const first=await read()
   await touch('touchStart',[a,b])
   const second=await read()
+  results.touchEdge=await page.evaluate(()=>window.presses===1)
   // Transfer one pointer out of the button while the other remains.
   await page.evaluate(()=>{
     const first=[...window.triggerIds][0]
@@ -132,6 +134,8 @@ try{
     turned.yaw!==locked.yaw&&turned.pitch!==locked.pitch
   await page.evaluate(()=>document.exitPointerLock())
   await page.waitForFunction(()=>document.pointerLockElement===null)
+  const start=await page.evaluate(()=>window.presses)
+  await page.keyboard.down('Space')
   await page.keyboard.down('Space')
   const held=await read()
   await page.mouse.move(422,171)
@@ -148,6 +152,7 @@ try{
   results.chord=held.fire&&held.trigger&&middle.fire&&chord.ads&&!chord.trigger&&
     mouseUp.ads&&mouseUp.fire&&!rightUp.ads&&rightUp.fire&&!(await read()).fire
   await page.keyboard.press('Space')
+  results.triggerEdge=(await page.evaluate(()=>window.presses))===start+2
   const quick=await read(),after=await read()
   results.tap=!!quick.trigger&&!quick.fire&&!after.trigger&&!after.fire
   await page.keyboard.down('Space')

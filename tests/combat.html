@@ -71,8 +71,13 @@ async function run(){
       const node=document.getElementById(key)
       return node.hidden?null:parseFloat(node.style.transform.split('rotate(')[1])
     }
+    const visibleText=id=>{
+      const el=document.getElementById(id)
+      return finished||el.hidden?null:el.textContent
+    }
     report.push({n,finish:finished?document.getElementById('modalTitle').textContent:undefined,hitAngle:finished?null:bearing('direction'),passAngle:finished?null:bearing('whiz'),t:t.toFixed(4),x:p.x,z:p.z,hp:p.hp,weapon:p.weapon,ads,cycle:p.cycle,mag:p.mag,
       swap:p.swap,reload:p.reload,cam:frame.framing,events,
+      readout:visibleText('rangeValue'),subject:visibleText('identify'),hitText:visibleText('hitText'),
       hit:!finished&&!document.getElementById('hit').hidden?['left','top'].map(k=>
         parseFloat(document.getElementById('hit').style[k])*.01*[innerWidth,innerHeight][k==='left'?0:1]):null})
     if(!draw)continue

@@ -97,9 +97,73 @@ body.drag:before{content:'松开文件，读取本机试射';display:grid;place-
 #response b{color:var(--key);margin-right:.55em}
 #response .split{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;font-size:14px}
 #response p{font-size:14px;margin-top:6px;display:flex;gap:2px 1em;flex-wrap:wrap;color:var(--label)}
+#response p span{white-space:nowrap}
 #response strong{color:#f2f6f6;font-size:16px}
 button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:680px){#response{grid-template-columns:1fr;gap:9px}#response>div{padding:8px 10px}#triggers{gap:5px}#triggers button{width:clamp(40px,14vw,44px)}#response p{font-size:13px;gap:2px 8px}#response strong{font-size:14px}}
+.trial header,.trial footer,.trial .title h1+p{display:none}
+.trial .title{margin:14px 0 10px;align-items:center;gap:8px}
+.trial h1{font-size:24px}
+.single #slotB,.single .b,.single #compare td:nth-child(3){display:none}
+.single #slots,.single #instant,.single #response{grid-template-columns:1fr}
+.single #slotA{padding-block:12px}
+.trial main>.panel{margin:0;padding-top:14px;border-top:0}
+.trial .graph{height:clamp(158px,29dvh,245px);margin-top:6px}
+.trial .panel h2{font-size:18px}
+.trial .panel .legend{font-size:12px;gap:6px 12px}
+.trial .panel #shots{margin-top:10px;padding-top:10px}
+.trial #status{scroll-margin-top:1rem}
+.trial .panel .row{gap:6px 12px}
+.trial .panel #response{margin:10px 0}
+.trial #jump{color:var(--blue);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.trial .panel h2+.legend{margin-left:auto}
+@media(max-width:460px){
+  .trial .panel h2+.legend{margin-left:0}
+  .trial .title{gap:10px}
+  .trial .title h1{font-size:19px}
+}
+@media(max-height:390px){
+  .trial main>.panel{padding-top:6px}
+  .trial .graph{height:clamp(124px,50dvh,178px);margin-top:1px}
+  .trial .panel h2{font-size:16px}
+  .trial .panel .readout{margin-bottom:0}
+  .trial .panel #instant{margin:0}
+}
+.single .opts select:disabled{opacity:1}
+#bridge{display:grid;grid-template-columns:148px minmax(0,1fr) minmax(0,1.16fr);column-gap:clamp(20px,3.1vw,41px);align-items:center;padding:clamp(20px,3vw,40px);border-top:2px solid var(--blue);background:linear-gradient(105deg,#112d31,var(--surface) 45%);margin:16px 0}
+#bridge .qr{grid-column:1;grid-row:1}
+#bridge .qr svg{display:block;width:148px;height:148px}
+#bridge h2{font-size:clamp(20px,2.2vw,25px)}
+#bridge .lead{grid-column:2;grid-row:1}
+#bridge b{color:#f3fbfa;font-weight:650}
+#bridge p{font-size:14px;line-height:1.65;color:var(--label);margin-top:3px}
+#bridge .lead p{margin-top:8px;max-width:24em}
+#bridge .lead a{display:inline-flex;align-items:center;gap:9px;font-size:15px;min-height:44px;margin-top:5px}
+#bridge .lead a span{font-size:20px}
+#bridge ol{display:grid;gap:16px;list-style:none;margin:0;border-left:1px solid var(--line);padding:0 0 0 clamp(18px,2.6vw,36px)}
+#bridge li{display:flex;gap:13px;font-size:15px;line-height:1.4}
+#bridge li span{font:650 14px/1.5 ui-monospace,monospace;color:var(--blue)}
+#pairing[aria-expanded=true]{border-color:var(--blue);color:var(--blue)}
+@media(max-width:860px){
+ #bridge{grid-template-columns:148px 1fr}
+ #bridge ol{grid-column:1/-1;margin-top:20px;padding:18px 0 0;border-left:none;border-top:1px solid var(--line);gap:14px}
+}
+@media(max-width:560px){
+ #bridge{grid-template-columns:111px 1fr;column-gap:16px;padding:17px 14px}
+ #bridge .qr svg{width:111px;height:111px}
+ #bridge h2{font-size:18px}
+ #bridge .lead p{font-size:13px}
+ #bridge .lead a{margin:0}
+ .actions button{padding-inline:11px}
+}
+@media(max-width:385px){
+ #bridge{grid-template-columns:1fr;text-align:center}
+ #bridge .lead{grid-column:1;grid-row:2;margin-top:13px}
+ #bridge .qr{justify-self:center}
+ #bridge .qr svg{width:148px;height:148px}
+ #bridge ol{margin-top:9px;text-align:left}
+ .actions button{padding-inline:8px;font-size:13px}
+}
 </style>
 <header>
 <div class="logo"><svg viewBox="0 0 66 54" aria-hidden="true"><path d="M0 7h35l-6 10H6zm10 16h16l-6 10h-4zm12 16L43 3h13L29 51z" fill="#ff902e"/><path d="M66 7L45 43H33L54 7zM47 49l15-26v14L55 49z" fill="#f5fbfc"/></svg>TIDAL LOCK<span>封锁港　/　设备测试</span></div>
@@ -111,10 +175,24 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div class="actions">
 <button id="add"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14V2M4 8l6-6 6 6M2 13v5h16v-5"/></svg>导入试射 JSON</button>
 <input type="file" id="files" multiple accept=".json,application/json" hidden>
+<button id="pairing" hidden aria-expanded="false" aria-controls="bridge">扫码试射</button>
 <button id="restore">重置对照</button>
 </div>
 </div>
 <div id="status" role="status" class="notice"></div>
+<section id="bridge" hidden aria-labelledby="bridgeTitle">
+<div class="lead">
+<h2 id="bridgeTitle">在手机或平板上试射</h2>
+<p>用相机扫码，在浏览器里打开正式站。也可以在当前设备上直接开始。</p>
+<a href="https://tidal-lock.vercel.app/check.html" target="_blank" rel="noreferrer">打开试射场 <span aria-hidden="true">↗</span></a>
+</div>
+<div class="qr"><svg viewBox="0 0 37 37" aria-hidden="true" shape-rendering="crispEdges" fill="#081419"><rect width="37" height="37" fill="white"/><path d="M4 4h7v1H4zM12 4h2v1H12zM16 4h1v1H16zM18 4h1v1H18zM21 4h2v1H21zM26 4h7v1H26zM4 5h1v1H4zM10 5h1v1H10zM12 5h4v1H12zM17 5h2v1H17zM21 5h4v1H21zM26 5h1v1H26zM32 5h1v1H32zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM12 6h1v1H12zM15 6h1v1H15zM17 6h1v1H17zM26 6h1v1H26zM28 6h3v1H28zM32 6h1v1H32zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM13 7h5v1H13zM19 7h3v1H19zM26 7h1v1H26zM28 7h3v1H28zM32 7h1v1H32zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM12 8h3v1H12zM16 8h1v1H16zM21 8h3v1H21zM26 8h1v1H26zM28 8h3v1H28zM32 8h1v1H32zM4 9h1v1H4zM10 9h1v1H10zM13 9h1v1H13zM18 9h1v1H18zM21 9h1v1H21zM24 9h1v1H24zM26 9h1v1H26zM32 9h1v1H32zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h7v1H26zM13 11h1v1H13zM15 11h1v1H15zM17 11h3v1H17zM23 11h1v1H23zM4 12h1v1H4zM7 12h6v1H7zM14 12h1v1H14zM16 12h1v1H16zM18 12h1v1H18zM20 12h2v1H20zM23 12h1v1H23zM25 12h1v1H25zM28 12h1v1H28zM30 12h3v1H30zM4 13h1v1H4zM6 13h3v1H6zM13 13h1v1H13zM17 13h3v1H17zM21 13h3v1H21zM27 13h2v1H27zM30 13h2v1H30zM4 14h3v1H4zM10 14h1v1H10zM12 14h1v1H12zM14 14h1v1H14zM16 14h1v1H16zM19 14h3v1H19zM24 14h1v1H24zM26 14h1v1H26zM28 14h1v1H28zM30 14h1v1H30zM5 15h2v1H5zM8 15h1v1H8zM11 15h1v1H11zM15 15h2v1H15zM18 15h7v1H18zM26 15h4v1H26zM32 15h1v1H32zM10 16h1v1H10zM12 16h1v1H12zM16 16h1v1H16zM19 16h2v1H19zM22 16h2v1H22zM25 16h3v1H25zM32 16h1v1H32zM5 17h2v1H5zM8 17h1v1H8zM11 17h1v1H11zM13 17h2v1H13zM18 17h5v1H18zM26 17h7v1H26zM8 18h1v1H8zM10 18h1v1H10zM12 18h8v1H12zM21 18h1v1H21zM23 18h1v1H23zM28 18h1v1H28zM30 18h1v1H30zM32 18h1v1H32zM4 19h1v1H4zM7 19h2v1H7zM11 19h1v1H11zM15 19h2v1H15zM18 19h1v1H18zM22 19h2v1H22zM25 19h4v1H25zM30 19h1v1H30zM32 19h1v1H32zM5 20h1v1H5zM7 20h1v1H7zM10 20h1v1H10zM12 20h4v1H12zM18 20h2v1H18zM23 20h2v1H23zM27 20h1v1H27zM29 20h1v1H29zM4 21h1v1H4zM6 21h1v1H6zM9 21h1v1H9zM11 21h1v1H11zM13 21h1v1H13zM15 21h1v1H15zM19 21h1v1H19zM21 21h3v1H21zM28 21h1v1H28zM30 21h2v1H30zM4 22h2v1H4zM7 22h6v1H7zM14 22h2v1H14zM17 22h7v1H17zM28 22h2v1H28zM32 22h1v1H32zM4 23h2v1H4zM7 23h3v1H7zM15 23h1v1H15zM17 23h2v1H17zM24 23h1v1H24zM29 23h2v1H29zM4 24h7v1H4zM12 24h1v1H12zM15 24h3v1H15zM20 24h2v1H20zM24 24h8v1H24zM12 25h1v1H12zM14 25h1v1H14zM17 25h3v1H17zM24 25h1v1H24zM28 25h2v1H28zM4 26h7v1H4zM12 26h2v1H12zM16 26h2v1H16zM19 26h6v1H19zM26 26h1v1H26zM28 26h2v1H28zM4 27h1v1H4zM10 27h1v1H10zM12 27h1v1H12zM14 27h4v1H14zM19 27h6v1H19zM28 27h1v1H28zM32 27h1v1H32zM4 28h1v1H4zM6 28h3v1H6zM10 28h1v1H10zM12 28h1v1H12zM14 28h1v1H14zM16 28h2v1H16zM19 28h2v1H19zM23 28h7v1H23zM31 28h1v1H31zM4 29h1v1H4zM6 29h3v1H6zM10 29h1v1H10zM12 29h1v1H12zM14 29h2v1H14zM18 29h3v1H18zM25 29h1v1H25zM32 29h1v1H32zM4 30h1v1H4zM6 30h3v1H6zM10 30h1v1H10zM14 30h1v1H14zM16 30h2v1H16zM19 30h1v1H19zM22 30h2v1H22zM25 30h1v1H25zM27 30h2v1H27zM30 30h3v1H30zM4 31h1v1H4zM10 31h1v1H10zM13 31h2v1H13zM17 31h1v1H17zM19 31h1v1H19zM22 31h1v1H22zM25 31h1v1H25zM28 31h3v1H28zM32 31h1v1H32zM4 32h7v1H4zM12 32h2v1H12zM15 32h2v1H15zM22 32h3v1H22zM26 32h1v1H26zM28 32h2v1H28z"/></svg></div>
+<ol>
+<li><span>01</span><div><b>保持横屏和前台</b><p>选择自动画质，点试射采样，等待 18 秒。</p></div></li>
+<li><span>02</span><div><b>保存这一轮</b><p>导出 JSON，或用系统分享发到另一台设备。</p></div></li>
+<li><span>03</span><div><b>在这里比较</b><p>导入两份记录，逐枪看按下开火到画面响应的时间。</p></div></li>
+</ol>
+</section>
 <div id="source" class="notice"></div>
 <div id="slots" hidden>
 <div class="slot a" id="slotA"></div>
@@ -145,17 +223,17 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div id="triggers" role="group" aria-label="选择第几次开火"></div>
 </div>
 <div id="response" aria-live="polite"></div>
-<p class="fine">选一次开火，图上会标出按下扳机到首个画面回执的区间。两轮按键的时间可能略有偏差。连射只取首个回执，未收到时显示横线。</p>
+<p class="fine">选一次开火，图上会标出按下扳机到首个画面回执的区间。三项读数均从按下算起。两轮按键时间可能略有偏差，连射只取首发。</p>
 </div>
 </section>
 <div class="columns">
 <section>
-<h2>从按下到看见</h2>
+<h2>从输入到绘制</h2>
 <table>
 <thead><tr><th scope="col">输入</th><th scope="col" class="col a"><i></i>A　毫秒</th><th scope="col" class="col b"><i></i>B　毫秒</th></tr></thead>
 <tbody id="compare"></tbody>
 </table>
-<p class="fine">灰字为有回执的次数 / 总次数。时间取有回执的输入中位数。弹数变化取自计数器，开火画面取自游戏的首个对应场景。举镜包含抬枪时间。</p>
+<p class="fine">灰字为有回执的次数 / 总次数。时间取有回执的输入中位数。弹数变化取自计数器，开火画面取自游戏的首个对应场景回执。举镜包含抬枪时间。绘制确认包含等待 WebGL 信号的时间，独立线程通常与回执同时到达。没有有效信号或导入旧版时不列该值。屏幕显示还需要额外时间。</p>
 </section>
 <section>
 <h2>如何复测</h2>
@@ -217,13 +295,14 @@ function parse(data,title,builtin=false){
   }
   for(const e of inputs){
     if(!e||typeof e.kind!=='string'||!Object.hasOwn(labels,e.kind)||!valid(e.at,activeMs)||
-      (e.hud!=null&&!valid(e.hud,3000))||(e.receipt!=null&&!valid(e.receipt,3000)))problem()
+      (e.hud!=null&&!valid(e.hud,3000))||(e.receipt!=null&&!valid(e.receipt,3000))||
+      (e.drawn!=null && (e.kind!=='fire'||e.receipt==null||!valid(e.drawn,3000)||e.drawn<e.receipt)))problem()
   }
   const shots=inputs.filter(i=>i.kind==='fire')
   if(shots.length>24 || shots.some(s=>s.held!=null && !['ar','smg','sr'].includes(s.held)))problem()
   if(!shots.some(i=>i.receipt!=null))throw Error('没有可确认的开火画面')
   const measures=[['弹数变化',shots,'hud'],...Object.entries(labels).map(([id,text])=>
-    [text,inputs.filter(i=>i.kind===id),'receipt'])].map(([text,list,key])=>{
+    [text,inputs.filter(i=>i.kind===id),'receipt']),['开火绘制确认',shots,'drawn']].map(([text,list,key])=>{
       const values=list.map(e=>e[key]).filter(x=>x!=null)
       return {text,median:q(values),n:values.length,total:list.length}
     })
@@ -235,7 +314,29 @@ function parse(data,title,builtin=false){
     slow:gapsOnly.filter(d=>d>50).length,p95:q(gapsOnly,.95)}
 }
 
-const original=JSON.parse($('builtin').textContent).map(x=>parse(x.data,x.title,true))
+const trial=$('builtin').hasAttribute('data-trial')
+document.body.classList.toggle('trial',trial)
+if(trial){
+  // This view is entered from the summary. Show the time series and
+  // shot selector first, even when a landscape phone has little height.
+  const panel=document.querySelector('.panel')
+  document.querySelector('main').prepend(panel)
+  const jump=el('a','查看各轮数据与导入 ↓')
+  jump.id='jump'
+  jump.href='#readings'
+  // A srcdoc inherits the URL of the embedding app for relative links.
+  // Keep this control inside the report, even from a local file.
+  jump.onclick=e=>{
+    e.preventDefault()
+    $('readings').scrollIntoView({block:'start'})
+    $('readings').focus({preventScroll:true})
+  }
+  panel.append(jump)
+  document.querySelector('.title').id='readings'
+  $('readings').tabIndex=-1
+  document.querySelector('.title h1').textContent='试射记录'
+}
+const original=JSON.parse($('builtin').textContent).map(x=>({...parse(x.data,x.title,!trial),trial}))
 const nodes=[$('slotA'),$('slotB')],picks=[]
 let records=[],current=[],plot,session=0
 const chart=$('chart'),slider=$('cursor')
@@ -264,7 +365,7 @@ function choices(a=0,b=1){
 function detail(box,r){
   const {data:d,hz,ui,p95}=r
   const top=box.querySelector('.detail')
-  top.replaceChildren(el('strong',r.builtin?'云电脑':'本地导入'),'　'+r.path+'　/　'+(d.thread==='worker'?'独立线程':'主线程'),
+  top.replaceChildren(el('strong',r.builtin?'云电脑':r.trial?'本机试射':'本地导入'),'　'+r.path+'　/　'+(d.thread==='worker'?'独立线程':'主线程'),
     el('br'),'窗口 '+size(d.resolution)+'　·　场景 '+size(d.buffer)+' px')
   box.querySelectorAll('dd').forEach((n,i)=>{
     n.textContent=format([hz,ui,p95][i])
@@ -274,14 +375,23 @@ function detail(box,r){
     el('span','进场　'+(d.entryMs==null?'—':round(d.entryMs/1000)+' s')),
     el('span','超过 50 ms　'+r.slow+' 次'))
 }
+function bridge(show){
+  $('bridge').hidden=!show
+  $('pairing').setAttribute('aria-expanded',String(show))
+}
+$('pairing').onclick=()=>bridge($('bridge').hidden)
 function refresh(){
   current=picks.map(p=>records[p.selectedIndex]).filter(Boolean)
   const [a,b]=current
   const one=a===b
+  document.body.classList.toggle('single',records.length===1)
   $('slots').hidden=!a
   $('charts').hidden=!a
+  $('pairing').hidden=!a || trial
+  $('restore').hidden=!a
+  bridge(!a && !trial)
   if(!a){
-    $('source').textContent='到试射页选择试射采样。保持前台跑完 18 秒，导出 JSON 文件，再点上方按钮导入，或者拖到这里。文件只在本机读取。'
+    $('source').textContent='从试射页导出 JSON 后，可直接拖到本页。文件只在本机读取，刷新后清空。'
     $('flags').textContent=$('key').textContent=''
     $('response').replaceChildren()
     $('compare').replaceChildren()
@@ -289,11 +399,17 @@ function refresh(){
     return
   }
   nodes.forEach((box,i)=>detail(box,current[i]))
+  if(trial)for(const [i,r] of current.entries()){
+    const tag=document.querySelector('.legend .'+(i?'b':'a'))
+    const name=r.trial?r.title:modes[r.data.requested]
+    tag.lastChild.textContent='AB'[i]+' '+name+(r.trial?' · '+modes[r.data.requested]:'')
+  }
   const builtin=current.some(r=>r.builtin)
   $('source').replaceChildren(el('b',builtin?'云端样本使用 Linux 软件渲染。':'导入记录只在本机显示。'),
     builtin?' 手机、平板表示模拟窗口。实际设备的帧率需要单独测量。':' 设备名称沿用你选择的文件名，页面不会判断硬件型号。')
+  if(current.some(r=>r.trial))$('source').textContent='本页保留最近两轮完整试射。导入的文件只在本机读取，返回读数时清除。'
   const flags=[]
-  if(one)flags.push('当前两栏为同一份记录。可再导入另一轮。')
+  if(one)flags.push(records.length===1?'只有一份记录。再试射一轮或导入另一份即可对比。':'当前两栏为同一份记录。')
   else{
     if(a.data.base!==b.data.base)flags.push('两份入口文件不同，可能是不同版本或离线包。')
     if(size(a.data.resolution)!==size(b.data.resolution)||a.data.dpr!==b.data.dpr)
@@ -302,9 +418,10 @@ function refresh(){
     else flags.push('两次试射的窗口、像素比和场景尺寸相同。')
   }
   $('flags').textContent=flags.join(' ')
-  $('key').textContent=current.map((r,i)=>'AB'[i]+' 入口摘要　'+r.data.base).join('　/　')
+  $('key').textContent=current.slice(0,records.length).map((r,i)=>'AB'[i]+' 入口摘要　'+r.data.base).join('　/　')
   $('compare').replaceChildren()
   for(const [k,m] of a.measures.entries()){
+    if(m.text==='开火绘制确认'&&!current.some(r=>r.measures[k].n))continue
     const tr=el('tr'),head=el('th',m.text)
     head.scope='row'
     tr.append(head)
@@ -356,7 +473,9 @@ function displayShot(seek){
     if(s){
       title.append(el('small',seconds(s.at)+'　按下'))
       const data=el('p')
-      for(const [key,value] of [['弹数 ',s.hud],['画面 ',s.receipt]]){
+      const times=[['弹数 ',s.hud],['回执 ',s.receipt]]
+      if(events.some(e=>e?.drawn!=null))times.push(['绘制确认 ',s.drawn])
+      for(const [key,value] of times){
         const line=el('span',key)
         line.append(el('strong',ms(value)))
         data.append(line)
@@ -429,18 +548,19 @@ function paint(){
   for(let s=0;s<=18;s+=every)ctx.fillText(s+'s',x(s*1000),bottom+19)
   ctx.fillStyle='#ffffff18'
   ctx.fillRect(left+selected*stride-1,top-5,stride+2,bottom-top+5)
-  for(let side=0;side<2;side++){
-    const base=left+side*stride/2
+  const lanes=records.length===1?1:2
+  for(let side=0;side<lanes;side++){
+    const base=left+side*stride/lanes
     ctx.fillStyle=colors[side]
     bins[side].forEach((d,i)=>{
-      if(d!=null)ctx.fillRect(base+i*stride,y(d),Math.max(1,stride*.5-.55),bottom-y(d))
+      if(d!=null)ctx.fillRect(base+i*stride,y(d),Math.max(1,stride/lanes-.55),bottom-y(d))
     })
     const selectedShot=current[side].shots[triggerIndex]
     if(selectedShot?.receipt!=null){
       const start=x(selectedShot.at),end=x(Math.min(duration,selectedShot.at+selectedShot.receipt))
-      const base=top-5+side*(bottom-top+5)/2
+      const base=top-5+side*(bottom-top+5)/lanes
       ctx.globalAlpha=.13
-      ctx.fillRect(start,base,Math.max(1,end-start),(bottom-top+5)/2)
+      ctx.fillRect(start,base,Math.max(1,end-start),(bottom-top+5)/lanes)
       ctx.globalAlpha=1
       ctx.fillRect(start,5+side*10,Math.max(1,end-start),2)
       ctx.fillRect(end-1,2+side*10,2,8)

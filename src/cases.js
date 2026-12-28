@@ -7,8 +7,36 @@ export const PIN_Y=.074, PIN_Z=.866
 
 function describe(base,lid,latch){
   const x=0,z=0,iron=0x273944
-  base(x,.32,z,1.25,.58,.77,0x35434a)
-  base(x,.605,z,1.14,.013,.67,0x0d1114)
+  // The tray and its six foam wells sit under the hinge. Preserve the
+  // two outer skins so the latch strikes and grab handle stay flush.
+  const inset=0x192124,foam=0x384043
+  for(const side of [-1,1]){
+    base(x,.32,z+side*.36,1.25,.58,.05,0x35434a)
+    base(x+side*.59,.319,z,.07,.578,.67,0x243034)
+    base(x,.546,z+side*.326,1.11,.115,.018,inset)
+    base(x,.591,z+side*.314,1.11,.012,.006,0x697170)
+  }
+  base(x,.26,z,1.11,.46,.67,0x273238)
+  base(x,.491,z,1.14,.012,.67,0x0d1114)
+  // Correspond to the die cuts in the 760 x 466 patch of the atlas.
+  // Every wall has a real depth, even on the software renderer.
+  const pad=(l,t,r,b,h=.598,c=foam)=>base(
+    (l+r-760)*.00075,(.497+h)/2,(t+b-466)*(.335/466),
+    (r-l)*.0015,h-.497,(b-t)*(.67/466),c)
+  pad(10,15,750,44)
+  pad(10,420,750,451)
+  pad(10,44,49,420)
+  pad(708,44,750,420)
+  pad(437,44,460,420)
+  pad(49,258,437,280)
+  pad(460,170,708,192)
+  for(let i=0;i<2;i++)pad(167+i*135,280,183+i*135,420)
+  // Finger notches and two woven lift tabs are visible even once empty.
+  for(const l of [87,362]){
+    pad(l,200,l+15,258,.512,0x86643a)
+    pad(l,251,l+15,258,.599,0xba8443)
+    base(-.57+(l+7.5)*.0015,.6,.051,.0225,.004,.03,0xdca960)
+  }
   base(x,.13,z,1.32,.16,.82,iron)
   for (const sign of [-1,1]) {
     base(x+sign*.55,.34,z,.14,.57,.84,0x192226)
@@ -61,6 +89,10 @@ export function drawCase(batch,lid,latch,x,z) {
 
 function clamp01(x){return Math.max(0,Math.min(1,x))}
 
+// Both hinges travel in the final part of a one-second search.
+// openedAt is the start of physical motion, opened is the loot record.
+export const LID_TRAVEL=.416
+
 export function releaseAt(now,openedAt){
   if(openedAt==null)return 0
   const t=now-openedAt
@@ -72,8 +104,27 @@ export function angleAt(now,openedAt) {
   if(openedAt==null)return 0
   // The clasps first clear the strikes. A damper slows the last quarter
   // of the travel, with zero velocity at both ends and no back swing.
-  const t=clamp01((now-openedAt-.076)/.34)
+  const t=clamp01((now-openedAt-.076)/(LID_TRAVEL-.076))
   return -1.86*t*t*(6-8*t+3*t*t)
+}
+
+// The lid leans out beyond the back of the crate. Fold the stock across
+// the shoulder when it comes up inside the reach of the support arm.
+export function caseGuard(p,game){
+  if(!game.openedAt || !p.hp || p.id>=2)return 0
+  let lift=0
+  for(let i=0;i<CACHES.length;i++){
+    const start=game.openedAt[i]
+    if(start==null)continue
+    const {x,z}=CACHES[i]
+    const u=Math.max(0,Math.abs(x-p.x)-.664),v=(z-p.z)*Math.sign(z)-.56
+    const d=Math.sqrt(u*u+v*v)
+    if(d>1.65)continue
+    const free=clamp01((1.65-d)/.92)
+    const phase=clamp01((game.time-start-.024)/.172)
+    lift=Math.max(lift,phase*phase*(3-2*phase)*free*free*(3-2*free))
+  }
+  return lift
 }
 
 function slab(origin,delta,half,contact){

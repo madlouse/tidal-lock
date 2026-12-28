@@ -8,9 +8,29 @@
 #localLab #testQuality{min-height:44px}
 #localLab .out{display:none;color:var(--mint);font-weight:650;text-underline-offset:.24em}
 html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-height:44px}
-#localLab .exit{display:flex;align-items:center;justify-content:center}
+#localLab .exit{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:3px}
 #localLab .exit>a{padding:0 5px}
 #localLab #testRaid,#localLab #testReturn,#localLab .cta{line-height:1.36}
+#localLab #readSample{flex:none;color:var(--mint);padding-inline:10px}
+#localLab #shareSample{min-width:44px;padding-inline:8px}
+#localLab .exportGroup button{min-height:44px}
+#localLab #shareTip:empty{display:none}
+#localLab #shareTip:not(:empty){grid-column:1/-1;font-size:12px;color:#ffca83}
+@media(max-width:480px){
+  #localLab .phase .exportGroup button{min-width:44px;padding-inline:6px}
+  #localLab .phase{flex-wrap:wrap}
+}
+#localLab .exportGroup{display:flex;gap:6px;align-items:center;flex-shrink:0}
+#localLab #saveSample{padding-inline:10px}
+@media(max-width:650px),(max-height:490px){
+  #localLab .phase .exportGroup{gap:4px}
+  #localLab .phase #readSample{padding-inline:7px}
+}
+#readDialog{width:min(1192px,var(--dialog-w));height:var(--dialog-h);max-height:var(--dialog-h);border:0;overflow:hidden}
+#readDialog[open]{display:grid;grid-template-rows:auto 1fr;background:#091218}
+#readDialog>div{display:flex;align-items:center;justify-content:space-between;padding-inline:16px 8px;border-bottom:1px solid #35505b;color:var(--mint);font-size:14px}
+#readDialog button{min-height:44px;padding-inline:10px}
+#readDialog iframe{border:0;width:100%;height:100%;min-height:0}
 #localLab .lab-head>label{flex-shrink:0}
 #eventInfo p{word-break:keep-all;overflow-wrap:anywhere}
 #eventInfo small{display:block;line-height:1.55;color:#ffca83}
@@ -23,7 +43,7 @@ html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-heig
   #localLab .runner>.cta{flex:1 0 100%}
   #localLab .phase #saveSample{padding-inline:9px}
 }
-@media(max-width:480px){
+@media(max-width:556px){
   #localLab .lab-head{flex-wrap:wrap;gap:4px 8px}
   #localLab .lab-head .exit:not([hidden]){order:1;width:100%;justify-content:start;margin:-4px 0 -4px -5px}
   html:not([data-hosted]) #testExit{display:none}
@@ -44,6 +64,19 @@ html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-heig
 #localLab b{font:bold 1.8em/1.4 Arial;color:white;display:block}
 #localLab .measured{color:var(--mint)}
 #localLab .phase #duration{white-space:nowrap}
+#localLab #sampleInfo,#localLab #sampleSize{word-break:keep-all;text-wrap:pretty;line-height:1.6}
+#localLab #sampleInfo{font-weight:550}
+#sampleSize span{display:inline-block;white-space:nowrap}
+#sampleSize span:not(:last-child)::after{content:' / ';margin-inline:.44em;color:#66858e}
+#localLab .phase .exportGroup button{min-width:44px}
+@media(max-width:480px) and (orientation:portrait){
+  #localLab[open]:has(#testResult:not([hidden])){display:flex;flex-direction:column;max-height:min(95dvh,var(--dialog-h))}
+  #localLab #testResult{overflow:auto;overscroll-behavior:contain}
+  #localLab .lab-head,#localLab .runner{flex-shrink:0}
+  #localLab .runner{margin-top:10px}
+  #localLab .lab-head{margin-bottom:8px}
+  #localLab .band{margin-block:8px}
+}
 #localLab .fine{font-size:.9em;color:#98b4be}
 #localLab select{background:#0b1b20;border:1px solid #b4e0ef5e;color:#fff;padding:9px;font:inherit}
 #localLab canvas{display:block;width:100%;height:76px;background:#041215;margin-top:12px}
@@ -55,10 +88,26 @@ html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-heig
 #localLab .readings td{white-space:nowrap}
 #localLab .readings tr.now{color:var(--mint)}
 #localLab .results{overflow-x:auto}
+#localLab #receipts td:not(:first-child){white-space:nowrap}
+@media(max-width:420px){
+  #localLab details table{font-size:11.5px}
+  #localLab details td,#localLab details th{padding:.4em .13em}
+}
 #localLab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 #localLab td,#localLab th{text-align:right;padding:.3em;border-bottom:1px solid #b2e4f52e}
 #localLab td:first-child,#localLab th:first-child{text-align:left}
-#localReport{min-height:44px;width:100%}
+/* Keep reports inside the title bar. An extra bottom row would push
+   the primary controls off short phones and below a full backpack. */
+#sheet #modalTitle #localReport{
+  min-height:44px;width:auto;flex:none;margin-left:auto;padding-inline:11px;
+  font-size:14px;letter-spacing:.025em;color:var(--mint);border:0
+}
+#sheet #localReport + #close{margin-left:0}
+#modalTitle:has(#localReport){gap:5px}
+@media(max-width:370px){
+  #sheet #modalTitle:has(#localReport){gap:4px;font-size:17px}
+  #sheet #modalTitle #localReport{padding-inline:4px;font-size:13px}
+}
 body:has(#probeTick:not([hidden])) #keyGuide{display:none}
 #probeTick{position:fixed;bottom:max(2.25vh, var(--safe-bottom));left:50%;transform:translateX(-50%);background:#0a161cd6;color:#e2fff5;padding:5px 10px;font-size:13px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* Keep the repeat buttons visible alongside the previous measurements on
@@ -129,7 +178,7 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
 </style>
 <dialog aria-labelledby="testTitle" id="localLab">
   <div class="lab-head"><div><span class="lab-flag">TIDAL LOCK　/　LOCAL</span><h2 id="testTitle">本机实战测试</h2></div>
-    <div class="exit" id="testExit"><a class="out" href="/">回到正式大厅</a></div>
+    <div class="exit" id="testExit"><a class="out" href="/">正式大厅</a><a class="out" href="/compare.html" target="_blank" rel="noreferrer">画质对照 ↗</a></div>
     <label id="scheme">画质　<select id="testQuality"><option value="auto">自动</option><option value="high">精细</option><option value="low">节能</option></select></label>
   </div>
   <div id="testIntro">
@@ -139,7 +188,8 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
     <p class="fine">载入后开始计时，请保持前台。测试用独立存档，读数不上传。</p>
   </div>
   <section id="testResult" hidden>
-    <div class="phase"><span id="sampleInfo"></span><button id="saveSample">导出数据</button></div>
+    <div class="phase"><span id="sampleInfo"></span><div class="exportGroup"><button hidden id="readSample">看曲线</button><button id="saveSample">导出</button><button hidden id="shareSample" aria-label="用系统分享试射文件">分享</button></div></div>
+    <span id="shareTip" role="status"></span>
     <div class="band">
       <div><span>场景更新 / 秒<b class="measured" id="sceneRate"></b></span><span>帧间隔 P95<b id="gapValue"></b></span><span>超过 50 毫秒<b id="longCount"></b></span></div>
       <canvas id="timings" width="1100" height="152" aria-label="场景更新间隔，超过 50 毫秒的时段用橙色标示"></canvas>
@@ -156,9 +206,10 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
     <div id="eventInfo"></div>
     <details><summary>逐次输入与测量方法</summary>
       <p class="fine">界面更新是浏览器动画帧回调，场景更新只统计收到新画面的回调。软件绘制表示浏览器报告了软件适配器。兼容绘制表示启动时两次绘制都较慢，改用简化路径。WebGL 2 表示常规路径，无法据此判断显卡。</p>
-      <table><thead><tr><th>操作</th><th>弹数变化</th><th>画面回执</th></tr></thead><tbody id="receipts"></tbody></table>
+      <div class="results"><table><thead><tr><th>操作</th><th>弹数</th><th>回执</th><th>绘制确认</th></tr></thead><tbody id="receipts"></tbody></table></div>
+      <p class="fine">每列都从按下时开始计时。开火回执到达时，主线程可能刚提交绘制。绘制确认要等 WebGL 通知这帧已画完，包含等待查询的时间。独立线程在画完后才发回结果，两列通常相同。未确认、等待超过 3 秒或中途暂停时留空。</p>
       <p class="fine">单位为毫秒。每次渲染回调检查一次新场景。P95 表示 95% 的场景间隔不超过这个数。图中不包含后台和暂停时间。</p>
-      <p class="fine">只对干净的按下动作计时，连射取第一发。弹数变化来自屏幕计数器，画面回执来自游戏提交的首个对应射击帧。开镜包含抬枪时间。转向采样采用静止后首个方向键和发生旋转的相机帧。未观察到的事件记为横杠。显示器扫描和像素响应未计入。</p>
+      <p class="fine">只对干净的按下动作计时，连射取第一发。弹数变化来自屏幕计数器，画面回执来自游戏提交的首个对应射击帧。开镜包含抬枪时间。转向从按下方向键，或停顿后首次有效滑屏、移动鼠标开始，计到画面包含该次输入。不会保存滑动轨迹。未观察到的事件记为横杠。显示器扫描和像素响应未计入。</p>
     </details>
   </section>
   <div class="runner">
@@ -167,8 +218,13 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
     <button id="testReturn">返回大厅</button>
   </div>
 </dialog>
+<dialog id="readDialog" aria-label="本机试射曲线">
+  <div>试射曲线<button id="closeReader">返回读数　×</button></div>
+  <iframe id="readFrame" sandbox="allow-scripts" title="各次开火的画面回执"></iframe>
+</dialog>
 <output hidden id="probeTick"></output>
 <script type="module">
+/* DRAW_CHECK */
 const base='SOURCE_DIGEST'
 const $=id=>document.getElementById(id),box=$('localLab'),menu=$('modal'),field=$('field')
 const names={sr:'SR-5',ar:'AR-30',smg:'SM-36'}
@@ -183,13 +239,17 @@ const quantile=(values,q=.5)=>{
 const ms=x=>x==null?'—':round(x)+'\u00a0ms'
 const clock=()=>performance.now()
 let run,last,auto=false,opening
-const historyByMode=new Map()
+const historyByMode=new Map(),curves=new Map()
 let sampleId=0
 function remember(data){
   if(!data.requested || data.interrupted || data.resized || !data.gaps.length ||
     !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))return
   data.sampleId=++sampleId
   const {sampleId:id,requested,quality,resolution,buffer,dpr}=data
+  // Keep only the last two complete drills so a same-mode repeat is
+  // comparable too. The smaller summary table still keeps one per mode.
+  curves.set(id,structuredClone({...data,activeMs:round(data.activeMs)}))
+  while(curves.size>2)curves.delete(curves.keys().next().value)
   historyByMode.set(requested,{id,requested,quality,resolution,buffer,dpr,...describe(data)})
 }
 function compare(data){
@@ -216,6 +276,7 @@ function describe(data){
   const elapsed=data.activeMs
   return {uiHz:elapsed?round(data.ticks*1000/elapsed):0,sceneHz:elapsed?round(gaps.length*1000/elapsed):0,p95,
     over50:gaps.filter(g=>g>50).length,
+    drawn:quantile(data.inputs.filter(e=>e.kind==='fire'&&e.drawn!=null).map(e=>e.drawn)),
     median:Object.fromEntries(Object.keys(moves).map(k=>[k,quantile(data.inputs
       .filter(r=>r.kind===k&&r.receipt!=null).map(r=>r.receipt))]))}
 }
@@ -234,13 +295,25 @@ function open(data){
     const stat=describe(data)
     last=structuredClone({...data,activeMs:round(data.activeMs),summary:stat})
     last.comparisons=compare(data)
+    $('readSample').hidden=!curves.has(data.sampleId)||!!data.resumed||!!data.resized
+    $('readSample').textContent=curves.size>1?'对比':'看曲线'
+    $('shareTip').textContent=''
+    $('shareSample').hidden=true
+    if(navigator.share && navigator.canShare)try{
+      $('shareSample').hidden=!navigator.canShare({files:[sampleFile()]})
+    }catch{}
     const title=data.resumed?'试射续玩':data.auto?'固定试射':data.range?'手动试射':'手动实战'
     const {resolution,buffer,dpr,quality,requested,thread,software}=data
     const scheme=requested==='auto'?'自动 → '+modes[quality]:modes[quality]
     $('sampleInfo').textContent=title+' / '+scheme+' · '+(software?'软件绘制':data.compat?'兼容绘制':'WebGL 2')
-    $('sampleSize').textContent='场景 '+buffer.join(' × ')+' px　/　窗口 '+resolution.join(' × ')+
-      '　/　像素比 '+round(dpr)+(data.entryMs!=null?'　/　进场 '+ms(data.entryMs):'')+
-      '　/　界面 '+stat.uiHz+' 次/秒'+(thread==='worker'?'　/　独立线程':'')
+    const facts=['场景 '+buffer.join(' × ')+' px','窗口 '+resolution.join(' × '),'像素比 '+round(dpr)]
+    if(data.entryMs!=null)facts.push('进场 '+ms(data.entryMs))
+    facts.push('界面 '+stat.uiHz+' 次/秒',thread==='worker'?'独立线程':'主线程')
+    $('sampleSize').replaceChildren(...facts.map(text=>{
+      const span=document.createElement('span')
+      span.textContent=text
+      return span
+    }))
     $('duration').textContent=(data.activeMs/1000).toFixed(1)+' 秒'
     $('sceneRate').textContent=data.gaps.length?stat.sceneHz:'—'
     $('gapValue').textContent=ms(stat.p95)
@@ -255,6 +328,10 @@ function open(data){
       const hud=kind==='fire'?'　弹数 '+ms(quantile(list.filter(e=>e.hud!=null).map(e=>e.hud))):''
       lines.append(show(moves[kind]+'　'+count+' / '+list.length+' 次　画面中位 '+ms(stat.median[kind])+hud))
     }
+    if(stat.drawn!=null){
+      const count=data.inputs.filter(e=>e.kind==='fire'&&e.drawn!=null).length
+      lines.append(show('按下到绘制确认　'+ms(stat.drawn)+'　中位数，'+count+' 次'))
+    }
     if(data.complete && data.sampleId && !data.resumed && !data.resized && data.gaps.length){
       const tip=stat.p95>50 ? quality==='low'
         ? software?'已是节能档。可在启用图形加速的浏览器上复测。':'已是节能档。可关闭后台应用后在相同尺寸复测。'
@@ -263,7 +340,7 @@ function open(data){
         :'有些场景间隔超过 33 毫秒。可再测另一档，比较举镜和开火。'
       lines.append(show(tip,'small'))
     }
-    if(!data.inputs.length)lines.append(show('本段尚未观察到开火、举镜、换枪或方向键转向。'))
+    if(!data.inputs.length)lines.append(show('本段尚未观察到开火、举镜、换枪或转向。'))
     if(data.complete && !data.inputs.some(item=>item.kind==='fire' && item.receipt!=null))
       lines.append(show('没有可确认的开火画面。本轮不参与对比，建议使用节能档重测。','small'))
     if(data.resized)lines.append(show('采样中窗口大小改变，显示的是开始时的尺寸。','small'))
@@ -274,6 +351,7 @@ function open(data){
       const row=document.createElement('tr')
       row.append(show((names[item.held]||'')+'　'+moves[item.kind],'td'),
         show(ms(item.hud),'td'),show(ms(item.receipt),'td'))
+      row.append(show(ms(item.drawn),'td'))
       rows.append(row)
     }
     const c=$('timings').getContext('2d')
@@ -296,10 +374,33 @@ function open(data){
   $('testResult').scrollTop=0
 }
 $('testReturn').onclick=()=>box.close()
+const reader=$('readDialog')
+$('readSample').onclick=()=>{
+  const rows=[...curves].map(([id,data])=>({title:'第 '+id+' 轮',data}))
+  const content=JSON.stringify(rows).replaceAll('<','\\u003c')
+  const html=READER_DOCUMENT
+  $('readFrame').srcdoc=html.replace('<script id="builtin" type="application/json">[]',
+    ()=>'<script id="builtin" data-trial type="application/json">'+content)
+  reader.showModal()
+}
+$('closeReader').onclick=()=>reader.close()
+reader.onclose=()=>{
+  $('readFrame').removeAttribute('srcdoc')
+  if(box.open)$('readSample').focus({preventScroll:true})
+}
+function sampleFile(){
+  const name=['Tidal-Lock',last.resolution.join('x'),last.requested,last.sampleId||'manual'].join('-')
+  return new File([JSON.stringify(last)],name+'.json',{type:'application/json'})
+}
+$('shareSample').onclick=async()=>{
+  $('shareTip').textContent=''
+  try{await navigator.share({files:[sampleFile()]})}
+  catch(err){if(err.name!=='AbortError')$('shareTip').textContent='可用导出按钮保存到本机。'}
+}
 $('saveSample').onclick=()=>{
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(last)],{type:'application/json'}))
-  a.download='Tidal-Lock-readings.json'
+  const a=document.createElement('a'),file=sampleFile()
+  a.href=URL.createObjectURL(file)
+  a.download=file.name
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
@@ -347,10 +448,11 @@ function monitor(world,fixed){
   const ready=fixed?now+300:Infinity
   let scripted=fixed
   const start=new Map(),pending=new Map()
+  const probe=completionProbe(world,clock)
   const signal=new AbortController(),timer=$('probeTick')
   const listen=(key,listener)=>addEventListener(key,listener,{capture:true,signal:signal.signal})
   const ammo=$('ammo')
-  const sample=kind=>{
+  const sample=(kind,turn)=>{
     if(paused || menu.open || !world.isConnected)return
     observe()
     const t=clock()
@@ -367,9 +469,7 @@ function monitor(world,fixed){
     start.set(kind,t)
     data.inputs.push(item)
     if(item.ambiguous)return
-    const clip=world.framing?.clip
-    pending.set(kind,{t,item,rounds:Number(ammo.textContent),shot:world.dataset.shot,
-      facing:clip&&Math.atan2(clip[3],-clip[11])})
+    pending.set(kind,{t,item,rounds:Number(ammo.textContent),shot:world.dataset.shot,turn})
   }
   function interrupt(){
     if(!scripted)return
@@ -381,11 +481,29 @@ function monitor(world,fixed){
     dispatchEvent(new MouseEvent('mouseup',{button:2}))
     timer.hidden=true
   }
+  // Follow the actual controls, including drag-to-look on the fire button,
+  // pointer lock and right-drag fallback. A continuous pan is one sample.
+  let lastPan=-Infinity
+  world.onTurn=(serial,keyboard)=>{
+    if(paused)return
+    if(keyboard){
+      const press=pending.get('turn')
+      if(press && press.turn==null)press.turn=serial
+      return
+    }
+    interrupt()
+    const now=clock()
+    if(now-lastPan>300)sample('turn',serial)
+    lastPan=now
+  }
+  listen('keyup',e=>{
+    if(e.code.startsWith('Arrow') && pending.get('turn')?.turn==null)pending.delete('turn')
+  })
   listen('keydown',e=>{
     if(e.repeat || paused)return
     if(e.isTrusted)interrupt()
     if(e.code==='Space')sample('fire')
-    else if(e.code==='ArrowLeft'||e.code==='ArrowRight')sample('turn')
+    else if(/^Arrow(Left|Right|Up|Down)$/.test(e.code))sample('turn')
     else if(/^Digit[123]$/.test(e.code) && ['ar','smg','sr'][Number(e.code[5])-1]!==world.dataset.held)sample('swap')
   })
   listen('mousedown',e=>{
@@ -411,13 +529,13 @@ function monitor(world,fixed){
       const elapsed=round(now-t)
       if(elapsed>3000){pending.delete(kind);continue}
       if(kind==='fire' && item.hud==null && dataset.held===item.held && Number(ammo.textContent)<row.rounds)item.hud=elapsed
-      const clip=world.framing?.clip
       if(kind==='fire' && dataset.shot!==row.shot && dataset.held===item.held ||
         kind==='aim' && ['scope','sighted'].includes(dataset.weapon) ||
         kind==='swap' && dataset.held!==item.held ||
-        kind==='turn' && clip && Math.abs(Math.atan2(clip[3],-clip[11])-row.facing)>.0005){
+        kind==='turn' && row.turn!=null && world.framing?.turn>=row.turn){
         item.receipt=elapsed
         pending.delete(kind)
+        if(kind==='fire')probe.sample(dataset.shot,item,t)
       }
     }
   }
@@ -468,7 +586,9 @@ function monitor(world,fixed){
     if(paused===next)return
     paused=next
     pending.clear()
+    lastPan=-Infinity
     if(next){
+      probe.cancel()
       cancelAnimationFrame(frame)
       interrupt()
     }else{
@@ -480,6 +600,7 @@ function monitor(world,fixed){
   }
   return {data,world,pause,dispose(){
     pause(true)
+    delete world.onTurn
     signal.abort()
     change.disconnect()
     timer.hidden=true
@@ -500,9 +621,11 @@ function sync(){
   if(run && menu.open && ($('resume') || $('back')) && !$('localReport')){
     const button=document.createElement('button')
     button.id='localReport'
-    button.textContent='查看本机表现'
+    button.textContent='本机表现'
+    button.setAttribute('aria-label','查看本机表现')
+    button.setAttribute('aria-haspopup','dialog')
     button.onclick=()=>open(run.data)
-    $('sheet').append(button)
+    $('close').before(button)
   }
 }
 const changes=new MutationObserver(sync)

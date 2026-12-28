@@ -38,9 +38,9 @@ function position(camera,t){
     fov=59
   }else if(t<16.78){
     const k=ease(t,15.35,16.78)
-    camera.position.set(17.04+.26*k,1.52+.14*k,20.11+.29*k)
-    camera.lookAt(18.85,1.376,19.64)
-    fov=37
+    camera.position.set(16.65+.15*k,1.65-.22*k,18.06+.65*k)
+    camera.lookAt(18.54,1.343,19.862)
+    fov=32.5
   }else if(t<18.27){
     const k=ease(t,16.78,18.27)
     camera.position.set(6.6-2*k,17-3*k,44-.62*k)
@@ -84,6 +84,8 @@ async function film(){
     const t=n/fps
     position(camera,t)
     level.update(game.time,new Set(game.opened),0)
+    // Size the near muzzle flash and smoke from the actual spectator eye.
+    view.position.copy(camera.position)
     const steps=actors.update(n?1/fps:0,game,0,0,events,camera.position,{external:true})
     time=t-first
     if(time>=0 && game.time+1e-5>=t)hud(game,events,game.players[0].yaw,false,steps)

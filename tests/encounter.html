@@ -55,7 +55,7 @@ async function* frames() {
     part.calls+=stats.calls-calls
     part.triangles+=stats.triangles-triangles
   }
-  const render=(camera,frame,info={})=>{
+  const pass=(camera,frame,info={})=>{
     const split=Object.fromEntries(['port','actors','gun','reflections','portShadow','actorShadow']
       .map(pass=>[pass,{calls:0,triangles:0}]))
     eye.visible=camera===eye
@@ -78,6 +78,48 @@ async function* frames() {
         frame+' wrong shadow passes '+JSON.stringify(split))
     }
     return {frame,calls,triangles,split,live:{...renderer.info.memory},...info}
+  }
+  // Compare the exact same pose before advancing the simulation. Only
+  // bypass the actor and moving-shadow filters. Both draws keep the
+  // same LOD, static index ranges, light, reflections and projections.
+  const compare=options.has('compare-shadows')
+  const light=scene.getObjectsByProperty('isDirectionalLight',true).find(light=>light.castShadow)
+  const gl=renderer.getContext()
+  const sample=()=>{
+    const {drawingBufferWidth:w,drawingBufferHeight:h}=gl
+    const data=new Uint8Array(w*h*4)
+    gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,data)
+    check(gl.getError()===gl.NO_ERROR,'failed WebGL readback')
+    return data
+  }
+  const render=(camera,frame,info)=>{
+    const actual=pass(camera,frame,info)
+    if(!compare || frame==='warm' || frame==='other')return actual
+    const latest=sample()
+    const area=light.shadow.getFrustum(),test=area.intersectsObject
+    const before=scene.onBeforeRender,after=scene.onAfterRender
+    if(!low)check(test!==T.Frustum.prototype.intersectsObject,'moving shadow filter missing')
+    let full
+    try{
+      area.intersectsObject=T.Frustum.prototype.intersectsObject
+      scene.onBeforeRender=scene.onAfterRender=()=>{}
+      full=pass(camera,frame)
+    }finally{
+      area.intersectsObject=test
+      scene.onBeforeRender=before
+      scene.onAfterRender=after
+    }
+    const reference=sample()
+    let changed=0,maxDelta=0
+    for(let i=0;i<latest.length;i++)if(reference[i]!==latest[i]){
+      changed++
+      maxDelta=Math.max(maxDelta,Math.abs(reference[i]-latest[i]))
+    }
+    check(changed===0,frame+' differs in '+changed+' channels, max delta '+maxDelta)
+    const calls=full.calls-actual.calls,triangles=full.triangles-actual.triangles
+    check(calls>=0 && triangles>=0,frame+' increased actor work')
+    actual.saved={calls,triangles,changed,maxDelta}
+    return actual
   }
   // Sprites use an engine-owned shared quad. Establish a baseline that
   // includes that quad, so it cannot hide leaks across deployments.
@@ -163,6 +205,8 @@ async function* frames() {
   check(hit.target===2 && centre && Math.hypot(centre.x,centre.y)<1e-6,'optical axis misses guard')
   const before=view
   yield aimed
+  const readyPrograms=renderer.info.programs.length
+  const readyMaps=renderer.info.memory.textures
   step(game,[{ads:true,fire:true}],1/30)
   const shot=animate(1/30,1).find(e=>e.type==='shot' && e.who===0)
   check(shot?.target===2 && shot.damage===68 && shot.head,'mismatch between sight and shot')
@@ -171,7 +215,10 @@ async function* frames() {
   check(error>0 && error<=before.cone+1e-8,'hit outside settled AR cone')
   const recoil=impactPosition(view,shot,16,9)
   check(recoil.y<point.y && recoil.x<point.x,'camera did not follow first-shot recoil')
-  yield render(eye,'hit',{target:shot.target,damage:shot.damage,cone:before.cone,errorNDC:error,point,recoil})
+  const fire=render(eye,'hit',{target:shot.target,damage:shot.damage,cone:before.cone,errorNDC:error,point,recoil})
+  check(renderer.info.programs.length===readyPrograms,'linked a new program on the first shot')
+  check(renderer.info.memory.textures===readyMaps,'uploaded a texture on the first shot')
+  yield fire
   let memory=clear()
 
   // Both players sprint past their first sentry. Follow the north encounter

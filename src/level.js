@@ -1,3 +1,4 @@
+import { cargoCover, screenActors } from './cover.js'
 import { barricade, freight, freightAtlas } from './freight.js'
 import { rigging } from './rigging.js'
 import { gantry } from './gantry.js'
@@ -6,7 +7,7 @@ import { traffic, fractures } from './paving.js'
 import { puddles } from './apron.js'
 import { ocean } from './ocean.js'
 import { skyTexture, skySample } from './weather.js'
-import { visibleTriangles, launchFaces, sunFaces, portView } from './static-faces.js'
+import { visibleTriangles, launchFaces, sunFaces, sunView, portView } from './static-faces.js'
 import { headlands, launch, shoreMaterial } from './shore.js'
 import { caseAtlas, caseUV } from './supply.js'
 import { angleAt, drawCase, PIN_Y, PIN_Z, releaseAt } from './cases.js'
@@ -442,9 +443,11 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
     portView(far)
   }
   let cull
+  const releaseSun=(!low && !software)?sunView(scene,sun,BOUNDS,cargoCover(BLOCKS)):null
+  const screen=software?null:screenActors(scene,BLOCKS,low?null:sun)
   const opens = lids.map(()=>null)
   return {
-    reflectActors:wet.actors,
+    reflectActors(list){wet.actors(list);screen?.actors(list)},
     prepare(camera){
       if(!software)return
       cull??=[holds,far,boxes].map(visibleTriangles)
@@ -464,7 +467,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
       sun.shadow.autoUpdate=!low && !software
       sun.shadow.normalBias=.022
     },
-    update(seconds, opened, activeExitIndex, openedAt, throughGlass=0) {
+    update(seconds, opened, activeExitIndex, openedAt, throughGlass=0, player) {
       water.update(seconds)
       for(const [i,boat] of boats.entries()) {
         const t=seconds*1.47+i*PI
@@ -473,17 +476,20 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
       }
       lines.update()
       caches.forEach(({lid,clasps},i)=>{
-        if(opened.has(i))opens[i] ??= openedAt?.[i]??seconds
+        if(openedAt?.[i]!=null)opens[i]=openedAt[i]
+        else if(opened.has(i))opens[i] ??= seconds
         else opens[i]=null
         lid.rotation.x=angleAt(seconds,opens[i])
         clasps.rotation.x=releaseAt(seconds,opens[i])
       })
       exits.forEach(({signal,arrow,ring},i)=>{
         signal.visible = activeExitIndex==null || i===activeExitIndex
-        // Navigation glyphs do not belong inside the magnified sight.
-        // Keep the waterline and the actual extraction boundary visible.
-        arrow.visible = throughGlass<1
-        arrow.material.opacity = 1-throughGlass
+        // Fade the overhead signal before its projection runs behind the
+        // timer. The physical boundary and the distance cue remain visible.
+        const distance=player?Math.hypot(player.x-signal.position.x,player.z-signal.position.z):Infinity
+        const opacity=(1-throughGlass)*T.MathUtils.smoothstep(distance,12,18)
+        arrow.visible = opacity>0
+        arrow.material.opacity = opacity
         arrow.position.y = 6.2+.16*Math.sin(seconds*3.5)
         // Pulse the light, never the boundary used by the simulation.
         ring.material.color.g = .88+.12*Math.cos(seconds*4)
@@ -507,6 +513,8 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
       wet.dispose()
       bank.dispose()
       image?.close()
+      screen?.dispose()
+      releaseSun?.()
       sun.shadow.dispose()
     }
   }

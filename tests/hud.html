@@ -4,13 +4,30 @@
 <link rel="stylesheet" href="/src/style.css">
 <link rel="stylesheet" href="/src/hud.css">
 <title>潮汐禁区 · 战斗界面校核</title>
-<main id="field"></main><dialog id="modal"></dialog>
+<main id="field"></main><dialog id="modal" aria-labelledby="modalTitle"><div id="sheet"></div></dialog>
 <script type="module">
 import * as T from 'three'
 import {combatCamera} from '../src/camera.js'
 import {createGame} from '../src/sim.js'
 import {setUpRange} from '../src/range.js'
 import {makeHud} from '../src/hud.js'
+import {backpackContents} from '../src/backpack.js'
+import {show,roomStatus,hide} from '../src/ui.js'
+
+window.pack=(count,online)=>{
+  const bag=Array.from({length:count},(_,i)=>[
+    {name:'铱金样本',value:12600,rarity:'legendary'},
+    {name:'海图密匣',value:4680,rarity:'epic'},
+    {name:'航海罗盘',value:1480,rarity:'rare'}
+  ][i%3])
+  const player={bag,kills:6,value:bag.reduce((v,a)=>v+a.value,0)}
+  show('行动背包'+(online?roomStatus():''),backpackContents(player,online))
+  if(online){
+    document.getElementById('roomTime').textContent='03:00'
+    document.getElementById('roomHealth').textContent='100'
+  }
+  document.getElementById('resume').onclick=hide
+}
 
 const root=document.getElementById('field')
 window.layout=(name,touch)=>{

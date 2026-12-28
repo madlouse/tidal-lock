@@ -6,7 +6,7 @@ import { combatCamera, freeFraction } from '../src/camera.js'
 import { angleAt, caseContact, drawCase, releaseAt, PIN_Y, PIN_Z } from '../src/cases.js'
 import { CACHES } from '../src/map.js'
 import { scars } from '../src/kit/particles.js'
-import { impactPosition } from '../src/sights.js'
+import { scopeReading, hitResponse, impactPosition } from '../src/sights.js'
 import { takes } from './scenarios.js'
 import { riseAt } from '../src/footing.js'
 import { sightline, aimAmount } from '../src/weapons.js'
@@ -544,6 +544,99 @@ test('the shoulder follows the deck but the reticle stays on each physical first
       near(f.x,q.x)
       near(f.y,q.y)
       assert.ok(Math.abs(f.x)<.21 && Math.abs(f.y)<.14,[weapon,side,pitch,f.x,f.y].join(' '))
+    }
+  }
+})
+
+test('a sustained burst rotates the shoulder sight without throwing the camera around the player',()=>{
+  for(const aspect of [16/9,844/390,390/844,1180/820])for(const side of [-1,1]){
+    const game=createGame(1,27,{weapon:'smg'}),p=game.players[0]
+    const eye=camera(),compose=combatCamera(eye)
+    eye.aspect=aspect
+    const view={third:true,side,yaw:.17,pitch:-.08}
+    Object.assign(p,{yaw:view.yaw,pitch:view.pitch})
+    assert.ok(compose(game,0,view,0,0).external)
+    const pivot=eye.position.clone()
+    const initial=eye.quaternion.clone()
+    let turns=0
+    for(let i=0;i<96;i++){
+      p.kickX=.009*Math.sin(i*.65)
+      p.kickY=.018*(1-Math.cos(i*.51))
+      const f=compose(game,0,view,0,1/60)
+      assert.ok(f.external)
+      near(eye.position.distanceTo(pivot),0,1e-8)
+      const aim=sightline(p),hit=traceAim(game,p,aim.yaw,aim.pitch)
+      const marker=V(hit.x,hit.y,hit.z).project(eye)
+      near(f.x,marker.x)
+      near(f.y,marker.y)
+      if(eye.quaternion.angleTo(initial)>.002)turns++
+    }
+    assert.ok(turns>75)
+    view.yaw+=.42
+    assert.ok(compose(game,0,view,0,1/60).external)
+    assert.ok(eye.position.distanceTo(pivot)>.4)
+  }
+})
+
+test('a later miss immediately clears the confirmation cross, including inside the same frame',()=>{
+  assert.equal(hitResponse(-.001,false),null)
+  assert.equal(hitResponse(.36,false),null)
+  assert.equal(hitResponse(.1,false).pulse,0)
+  assert.equal(hitResponse(0,false).pulse,1)
+  assert.equal(hitResponse(.29,true),null)
+  for(const hz of [24,30,60,120]){
+    let last={pulse:1,opacity:1,lift:0}
+    for(let n=0;n/hz<.36;n++){
+      const hit=hitResponse(n/hz,false),miss=hitResponse(n/hz,true)
+      assert.ok(hit.pulse<=last.pulse && hit.opacity<=last.opacity && hit.lift>=last.lift)
+      assert.ok(!miss || !miss.pulse && miss.opacity<=.58 && miss.opacity<=hit.opacity)
+      last=hit
+    }
+  }
+})
+
+test('scope samples only a visible subject and clears the range on the first unsighted frame',()=>{
+  for(const [id,distance] of [[6,37.8],[3,47]]){
+    const read=scopeReading(0),subject={id},aim={scoped:true,distance}
+    const recoil={scoped:true,distance:100},shot={type:'shot',who:0,weapon:'sr',target:id}
+    read(0,aim,[],subject)
+    const held=read(.03,recoil,[shot])
+    assert.equal(held.subject,subject)
+    assert.equal(held.distance,distance)
+    assert.equal(read(.062,recoil,[]).distance,distance)
+    assert.equal(read(.067,{scoped:false},[]),undefined)
+    assert.equal(read(.07,recoil,[]).distance,100)
+    for(const e of [{who:1},{target:null},{target:id+1},{weapon:'ar'}]){
+      read(1,aim,[],subject)
+      assert.equal(read(1.03,recoil,[{...shot,...e}]).subject,undefined)
+    }
+    read(2,aim,[],subject)
+    assert.equal(read(2.2,recoil,[shot]).distance,100)
+    read(3,aim,[],subject)
+    assert.equal(read(3.04,recoil,[shot]).distance,distance)
+    assert.equal(read(3.2,recoil,[]).distance,100)
+  }
+})
+
+test('raising a barrel over a live clasp keeps the shoulder clear at both banks',()=>{
+  for(const hz of [24,30,60,120])for(const side of [-1,1])for(const weapon of ['ar','smg','sr']){
+    const g=createGame(2,321,{loadout:[weapon,weapon]}),eye=camera()
+    g.bots=[]
+    for(const p of g.players){
+      const compose=combatCamera(eye),yaw=(p.id?Math.PI:0)-.57,pitch=-.338
+      const input={search:true,yaw,pitch},view={yaw,pitch,side,third:true}
+      const inputs=[]
+      inputs[p.id]=input
+      let tick=0,last=eye.position.clone()
+      const proof=[hz,side,weapon,p.id].join(' ')
+      for(let n=0;n<=1.35*hz;n++){
+        while(tick<Math.round(n*60/hz)){tick++;step(g,inputs)}
+        const frame=compose(g,p.id,view,0,1/hz)
+        if(n>.36*hz)assert.ok(frame.external,proof+' switched at '+n)
+        if(n>.58*hz)assert.ok(last.distanceTo(eye.position)*hz<5,proof+' popped at '+n)
+        last.copy(eye.position)
+      }
+      assert.equal(p.bag.length,1)
     }
   }
 })

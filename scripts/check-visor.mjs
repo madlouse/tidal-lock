@@ -5,10 +5,9 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import { load } from './mesh-contact.mjs'
 import { createActors } from '../src/actors.js'
-import { createGame, EYE, step, traceAim } from '../src/sim.js'
+import { createGame, eyeAt, step, traceAim } from '../src/sim.js'
 import { aimAmount } from '../src/weapons.js'
 import { combatCamera } from '../src/camera.js'
-import { riseAt } from '../src/footing.js'
 import { takes } from '../tests/scenarios.js'
 
 const near=Object.assign(await load('rig'),await load('arms'))
@@ -40,7 +39,7 @@ function rehearse(name,fps,low,stats){
     ads=aimAmount(p,ads,dt)
     const frame=compose(game,0,{third,side,yaw:p.yaw,pitch:p.pitch},ads,dt)
     actors.update(dt,game,0,ads,events,p,frame)
-    const eye=EYE+riseAt(p,game)
+    const eye=eyeAt(p,game)
     for(const b of game.bots){
       const x=b.x-p.x,z=b.z-p.z
       if(!b.hp || (sin(p.yaw)*x-cos(p.yaw)*z)<=.63*hypot(x,z))continue

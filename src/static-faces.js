@@ -240,3 +240,56 @@ export function portView(mesh){
     }
   }
 }
+
+// Reject only casters whose entire projected shadow misses the eye.
+// The original light frustum remains authoritative for map coverage.
+// This is attached to the directional light, never the camera culler:
+// offscreen arms can still cast onto the pier or appear in a puddle.
+export function sunView(scene,sun,pier,cover){
+  const s=sun.shadow
+  const area=s.getFrustum()
+  const original=area.intersectsObject
+  const before=scene.onBeforeRender
+  const matrix=new T.Matrix4(),frustum=new T.Frustum(),sphere=new T.Sphere()
+  const ray=new T.Vector3(),end=new T.Vector3()
+  let active=false
+  scene.onBeforeRender=function(renderer,world,eye,target){
+    before.call(this,renderer,world,eye,target)
+    active=false
+    if(target || !eye.isPerspectiveCamera || !s.autoUpdate || !renderer.shadowMap.enabled ||
+       Math.abs(s.normalBias)>.05 || Math.abs(s.bias)>.001 || s.camera.right-s.camera.left>122 ||
+       s.camera.top-s.camera.bottom>122 || s.camera.zoom!==1 ||
+       renderer.shadowMap.type!==T.PCFShadowMap || s.radius>1 || s.mapSize.x<1024 || s.mapSize.y<1024)return
+    ray.setFromMatrixPosition(sun.target.matrixWorld).sub(end.setFromMatrixPosition(sun.matrixWorld))
+    if(ray.y>=0)return
+    ray.divideScalar(-ray.y)
+    cover?.prepare(eye)
+    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))
+    active=true
+  }
+  area.intersectsObject=function(mesh){
+    if(!original.call(this,mesh))return false
+    if(!active || !mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh)return true
+    const bounds=mesh.geometry.boundingSphere
+    if(!bounds)return true
+    sphere.copy(bounds).applyMatrix4(mesh.matrixWorld)
+    const p=sphere.center
+    // 45 cm covers the PCF kernel (122 m / 1024 pixels), receiver
+    // bias and rounding. Keep the big static batches intact.
+    // The playing area has solid pavement down to y=0. Account for the
+    // hulls and the lower shoreline if the swept sphere reaches an edge.
+    const r=sphere.radius+.45
+    if(r>3)return true
+    const drop=Math.max(0,p.y+r)
+    end.copy(p).addScaledVector(ray,drop)
+    if(Math.max(Math.abs(p.x),Math.abs(p.z),Math.abs(end.x),Math.abs(end.z))+r>pier-1)
+      end.copy(p).addScaledVector(ray,drop+6)
+    for(const plane of frustum.planes)
+      if(plane.distanceToPoint(p)<-r && plane.distanceToPoint(end)<-r)return false
+    return !cover?.hides(p,r,end)
+  }
+  return ()=>{
+    area.intersectsObject=original
+    scene.onBeforeRender=before
+  }
+}

@@ -83,6 +83,8 @@ test('J6 · 静音与画质、灵敏度可修改，刷新后仍保留', async ({
   await expect(page.getByRole('status')).toHaveText('已静音')
   const settings = page.getByRole('button',{name:'设置'})
   await settings.click()
+  await expect(page.locator('#qualityLink')).toHaveAttribute('href','/compare.html')
+  await expect(page.locator('#testLink')).toHaveAttribute('href','/check.html')
   const slider = page.getByRole('slider')
   const audio = page.getByRole('checkbox',{name:'音效'})
   const low = page.getByRole('radio',{name:'节能画质'})
@@ -181,7 +183,8 @@ test.describe('触屏大厅', () => {
       await capture(page,'kit-'+width+'x'+height+'-'+left)
       await page.keyboard.press('Escape')
       await page.locator('#settings').tap()
-      await safe('dialog[open]')
+      await safe('dialog[open],#testLink,#qualityLink,#done')
+      await capture(page,'settings-'+width+'x'+height+'-'+left)
       await page.locator('#done').tap()
     }
   })

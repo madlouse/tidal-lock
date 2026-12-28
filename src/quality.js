@@ -139,9 +139,13 @@ export function frameGate(gl,paced) {
     pending=null
   }
   return {
-    ready(){
+    ready(frame){
       if(!pending)return true
-      if(gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return false
+      const status=gl.clientWaitSync(pending,0,0)
+      if(status===gl.TIMEOUT_EXPIRED)return false
+      // A failed wait may release the queue, but cannot certify a draw.
+      if(frame?.shot && (status===gl.CONDITION_SATISFIED || status===gl.ALREADY_SIGNALED))
+        frame.confirmed=true
       dispose()
       return true
     },

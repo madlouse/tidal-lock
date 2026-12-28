@@ -1,8 +1,9 @@
 // Component-level WebGL checks. The player journeys run separately in npm run e2e.
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { chromium } from '@playwright/test'
+import { chromium, firefox, webkit } from '@playwright/test'
+import config from '../playwright.config.js'
 import { createServer } from 'vite'
 
 const fixture = process.argv.includes('--audio') ? 'audio' :
@@ -10,6 +11,8 @@ const fixture = process.argv.includes('--audio') ? 'audio' :
   process.argv.includes('--backdrop') ? 'backdrop' : 'scene'
 const turn = process.argv.includes('--turn')
 const fire = process.argv.includes('--passing-shot')
+const compare = process.argv.includes('--compare-shadows')
+if(compare)assert.equal(fixture,'encounter','--compare-shadows requires --combat')
 const out = process.env.EVIDENCE_DIR
 if (out) mkdirSync(out, {recursive:true})
 const server = await createServer({
@@ -18,17 +21,25 @@ const server = await createServer({
 let browser
 try {
   await server.listen()
-  browser = await chromium.launch({
-    executablePath:process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
-    args:['--enable-unsafe-swiftshader'],
+  const engine=config.use.browserName
+  const mesa=engine==='chromium' && process.env.TIDAL_MESA==='1'
+  browser = await ({chromium,firefox,webkit})[engine].launch({
+    ...config.use.launchOptions,headless:!process.env.HEADED,
+    ...(mesa?{
+      args:['--use-gl=angle','--use-angle=gl-egl','--ozone-platform=headless','--ignore-gpu-blocklist'],
+      env:{...process.env,EGL_PLATFORM:'surfaceless',LIBGL_ALWAYS_SOFTWARE:'1'}
+    }:{})
   })
+  console.log('Component checks',engine,browser.version(),fixture)
   for (const quality of fixture==='audio'?['stereo']:['low', 'full']) {
     const page = await browser.newPage({viewport:{width:880,height:560}})
-    page.setDefaultTimeout(90000)
+    page.setDefaultTimeout(120000)
+    page.setDefaultNavigationTimeout(120000)
     const errors = [], samples = []
     page.on('pageerror', e=>errors.push(e.message))
     page.on('console', m=>{if (m.type()==='error'||(m.type()==='warning' && m.text().includes('Using WebGL for opaque geometry'))) errors.push(m.text())})
-    await page.goto(server.resolvedUrls.local[0]+'tests/'+fixture+'.html?quality='+quality+(turn?'&turn':'')+(fire?'&fire':''))
+    await page.goto(server.resolvedUrls.local[0]+'tests/'+fixture+'.html?quality='+quality+
+      (turn?'&turn':'')+(fire?'&fire':'')+(compare?'&compare-shadows':''))
     const output = page.locator('output')
     for (;;) {
       await page.locator('output:not(:empty)').waitFor({state:'attached'})
@@ -44,6 +55,12 @@ try {
       if (data.done) break
       if (out) await page.locator('canvas').screenshot({path:join(out,quality+'-'+data.frame+'.png')})
       await page.getByRole('button', {name:'Next'}).click()
+    }
+    if(compare){
+      assert.ok(samples.every(s=>s.saved?.changed===0))
+      assert.ok(samples.some(s=>s.saved.triangles>0))
+      const mean=key=>samples.reduce((n,s)=>n+s.saved[key],0)/samples.length
+      console.log(samples.length,'identical pairs. Average savings',mean('triangles'),'triangles and',mean('calls'),'calls')
     }
     assert.deepEqual(errors, [])
     await page.close()

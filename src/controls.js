@@ -2,7 +2,7 @@ import { $, toast, touchControls } from './ui.js'
 import { profile, save } from './profile.js'
 import { SLOTS } from './weapons.js'
 
-export function controls(canvas,player,menu,bag,trial){
+export function controls(canvas,player,menu,bag,trial,onTrigger){
   const abort=new AbortController()
   const on=(obj,name,fn)=>obj.addEventListener(name,fn,{signal:abort.signal})
   // Remember the owner of each press. Releasing a mouse button must
@@ -33,17 +33,27 @@ export function controls(canvas,player,menu,bag,trial){
   let aim=false,drag,stick,forward=0,right=0
   const touch=touchControls()
   $('field').classList.toggle('touch',touch)
-  const updateAim=(x,y,isTouch=false)=>{
+  const updateAim=(x,y,isTouch=false,keyboard=false)=>{
+    if(!x && !y)return
+    const {yaw,pitch}=view
     const zoomScale=id==='sr'?.245:id==='smg'?.65:.52
     const scale=((held('ads')||aim) ? zoomScale : 1)*profile.sensitivity*.000023*(isTouch?1.8:1)
     view.yaw+=x*scale
     view.yaw=Math.atan2(Math.sin(view.yaw),Math.cos(view.yaw))
     view.pitch=Math.max(-1.39,Math.min(1.39,view.pitch-y*scale))
+    // The optional local probe pairs an accepted input with its submitted
+    // frame by sequence only. Do not record pointer paths or aim angles.
+    if(canvas.onTurn && (yaw!==view.yaw || pitch!==view.pitch)){
+      view.turn=(view.turn||0)+1
+      canvas.onTurn(view.turn,keyboard)
+    }
   }
   const keymap={KeyE:'search',KeyR:'reload',KeyQ:'heal',Space:'fire'}
   function press(owner,key){
-    if(!held(key) && ['reload','heal','fire'].includes(key))pulse.add(key)
+    const edge=!held(key)
+    if(edge && ['reload','heal','fire'].includes(key))pulse.add(key)
     down.set(owner,key)
+    if(edge && key==='fire')onTrigger?.()
   }
   const pad=$('pad'),nub=$('nub')
   function centreStick(){
@@ -114,7 +124,7 @@ export function controls(canvas,player,menu,bag,trial){
   on(canvas,'mousedown',e=>{
     if(!e.sourceCapabilities?.firesTouchEvents){
       if(e.button===2)press('right','ads')
-      if(e.button===0){press('left','fire');lock(true)}
+      if(e.button===0){press('left','fire');if(!abort.signal.aborted)lock(true)}
     }
   })
   on(window,'mouseup',e=>{
@@ -196,7 +206,7 @@ export function controls(canvas,player,menu,bag,trial){
   const active=k=>held(k)||pulse.has(k)
   return {view,reset,lock,equip(value){id=value},
     sample(dt){
-      if(dt)updateAim(axis('ArrowRight','ArrowLeft')*dt*790,axis('ArrowDown','ArrowUp')*dt*500)
+      if(dt)updateAim(axis('ArrowRight','ArrowLeft')*dt*790,axis('ArrowDown','ArrowUp')*dt*500,false,true)
       const input={yaw:view.yaw,pitch:view.pitch,forward:axis('KeyW','KeyS')+forward,right:axis('KeyD','KeyA')+right,
         sprint:held('ShiftLeft')||held('ShiftRight')||Math.hypot(forward,right)>.93,
         fire:held('fire'),ads:held('ads')||aim,heal:active('heal'),search:held('search'),reload:active('reload')}

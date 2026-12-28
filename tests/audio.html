@@ -63,8 +63,9 @@ async function startup(blockWorker){
   await mixer.field(assets)
   await mixer.prepare()
   check(workers===1 && calls===8 && (blockWorker||reads===15),'incomplete or repeated preparation')
-  if(!blockWorker)check(clips===19,'incomplete worker bank')
+  if(!blockWorker)check(clips===20,'incomplete worker bank')
   const count=reads
+  mixer.sound('heal',0,1,'sr',.41)
   for(const id of ['sr','ar','smg']){
     mixer.sound('shot',0,1,id,.2)
     mixer.sound('bounce',.7,.8,id,.2)

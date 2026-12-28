@@ -14,9 +14,10 @@ export function attempt(seed,difficulty,method) {
     // knowledge of the server's random seed, targets or hit results.
     play(.43,{ads:true})
     play(.11,{ads:true,fire:true})
-    play(1.25,{ads:true})
-    play(.11,{ads:true,fire:true})
-    play(.5,{weapon:'ar',forward:1,sprint:true})
+    const yaw=Math.atan2(-1.95,47)
+    play(1.25,{ads:true,yaw})
+    play(.11,{ads:true,fire:true,yaw})
+    play(.5,{weapon:'ar',forward:1,sprint:true,yaw:0})
     play(6.43,{forward:1,sprint:true})
   }else{
     if(counter){

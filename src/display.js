@@ -5,7 +5,10 @@ import { encodedModels, forgetModels } from './models.js'
 import RenderWorker from './render-worker.js?worker'
 
 function presented(canvas,frame) {
-  if(frame.shot)canvas.dataset.shot=frame.shot
+  if(frame.shot){
+    canvas.confirmedShot=frame.confirmed?frame.shot:null
+    canvas.dataset.shot=frame.shot
+  }
   canvas.framing=frame.framing
   const mode=frame.framing.scoped?'scope':frame.framing.external?'shoulder':'first'
   if(canvas.dataset.camera!==mode)canvas.dataset.camera=mode
@@ -17,7 +20,7 @@ function presented(canvas,frame) {
 
 function packet(state,index,view,ads,elapsed,shots) {
   const {players,bots,opened,openedAt,time}=state
-  return {state:{players,bots,opened,openedAt,time,range:!!state.range},index,yaw:view.yaw,pitch:view.pitch,third:view.third,side:view.side,
+  return {state:{players,bots,opened,openedAt,time,range:!!state.range},index,yaw:view.yaw,pitch:view.pitch,third:view.third,side:view.side,turn:view.turn,
     fall:view.fall,reduced:view.reduced,ads,shots,elapsed,
     w:innerWidth,h:innerHeight,dpr:devicePixelRatio}
 }
@@ -89,8 +92,12 @@ function offscreen(options,first,lost,progress) {
       clearTimeout(timer)
       pendingReload=0
       steps=presented(canvas,data)
-      ready=started=true
-      resolve(display)
+      ready=true
+      if(started)display.onPresent?.()
+      else{
+        started=true
+        resolve(display)
+      }
     }
     watch()
     worker.postMessage({...options,canvas:surface,frame:first},[surface])
@@ -145,9 +152,9 @@ export function submitter(display,index,online=false){
   const interpolate=online && roomMotion(index)
   let previous=performance.now()
   const poses=presentation(index)
-  return (state,view,ads,events,now)=>{
+  return (state,view,ads,events,now,cue=false)=>{
     poses.observe(state.players[index],events)
-    if(!display.ready())return
+    if(cue || !display.ready())return false
     const elapsed=Math.max(0,(now-previous)*.001)
     const dt=Math.min(.35,elapsed)
     previous=now
@@ -161,5 +168,6 @@ export function submitter(display,index,online=false){
     const frame=packet(shown,index,view,zoom,dt,shots)
     frame.state.players=players
     display.draw(frame)
+    return true
   }
 }

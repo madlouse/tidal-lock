@@ -28,7 +28,7 @@ export function stride() {
   const feet=[-1,1].map(s=>({s,rise:0,roll:0,travel:0,bend:0}))
   let start=0,sideStep=0,previousX=0,previousZ=0
   let phase=0, stopped=true, settling=-1, initialized=false
-  function step(a,yaw,dt,distance,moving,run,hipTurn,alarm,fallen,easy=0) {
+  function step(a,yaw,dt,distance,moving,run,hipTurn,alarm,fallen,easy=0,lateralRun=0) {
     const c=cos(yaw),s=sin(yaw)
     const spread=.133+.046*alarm+.046*Math.abs(sin(hipTurn))
     const turn=yaw-hipTurn, ax=cos(turn),az=sin(turn)
@@ -46,9 +46,13 @@ export function stride() {
     const drive=1-sideStep*(1-smooth(start,0,.126))
     // Lengthen the lateral swing at a run instead of playing the same
     // shuffle twice as fast. Stance distance stays within hip reach.
-    const strideLength=.674+.56*run+.52*smooth(run,.04,.74)
+    // A fast sidestep needs shorter contacts and earlier toe clearance.
+    // Otherwise both soles skim sideways as each leg reaches its limit.
+    const bound=smooth(lateralRun,0.393,.96)
+    const strideLength=.674+.56*run+.52*smooth(run,.04,.74)-0.26*bound
     const cycle=lerp((lerp(1.19,2.14,run)+(a.sprint?.76:0))*(1-.24*shift),strideLength,sideStep)
-    const contact=Math.min(.5,lerp(.56,.267+.086*run,sideStep)/cycle)
+    const support=lerp(.267+.086*run,0.266,bound)
+    const contact=Math.min(.5,lerp(.56,support,sideStep)/cycle)
     if(initialized && moving && stopped) {
       // Start the outside foot in swing on a full side step. Ease the
       // first 126 ms so a planted sole does not snap to mid-stride.
@@ -139,12 +143,13 @@ export function stride() {
           f.rise=f.roll=0
           continue
         }
-        const swing=smooth(u,contact,1)
+        const span=clamp((u-contact)/(1-contact),0,1)
+        const swing=lerp(smooth(u,contact,1),span,0.42*bound)
         const travel=(.28-.104*shift)*(u<contact?1-2*u/contact:2*swing-1)
         // Subtract the distance already covered by the pelvis. The
         // lateral arc then meets the floor at zero world velocity.
         const along=lerp(travel,cycle*(.5*contact+swing-u),sideStep)
-        const side=f.s*lerp(spread,.236+.025*run,sideStep)
+        const side=f.s*lerp(spread,.236+.025*run+0.024*bound,sideStep)
         let x=a.x+side*ax+dx*along
         let z=a.z+side*az+dz*along
         const reverse=Math.min(0,(x-f.x)*dx+(z-f.z)*dz)*sideStep
@@ -152,12 +157,12 @@ export function stride() {
         z-=dz*reverse
         const hx=a.x+f.s*.098*ax
         const hz=a.z+f.s*.098*az
-        const overreach=hypot(f.x-hx,f.z-hz)>.302+.048*run
+        const overreach=hypot(f.x-hx,f.z-hz)>.302+.048*run+0.037*bound
         f.travel=f.bend=0
         if(u<contact && f.rise===0 && !overreach)continue
         // Take off early on a sharp turn. In swing, blend back towards the
         // stride arc. Keep a positive clearance even on a short first frame.
-        const release=f.rise>0?1:Math.max(.21,smooth(swing,0,.3))
+        const release=f.rise>0?1:Math.max(.21,smooth(swing,0,.3-0.21*bound))
         const maxSpeed=reversing && sideStep>.4 && run>.1 && !stopped ? .55*distance+dt : 2*distance+1.52*dt
         const delta=hypot(x-f.x,z-f.z)
         const rate=f.adjust ? .54*distance+.56*dt : maxSpeed
@@ -166,17 +171,17 @@ export function stride() {
         f.z=lerp(f.z,z,take)
         f.angle+=wrap(f.restAngle+hipTurn-f.angle)*take
         const reach=hypot(f.x-hx,f.z-hz)
-        const limit=.32+.05*run
+        const limit=.32+.05*run+0.037*bound
         if(reach>limit) {
           f.x=hx+(f.x-hx)*limit/reach
           f.z=hz+(f.z-hz)*limit/reach
         }
-        const lift=sin(swing*PI)*drive
+        const lift=sin(lerp(swing,span,0.4*bound)*PI)*drive
         const height=u<contact && f.rise>0 ? (f.adjust ? .021 : 0)
-          : Math.max(.014,.021*drive,lift*(.113+.082*run)*(.999-.35*shift))
+          : Math.max(.014,(.021+0.027*bound)*drive,lift*lerp((.113+.082*run)*(.999-.35*shift-.247*lateralRun),0.135,bound))
         f.rise=clamp(height,f.lastLift-dt*3.42,f.lastLift+dt*2.91)
         if(!height && f.rise<.014)f.rise=0
-        f.roll=clamp((-.5+.79*swing)*lift,f.lastRoll-dt*4.79,f.lastRoll+dt*4.79)
+        f.roll=clamp((-.5+.79*swing)*lift*(1-.27*lateralRun+0.22*bound),f.lastRoll-dt*4.79,f.lastRoll+dt*4.79)
       }
     }
     stopped=!moving
@@ -188,7 +193,7 @@ export function stride() {
       const edge=.106+Math.max(-out*.047,out*.128)
       const x=f.x-a.x,z=f.z-a.z
       const width=Math.max(edge,f.s*(ax*x+az*z))
-      const reach=.282+.059*run
+      const reach=.282+.059*run-.048*lateralRun+0.037*bound
       const zLocal=-az*x+ax*z
       // A radial projection avoids the square-root cusp that would
       // otherwise snap the toe fore/aft at maximum lateral extension.

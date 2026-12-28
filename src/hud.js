@@ -8,7 +8,7 @@ import { sound as playSound } from './audio.js'
 import { weapon, SLOTS, SWAP, ROLE_LABEL, reloadProgress } from './weapons.js'
 import { LEVELS } from './challenge.js'
 import { riseAt } from './footing.js'
-import { scopeGlass, silhouette, missedBy, impactPosition } from './sights.js'
+import { scopeReading, scopeGlass, silhouette, missedBy, impactPosition, hitResponse } from './sights.js'
 const set=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v}
 export function makeHud(index,online,sound=playSound){
   $('field').insertAdjacentHTML('beforeend',`
@@ -29,6 +29,12 @@ export function makeHud(index,online,sound=playSound){
         <button id="pause" aria-label="行动菜单">${icon('Pause')}<kbd>Esc</kbd></button>
       </div>
       <div id="crosshair"><i></i></div><div id="hit" hidden></div><div id="hitText" hidden></div>
+      <svg id="firstAid" hidden aria-hidden="true" viewBox="0 0 36 36">
+        <circle r="15" cx="18" cy="18" fill="#04141a88" stroke="#ddf8ee52"/>
+        <circle id="aidArc" r="15" cx="18" cy="18" transform="rotate(-90 18 18)"
+          fill="none" stroke="currentColor" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
+        <path fill="currentColor" d="M16 11h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
+      </svg>
       <div id="task"><span id="hint"></span><div id="meter"></div></div>
       <div class="vitals"><div><b class="health">✚</b> <b id="hp"></b><span class="max" id="capacity">/ 100</span>
         <span id="treatment" hidden>治疗中<span id="treatmentBar" role="progressbar" aria-label="治疗进度"></span></span>
@@ -48,11 +54,11 @@ export function makeHud(index,online,sound=playSound){
         <button data-input="search" aria-label="搜索">${icon('PackageOpen')}</button>
       </div>
     </div>`)
-  const scope=scopeGlass($('scope'))
+  const scope=scopeGlass($('scope')),sampleGlass=scopeReading(index)
   const map=chart($('radar'),index)
   let targets,woundedFrom=0,previousHp=100,engaged=false
-  let impact,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
-  let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,hitUntil=-1,stamp=-1,radioUntil=-1,lastSeal=-10
+  let impact,glassHit=false,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
+  let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,lastSeal=-10
   const bruise=$('damage'),vitals=$('hp').closest('.vitals')
   let strength=0
   const comms=dispatch(),nearby=gearCues(),rounds=burstTiming()
@@ -101,7 +107,11 @@ export function makeHud(index,online,sound=playSound){
     }
     scope(frame)
     $('rangeValue').hidden=!frame?.scoped
-    if(frame?.scoped)set('rangeValue','4×  '+(frame.distance>99?'—':Math.round(frame.distance))+' M')
+    const sight=focusing && frame?.identified!=null &&
+      game.bots.find(b=>b.id===frame.identified && b.hp>0)
+    const read=sampleGlass(t,frame,events,sight)
+    const subject=read?.subject||sight
+    if(read)set('rangeValue','4×  '+(read.distance>99?'—':Math.round(read.distance))+' M')
     const eyepiece=frame?.eyeGuard,shade=$('eyeGuard')
     shade.hidden=!eyepiece||frame.scoped
     if(!shade.hidden){
@@ -113,8 +123,6 @@ export function makeHud(index,online,sound=playSound){
         '%, transparent 58%, #07132228 79%, #080e1488 90%, #071019e0 99%, #04080bfa 108%)'
       shade.style.opacity=fade
     }
-    const subject=focusing && frame?.identified!=null &&
-      game.bots.find(b=>b.id===frame.identified && b.hp>0)
     $('identify').hidden=!subject
     if(subject)set('identifiedLabel',ROLE_LABEL[subject.role]+'  /  '+weapon(subject.weapon).name)
     $('sideBtn').hidden=!view.third
@@ -139,6 +147,7 @@ export function makeHud(index,online,sound=playSound){
         const delay=delays?.get(e)||0
         if(e.who===index){
           lastRound=t
+          missed=e.target===null
           sound('shot',0,1,e.weapon,delay)
           for(const side of reflections(e,yaw))
             sound('bounce',side.pan,1-side.distance/12,e.weapon,delay)
@@ -169,7 +178,8 @@ export function makeHud(index,online,sound=playSound){
         }
         if(e.who===index && e.target!==null){
           impact=e
-          hitUntil=t+.18
+          glassHit=!!frame?.scoped
+          impactAt=t
           flash=e.kill?'#ff6648':e.head?'#ffbd65':'white'
           amount=(e.head?'头部  ':'')+e.damage
           sound(e.kill?'down':e.head?'helmet':'confirm',0,1,'ar',delay)
@@ -222,7 +232,7 @@ export function makeHud(index,online,sound=playSound){
     // on the game clock so resuming, recording and low frame rates agree.
     engaged ||= me.rounds>0 || threats.length>0 || t>=6 || me.bag.length>0
     const guide=$('keyGuide')
-    guide.hidden=engaged || focusing || !!me.swap || !!me.search
+    guide.hidden=engaged || focusing || !!me.swap || !!me.search || !!(view.third && me.near)
     if(!guide.hidden)guide.style.opacity=Math.min(1,(6-t)*2)
     const contact=$('contact')
     const alarm=sniperWarning(me,threats,yaw)
@@ -239,9 +249,12 @@ export function makeHud(index,online,sound=playSound){
     $('whiz').style.transform='translate(-50%,-50%) rotate('+(passAngle-yaw)+'rad)'
     $('crosshair').style.left=50+(frame?.x||0)*50+'%'
     $('crosshair').style.top=50-(frame?.y||0)*50+'%'
-    const marker=t<=hitUntil+.24 && impactPosition(frame,impact,innerWidth,innerHeight)
-    $('hit').hidden=!marker || t>hitUntil
-    $('hitText').hidden=!marker
+    const reply=hitResponse(t-impactAt,missed)
+    const marker=reply && impactPosition(frame,impact,innerWidth,innerHeight)
+    $('hit').hidden=!marker || !reply.pulse
+    // Finish the short confirmation pulse, but do not leave a floating
+    // damage label on open sky as the rifle drops out of magnification.
+    $('hitText').hidden=!marker || (glassHit && !frame?.scoped && !reply.pulse)
     if(marker){
       for(const el of [$('hit'),$('hitText')]){
         el.style.left=50+marker.x*50+'%'
@@ -252,10 +265,13 @@ export function makeHud(index,online,sound=playSound){
       // right of the foreground impact. Keep damage on the outside.
       const left=frame.external && frame.side>0
       $('hitText').classList.toggle('before',marker.x>.56 || (left && marker.x>-.56))
-      $('hitText').style.opacity=Math.min(1,(hitUntil+.24-t)/.18)
+      $('hit').style.opacity=reply.pulse
+      $('hitText').style.opacity=reply.opacity
+      $('hitText').style.translate='0 '+(view.reduced?0:-reply.lift)+'px'
       set('hitText',amount)
     }
-    $('crosshair').hidden=sighted || !!frame?.scoped || (frame?.eyeGuard?.fade||0)>.27 || !!me.swap
+    const treating=!!me.heal || me.healPose===1
+    $('crosshair').hidden=treating || sighted || !!frame?.scoped || (frame?.eyeGuard?.fade||0)>.27 || !!me.swap
     $('crosshair').classList.toggle('blocked',!!frame?.nearCover)
     $('crosshair').style.setProperty('--gap',Math.min(37,4+(frame?.cone||0)*innerHeight*.5)+'px')
     $('message').hidden=t>noteUntil || (focusing && $('message').textContent.startsWith('引航台'))
@@ -263,12 +279,15 @@ export function makeHud(index,online,sound=playSound){
     set('hp',me.hp);set('meds',me.meds);set('ammo',reading.mag);set('reserve',reading.reserve)
     // The extraction clock owns the central prompt. Treatment still
     // consumes a kit independently, so keep its own timer beside HP.
-    const treating=!!me.heal || me.healPose===1
+    // Only the server/simulation clock can finish treatment. The second
+    // dressing starts on the tick after the first reaches a complete ring.
+    $('firstAid').toggleAttribute('hidden',!treating)
+    const percent=Math.round(100*(1-me.heal/2))
+    if(treating)$('aidArc').setAttribute('stroke-dashoffset',100-percent)
     const dressing=me.inExit && treating
     $('capacity').hidden=dressing
     $('treatment').hidden=!dressing
     if(dressing){
-      const percent=Math.round(100*(1-me.heal/2))
       $('treatmentBar').style.setProperty('--progress',percent+'%')
       $('treatmentBar').setAttribute('aria-valuenow',percent)
     }
@@ -316,6 +335,7 @@ export function makeHud(index,online,sound=playSound){
       hint=touch?'轻触弹量区换枪':document.pointerLockElement?'左侧近靶将在开火后移动':'按 F 锁定鼠标 · 右键瞄准'
     else if(!trial && !focusing && t-lastRound>.58 && !threats.length && t<7 && !me.bag.length)hint='搜索橙色物资箱，前往绿色撤离点'
     $('task').hidden=!hint
+    $('task').classList.toggle('collecting',!!(me.near && view.third && !me.inExit && !me.reload && !me.swap && !me.cycle && !treating))
     $('task').classList.toggle('acting',!!(treating || me.search || me.reload || me.swap || me.cycle || me.inExit))
     $('task').classList.toggle('compact',!!(me.swap || me.cycle || me.reload || reading.seating))
     $('task').classList.toggle('exit',me.inExit&&!!me.bag.length)

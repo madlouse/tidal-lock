@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step, abandon } from '../src/sim.js'
 import { CACHES, EXITS, BOUNDS } from '../src/map.js'
+import { angleAt, releaseAt, caseContact } from '../src/cases.js'
 import { patrolClear } from '../src/routing.js'
 
 function besideCase(p,index){
@@ -37,7 +38,10 @@ test('J1: fresh match → search → guard down → run → extract, 30 and 60 H
       assert.equal(player.value, player.bag[0].value)
       play(.2, {fire:true})
       assert.equal(player.kills, 1)
-      play(8.5, {forward:1, sprint:true})
+      play(.2, {yaw:-.0414})
+      play(.2, {fire:true,yaw:-.0414})
+      assert.equal(player.kills, 2)
+      play(8.5, {forward:1, sprint:true,yaw:0})
       assert.ok(player.inExit)
       assert.equal(player.status, 'alive')
       play(3, {})
@@ -356,4 +360,59 @@ test('Seeded replays match, events have increasing IDs and expire', () => {
   assert.ok(g.events.every(e=>e.id>ids.at(-1) && e.t>=g.time-1))
   step(g, [{reload:true}])
   assert.ok(g.events.at(-1).id > ids.at(-1))
+})
+
+test('case clears its clasps before pickup, reverses on release and grants no partial reward',()=>{
+  for(const hz of [24,30,60,120]){
+    const g=quiet(),p=g.players[0]
+    const hold={search:true}
+    const {x,z}=CACHES[0]
+    const lid=()=>caseContact(g,{x,z:z-2},1.3,0,0,1,3)
+    const angle=()=>angleAt(g.time,g.openedAt[0])
+    step(g,[hold],.57)
+    assert.equal(g.openedAt[0],null)
+    step(g,[hold],.078)
+    assert.ok(releaseAt(g.time,g.openedAt[0])<-.45)
+    assert.ok(!angle() && !lid())
+    step(g,[hold],.235)
+    assert.ok(angle()<-1.6 && lid()?.lid)
+    assert.ok(!p.value && !g.opened.length)
+    let last=angle()
+    for(let i=0;i<=hz*.46;i++){
+      step(g,[],1/hz)
+      assert.ok(angle()>=last && angle()-last<.54)
+      last=angle()
+    }
+    assert.equal(g.openedAt[0],null)
+    assert.equal(lid(),null)
+    assert.ok(!p.value && !p.bag.length && !g.opened.length)
+    for(let i=1;i<=hz;i++){
+      step(g,[hold],1/hz)
+      assert.equal(p.bag.length,Number(i===hz))
+    }
+    close(angle(),-1.86)
+    assert.ok(lid().lid)
+    assert.equal(g.events.filter(e=>e.type==='unlock').length,1)
+    assert.equal(g.events.filter(e=>e.type==='loot').length,1)
+  }
+})
+
+test('two searches share the physical lid but progress belongs to each hand',()=>{
+  const g=quiet(2),[a,b]=g.players
+  besideCase(b,0)
+  const hold={search:true}
+  step(g,[hold],.21)
+  step(g,[hold,hold],.698)
+  const leading=angleAt(g.time,g.openedAt[0])
+  assert.ok(leading<-1.6)
+  step(g,[{},hold],.05)
+  const returning=angleAt(g.time,g.openedAt[0])
+  assert.ok(returning>leading && returning<0)
+  assert.ok(!a.value && !b.value && !g.opened.length)
+  step(g,[{},hold],.252)
+  assert.equal(a.bag.length,0)
+  assert.equal(b.bag.length,1)
+  assert.deepEqual(g.opened,[0])
+  assert.equal(g.events.filter(e=>e.type==='unlock').length,1)
+  close(angleAt(g.time,g.openedAt[0]),-1.86)
 })

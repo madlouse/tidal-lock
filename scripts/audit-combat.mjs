@@ -79,8 +79,8 @@ export async function readTake(dir,width){
         if(e.target!=null){
           hit=e
           // Capture records the short cross. The separate text fades longer.
-          until=t+.18
-        }
+          until=t+.098
+        }else hit=null
       }else{
         const bearing={t,yaw:Math.atan2(e.fromX-p.x,p.z-e.fromZ)}
         if(e.target===0){hurt=bearing;stats.received++}
@@ -97,7 +97,7 @@ export async function readTake(dir,width){
     // The end vignette hides all earlier hit markers.
     if(escaped)assert.equal(r.hit,null,at+' reticle on report')
     else if(p.hp>0){
-      const projected=hit && t<=until && marker(hit,r.cam,width,width*9/16)
+      const projected=hit && t<until && marker(hit,r.cam,width,width*9/16)
       if(projected){
         assert.ok(r.hit,at+' missing hit')
         const error=Math.hypot(projected[0]-r.hit[0],projected[1]-r.hit[1])
