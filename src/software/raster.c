@@ -23,7 +23,7 @@ typedef struct {Face *face;float u,v;} Sample;
 static Face visible[65000];
 static Sample resolve[PIXELS];
 static int faceCount,settled,frozen,cachedW,cachedH;
-static int depthOnly,inFigure;
+static int depthOnly;
 static float fieldFocal;
 static word dockPixels[PIXELS];
 static float dockDepth[PIXELS];

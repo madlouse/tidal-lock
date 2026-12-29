@@ -20,6 +20,7 @@ static float uniforms[96], frameDepth[PIXELS];
 static word frameColor[PIXELS],srgb[4096],harbor[6*64*64];
 static float *zbuffer=frameDepth;
 static word *pixels=frameColor;
+static int inFigure;
 static int inspecting;
 static float linear[256];
 static byte clouds[256*256];
@@ -39,8 +40,10 @@ EX(base) word base(void){return (word)&__heap_base;}
 EX(address) word address(int slot){
   switch(slot){
     case 0:return (word)uniforms;
-    case 1:return (word)pixels;
-    case 2:return (word)zbuffer;
+    // Attribute uploads may grow the heap while a guard owns the drawing
+    // pointers. JS always presents the full frame, never a temporary tile.
+    case 1:return (word)(inFigure?frameColor:pixels);
+    case 2:return (word)(inFigure?frameDepth:zbuffer);
     case 3:return (word)srgb;
     case 4:return (word)linear;
     case 5:return (word)clouds;

@@ -538,3 +538,23 @@ test('the mirror clips submerged fragments before depth and preserves the main r
   for(let i=0;i<depth.length;i++)assert.ok(Math.abs(depth[i]-exact[i])<1e-5)
   assert.throws(()=>cpu.reflectCoast(256,257,color,z,base,8,indices,12),WebAssembly.RuntimeError)
 })
+
+test('a heap growth inside a distant guard draw keeps the full scene bound for presentation',async()=>{
+  const {cpu,begin,draw,size}=await surface()
+  begin()
+  draw()
+  cpu.background()
+  const main=cpu.address(1),mainZ=cpu.address(2)
+  const before=new Uint32Array(cpu.memory.buffer,main,size*size).slice()
+  const depth=new Float32Array(cpu.memory.buffer,mainZ,size*size).slice()
+  assert.equal(cpu.beginFigure(11,20,42,59),1)
+  cpu.memory.grow(1)
+  // This is when buffers.js calls the view refresh, before endFigure.
+  const color=new Uint32Array(cpu.memory.buffer,cpu.address(1),size*size)
+  const z=new Float32Array(cpu.memory.buffer,cpu.address(2),size*size)
+  cpu.endFigure()
+  assert.equal(color.byteOffset,main)
+  assert.equal(z.byteOffset,mainZ)
+  assert.deepEqual(color,before)
+  assert.deepEqual(z,depth)
+})
