@@ -585,3 +585,24 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
   #sheet:has(#join,#waitLeft) :is(.cta,.secondary,input){height:44px;min-height:44px}
   #sheet .code{font-size:32px}
 }
+
+.receipt summary{list-style:none;cursor:pointer;touch-action:manipulation}
+.receipt summary::-webkit-details-marker{display:none}
+.receipt summary b{margin-left:auto}
+.receipt summary span:first-child{min-width:35%}
+.receipt summary::after{content:"";width:7px;height:7px;flex:0 0 auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.receipt[open] summary::after{transform:rotate(225deg)}
+.receipt[open] summary{border-bottom-color:transparent}
+.receiptBody{padding:12px 14px;background:#183036aa;border-left:2px solid var(--orange);font-size:14px}
+.receipt .ok,.receiptBody strong{letter-spacing:.04em}
+.receiptBody ul{padding:0;margin:5px 0 0}
+.receiptBody li{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.receiptBody li span,.entry span{overflow-wrap:anywhere}
+.receiptBody small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+@media(max-width:390px){
+  #sheet:has(.logbook){padding:16px 13px}
+  .logbook .entry{font-size:13px;gap:6px}
+  .logbook .entry small{font-size:11px}
+  .receiptBody{font-size:13px}
+  .receiptBody small{font-size:12px}
+}

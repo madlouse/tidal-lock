@@ -1,5 +1,5 @@
 import { $, touchControls, touchGuide, icon, show, hide, decorate, action, stat, toast, chart } from './ui.js'
-import { profile as p, save, record, worth, fmt, inventory, clock, labels } from './profile.js'
+import { profile as p, save, record, worth, fmt, inventory, historyEntry, syncLedger } from './profile.js'
 import { sound, unlock } from './audio.js'
 import { connect } from './network.js'
 import { roomLink,readInvite,WAIT_MS } from './invite.js'
@@ -31,6 +31,7 @@ function update(){
   $('sound').setAttribute('aria-pressed',String(p.volume))
 }
 update()
+window.addEventListener('storage',event=>{if(syncLedger(event))update()})
 function store(feedback){
   const saved=save()
   const warning=$('storageNote')
@@ -112,7 +113,7 @@ $('inspect').onclick=async()=>{
 }
 $('history').onclick=()=>{
   show('行动战绩','<div class="stats">'+stat('行动次数',p.matches)+stat('撤离率',p.matches?Math.round(100*p.wins/p.matches)+'%':'—')+stat('累计击倒',p.kills)+'</div>'+
-    (p.matches?'<section><p>最近 30 次行动</p>'+p.history.map(m=>'<div class="entry"><span class="'+(m.status==='escaped'?'ok':'')+'">'+(labels[m.status]||'行动结束')+'<small>'+new Date(m.date).toLocaleDateString('zh-CN')+' · '+(m.online?'在线':'单人')+'</small></span><span>'+clock(m.time)+'<small>'+fmt(m.kills)+' 击倒</small></span><b>+ '+fmt(m.value)+'</b></div>').join('')+'</section>':'<p>还没有行动记录。完成第一局后，在这里查看带出价值和战斗表现。</p>'))
+    (p.history.length?'<section class="logbook"><p>最近 30 次行动'+(p.history.some(m=>m.bag)?' · 展开查看物资与命中':'')+'</p>'+p.history.map(historyEntry).join('')+'</section>':'<p>还没有行动记录。完成第一局后，在这里查看带出价值和战斗表现。</p>'))
 }
 $('help').onclick=()=>{
   const keyboard='<div class="grid">'+[['WASD','移动'],['Shift','冲刺'],['方向键','转向'],['F','锁定鼠标'],['鼠标左键','开火'],['鼠标右键','瞄准'],['空格','开火'],['R','换弹'],['1 / 2 / 3','换枪'],['滚轮','轮换武器'],['V','切视角'],['X','换肩'],['长按 E','搜索'],['Q','治疗'],['G','紫箱导航'],['Tab','背包'],['Esc','菜单']].map(([key,name])=>'<span><kbd>'+key+'</kbd>'+name+'</span>').join('')+'</div>'+
@@ -272,7 +273,7 @@ function complete(game,index,net){
   active.dispose()
   active=null
   if(game.range)return drillReport(game,player)
-  record(p,player,net,game.time)
+  record(p,player,net,game.time,game.difficulty)
   const saved=save()
   update()
   debrief(game,index,!!net,saved,home)

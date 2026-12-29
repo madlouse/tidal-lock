@@ -232,3 +232,35 @@ test.describe('触屏大厅', () => {
     }
   })
 })
+
+test('J18 · 残缺旧档可以进大厅，保留仓库和历史，在窄屏查看战利品',async({page})=>{
+  const date=Date.now()
+  const item={name:'潮汐底图',rarity:'epic',value:6800}
+  const old={status:'escaped',time:67,date,value:6800,kills:2}
+  const recent={status:'dead',online:true,date,time:30,headshots:2,hits:3,rounds:9,bag:[item]}
+  await page.evaluate(data=>localStorage.setItem('tidal-lock-1',JSON.stringify(data)),{
+    quality:'low',weapon:'smg',matches:2,wins:1,kills:2,
+    history:[null,{},recent,old],stock:[null,{...item,count:1},0,{name:'坏记录'}]
+  })
+  await page.setViewportSize({width:320,height:568})
+  await page.reload()
+  await expect(page.locator('#balance')).toHaveText('6,800')
+  await expect(page.locator('#loadoutText')).toContainText('SM-36')
+  await page.locator('#history').click()
+  await expect(page.locator('.entry')).toHaveCount(2)
+  await expect(page.locator('.receipt')).toHaveCount(1)
+  await page.locator('summary.entry').press('Enter')
+  await expect(page.locator('.receiptBody')).toBeVisible()
+  await expect(page.locator('.receiptBody strong')).toHaveText('损失 1 件 · 6,800')
+  await expect(page.locator('.receiptBody small')).toContainText('命中 3 / 9 发 · 头部 2 发')
+  await expect(page.locator('.receiptBody li')).toContainText(item.name)
+  await expect(page.locator('.entry').last()).toContainText('撤离成功')
+  expect(await page.locator('#modal').evaluate(d=>d.scrollWidth<=d.clientWidth)).toBe(true)
+  await capture(page,'receipts')
+  await page.locator('#close').click()
+  await page.locator('#stash').click()
+  await expect(page.locator('.entry')).toHaveCount(1)
+  await expect(page.locator('.entry span')).toHaveText('潮汐底图 × 1')
+  await page.locator('#close').click()
+  await expect(page.locator('#go')).toBeEnabled()
+})
