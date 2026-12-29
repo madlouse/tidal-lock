@@ -437,7 +437,7 @@ export function operator(parts,material,human) {
     else recover*=Math.exp(-dt*10)
     fired=struck=false
     follow=Math.max(0,follow-dt)
-    const firing=alive && !a.reload && (human?(a.ads || follow>0):a.target!=null)
+    const firing=alive && !a.reload && (human?(a.ads || follow>0):a.target!=null && !a.holdFire)
     const aware=alive && !human && a.intent && a.intent!=='patrol'
     alarm=damp(alarm,aware?1:0,9,dt)
     aim=damp(aim,firing?1:0,firing?12:5,dt)

@@ -2,6 +2,7 @@
 // and travel use snapshots, never a hidden player's live transform.
 import { CACHES } from './map.js'
 import { riseAt } from './footing.js'
+import { missedBy } from './trajectory.js'
 import { patrolClear, patrolRoute } from './routing.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
@@ -30,6 +31,30 @@ function observe(game, guard, visible) {
     limit=d
   }
   return target
+}
+
+// Beyond audible muzzle range a real strike or a close pass still
+// gives the guard a bearing. Investigate a few metres of that bearing,
+// without giving out an unseen operator's position or sharing a lock.
+export function noticeRound(game,p,round) {
+  const dx=round.fromX-round.x,dz=round.fromZ-round.z
+  const length=Math.hypot(dx,dz)
+  if(length<1)return
+  const yaw=Math.atan2(dx,-dz)
+  for(const b of game.bots){
+    if(!b.hp || b.target!=null || b._assignment!=null || b._watch || b._sound || distance(b,p)<=EARSHOT)continue
+    if(round.target!==b.id && missedBy(round,b,riseAt(b,game))>1.15)continue
+    let point={x:b.x,z:b.z}
+    if(!b._post)for(const travel of [5,2.4]){
+      const candidate={x:b.x+dx*travel/length,z:b.z+dz*travel/length}
+      if(patrolRoute(b,candidate).length===1){
+        point=candidate
+        break
+      }
+    }
+    b._sound={point,yaw,until:game.time+3.4}
+    b._path=null
+  }
 }
 
 // Opening a fallen guard's radio seal alerts each bank, without reporting
@@ -246,6 +271,38 @@ function nearbyShelter(b,r,visible) {
   return null
 }
 
+// The nearest guard keeps the lane. A blocked shooter sidesteps only to
+// reachable ground with a sight line and enough space for another body.
+// This order expires immediately if visual contact or assignment changes.
+export function clearLane(game,b,enemy,blocker,visible) {
+  const d=distance(b,enemy)||1
+  const rightX=(b.z-enemy.z)/d,rightZ=(enemy.x-b.x)/d
+  const obstruction=(blocker.x-b.x)*rightX+(blocker.z-b.z)*rightZ
+  const side=Math.abs(obstruction)>.08?-Math.sign(obstruction):b._side||(b.id%2?1:-1)
+  let position
+  for(const width of [1.24,2.08,3.1]){
+    for(const s of [side,-side]){
+      const p={x:b.x+s*rightX*width,z:b.z+s*rightZ*width}
+      if(!patrolClear(p.x,p.z) || !visible(p,enemy,distance(p,enemy)))continue
+      if(game.bots.some(a=>a!==b && a.hp && (distance(p,a)<1.1 ||
+        (a._shift && distance(p,a._shift.point)<1.05))))continue
+      if(patrolRoute(b,p).length!==1)continue
+      // Require some separation at the obstructing teammate, too.
+      const gap=Math.abs((blocker.x-p.x)*(enemy.z-p.z)-(blocker.z-p.z)*(enemy.x-p.x))/distance(p,enemy)
+      if(gap>.58){position=p;break}
+    }
+    if(position)break
+  }
+  b.lock=b._burst=0
+  b._follow=false
+  b._aim=null
+  b._fireAt=game.time+.24
+  if(!position)return
+  b._shift={target:enemy.id,point:position,until:game.time+1.15}
+  b.holdFire=true
+  b._path=null
+}
+
 export function turn(b,yaw,dt) {
   const angle=Math.atan2(Math.sin(yaw-b.yaw),Math.cos(yaw-b.yaw))
   b.yaw+=Math.max(-dt*5.8,Math.min(dt*5.8,angle))
@@ -254,7 +311,28 @@ export function turn(b,yaw,dt) {
 export function advance(game,b,dt,visible,move) {
   const watch=b._watch
   const r=game._reports[b._assignment]
+  if(b._shift && (!r || r.id!==b._shift.target || b.target!==r.id || b.reload ||
+      game.time>=b._shift.until || distance(b,b._shift.point)<.13)){
+    b._shift=null
+    b.holdFire=false
+    b._path=null
+    b._fireAt=Math.max(b._fireAt,game.time+.2)
+  }
   if(!r || !b.reload || b._shelter?.id!==r.id)b._shelter=null
+  if(b._sound && (r || watch || game.time>=b._sound.until))b._sound=null
+  if(b._sound){
+    const {point,yaw}=b._sound
+    turn(b,yaw,dt)
+    b.intent='search'
+    b.pitch=0
+    b.moving=false
+    const d=distance(b,point)
+    if(d>.11 && Math.cos(yaw-b.yaw)>.76){
+      const travel=Math.min(1,2.65*dt/d)
+      move(game,b,(point.x-b.x)*travel,(point.z-b.z)*travel)
+    }
+    return true
+  }
   if (!r && !watch) {
     b._offset=0
     return false
@@ -267,9 +345,9 @@ export function advance(game,b,dt,visible,move) {
   // A marksman that has earned a usable line stops to telegraph the shot.
   // No view, no hold. A radio position alone still requires a move.
   const posted=r && b.role==='marksman' && b.target===r.id && distance(b,r)>11
-  const plan=watch?'guard':shelter?'cover':posted || b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
+  const plan=watch?'guard':shelter?'cover':b._shift?'clear':posted || b._side==null?'hold':search?'search':b._side<0?'left':b._side>0?'right':'push'
   if (!b._path || plan!==b._plan || b._order!==r?.id || game.time>=b._pathUntil) {
-    b._path=plan==='hold'?[]:patrolRoute(b,watch||shelter||station(b,r,search,visible))
+    b._path=plan==='hold'?[]:patrolRoute(b,watch||shelter||b._shift?.point||station(b,r,search,visible))
     b._order=r?.id
     b._plan=plan
     b._pathUntil=game.time+.72+b.id*.035

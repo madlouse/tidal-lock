@@ -23,8 +23,9 @@ export const WEAPONS = {
 }
 export const SLOTS=Object.keys(WEAPONS)
 export const SWAP=.38
-// Remaining bolt travel when the long sight can start settling again.
-export const SCOPE_RETURN=.27
+// A continuously held scope can recover its precision by the first
+// legal follow-up. The preceding cocking stroke is still out of view.
+export const SCOPE_RETURN=WEAPONS.sr.raise
 export const WEAPON_BY_ROLE={sentry:'ar',raider:'smg',marksman:'sr'}
 export const ROLE_LABEL={sentry:'巡卫',raider:'突击手',marksman:'狙击手'}
 export const validWeapon=id=>typeof id==='string' && Object.hasOwn(WEAPONS,id)

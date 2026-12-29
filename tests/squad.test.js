@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createGame, step, abandon } from '../src/sim.js'
+import { createGame, step, abandon, traceAim } from '../src/sim.js'
 import { BOTS, CACHES, EXITS } from '../src/map.js'
-import { alertBanks, coordinate } from '../src/squad.js'
+import { alertBanks, coordinate, clearLane, noticeRound } from '../src/squad.js'
 import { takes } from './scenarios.js'
 import { clear, patrolClear, patrolRoute, route, tuck } from '../src/routing.js'
 
@@ -501,4 +501,115 @@ test('a second operator picking up a contested crate cannot trigger a pack for t
   assert.equal(g.bots[0].looted,true)
   assert.equal(b.bag.length,1)
   assert.equal(a.bag.length,1)
+})
+
+function lane(i=0) {
+  const g=createGame(1,12), p=g.players[0]
+  const [rear,front]=g.bots=[g.bots[i],g.bots[1]]
+  g.time=21
+  Object.assign(p,{z:23,_advanced:true})
+  Object.assign(rear,{z:i===2?4:0,x:0,yaw:Math.PI,brace:1,_fireAt:0,target:0,_assignment:0})
+  Object.assign(front,{z:14,x:0,yaw:Math.PI,brace:1,_fireAt:100,target:0,_assignment:0})
+  return {g,p,rear,front}
+}
+
+test('J16: all three guards lower the weapon, step out of a blocked lane and reacquire',()=>{
+  for(const i of [0,2,4]){
+    const {g,p,rear,front}=lane(i)
+    const rounds=rear._rounds
+    assert.equal(traceAim(g,rear,Math.PI,-.017).target,front.id)
+    step(g,[{}],1/30)
+    assert.equal(rear.holdFire,true)
+    assert.equal(rear._rounds,rounds)
+    assert.equal(rear.lock,0)
+    assert.ok(!g.events.some(e=>e.type==='shot'))
+    let glint=false
+    for(let frame=0;frame<100 && rear._rounds===rounds;frame++){
+      step(g,[{}],1/30)
+      if(rear.lock>.6)glint=true
+      if(rear.holdFire)assert.equal(rear._rounds,rounds)
+      assert.ok(patrolClear(rear.x,rear.z))
+      assert.equal(front.hp,100)
+    }
+    assert.equal(rear.holdFire,false)
+    assert.ok(Math.abs(rear.x)>1)
+    assert.equal(rear._rounds,rounds-1)
+    assert.equal(glint,i===4)
+    assert.equal(g.events.find(e=>e.type==='shot' && e.who===rear.id)?.target,p.id)
+  }
+})
+
+test('J16: a frozen bearing or a lost target cannot fire through the squad',()=>{
+  const {g,p,rear,front}=lane(4)
+  rear.lock=.995
+  rear._aim={x:p.x,z:p.z,rise:0}
+  p.x=1.5
+  const current=Math.atan2(p.x-rear.x,rear.z-p.z)
+  assert.equal(traceAim(g,rear,current,-.017).target,p.id)
+  step(g,[{}],1/30)
+  assert.equal(rear.lock,0)
+  assert.equal(rear.cycle,0)
+  assert.equal(rear.holdFire,true)
+  assert.equal(rear._rounds,5)
+  assert.equal(front.hp,100)
+  assert.ok(!g.events.some(e=>e.type==='shot'))
+  Object.assign(p,{x:6,z:29})
+  step(g,[{}],1/30)
+  assert.equal(rear.target,null)
+  assert.equal(rear._shift,null)
+  assert.equal(rear.holdFire,false)
+})
+
+test('J16: no route cancels a burst, dead or more distant teammates do not block',()=>{
+  const {g,p,rear,front}=lane()
+  Object.assign(rear,{_burst:1,_follow:true})
+  clearLane(g,rear,p,front,()=>false)
+  assert.ok(!rear._shift && !rear._follow && !rear._burst)
+  assert.ok(rear._fireAt>g.time && rear._fireAt<g.time+.5)
+  for(const state of [{hp:0},{hp:100,z:27},{z:14,x:1}]){
+    Object.assign(front,state)
+    assert.equal(traceAim(g,rear,Math.PI,-.017).target,p.id)
+  }
+})
+
+test('J16: an incoming round from beyond earshot gives a bearing, never an instant lock',()=>{
+  for(const i of [0,2,4]){
+    const g=createGame(1,343), b=g.bots[i]
+    g.bots=[b]
+    const z=i===4?-6:6
+    Object.assign(b,{x:i===2?0:.82,z,yaw:0,_post:i===4})
+    step(g,[{fire:true}],1/30)
+    assert.equal(b.hp<100,i===2)
+    assert.equal(b.target,null)
+    assert.equal(b.intent,'search')
+    assert.ok(!g._reports[0])
+    assert.ok(Math.abs(b._sound.point.z-z-(i===4?0:5))<.01)
+    step(g,[{}],.7)
+    assert.equal(b.target,0)
+    assert.equal(b._sound,null)
+    assert.equal(b.lock,0)
+    if(i===4)assert.equal(b.z,z)
+  }
+})
+
+test('J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing',()=>{
+  const g=createGame(1,343), p=g.players[0], b=g.bots[0]
+  g.bots=[b]
+  Object.assign(b,{x:.82,z:6,yaw:0,_post:false})
+  const round={who:0,fromX:0,fromY:1.55,fromZ:p.z,x:0,y:1.45,z:10}
+  for(const change of [{},{z:0,y:5},{z:0,x:-4}]){
+    noticeRound(g,p,{...round,...change})
+    assert.ok(!b._sound)
+  }
+  step(g,[{fire:true}],1/30)
+  const point={...b._sound.point}
+  Object.assign(p,{x:7,z:30})
+  step(g,[{}],2)
+  assert.deepEqual(b._sound.point,point)
+  assert.ok(b.z>9 && !g._reports[0])
+  step(g,[{}],1.6)
+  assert.equal(b._sound,null)
+  assert.equal(b.target,null)
+  assert.equal(p.hp,100)
+  assert.ok(!g._reports[0])
 })

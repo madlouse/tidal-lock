@@ -390,3 +390,27 @@ test('a threshold rounded within a nanosecond plays the latch only once',()=>{
   step(game,inputs,.082)
   assert.equal(game.events.filter(e=>e.type==='unlock').length,1)
 })
+
+test('J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps',()=>{
+  for(const cadence of [[1/30],[1/60],[1/120],[.029],[.021],[.012,.027,.019,1/30]]){
+    const g=createGame(1,36,{weapon:'sr'}),p=g.players[0]
+    g.bots=[]
+    step(g,[{ads:true}],.5)
+    step(g,[{fire:true,ads:true}],cadence[0])
+    let out=false
+    for(let i=0;i<156 && p.cycle>1e-7;i++){
+      step(g,[{ads:true,fire:true}],cadence[i%cadence.length])
+      if(!p.ads)out=true
+    }
+    assert.ok(out && p.cycle<1e-7)
+    assert.equal(p.mag,4)
+    assert.equal(p.steady,1)
+    assert.equal(aimAmount(p,0,cadence[0]),1)
+    assert.equal(spread(p),0)
+    step(g,[{right:1,ads:true}],cadence[0])
+    assert.ok(spread(p)>0)
+    step(g,[{}],cadence[0])
+    step(g,[{ads:true}],cadence[0])
+    assert.ok(p.steady<1 && spread(p)>0)
+  }
+})

@@ -532,3 +532,21 @@ test('TL-05: a slow automatic burst samples the newest glow, with dark intervals
   assert.equal(sample(1.25,[.945]),0)
   assert.equal(sample(1.375,[1.375],true),0)
 })
+
+test('J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane',async()=>{
+  const {medium}=await load(true)
+  const material=new T.MeshStandardMaterial()
+  const unit=operator(medium,material,false)
+  const guard={id:2,role:'sentry',weapon:'ar',hp:100,x:0,z:0,pitch:0,yaw:0,target:0,intent:'hold'}
+  const frames=[]
+  for(let n=0;n<140;n++){
+    guard.holdFire=n>=60 && n<93
+    unit.update(1/60,n/60,guard)
+    const muzzle=unit.weapon.muzzle.getWorldPosition(new T.Vector3())
+    if(n>=60)assert.ok(muzzle.distanceTo(frames[n-1])<.06)
+    frames.push(muzzle)
+  }
+  assert.ok(frames[59].y-frames[92].y>.17)
+  assert.ok(frames[59].distanceTo(frames.at(-1))<.02)
+  material.dispose()
+})

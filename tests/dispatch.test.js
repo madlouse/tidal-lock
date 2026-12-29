@@ -49,8 +49,13 @@ test('TL-05: a low frame rate preserves every round of a sustained burst',()=>{
 
 test('J9: simultaneous overwatch gives both directions, earliest shot first, without exposing the other player',()=>{
   const g=createGame(1,23281,{difficulty:'lockdown'}),p=g.players[0]
-  step(g,[],15.25)
-  const [a,b]=g.bots.slice(4)
+  // Force two genuinely clear lines for the tie, independent of the
+  // patrol crossing the forward marksman's lane on this seed.
+  const [a,b]=g.bots=g.bots.slice(4)
+  g.time=21
+  Object.assign(a,{x:1,z:-8,yaw:Math.PI,brace:1,_fireAt:0,target:0,_assignment:0})
+  Object.assign(b,{x:24,z:29,yaw:-Math.PI/2,brace:1,_fireAt:0,target:0,_assignment:0})
+  step(g,[],.25)
   assert.ok(a.lock>0 && b.lock===a.lock)
   const observers=g.bots.map(b=>b.id)
   const warn=(yaw=0)=>sniperWarning(p,g.bots,yaw)
@@ -187,4 +192,16 @@ test('nearby actions follow the listener, stop on cancellation and do not replay
   b.hp=0;b.fellAt=7;b.z=p.z+2
   step(8)
   assert.equal(record.length,5)
+})
+
+test('J16: the moving patrol interrupts only its own firing lane in a full six-guard opening',()=>{
+  const g=createGame(1,23281,{difficulty:'lockdown'}),p=g.players[0]
+  step(g,[],15.25)
+  const [a,b]=g.bots.slice(4)
+  assert.equal(a.lock,0)
+  assert.ok(b.lock>0)
+  assert.equal(sniperWarning(p,g.bots,0).text,'右侧狙击 · 横移避让')
+  step(g,[],.4)
+  assert.ok(b.lock>a.lock && a.lock>0)
+  assert.deepEqual(sniperWarning(p,g.bots,0),{text:'右侧、前方狙击 · 隐蔽',progress:b.lock})
 })

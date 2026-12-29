@@ -2,7 +2,7 @@
 // Fields starting with _ are simulation details, never required by the view.
 import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
 import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
-import { coordinate, advance, turn, regroup, alertBanks, inspectSeal } from './squad.js'
+import { coordinate, advance, turn, regroup, alertBanks, inspectSeal, clearLane, noticeRound } from './squad.js'
 
 import { SLOTS, SWAP, SCOPE_RETURN, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
 import { caseContact, caseGuard, LID_TRAVEL } from './cases.js'
@@ -422,7 +422,9 @@ export function traceAim(game, actor, yaw, pitch, lids=game) {
   }
   // Allow both clients to finish loading. AI combat is live throughout.
   if (ai || game.time + EPS >= PVP_GRACE) game.players.forEach(test)
-  if (!ai) game.bots.forEach(test)
+  // A teammate is solid for a guard as well as for an operator. The
+  // shooter withholds the round before any damage or shot is emitted.
+  game.bots.forEach(test)
   const x=actor.x+dx*distance, y=eye+slope*distance, z=actor.z+dz*distance
   if(box && !target){
     const {nx,ny,nz,caseId,lid,angle,latch}=box
@@ -440,9 +442,16 @@ export function traceAim(game, actor, yaw, pitch, lids=game) {
   return {x,y,z,hit,nx,ny,nz,target:target?.id??null,head}
 }
 
+function obstructed(game,b,hit) {
+  if(hit.target==null || hit.target<2)return false
+  clearLane(game,b,game.players[b.target],game.bots.find(a=>a.id===hit.target),visible)
+  return true
+}
+
 function shoot(game,actor,yaw,pitch,lids) {
   const ai=actor.id>=2
   const result=traceAim(game,actor,yaw,pitch,lids)
+  if(ai && obstructed(game,actor,result))return false
   const target=result.target==null?null:
     result.target<2?game.players[result.target]:game.bots.find(b=>b.id===result.target)
   let damage=0
@@ -466,18 +475,24 @@ function shoot(game,actor,yaw,pitch,lids) {
       }
       target.fellAt=game.time
       target.moving = false
-      if (target.id >= 2) { target.target=null; target.lock=target.reload=target.cycle=0 }
+      if (target.id >= 2) {
+        target.target=null
+        target._shift=null
+        target.holdFire=false
+        target.lock=target.reload=target.cycle=0
+      }
     } else if (target.lock) {
       // A well-timed hit buys a fresh warning, even without a kill.
       target.lock=0
       target._fireAt=game.time+.37
     }
   }
-  emit(game, actor.id, 'shot', {
-    ...result, damage, kill: target?.hp === 0, weapon:actor.weapon,
-    fromX:actor.x, fromY:eyeAt(actor,game), fromZ:actor.z,
-  })
+  const round={...result, who:actor.id, damage, kill:target?.hp===0, weapon:actor.weapon,
+    fromX:actor.x,fromY:eyeAt(actor,game),fromZ:actor.z}
+  emit(game,actor.id,'shot',round)
+  if(!ai && !game.range)noticeRound(game,actor,round)
   if (target?.status && !target.hp) finish(game, target, 'dead')
+  return true
 }
 
 function select(game,p,request,dt) {
@@ -569,7 +584,8 @@ function tickPlayer(game, p, input, dt, lids) {
   const scopeRecover=w.id==='sr' && p.cycle>SCOPE_RETURN && p.cycle<w.interval-.08
   p.aiming = free && !!input.ads && !(input.search && p.near && !input.fire)
   p.ads = p.aiming && !scopeRecover
-  p.steady=p.ads?Math.min(1,p.steady+dt/w.raise):0
+  const aligned=p.steady+dt/w.raise
+  p.steady=!p.ads?0:aligned>1-EPS?1:aligned
   p.sprint = free && !!input.sprint && !p.ads && !input.fire && !input.search && !!(forward || right)
   const speed = p.heal ? 2 : p.ads ? 3 : p.sprint ? 8 : 5
   const scale = dt * speed / Math.max(1, Math.hypot(forward, right))
@@ -653,7 +669,7 @@ function tickBot(game,b,dt) {
     const initial=b.weapon==='sr'?.3:b.weapon==='smg'?.92:1.25
     b._fireAt=game.time+(initial+random(game)*.5)*level.delay
   }
-  if (!enemy || !enemy.hp || b.reload || game.time<b._fireAt) return
+  if (!enemy || !enemy.hp || b.reload || b.holdFire || game.time<b._fireAt) return
   if (!enemy._advanced && game.time<(enemy._lastShot>0?PVP_GRACE+1.25:15)) return
   // Don't shoot through the other operator while bringing the muzzle up.
   // Keep tracking and moving, then reacquire a firing line before resuming.
@@ -673,6 +689,10 @@ function tickBot(game,b,dt) {
     return
   }
 
+  // Check the intended sight line first. Dispersion or the marksman's
+  // frozen bearing can still intersect a teammate, so shoot checks again.
+  if(b.weapon==='smg' && d>21){b._burst=0;return}
+  if(obstructed(game,b,traceAim(game,b,yaw,b.pitch)))return
   if(b.weapon==='sr'){
     // The cue tracks the current observer. Aim freezes before release, giving
     // a lateral dodge a chance. Each frame still checks the actual sight line.
@@ -681,17 +701,17 @@ function tickBot(game,b,dt) {
     b.lock=Math.min(1,b.lock+dt/level.lock)
     if(b.lock<1)return
     b.lock=0
-    b.cycle=weapon('sr').interval
-    b._fireAt=game.time+Math.max(b.cycle,(1.5+.5*random(game))*level.pause)
     const point=b._aim
     const azimuth=Math.atan2(point.x-b.x,b.z-point.z)
-    shoot(game,b,azimuth,Math.atan2((point.rise||0)-riseAt(b,game)-.38,Math.max(1,dist(point,b))))
+    const elevation=Math.atan2((point.rise||0)-riseAt(b,game)-.38,Math.max(1,dist(point,b)))
+    if(!shoot(game,b,azimuth,elevation))return
+    b.cycle=weapon('sr').interval
+    b._fireAt=game.time+Math.max(b.cycle,(1.5+.5*random(game))*level.pause)
   } else if(b.weapon==='smg'){
-    if(d>21){b._burst=0;return}
     const chance=.52+level.accuracy-Math.max(0,d-7)*.025
     const error=random(game)<chance?.2:.65+random(game)
     const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
-    shoot(game,b,yaw+offset,b.pitch)
+    if(!shoot(game,b,yaw+offset,b.pitch))return
     b._burst=((b._burst||0)+1)%3
     b._fireAt=game.time+(b._burst?.1:(1.01+random(game)*.51)*level.pause)
     if(!b._burst)regroup(b)
@@ -701,7 +721,7 @@ function tickBot(game,b,dt) {
     const error=random(game)<(b._follow?.42:.36)+level.accuracy ? .16 : 1.25
     b._follow=!b._follow
     const offset=(random(game)<.5?-1:1)*Math.atan2(error,Math.max(1,d))
-    shoot(game,b,yaw+offset,b.pitch)
+    if(!shoot(game,b,yaw+offset,b.pitch))return
     if(!b._follow)regroup(b)
   }
   if (--b._rounds===0) {
@@ -748,7 +768,7 @@ function tick(game, inputs, dt) {
     bot.bodyYaw=bot.yaw-(Math.abs(delta)>.0001?delta:0)
     // Same rates as the rig, including the slower release into a reload.
     const old=bot.brace||0
-    if(bot.target!=null && !bot.reload)bot.brace=1-(1-old)*Math.exp(-12*dt)
+    if(bot.target!=null && !bot.reload && !bot.holdFire)bot.brace=1-(1-old)*Math.exp(-12*dt)
     else if(old)bot.brace=old<.0001?0:old*Math.exp(-5*dt)
   }
   for (const p of game.players) {
