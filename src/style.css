@@ -567,3 +567,21 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
   #sheet:has(#enableSound) #sens{max-width:min(34vw,210px)}
   #sheet:has(#enableSound) #done{min-height:44px;height:44px}
 }
+
+/* The host can copy a link or just the code without scrolling past
+   the cancel action on a landscape phone. */
+.inviteActions{display:grid;grid-template-columns:1.16fr 1fr;gap:10px}
+#waitLeft{font-variant-numeric:tabular-nums;color:var(--mint);white-space:nowrap}
+#sheet .inviteActions button,#sheet #inviteKit{font-size:clamp(13px,3.7vw,16px);padding:0 5px;letter-spacing:0}
+#sheet #copyText{font:14px monospace;letter-spacing:0;user-select:text;-webkit-user-select:text}
+#roomCode::placeholder{font-size:15px;letter-spacing:.02em}
+#sheet:has(#waitLeft) .line{font-size:14px}
+#sheet .code{-webkit-user-select:all}
+@media(max-height:480px){
+  #sheet:has(#join,#waitLeft){gap:10px;padding:12px 18px 14px}
+  #sheet:has(#join,#waitLeft) h2{font-size:18px;padding-bottom:5px}
+  #sheet:has(#join,#waitLeft) p{line-height:1.45}
+  #sheet #join{gap:8px}
+  #sheet:has(#join,#waitLeft) :is(.cta,.secondary,input){height:44px;min-height:44px}
+  #sheet .code{font-size:32px}
+}

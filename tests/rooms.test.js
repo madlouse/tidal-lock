@@ -4,6 +4,7 @@ import { once, on } from 'node:events'
 import { createServer } from 'node:http'
 import { WebSocket } from 'ws'
 import { attachRooms } from '../server/rooms.js'
+import { roomLink, readInvite } from '../src/invite.js'
 
 // Exercise the public wire protocol against a fresh server per test. Port 0
 // lets other local development and test servers run concurrently.
@@ -283,4 +284,14 @@ test('J15: both sockets receive the same eastern alarm, only its opener receives
     }
     assert.deepEqual(host.events.filter(e=>e.type==='loot'),peer.events.filter(e=>e.type==='loot'))
   }finally{clearInterval(keep)}
+})
+
+test('J17: only an exact local invitation carries a room code, no identity or game parameters',()=>{
+  const origin='https://tidal-lock.vercel.app',code='604203',url=roomLink(origin,code)
+  assert.equal(url,origin+'/#room=604203')
+  assert.equal(readInvite(url,origin),code)
+  assert.equal(readInvite(new URL(url).hash,origin),code)
+  for(const bad of [url+'4',url+'&weapon=sr',url+'/','https://other.example/#room=604203',
+    '#room=004203','#room=60420','#room=604203#','#room=604203&room=604208','604203',origin+'/?room=604203'])
+    assert.equal(readInvite(bad,origin),'')
 })

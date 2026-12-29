@@ -4,6 +4,7 @@ import { createGame, step, abandon } from '../src/sim.js'
 import { validWeapon, weapon } from '../src/weapons.js'
 import { roomInput, tickCount } from './input.js'
 import { stages } from '../src/loading.js'
+import { WAIT_MS } from '../src/invite.js'
 
 // The host function has a 300 s lifetime. Count the time already spent
 // waiting for a guest, and reserve 180 s for the raid plus closing time.
@@ -127,7 +128,7 @@ export function attachRooms(server) {
         index=0
         room={code,created:performance.now(),clients:[ws],loadout:[weapon(msg.weapon).id],seen:[]}
         waiting.set(code,room)
-        room.wait=setTimeout(()=>{waiting.delete(code);error('expired')},90000)
+        room.wait=setTimeout(()=>{waiting.delete(code);error('expired')},WAIT_MS)
         send(ws,{type:'waiting',code})
       } else if(msg.type==='join') {
         const found=waiting.get(msg.code)

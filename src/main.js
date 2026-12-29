@@ -2,6 +2,7 @@ import { $, touchControls, touchGuide, icon, show, hide, decorate, action, stat,
 import { profile as p, save, record, worth, fmt, inventory, clock, labels } from './profile.js'
 import { sound, unlock } from './audio.js'
 import { connect } from './network.js'
+import { roomLink,readInvite,WAIT_MS } from './invite.js'
 import { milestones,stages } from './loading.js'
 import { SLOTS,weapon } from './weapons.js'
 import { results,debrief } from './results.js'
@@ -38,7 +39,7 @@ function store(feedback){
   else if(feedback)toast(feedback)
 }
 $('deployPlan').onclick=()=>configure(p)
-function configure(preset){
+function configure(preset,done=hide){
   const option=(name,value,checked,label,info='')=>
     '<label><input type="radio" name="'+name+'" value="'+value+'" '+(checked?'checked':'')+'>'+label+info+'</label>'
   const gun=SLOTS.map(id=>{
@@ -53,7 +54,7 @@ function configure(preset){
     '<div class="line"><strong>难度</strong><div class="choose">'+levels+'</div></div>'+
     '<p id="challengeHint"></p><div class="planActions">'+
     (online?'':'<button class="secondary" type="button" id="tryGun">试射 30 秒</button>')+
-    action('ready','保存配置')+'</div></form>')
+    action('ready','保存配置')+'</div></form>',done)
   const form=$('kitForm')
   const touch=touchControls()
   const showHints=()=>{
@@ -74,7 +75,7 @@ function configure(preset){
     p.third=form.elements.perspective.value==='third'
     update()
     store()
-    hide()
+    done()
   }
 }
 solo.onclick=()=>mode(false)
@@ -153,28 +154,87 @@ $('brief').onclick=()=>show('封锁港 · 行动简报',
   '<h3>03　安全撤离</h3><p>携带至少一件物品，在对岸绿色撤离圈内连续停留 3 秒。离开会重置计时。</p>'+action('understood','明白了'))
 
 function room(){
-  show('在线对战','<p>两名玩家从港口两端出发，争夺同一批物资。房间满员后自动开始，行动中打开菜单仍会计时。</p>'+
-    action('create','创建房间')+'<form id="join"><input autocomplete="off" type="text" aria-label="房间码" id="roomCode" placeholder="输入 6 位房间码" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>'+action('enter','加入房间',true)+'</form>')
-  $('create').onclick=()=>dial()
-  $('join').onsubmit=e=>{e.preventDefault();dial($('roomCode').value)}
+  const id=pendingInvite
+  const intro=id
+    ?'<p>好友邀请你进入双人房。确认装备后加入，双方就绪即开局。</p>'+
+      '<button id="inviteKit" class="secondary">'+$('loadoutText').textContent+'　更改</button>'
+    :'<p>两人从港口两端出发，争夺同一批物资。满员后自动开始，打开菜单仍会计时。</p>'+action('create','创建房间')
+  show(id?'收到对战邀请':'在线对战',intro+
+    '<form id="join"><input autocomplete="off" type="text" aria-label="房间码" id="roomCode" placeholder="6 位房间码或粘贴邀请" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>'+
+    action('enter','加入房间',!id)+'</form>',()=>{pendingInvite='';hide()})
+  const input=$('roomCode')
+  if(id){
+    input.value=id
+    $('inviteKit').onclick=()=>configure(p,()=>{
+      pendingInvite=input.value===id?id:''
+      room()
+    })
+  }else $('create').onclick=()=>dial()
+  input.oninput=()=>input.setCustomValidity('')
+  input.onpaste=e=>{
+    if(!e.clipboardData)return
+    const text=e.clipboardData.getData('text').trim()
+    if(/^\d{1,5}$/.test(text))return
+    e.preventDefault()
+    input.value=/^\d{6}$/.test(text)?text:readInvite(text,location.origin)
+    input.setCustomValidity(input.value?'':'请粘贴本站邀请链接或 6 位房间码')
+    if(!input.value)input.reportValidity()
+  }
+  $('join').onsubmit=e=>{e.preventDefault();pendingInvite='';dial(input.value)}
 }
+
+function offerCopy(button,text,label){
+  const fallback=$('copyText')
+  button.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(text)
+      if(!button.isConnected)return
+      fallback.hidden=true
+      button.textContent='已复制'+label
+    }catch{
+      if(!button.isConnected)return
+      fallback.hidden=false
+      fallback.value=text
+      fallback.setAttribute('aria-label',label)
+      fallback.focus()
+      fallback.select()
+      button.textContent='请手动复制'
+    }
+  }
+}
+
 function dial(code){
   show('连接中','<p>正在连接封锁港服务器…</p>',cancel)
-  let cancelled=false
+  let cancelled=false,countdown
   const connection=connect(code,{
     waiting(id){
-      show('等待对手','<p>将房间码发给好友。满两人自动出发，房间最多等候 90 秒。</p><div class="code" id="code">'+id+'</div>'+action('copy','复制房间码')+action('cancel','取消等待',true),cancel)
-      $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(id);$('copy').textContent='已复制'}catch{$('copy').textContent='请选中上方房间码复制'}}
+      if(cancelled)return
+      show('等待对手','<div class="line"><span>把邀请发给一位好友</span><b id="waitLeft" role="timer"></b></div>'+
+        '<div class="code" id="code">'+id+'</div>'+
+        '<div class="inviteActions">'+action('copyLink','复制邀请链接')+action('copy','复制房间码',true)+'</div>'+
+        '<input type="text" readonly hidden id="copyText">'+action('cancel','取消等待',true),cancel)
+      const deadline=Date.now()+WAIT_MS,output=$('waitLeft')
+      function remaining(){
+        output.textContent='剩余 '+Math.max(0,Math.ceil((deadline-Date.now())/1000))+' 秒'
+      }
+      remaining()
+      countdown=setInterval(remaining,1000)
+      offerCopy($('copyLink'),roomLink(location.origin,id),'链接')
+      offerCopy($('copy'),id,'房间码')
       $('cancel').onclick=cancel
     },
-    start: (game,index)=>{if(!cancelled)launch({game,index,connection})},
+    start(game,index){
+      clearInterval(countdown)
+      if(!cancelled)launch({game,index,connection})
+    },
     failure(reason){
+      clearInterval(countdown)
       if(cancelled)return
       show('连接失败','<p>'+reason+'</p>'+action('retry','返回房间'))
       $('retry').onclick=room
     }
   },p.weapon)
-  function cancel(){cancelled=true;connection.close();hide()}
+  function cancel(){cancelled=true;clearInterval(countdown);connection.close();hide()}
 }
 function home(){
   hide()
@@ -259,3 +319,20 @@ go.onclick=()=>{
   if(online){import('./game.js').catch(()=>{});room()}
   else launch()
 }
+
+let pendingInvite=''
+function openInvite(){
+  const html=document.documentElement
+  if(!html.hasAttribute('data-hosted') || html.hasAttribute('data-local-test'))return
+  const id=readInvite(location.hash,location.origin)
+  if(!id)return
+  // Redeem only on the join button. Never replace live play or a modal
+  // when the OS opens a second link in an already running tab.
+  history.replaceState(history.state,'',location.pathname+location.search)
+  if(busy || $('modal').open)return
+  pendingInvite=id
+  mode(true)
+  room()
+}
+window.addEventListener('hashchange',openInvite)
+openInvite()

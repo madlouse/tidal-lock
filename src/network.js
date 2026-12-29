@@ -1,3 +1,5 @@
+import { WAIT_MS } from './invite.js'
+
 export function connect(code,callbacks,weapon='ar'){
   const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/ws'
   let ws,timer,retries=0,done=false,started=false,heartbeat
@@ -23,7 +25,7 @@ export function connect(code,callbacks,weapon='ar'){
       clearTimeout(timer)
       const msg=JSON.parse(e.data)
       if(msg.type==='waiting'){
-        timer=setTimeout(()=>fail('等待超时，请重新建房。'),95000)
+        timer=setTimeout(()=>fail('等待超时，请重新建房。'),WAIT_MS+5000)
         callbacks.waiting(msg.code)
       }
       if(msg.type==='error'){
