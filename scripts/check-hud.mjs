@@ -88,7 +88,7 @@ try{
       let count=0
       for(const touch of [true,false]){
         let priorX
-        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','aid-full','aid-reload','aid-empty','aid-swap','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','lost-lock','clear-lock','scope','raider-scope','empty-scope','extract','aid-full','aid-reload','aid-empty','aid-swap','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
           'seal','seal-search','seal-open','seal-dual','seal-lost','exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
@@ -220,9 +220,18 @@ try{
           }
           if(label==='double-lock'){
             const cue=document.getElementById('contact')
-            if(!cue.textContent.includes('右侧、前方狙击 · 隐蔽') ||
+            if(!cue.textContent.includes('右侧、前方狙击 · 找掩体') ||
               !cue.textContent.includes('右侧脚步') || cue.style.getPropertyValue('--lock')!=='83%')
               issues.push({title,problem:'missing second sniper or incorrect progress'})
+          }
+          if(label==='lost-lock'||label==='clear-lock'){
+            const cue=document.getElementById('contact')
+            const live=label==='lost-lock'
+            if(cue.classList.contains('sniper')!==live ||
+               cue.style.getPropertyValue('--lock')!==(live?'60%':'') ||
+               document.getElementById('pastContact').textContent!==(live?'瞄准中断 · 右侧':'瞄准中断 · 右侧、前方') ||
+               !cue.textContent.includes('右侧脚步') || cue.textContent.includes('前方狙击')!==live)
+              issues.push({title,problem:'stale sniper meter or lost contact'})
           }
           if(label==='crossfire'){
             const hurt=document.getElementById('damage').style

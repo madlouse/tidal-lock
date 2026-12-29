@@ -17,19 +17,45 @@ export function spatialCue(me,source,yaw,range) {
 // A second marksman may start at the same time, from another side.
 // Lead with the most advanced lock and keep the meter on that same clock.
 // Do not reveal anyone focusing on the other player or searching behind cover.
-export function sniperWarning(me,bots,yaw) {
-  const active=bots.filter(b=>b.hp && b.target===me.id && b.lock>0).sort((a,b)=>b.lock-a.lock)
+function liveWarning(active,side) {
   if(!active.length)return
-  const side=b=>spatialCue(me,b,yaw,55)?.side
   const [first,second]=active
   const front=side(first),other=second && side(second)
-  let text=(front||'')+'狙击 · 横移避让'
-  if(second){
-    const label=front && other && front!==other?front+'、'+other+'狙击':
-      (front===other && front?front:'')+'两名狙击手'
-    text=label+' · 隐蔽'
+  let label=(front||'')+'狙击'
+  if(second)label=front && other && front!==other?front+'、'+other+'狙击':
+    (front===other && front?front:'')+'两名狙击手'
+  return {text:label+' · 找掩体',progress:first.lock}
+}
+
+// Per HUD, on the game clock. Remember a compass sector only when its
+// shooter loses lock. Turning past a sector is not a lost lock, and an
+// unseen shooter must never update the last known direction.
+export function sniperReadout() {
+  let previous=new Map()
+  const ended=new Map()
+  return (me,bots,yaw,t)=>{
+    const active=bots.filter(b=>b.hp && b.target===me.id && b.lock>0).sort((a,b)=>b.lock-a.lock)
+    const current=new Map(active.map(b=>[b.id,spatialCue(me,b,yaw,55)?.side]))
+    const sides=new Set(current.values())
+    for(const [id,side] of previous){
+      if(side && !current.has(id))ended.set(id,{side,until:t+.4})
+    }
+    previous=current
+    const past=new Set()
+    let remaining=0
+    for(const [id,{side,until}] of ended){
+      if(current.has(id) || sides.has(side) || t+1e-8>=until)ended.delete(id)
+      else{
+        past.add(side)
+        remaining=Math.max(remaining,until-t)
+      }
+    }
+    return {
+      alarm:liveWarning(active,b=>current.get(b.id)),
+      history:past.size?'瞄准中断 · '+[...past].join('、'):'',
+      opacity:Math.min(1,remaining/.1)
+    }
   }
-  return {text,progress:first.lock}
 }
 
 // A single early reflection from the closest exposed surface on each
