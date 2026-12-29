@@ -214,3 +214,53 @@ test('J15: holding search in empty space cannot opt into a radio alarm on approa
   step(g,[{search:true}],1.1)
   assert.equal(p.value,6800)
 })
+
+test('J15: pressing forward and search together outside the radius never arms a seal',()=>{
+  for(const dt of [1/30,1/60,1/120]){
+    const g=both(),[p]=g.players
+    g.bots=[]
+    Object.assign(p,{x:18,z:8.5+dt*3})
+    step(g,[{forward:1,search:true}],dt)
+    assert.ok(p.z<8.5)
+    assert.equal(p.seal,5)
+    assert.equal(p.releaseSearch,true)
+    step(g,[{search:true}],1.05)
+    assert.equal(p.value,0)
+    assert.equal(p.search,0)
+    assert.deepEqual(g.opened,[])
+    step(g)
+    step(g,[{search:true}],1.05)
+    assert.equal(p.value,6800)
+  }
+})
+
+test('J16: the SR-5 bolt cannot conceal a scan or alarm on a seal or a guard pack',()=>{
+  for(const source of ['body','cache']){
+    const g=createGame(1,56,{weapon:'sr'}),p=g.players[0],b=g.bots[0]
+    start(p,5)
+    g.bots=[]
+    if(source==='body'){
+      g.bots=[b]
+      Object.assign(b,{hp:0,x:p.x+1,z:p.z})
+    }
+    step(g,[{fire:true}],1/30)
+    const held=[{search:true}]
+    step(g,held,1.025)
+    assert.equal(p.near,source)
+    assert.ok(p.cycle>0)
+    assert.equal(p.search,0)
+    assert.equal(p.bag.length,0)
+    assert.ok(!b.looted && !g.opened.length)
+    step(g,held,.58)
+    assert.equal(p.cycle,0)
+    assert.ok(p.search>.46 && p.search<.55)
+    step(g,[],.1)
+    assert.ok(!b.looted && !g.opened.length)
+    step(g,held,.96)
+    assert.equal(p.bag.length,0)
+    step(g,held,.06)
+    assert.equal(p.bag.length,1)
+    assert.equal(g.opened.includes(5),source==='cache')
+    assert.equal(b.looted,source==='body')
+  }
+})

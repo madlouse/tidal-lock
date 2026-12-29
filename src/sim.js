@@ -243,7 +243,6 @@ function loot(game, p, source) {
 function searchSource(game, p, held) {
   const source = nearby(game, p)
   if (!held) p._pressSource = undefined
-  else p._pressSource ??= source?.id??'empty'
   p.near = source?.kind ?? null
   p.seal=p.near==='cache' && sealAt(source.index)?source.index:null
   p.releaseSearch = !!held && (p.near==='body' || p.near==='rival' || p.seal!=null) && p._pressSource!==source.id
@@ -604,7 +603,9 @@ function tickPlayer(game, p, input, dt, lids) {
   const slot=exchangeSlot(p,input.offer)
   if(p.search && p.exchange!==slot && p.bag.length===CAPACITY)p.search=0
   p.exchange=slot
-  interact(game, p, input.search, free && !input.fire, dt)
+  // No hidden search underneath the bolt stroke. The visible scan gets
+  // its full second even when E was pressed just after an SR-5 shot.
+  interact(game, p, input.search, free && !input.fire && !p.cycle, dt)
   if(p.moving || p.walk){
     p.walk=(p.moving?1:0)+((p.walk||0)-(p.moving?1:0))*Math.exp(-16*dt)
     if(p.walk<.0001)p.walk=0
@@ -754,6 +755,12 @@ function tick(game, inputs, dt) {
     game.left = 0
     for (const p of game.players) finish(game, p, 'timeout')
     return
+  }
+  // Sample the rising edge before either player can move, open a case
+  // or drop a guard. Holding through a new risky prompt is not consent.
+  for(const p of game.players){
+    if(p.status==='alive' && inputs[p.id]?.search && p._pressSource==null)
+      p._pressSource=nearby(game,p)?.id??'empty'
   }
   for (const p of game.players) tickPlayer(game, p, inputs[p.id] ?? {}, dt, lids)
   hinges(game,dt)

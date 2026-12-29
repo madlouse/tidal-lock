@@ -167,7 +167,7 @@ function room(){
   if(id){
     input.value=id
     $('inviteKit').onclick=()=>configure(p,()=>{
-      pendingInvite=input.value===id?id:''
+      pendingInvite=input.validity.valid?input.value:''
       room()
     })
   }else $('create').onclick=()=>dial()

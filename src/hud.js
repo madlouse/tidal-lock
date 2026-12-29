@@ -407,7 +407,7 @@ export function makeHud(index,online,sound=playSound){
     const sealed=sealAt(me.seal)
     const prompt=sealed?sealed.label+' · 会报警':me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
     let hint='',progress=0
-    const pickup=me.near && !treating && !me.reload && !me.swap && !me.cycle && !focusing
+    const pickup=me.near && !treating && !me.reload && !me.swap && !me.cycle && (!focusing || me.search)
     if(me.inExit && (me.bag.length || !pickup)){
       const left=Math.max(0,Math.ceil(3-me.extract*3))
       hint=me.bag.length?'撤离中 · 保持在圈内 '+left+'s':'空背包 · 请先搜索物资'
@@ -423,7 +423,7 @@ export function makeHud(index,online,sound=playSound){
     else if(me.reload){hint='更换弹匣';progress=reloadProgress(me)}
     else if(me.swap){hint='切换至 '+weapon(me.next||me.weapon).name;progress=1-me.swap/SWAP}
     else if(me.cycle>0 && w.id==='sr'){hint='复进';progress=1-me.cycle/w.interval}
-    else if(reading.seating){hint='更换弹匣 · 已可射击';progress=1}
+    else if(reading.seating && !me.search){hint='更换弹匣 · 已可射击';progress=1}
     else if(me.near && (me.search || (!focusing && t-lastRound>.58))){
       if(me.bag.length>=CAPACITY && me.exchange==null)hint=touch?'包满 · 点背包选换出':'包满 · Tab 选换出'
       else if(me.releaseSearch)hint=sealed?'松开再搜 · 紫箱报警':rival?'松开后再搜 · 剩 '+me.rivalItems+' 件':'松开后再搜 · 背包会报警'
