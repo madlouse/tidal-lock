@@ -54,7 +54,8 @@ function configure(preset,done=hide){
     '<p id="weaponHint"></p><div class="line"><strong>视角</strong><div class="choose">'+camera+'</div></div>'+
     '<div class="line"><strong>难度</strong><div class="choose">'+levels+'</div></div>'+
     '<p id="challengeHint"></p><div class="planActions">'+
-    (online?'':'<button class="secondary" type="button" id="tryGun">试射 30 秒</button>')+
+    (online?'':'<button class="secondary" type="button" id="tryGun">试射 30 秒</button>'+
+      '<button class="secondary" type="button" id="tryCover">避狙练习</button>')+
     action('ready','保存配置')+'</div></form>',done)
   const form=$('kitForm')
   const touch=touchControls()
@@ -66,9 +67,14 @@ function configure(preset,done=hide){
   }
   showHints()
   form.onchange=showHints
-  if(!online)$('tryGun').onclick=()=>launch(null,{
-    difficulty:form.elements.level.value,weapon:form.elements.primary.value,third:form.elements.perspective.value==='third'
-  })
+  if(!online){
+    const practice=cover=>launch(null,{
+      difficulty:form.elements.level.value,weapon:form.elements.primary.value,
+      third:form.elements.perspective.value==='third',cover
+    })
+    $('tryGun').onclick=()=>practice(false)
+    $('tryCover').onclick=()=>practice(true)
+  }
   form.onsubmit=e=>{
     e.preventDefault()
     p.weapon=form.elements.primary.value
@@ -251,16 +257,18 @@ function home(){
   update()
 }
 function drillReport(game,player){
-  const {plan,stats,elapsed}=game.range
+  const {plan,stats,elapsed,cover}=game.range
   const weapons=SLOTS.filter(id=>stats[id].rounds).map(id=>{
     const {rounds,hits,kills}=stats[id]
     return '<div class="entry"><b>'+weapon(id).name+'</b><span>'+hits+' / '+rounds+' 命中</span><span>'+kills+' 击倒</span></div>'
   }).join('')
   const ratio=player.rounds?Math.round(player.hits/player.rounds*100)+'%':'—'
-  const title=player.status==='cleared'?'试射达成':player.status==='lost'?'试射中断':'试射结束'
-  const hints=player.status==='cleared'?'换把枪，比较同一组目标的用时和命中率。':
+  const cleared=player.status==='cleared'
+  const title=cover && cleared?(cover.broken?'避狙达成':'正面击倒'):cleared?'试射达成':player.status==='lost'?'试射中断':'试射结束'
+  const hints=cover?(cleared && cover.broken?'成功切断枪线并完成反击。封锁行动中，先用长镜检查主路两侧。':
+    '看到反光后先向右移动，用矮墙切断枪线，再从左侧探出反击。'):cleared?'换把枪，比较同一组目标的用时和命中率。':
     '试试先瞄准中路，再用短枪追踪左侧移动目标，最后用长镜找右侧远靶。'
-  results(title,'<div class="stats">'+stat('击倒',player.kills+' / 3')+stat('命中率',ratio)+
+  results(title,'<div class="stats">'+stat('击倒',player.kills+' / '+game.bots.length)+stat('命中率',ratio)+
     stat('首发起计',elapsed.toFixed(2)+' 秒')+'</div><section>'+weapons+'</section><p>'+hints+'试射不计入战绩与仓库。</p>',
     '再试一次',home)
   $('again').onclick=()=>{home();launch(null,plan)}
@@ -286,7 +294,8 @@ async function launch(net=null,trial=null){
   const tasks={decode:'解析装备模型与天光',port:'搭建封锁港',actors:'配置角色与光照',frame:'绘制进场画面',present:'等待画面就绪'}
   const total=stages.length+1
   const mouse=!touchControls()
-  const hint=trial?'第一枪开始计时，30 秒内击倒三个目标。':
+  const hint=trial?.cover?'反光表示正在瞄准你。右移躲到矮墙后，再向左探出反击。模拟远哨不会开火。':
+    trial?'第一枪开始计时，30 秒内击倒三个目标。':
     net?'对手从对岸出发。前 5 秒双方无法互相伤害。':
     p.difficulty==='lockdown'?'远处的橙色反光是狙击预警，及时退回掩体。':
     (mouse?'靠近橙箱，按住 E 搜索。':'靠近橙箱，长按搜索键。')+'带物资到对岸绿圈。'

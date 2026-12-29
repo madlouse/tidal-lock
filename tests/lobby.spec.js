@@ -170,7 +170,7 @@ test.describe('触屏大厅', () => {
       await button.tap()
       await page.locator('[name="primary"][value="sr"]').tap()
       await expect(page.locator('#challengeHint')).toContainText('右上角切视角或换肩')
-      for(const id of ['tryGun','ready','close'])await expect(page.locator('#'+id)).toBeInViewport({ratio:.99})
+      for(const id of ['tryGun','tryCover','ready','close'])await expect(page.locator('#'+id)).toBeInViewport({ratio:.99})
       await capture(page,'fit-'+width)
       await page.locator('#close').tap()
       await expect(page.locator('#loadoutText')).toContainText('AR-30')

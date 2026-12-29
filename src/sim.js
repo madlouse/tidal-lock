@@ -1,6 +1,6 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
-import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
+import { BOTS, CACHES, EXITS, EXIT_RADIUS, STANDARD_POST } from './map.js'
 import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
 import { coordinate, advance, turn, regroup, alertBanks, inspectSeal, clearLane, noticeRound } from './squad.js'
 
@@ -63,6 +63,10 @@ export function createGame(count = 1, seed = 1, options = {}) {
   // and a burst through the first helmet could also clear the far post.
   // In a room both banks keep the same opening angle to their own guard.
   if(count===1)bots[1].x=-1.95
+  // In solo standard the far post is screened by the low concrete wall
+  // on the right. It opens up near mid-lane. Sliding toward the same wall
+  // breaks that sight line before the blue containers end.
+  if(count===1 && level==='standard')Object.assign(bots[4],STANDARD_POST,{_post:true})
   if(level==='lockdown'){
     // A visible, flankable marksman covers the long alley on the hardest
     // solo route. Pick between surveyed clear posts without consuming loot RNG.
@@ -592,7 +596,8 @@ function tickPlayer(game, p, input, dt, lids) {
   let dx=(sin*forward+cos*right)*scale,dz=(-cos*forward+sin*right)*scale
   if(game.range){
     dx=clamp(p.x+dx,-3,3)-p.x
-    dz=clamp(p.z+dz,30,34)-p.z
+    const center=game.range.cover?1:32
+    dz=clamp(p.z+dz,center-2,center+2)-p.z
   }
   move(game,p,dx,dz)
   if (Math.hypot(p.x, p.z-(p.id ? -32 : 32)) > 4) p._advanced = true
@@ -741,7 +746,7 @@ function tick(game, inputs, dt) {
   for(const team of [game.players,game.bots])for(const a of team){
     if(a.moving || a.stepDrive)a.stepDrive=clamp((a.stepDrive||0)+(a.moving?6:-5.25)*dt,0,1)
   }
-  if(game.range)return rangeTick(game,inputs[0],dt,tickPlayer,finish)
+  if(game.range)return rangeTick(game,inputs[0],dt,tickPlayer,finish,visible,emit)
   // When either player fires during a scan, sample the last presented
   // lid before advancing the clock. The second player can complete the
   // same search on this tick. Neither input order nor the returning

@@ -1,3 +1,5 @@
+import { STANDARD_POST } from './map.js'
+import { LEVELS } from './challenge.js'
 import { SLOTS, weapon } from './weapons.js'
 
 // A local rehearsal uses the same operators, guns, ray intersections and
@@ -20,13 +22,38 @@ export function setUpRange(game,plan){
   game.left=DRILL_SECONDS
   p.near=null
   p.meds=0
-  game.bots=lanes.map(({id,x,z})=>{
+  if(plan.cover){
+    p.z=1
+    game.range.cover={hidden:false,broken:false}
+    game.range.plan.cover=true
+  }
+  const targets=plan.cover?[{id:6,...STANDARD_POST}]:lanes
+  game.bots=targets.map(({id,x,z})=>{
     const actor=game.bots.find(b=>b.id===id)
     return Object.assign(actor,{x,z,yaw:Math.atan2(-x,z-p.z),looted:true})
   })
 }
 
-export function rangeTick(game,input,dt,playerTick,finish){
+// Only the shot is disabled. The same concrete wall, lock timing, optic
+// and warning sound as the raid let the player rehearse without taking damage.
+function rehearse(game,p,dt,visible,emit){
+  const [b]=game.bots,cover=game.range.cover
+  if(!b.hp)return
+  cover.hidden=!visible(b,p,Math.hypot(p.x-b.x,p.z-b.z))
+  if(cover.hidden){
+    cover.broken=true
+    b.target=null
+    b.lock=0
+    return
+  }
+  b.yaw=Math.atan2(p.x-b.x,b.z-p.z)
+  if(game.time<b._fireAt)return
+  b.target=p.id
+  if(!b.lock)emit(game,b.id,'glint',{target:p.id})
+  b.lock=Math.min(1,b.lock+dt/LEVELS[game.difficulty].lock)
+}
+
+export function rangeTick(game,input,dt,playerTick,finish,visible,emit){
   const run=game.range,p=game.players[0]
   game.time+=dt
   // Do not start on a loading frame, an empty click or a weapon change.
@@ -45,7 +72,7 @@ export function rangeTick(game,input,dt,playerTick,finish){
     // A fixed lane and clock make a second weapon directly comparable.
     // The near runner starts moving only after the first actual shot.
     const runner=game.bots[0]
-    if(runner.hp){
+    if(!run.cover && runner.hp){
       const next=lanes[0].x+1.15*Math.sin(run.elapsed*1.3)
       runner.moving=Math.abs(next-runner.x)>dt*.08
       runner.heading=next<runner.x?-Math.PI/2:Math.PI/2
@@ -55,6 +82,7 @@ export function rangeTick(game,input,dt,playerTick,finish){
   }
   const {rounds,hits,kills}=p
   playerTick(game,p,input||{},dt)
+  if(run.cover)rehearse(game,p,dt,visible,emit)
   if(p.rounds!==rounds){
     run.started??=game.time
     const stats=run.stats[p.weapon]
@@ -62,7 +90,7 @@ export function rangeTick(game,input,dt,playerTick,finish){
     stats.hits+=p.hits-hits
     stats.kills+=p.kills-kills
   }
-  if(p.kills===lanes.length){
+  if(p.kills===game.bots.length){
     run.cleared=game.time
     p.moving=p.sprint=false
   }

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createGame, EYE, eyeAt, helmetProfile, step, traceAim } from '../src/sim.js'
 import { takes } from './scenarios.js'
+import { BOTS } from '../src/map.js'
 
 function lane(){
   const game=createGame(1)
@@ -83,9 +84,14 @@ test('a solo operator sees both posts and needs a deliberate second bearing',()=
 
 test('the advancing raider straightens under the raised stock at arm’s reach',()=>{
   const s=takes.salvage,game=createGame(1,s.seed,s),p=game.players[0]
+  // Replay the original patrol for this recorded mesh sample. The solo
+  // intercept now changes who answers the radio and where raider 5 ends up.
+  // The four-pickup run above uses the current standard deployment.
+  Object.assign(game.bots[4],BOTS[4],{_post:false})
   // Centre of the actual helmet, 78 mm above its pivot, read from the
   // transformed mesh at 24 Hz. A shot 13 cm above it still goes clear.
   for(let i=1;i<=880;i++)step(game,[s.input(i/60)])
+  assert.ok(Math.hypot(game.bots[3].x-p.x,game.bots[3].z-p.z)<1.6)
   const x=.885978-p.x,z=p.z+34.002571
   const hit=y=>traceAim(game,p,Math.atan2(x,z),Math.atan2(y-EYE,Math.hypot(x,z)))
   assert.equal(hit(1.645015).target,5)

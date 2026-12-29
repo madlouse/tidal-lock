@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step, abandon, traceAim } from '../src/sim.js'
-import { BOTS, CACHES, EXITS } from '../src/map.js'
+import { BOTS, CACHES, EXITS, STANDARD_POST } from '../src/map.js'
 import { alertBanks, coordinate, clearLane, noticeRound } from '../src/squad.js'
 import { takes } from './scenarios.js'
 import { clear, patrolClear, patrolRoute, route, tuck } from '../src/routing.js'
 
 test('TL-04: route from every post to every cache and exit clears solid cover', () => {
-  for (const from of BOTS) for (const to of [...CACHES,...EXITS]) {
+  for (const from of [...BOTS,STANDARD_POST]) for (const to of [...CACHES,...EXITS]) {
     const path=route(from,to)
     assert.deepEqual(path.at(-1),to)
     let a=from
@@ -612,4 +612,25 @@ test('J16: an interrupted or high shot stays quiet and a blind search expires at
   assert.equal(b.target,null)
   assert.equal(p.hp,100)
   assert.ok(!g._reports[0])
+})
+
+test('solo standard opens the post before its first shot and the wall breaks its lock',()=>{
+  const game=createGame(1,23281),[p]=game.players,b=game.bots[4]
+  const aim=()=>traceAim(game,p,Math.atan2(b.x-p.x,p.z-b.z),0).target
+  assert.deepEqual({x:b.x,z:b.z},STANDARD_POST)
+  assert.notEqual(aim(),b.id)
+  step(game,[{search:true}],68/60)
+  for(let i=0;i<300 && !b.lock;i++)step(game,[{forward:1,sprint:true}])
+  assert.ok(b.lock>0 && p.hp>37 && p.z>0)
+  assert.equal(aim(),b.id)
+  assert.ok(game.events.some(e=>e.who===b.id && e.type==='glint'))
+  step(game,[{right:1}],.36)
+  assert.equal(b.lock,0)
+  assert.notEqual(aim(),b.id)
+  assert.equal(game.events.some(e=>e.who===b.id && e.type==='shot'),false)
+  assert.equal(p.rounds,0)
+  for(const other of [createGame(1,23281,{difficulty:'scout'}),createGame(2,23281)]){
+    const {x,z}=other.bots[4]
+    assert.deepEqual({x,z},BOTS[4])
+  }
 })
