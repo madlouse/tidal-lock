@@ -416,16 +416,51 @@ export function effects(world) {
     camera.add(overlay)
     return ()=>release(overlay)
   }
-  // Full WebGL can compile just the firing materials against the scene's
-  // actual lights, fog and shadow settings. No second render of the port,
-  // reflection or sun pass. Keep all sample geometry off the live camera.
-  function prepare(renderer,camera,scene){
+  // Linking a program is not a draw. Submit the actual effect geometry
+  // and blending modes once, on the canvas before it is shown. The small
+  // staging scene shares fog and light variants but has no port passes,
+  // live particles or shadow renders. The first world render clears it.
+  function prepare(renderer,camera,scene,extras=[]){
+    // Camera.clone() copies all children, including the first-person rig.
+    const stage=new T.Scene(),eye=new T.PerspectiveCamera().copy(camera,false)
+    stage.fog=scene.fog
+    scene.traverseVisible(node=>{
+      if(node.isLight && node.layers.test(camera.layers))stage.add(node.clone(false))
+    })
+    stage.add(eye)
     const overlay=samplesForShot()
+    eye.add(overlay)
+    for(const geometry of [shapes.smg,shapes.sr]){
+      const shell=new T.Mesh(geometry,material)
+      shell.position.set(geometry===shapes.smg?-.08:.08,.055,-.21)
+      shell.scale.setScalar(3)
+      overlay.add(shell)
+    }
+    for(const source of extras){
+      const item=source.clone(false)
+      item.visible=true
+      item.frustumCulled=false
+      // Detached floor patches and pack markers start at the eye origin.
+      if(!item.position.z)item.position.z=-1
+      overlay.add(item)
+    }
+    const viewport=renderer.getViewport(new T.Vector4()),rect=renderer.getScissor(new T.Vector4())
+    const clipped=renderer.getScissorTest(),shadows=renderer.shadowMap
+    const {autoUpdate,needsUpdate}=shadows
     try{
-      renderer.compile(overlay,camera,scene)
-      const maps=new Set(overlay.children.map(o=>o.material.map))
-      for(const map of maps)if(map)renderer.initTexture(map)
-    }finally{release(overlay)}
+      shadows.autoUpdate=shadows.needsUpdate=false
+      renderer.setViewport(0,0,32,32)
+      renderer.setScissor(0,0,32,32)
+      renderer.setScissorTest(true)
+      renderer.render(stage,eye)
+    }finally{
+      shadows.autoUpdate=autoUpdate
+      shadows.needsUpdate=needsUpdate
+      renderer.setViewport(viewport)
+      renderer.setScissor(rect)
+      renderer.setScissorTest(clipped)
+      release(overlay)
+    }
   }
   return {update,follow,fire,burstLight,prime,prepare,shapes}
 }

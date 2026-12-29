@@ -164,5 +164,7 @@ export function footfall(person,soft,low) {
       mask.paint(cast.position.x,cast.position.z)
     }
   }
-  return {group,update}
+  // One patch shares the ground geometry with every foot. Use the
+  // projected texture when present so the first shoulder has it ready.
+  return {group,update,sample:cast||blur}
 }

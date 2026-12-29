@@ -58,7 +58,9 @@ export function makeHud(index,online,sound=playSound){
       </div>
     </div>`)
   const screen=$('world')?.dataset
-  const prepareGlass=screen?.thread==='page' && (screen.compat==='true'||screen.software==='true')
+  // On-page WebGL shares the same thread as the scope. Prepare the bounded
+  // bitmap under the loading screen instead of on the first SR-5 zoom.
+  const prepareGlass=screen?.thread==='page'
   const scope=scopeGlass($('scope'),prepareGlass),sampleGlass=scopeReading(index)
   const map=chart($('radar'),index),guideTo=routeGuide(),home=returnGuide()
   const routeButton=$('routeBtn')
