@@ -259,3 +259,28 @@ test('J4: opening a guard pack reaches both clients without sending responder or
     clearInterval(keep)
   }
 })
+
+test('J15: both sockets receive the same eastern alarm, only its opener receives the chart',async t=>{
+  const {a,b}=await pair(await fixture(t))
+  let input={sprint:true,right:1}
+  const send=()=>a.send({type:'input',yaw:0,...input})
+  const keep=setInterval(send,75)
+  try{
+    send()
+    await a.state(g=>g.players[0].x>=17.75)
+    input={sprint:true,forward:1}
+    send()
+    await a.state(g=>g.players[0].seal===5)
+    input={search:true}
+    send()
+    const alarm=g=>g.events.some(e=>e.type==='loot' && e.caseId===5)
+    const [host,peer]=await Promise.all([a.state(alarm),b.state(alarm)])
+    for(const game of [host,peer]){
+      assert.deepEqual(game.opened,[5])
+      assert.deepEqual(game.players.map(p=>p.value),[6800,0])
+      assert.equal(game.players[0].bag[0].name,'引航密钥')
+      assert.ok(!JSON.stringify(game).includes('"_'))
+    }
+    assert.deepEqual(host.events.filter(e=>e.type==='loot'),peer.events.filter(e=>e.type==='loot'))
+  }finally{clearInterval(keep)}
+})

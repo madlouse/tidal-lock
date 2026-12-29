@@ -2,8 +2,9 @@ import { $, toast, touchControls, buttonTaps } from './ui.js'
 import { profile, save } from './profile.js'
 import { SLOTS } from './weapons.js'
 import { recoverAudio } from './audio.js'
+import { nextBearing } from './manifest.js'
 
-export function controls(canvas,player,menu,bag,trial,onTrigger){
+export function controls(canvas,player,menu,bag,trial,onTrigger,opened=()=>[]){
   const abort=new AbortController()
   const on=(obj,name,fn)=>obj.addEventListener(name,fn,{signal:abort.signal})
   // Remember the owner of each press. Releasing a mouse button must
@@ -25,6 +26,9 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   function select(i){
     slot=(i+SLOTS.length)%SLOTS.length
     requested=SLOTS[slot]
+  }
+  function pin(){
+    if(!trial)view.pin=nextBearing(player.id,view.pin,opened())
   }
   function camera(switchSide=false){
     if(switchSide){
@@ -112,6 +116,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
     // Enter free look without also spending a round or starting the trial.
     // A hybrid laptop may report touch even with a keyboard and mouse.
     if(e.code==='KeyF'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)return lock(true)
+    if(e.code==='KeyG'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)return pin()
     if(e.code==='KeyV')return camera()
     if(e.code==='KeyX')return camera(true)
     if(/^Digit[123]$/.test(e.code))return select(Number(e.code.at(-1))-1)
@@ -132,6 +137,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   on($('sideBtn'),'click',()=>camera(true))
   on($('weapon'),'click',()=>select(slot+1))
   on($('bagBtn'),'click',bag)
+  if(!trial)on($('routeBtn'),'click',pin)
   on($('pause'),'click',menu)
   on(canvas,'contextmenu',e=>e.preventDefault())
   let explained=false

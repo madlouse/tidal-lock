@@ -1,4 +1,5 @@
 import { CACHES } from './map.js'
+import { sealAt } from './manifest.js'
 
 // Author the case once. The level batches its panels while the raycaster
 // consumes the very same boxes, including the two latches and the grip.
@@ -78,12 +79,33 @@ function collect(group){
 }
 describe(collect(panels),collect(covers),collect(releases))
 
-export function drawCase(batch,lid,latch,x,z) {
+// A pair of violet security bands, raised steel lock and gold pilot
+// diamond. All follow the hinge, including ballistic and camera contact.
+const sealed=[]
+const band=collect(sealed)
+for(const sign of [-1,1]){
+  const x=sign*.422
+  band(x,.222,.4,.081,.018,.866,0xc281ff)
+  for(const z of [-.026,.826])band(x,.112,z,.081,.218,.016,0xa657f1)
+  band(x,.232,.4,.014,.006,.856,0xf1d8ff)
+  band(sign*.22,.24,.4,.14,.015,.046,0xffce79)
+}
+band(0,.234,.4,.59,.018,.238,0x392a57)
+band(0,.247,.4,.241,.015,.241,0xaf5ceb,Math.PI/4)
+band(0,.257,.4,.165,.009,.165,0xffde89,Math.PI/4)
+band(0,.263,.4,.094,.006,.094,0x402244,Math.PI/4)
+
+export function drawCase(batch,lid,latch,x,z,id) {
   for(const {args} of panels){
     const [a,y,b,...rest]=args
+    if(sealAt(id) && [0xf18c16,0xe57821].includes(rest[3]))rest[3]=0xb86aff
     batch.box(x+a,y,z+b,...rest)
   }
-  for(const {args} of covers)lid.box(...args)
+  for(const {args} of covers){
+    if(sealAt(id) && args[6]===0xff870a)lid.box(...args.slice(0,6),0x8139bf)
+    else lid.box(...args)
+  }
+  if(sealAt(id))for(const {args} of sealed)lid.box(...args)
   for(const {args} of releases)latch.box(...args)
 }
 
@@ -183,6 +205,7 @@ export function caseContact(state,p,height,dx,dy,dz,limit,margin=0) {
     const y=height-.61,u=oz*side+.4
     const origin=[ox*side,c*y+s*u,c*u-s*y],delta=[dx*side,c*dy+s*dz*side,c*dz*side-s*dy]
     test(covers,origin,delta,hit,margin,i,side,angle)
+    if(sealAt(i))test(sealed,origin,delta,hit,margin,i,side,angle)
     const a=origin[1]-PIN_Y,b=origin[2]-PIN_Z,ct=Math.cos(latch),st=Math.sin(latch)
     test(releases,[origin[0],ct*a+st*b,ct*b-st*a],
       [delta[0],ct*delta[1]+st*delta[2],ct*delta[2]-st*delta[1]],hit,margin,i,side,angle,latch)

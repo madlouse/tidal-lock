@@ -37,7 +37,7 @@ export async function run(net,finish,trial,progress){
   const trigger=net?null:(at,released)=>{
     if(!frozen && !ended && fallAt==null && !document.hidden)simulate(at,released)
   }
-  const input=controls(canvas,state.players[index],pause,backpack,trial,trigger)
+  const input=controls(canvas,state.players[index],pause,backpack,trial,trigger,()=>state.opened)
   // In a room the other player and the guards keep moving behind the
   // dialog. Show time and HP on the sheet, including the leave confirmation.
   const onlineBar=()=>net?roomStatus():''
@@ -82,7 +82,7 @@ export async function run(net,finish,trial,progress){
     if(ended || fallAt!=null)return
     freeze()
     const goal=trial?'从第一枪开始计时，30 秒内击倒三个模拟目标。可在射击区移动，试射不计入战绩。':
-      (net?'对局继续计时，仍会受伤。':'已暂停计时。')+'搜集至少 1 件物资，在绿色撤离圈内停留 3 秒。'
+      (net?'对局继续计时，仍会受伤。':'已暂停计时。')+'携货在绿圈内停留 3 秒。点地图或按 G 找紫箱，开箱会报警。'
     const controlsHelp=field.classList.contains('touch')?touchGuide(trial):
       '<p>WASD 移动　Shift 冲刺　F 锁定鼠标<br>左键开火　右键瞄准　1 / 2 / 3 换枪<br>V 切换视角　X 换肩　R 换弹'+
       (trial?'':'　长按 E 搜索　Q 治疗　Tab 背包')+'</p>'
@@ -152,6 +152,7 @@ export async function run(net,finish,trial,progress){
     if(events.length)lastEvent=events.at(-1).id
     input.equip(player.weapon)
     const view=input.view
+    if(view.pin!=null && state.opened.includes(view.pin))view.pin=null
     if(fallAt!=null)view.fall=Math.min(1,Math.max(0,now-fallAt)/780)
     ads=fallAt==null?aimAmount(player,ads,elapsed):0
     if(!frozen || !software || now-lastBehind>=320){

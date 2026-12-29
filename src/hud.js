@@ -1,5 +1,6 @@
 import { $,icon } from './ui.js'
 import { EXITS, BOUNDS } from './map.js'
+import { routeGuide,returnGuide,sealAt,SEALS } from './manifest.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
 import { CAPACITY } from './cargo.js'
@@ -19,7 +20,7 @@ export function makeHud(index,online,sound=playSound){
       <div id="damage"></div><div id="lastHit" hidden></div>
       <div id="sightInfo"><div id="identify" hidden>${icon('Crosshair')}<span id="identifiedLabel"></span></div><div id="rangeValue" hidden></div></div>
       <div id="direction" hidden></div><div id="whiz" hidden></div>
-      <aside><canvas id="radar" width="360" height="360" aria-label="白箭头代表自己，橙色菱形代表物资，红色三角代表正在锁定你的守卫，绿圈是撤离点"></canvas><div class="maplabel">封锁港 <span id="missionMode"></span></div></aside>
+      <aside><button type="button" id="routeBtn" title="点地图或按 G 切换紫箱与撤离点" aria-label="切换紫箱导航" aria-keyshortcuts="G" aria-pressed="false"><canvas id="radar" width="360" height="360" aria-label="白箭头代表自己，橙色菱形代表物资，紫色菱形代表密件，红色三角代表正在锁定你的守卫，绿圈是撤离点"></canvas><div class="maplabel"><span id="missionMode"></span><span id="routeKey">G 紫箱</span></div></button></aside>
       <div id="watch">${icon('Timer')}<b id="time"></b></div>
       <div id="heading"><span id="needle" aria-hidden="true"></span> <span id="distance"></span></div>
       <div id="message"><span id="actionNote"></span><span id="peerNotice" hidden></span></div><div id="contact" hidden></div>
@@ -59,14 +60,15 @@ export function makeHud(index,online,sound=playSound){
   const screen=$('world')?.dataset
   const prepareGlass=screen?.thread==='page' && (screen.compat==='true'||screen.software==='true')
   const scope=scopeGlass($('scope'),prepareGlass),sampleGlass=scopeReading(index)
-  const map=chart($('radar'),index)
+  const map=chart($('radar'),index),guideTo=routeGuide(),home=returnGuide()
+  const routeButton=$('routeBtn')
   let targets,woundedFrom=0,previousHp=100,engaged=false
   let impact,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
   let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,lastSeal=-10
   // The other player can leave in the same snapshot as a hit or pickup.
   // Give that event its own lifetime, in either order. Neither motion nor
   // the transport rate should decide which of the two the player sees.
-  let peerUntil=-1
+  let peerUntil=-1,warningText='',lastPin=null,sealMask=0,routeNote=false
   const message=$('message'),actionNote=$('actionNote'),peerNotice=$('peerNotice')
   const bruise=$('damage'),vitals=$('hp').closest('.vitals')
   let strength=0
@@ -75,6 +77,7 @@ export function makeHud(index,online,sound=playSound){
   const aidButton=$('useAid'),aidHint=$('aidHint')
   const target=EXITS[index]
   const note=(msg,t,duration=2,color='white',pickup)=>{
+    routeNote=false
     if(pickup){
       const amount=document.createElement('span')
       amount.className='credits'
@@ -101,7 +104,8 @@ export function makeHud(index,online,sound=playSound){
       targets.id='targets'
       targets.innerHTML='<strong>试射　<span id="totalTargets"></span></strong>'+game.bots.map(b=>
         '<div id="trial-'+b.id+'"><span>'+ROLE_LABEL[b.role]+'</span><span id="trial-distance-'+b.id+'"></span><b id="trial-hp-'+b.id+'"></b></div>').join('')
-      $('radar').parentElement.append(targets)
+      routeButton.hidden=true
+      routeButton.parentElement.append(targets)
       $('heading').innerHTML='<span id="trialGoal"></span>'
     }
     const focusing=me.aiming || sighted || frame?.scoped
@@ -109,7 +113,7 @@ export function makeHud(index,online,sound=playSound){
     $('field').classList.toggle('throughGlass',frame?.throughGlass>.65)
     if(equipped!==me.weapon){
       equipped=me.weapon
-      set('missionMode',online?' / 双人':' / '+LEVELS[game.difficulty].label)
+      set('missionMode',online?'双人':LEVELS[game.difficulty].label)
       set('gunName',w.name)
       set('gunMode',w.id==='sr'?'单发 · 4×':w.label)
       $('gunShape').innerHTML=silhouette(w.id)
@@ -140,6 +144,22 @@ export function makeHud(index,online,sound=playSound){
     set('cameraLabel',view.third?view.side===-1?'左肩':'右肩':'第一人称')
     $('weapon').classList.toggle('dry',me.mag<=Math.ceil(w.mag*.18))
     $('weapon').classList.toggle('drawing',!!me.swap)
+    const bearing=guideTo(game,me,view.pin)
+    const toExit=home(game,me,!bearing)
+    const trail=bearing||toExit
+    if(!trial && lastPin!==(bearing?.id??null)){
+      const prior=lastPin
+      lastPin=bearing?.id??null
+      routeButton.setAttribute('aria-pressed',String(!!bearing))
+      $('heading').classList.toggle('sealed',!!bearing)
+      if(!bearing && prior!=null && game.opened.includes(prior))
+        note(sealAt(prior).label+'已开 · '+(me.bag.length?'转向撤离点':'另搜物资'),t,2,'#e3c9ff')
+      else if(t>noteUntil || routeNote || actionNote.textContent.startsWith('引航台')){
+        note(bearing?'密件 6,800 · 开箱报警':'导航 · 撤离点',t,2.2,bearing?'#e3c9ff':'#a3ffdf')
+        routeNote=true
+      }
+      stamp=-1
+    }
     const {step,boot,footHint,line}=comms(game,index,yaw,footfalls)
     nearby(game,index,me,yaw,sound)
     if(boot)sound('boot',boot.pan,boot.force)
@@ -149,9 +169,16 @@ export function makeHud(index,online,sound=playSound){
     for(const e of events){
       // A broken radio seal is public. Only its owner hears the clasp.
       // When both sides open one together, the channel chirps just once.
-      if(e.type==='loot' && e.caseId==null && !e.rival){
-        if(t-e.t<.5 && e.t-lastSeal>.38)sound('seal')
+      const seal=e.type==='loot' && sealAt(e.caseId)
+      if(e.type==='loot' && ((e.caseId==null && !e.rival)||seal)){
+        if(e.t-lastSeal>.38){
+          sealMask=0
+          if(t-e.t<.5)sound('seal')
+        }
         lastSeal=e.t
+        sealMask|=seal?(seal.id===5?1:2):4
+        const places=['','东箱','西箱','东西箱','背包','东箱及背包','西箱及背包','双箱及背包']
+        warningText=places[sealMask]+'报警'+(sealMask===4?' · 留意出口':sealMask<4?' · 当心增援':'')
       }
       if(e.type==='shot'){
         const delay=delays?.get(e)||0
@@ -206,7 +233,7 @@ export function makeHud(index,online,sound=playSound){
         else if(e.status==='dead')sound('fall')
         if(e.type==='loot'){
           const text=e.kept?'保留 '+e.previous.name:e.previous?'换入 '+e.item.name:e.rival?'回收 '+e.item.name:'+ '+e.item.name
-          note(text+'　',t,2.2,e.rival?'#97e8ff':'#ffce80',e)
+          note(text+'　',t,2.2,seal?'#e3c9ff':e.rival?'#97e8ff':'#ffce80',e)
         }
       }else if(e.type==='alert' && e.target===index && t>noteUntil && t>radioUntil)note('被守卫发现',t,1,'#ff966d')
       else if(online && e.type==='end' && e.status!=='dead'){
@@ -247,7 +274,14 @@ export function makeHud(index,online,sound=playSound){
       }
       return
     }
-    if(!trial && t-stamp>.045){map(game,me,yaw);stamp=t}
+    if(!trial && t-stamp>.045){
+      map(game,me,yaw,trail)
+      const finished=SEALS.every(s=>game.opened.includes(s.id))
+      routeButton.disabled=finished
+      const key=$('field').classList.contains('touch')?'点图':'G'
+      set('routeKey',finished?'已开箱':key+(bearing?' 切换':' 紫箱'))
+      stamp=t
+    }
     const threats=game.bots.filter(b=>b.hp && b.target===index)
     // The pause sheet keeps the complete controls. Fade the opening hint
     // on the game clock so resuming, recording and low frame rates agree.
@@ -260,7 +294,7 @@ export function makeHud(index,online,sound=playSound){
     contact.classList.toggle('sniper',!!alarm)
     if(alarm)contact.style.setProperty('--lock',100*alarm.progress+'%')
     const warning=alarm?alarm.text:
-      t-lastSeal<3.2?'背包报警 · 留意出口':t<=radioUntil?'守卫呼援 · 警戒侧翼':
+      t-lastSeal<3.2?warningText:t<=radioUntil?'守卫呼援 · 警戒侧翼':
       threats.length>1?'多名守卫锁定':threats.length?'守卫锁定':''
     // Never cover a hit, item value, healing timer or extraction progress.
     // Footstep direction is available even when the user has muted sound.
@@ -363,19 +397,23 @@ export function makeHud(index,online,sound=playSound){
         $('trial-'+id).classList.toggle('cleared',!b.hp)
       }
     }else{
-      const dx=target.x-me.x,dz=target.z-me.z
+      const point=trail?.point||target
+      const dx=point.x-me.x,dz=point.z-me.z
       $('needle').style.transform='rotate('+(Math.atan2(dx,-dz)-yaw)+'rad)'
-      set('distance','撤离点 · '+Math.round(Math.hypot(dx,dz))+' m')
+      set('distance',bearing?sealAt(bearing.id).label+' · '+bearing.distance+' m':'撤离点 · '+Math.round(Math.hypot(target.x-me.x,target.z-me.z))+' m')
     }
     const touch=$('field').classList.contains('touch')
     const rival=me.near==='rival'
-    const prompt=me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
+    const sealed=sealAt(me.seal)
+    const prompt=sealed?sealed.label+' · 会报警':me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
     let hint='',progress=0
     const pickup=me.near && !treating && !me.reload && !me.swap && !me.cycle && !focusing
     if(me.inExit && (me.bag.length || !pickup)){
       const left=Math.max(0,Math.ceil(3-me.extract*3))
       hint=me.bag.length?'撤离中 · 保持在圈内 '+left+'s':'空背包 · 请先搜索物资'
-      if(rival && pickup && me.bag.length){
+      if(me.near==='body' && me.bag.length){
+        hint='撤离 '+left+'s · 守卫包会报警'
+      }else if(rival && pickup && me.bag.length){
         const action=me.search?'回收中':me.releaseSearch?'松开再搜':me.bag.length>=CAPACITY && me.exchange==null?
           (touch?'背包选换出':'Tab 选换出'):(touch?'长按搜索':'长按 E')
         hint='撤离 '+left+'s · 对手背包 · '+action
@@ -388,9 +426,9 @@ export function makeHud(index,online,sound=playSound){
     else if(reading.seating){hint='更换弹匣 · 已可射击';progress=1}
     else if(me.near && (me.search || (!focusing && t-lastRound>.58))){
       if(me.bag.length>=CAPACITY && me.exchange==null)hint=touch?'包满 · 点背包选换出':'包满 · Tab 选换出'
-      else if(me.releaseSearch)hint=rival?'松开后再搜 · 剩 '+me.rivalItems+' 件':'松开后再搜 · 背包会报警'
+      else if(me.releaseSearch)hint=sealed?'松开再搜 · 紫箱报警':rival?'松开后再搜 · 剩 '+me.rivalItems+' 件':'松开后再搜 · 背包会报警'
       else if(me.exchange!=null){
-        const risk=me.near==='body'?' · 会报警':rival?' · 对手包':''
+        const risk=sealed||me.near==='body'?' · 会报警':rival?' · 对手包':''
         hint=(me.search?'比价中':touch?'长按搜索':'长按 E')+' · 换 '+me.bag[me.exchange].name+risk
       }
       else hint=me.search>0?'正在搜索'+prompt:(touch?'长按搜索键 · ':'长按 E 搜索')+prompt

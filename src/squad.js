@@ -41,12 +41,30 @@ export function alertBanks(game) {
     let guard
     for(const b of game.bots){
       if(!b.hp || b._post || b.target!=null || b._assignment!=null || b.z*post.z<=0)continue
+      if(b._watch?.seal!=null)continue
       if(b._watch){guard=b;break}
       if(!guard || distance(b,post)<distance(guard,post))guard=b
     }
     if(!guard)continue
     if(!guard._watch)guard._path=null
     guard._watch={...post,until:game.time+12}
+  }
+}
+
+// The opened lock supplies a position, never the carrier's identity.
+// Two available patrols inspect opposite sides. Leave active pursuits,
+// sentries already covering an alarm and the fixed sniper alone.
+export function inspectSeal(game,id) {
+  const box=CACHES[id]
+  const sign=Math.sign(box.x)
+  const available=game.bots.filter(b=>b.hp && !b._watch && !b._post && b.target==null && b._assignment==null)
+  for(const side of [-1,1]){
+    if(!available.length)break
+    const post={x:box.x+side*sign*1.98,z:box.z}
+    available.sort((a,b)=>distance(a,post)-distance(b,post))
+    const guard=available.shift()
+    guard._path=null
+    guard._watch={...post,seal:id,until:game.time+12}
   }
 }
 
@@ -279,7 +297,9 @@ export function advance(game,b,dt,visible,move) {
     if (!b.moving) b._pathUntil=0
   }
   if (watch && !next) {
-    turn(b,Math.atan2(-b.x,b.z*.5),dt)
+    const box=CACHES[watch.seal]
+    const bearing=box?Math.atan2(box.x-b.x,b.z-box.z)+.7*Math.sin(game.time*2+b.id):Math.atan2(-b.x,b.z*.5)
+    turn(b,bearing,dt)
   } else if (shelter || b.target!=null || !next) {
     if (!shelter && !next && !search) b.intent='hold'
     const sweep=search && !next ? .85*Math.sin(game.time*2+b.id) : 0

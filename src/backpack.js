@@ -15,7 +15,7 @@ export function backpackContents(p,online,offer=null){
   const full=p.bag.length===CAPACITY
   const manifest=full?choices(p.bag,exchangeSlot(p,offer)):p.bag.length?inventory(p.bag):
     '<p>长按搜索物资箱或背包，将物资放进背包。</p>'
-  const rule=full?'选一件换出，下次搜索只换更贵的。':'成功撤离后物资才会进入仓库。'
+  const rule=full?'点选换出，只留较贵的一件。另一件丢弃。':'成功撤离后物资才会进入仓库。'
   return '<div class="stats packStats">'+stat('容量',p.bag.length+' / '+CAPACITY)+stat('价值',fmt(p.value))+stat('击倒',p.kills)+'</div>'+
     '<div class="packList" role="region" aria-label="随身物资" tabindex="0">'+manifest+'</div>'+
     '<p class="packRule">'+(online?'在线仍在计时。':'行动已暂停。')+rule+'</p>'+

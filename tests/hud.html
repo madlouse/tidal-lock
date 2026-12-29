@@ -40,7 +40,7 @@ window.layout=(name,touch)=>{
   const start=name.endsWith('entry')
   const duel=name==='duel'
   const paired=name.startsWith('peer-')
-  const online=duel || paired || name.startsWith('pack')
+  const online=duel || paired || name.startsWith('pack') || name.startsWith('seal-')
   const plan={weapon:scoped || name.startsWith('down-')?'sr':'smg',difficulty:'lockdown'}
   const state=createGame(online?2:1,181,plan)
   if(range)setUpRange(state,plan)
@@ -103,6 +103,29 @@ window.layout=(name,touch)=>{
       if(name!=='empty-scope')camera.identified=b.id
       events.push({type:'shot',who:0,target:9,kill:true,head:true,weapon:'sr',hit:'cloth',damage:150})
       me.cycle=.8
+    }else if(name==='exit-body'){
+      Object.assign(me,{near:'body',inExit:true,extract:.32})
+    }else if(name.startsWith('seal')){
+      b.lock=0
+      if(name==='seal-lost'){
+        me.bag=[]
+        me.value=0
+        hud(state,[],0,false,[],false,camera,{pin:5})
+        state.opened.push(5)
+        state.time+=.14
+        events.push({type:'loot',who:1,caseId:5,t:state.time,item:{name:'引航密钥',value:6800}})
+      }else if(name==='seal-dual'){
+        events.push({type:'loot',who:0,caseId:5,t:state.time,item:{name:'引航密钥',value:6800}},
+          {type:'loot',who:1,caseId:4,t:state.time,item:{name:'潮汐底图',value:6800}})
+        state.opened.push(5,4)
+      }else if(name==='seal-open'){
+        events.push({type:'loot',who:0,t:state.time,item:{name:'引航密钥',value:6800},caseId:5,ammo:12})
+        state.opened.push(5)
+      }else{
+        me.near='cache'
+        me.seal=5
+        me.search=name==='seal-search'?.42:0
+      }
     }else if(name.startsWith('pack')){
       b.lock=name==='pack-glint'?.6:0
       if(['pack','pack-held','pack-search'].includes(name)){
@@ -141,7 +164,7 @@ window.layout=(name,touch)=>{
       events.push({type:'shot',who:0,target:9,kill:true,weapon:'smg',hit:'cloth',damage:27})
     }
   }
-  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,aidPress:+name.startsWith('aid-'),reduced:touch && name==='crossfire'})
+  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,pin:name.startsWith('seal')?5:null,aidPress:+name.startsWith('aid-'),reduced:touch && name==='crossfire'})
   return sounds
 }
 </script>

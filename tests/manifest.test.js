@@ -1,0 +1,216 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createGame,step } from '../src/sim.js'
+import { caseContact } from '../src/cases.js'
+import { CACHES,EXITS } from '../src/map.js'
+import { nextBearing,routeGuide,returnGuide,SEALS,SEAL_VALUE,approach } from '../src/manifest.js'
+import { patrolClear,patrolRoute } from '../src/routing.js'
+import { coordinate,inspectSeal } from '../src/squad.js'
+import { packOffer } from '../src/cargo.js'
+import { record } from '../src/profile.js'
+
+const both=()=>createGame(2,853)
+const start=(p,id,side=1)=>Object.assign(p,{x:CACHES[id].x+1.7*side,z:CACHES[id].z})
+
+test('J15: personal bearings respect both spawns and actual walking clearance, skip claimed targets and return to the exit',()=>{
+  const g=both()
+  for(const player of g.players){
+    const first=nextBearing(player.id,null,[])
+    const second=nextBearing(player.id,first,[])
+    assert.equal(first,5-player.id)
+    assert.equal(second,4+player.id)
+    assert.equal(nextBearing(player.id,second,[]),null)
+    assert.equal(nextBearing(player.id,null,[first]),second)
+    const guide=routeGuide()
+    for(const id of [first,second]){
+      g.opened=[]
+      const reading=guide(g,player,id)
+      assert.equal(reading.id,id)
+      assert.deepEqual(reading.route.at(-1),CACHES[id])
+      const face=reading.route.at(-2)
+      assert.ok(Math.hypot(face.x-CACHES[id].x,face.z-CACHES[id].z)<2.5)
+      let from=player
+      for(const dest of reading.route.slice(0,-1)){
+        const dx=dest.x-from.x,dz=dest.z-from.z
+        const n=Math.ceil(Math.hypot(dx,dz)/.05)
+        for(let j=1;j<=n;j++)assert.ok(patrolClear(from.x+dx*j/n,from.z+dz*j/n))
+        from=dest
+      }
+      assert.ok(patrolRoute(face,EXITS[player.id]).length)
+      g.opened=[id]
+      assert.equal(guide(g,player,id),null)
+    }
+    assert.equal(nextBearing(player.id,null,[4,5]),null)
+    g.range={}
+    assert.equal(guide(g,player,5),null)
+    delete g.range
+  }
+})
+
+test('J15: each hinge carries a solid pilot seal, including the opposite bank',()=>{
+  for(const {id} of SEALS){
+    const p=CACHES[id]
+    const hit=caseContact(createGame(),p,1.21,0,-1,0,1)
+    assert.equal(hit.caseId,id)
+    assert.ok(hit.lid)
+    assert.ok(Math.abs(hit.distance-(1.21-.61-.266))<1e-6)
+    assert.equal(hit.ny,1)
+  }
+})
+
+test('J15: a guard pack or ordinary case cannot silently start the seal. Partial searches, interruptions and racing the same lock',()=>{
+  const g=both(),[a,b]=g.players
+  g.bots=[]
+  step(g,[{search:true}],.25)
+  start(a,5)
+  step(g,[{search:true}],1.25)
+  assert.equal(a.seal,5)
+  assert.equal(a.releaseSearch,true)
+  assert.equal(a.value,0)
+  step(g,[{}])
+  step(g,[{search:true}],.86)
+  assert.ok(a.search>.8)
+  step(g,[{}],.54)
+  assert.equal(g.openedAt[5],null)
+  assert.equal(g.opened.length,0)
+  assert.ok(!g.events.some(e=>e.type==='loot'))
+  start(b,5,-1)
+  step(g,[{search:true},{search:true}],1.1)
+  assert.deepEqual(g.opened,[5])
+  assert.equal(g.events.filter(e=>e.type==='loot').length,1)
+  assert.deepEqual(a.bag,[{name:'引航密钥',rarity:'epic',value:6800}])
+  assert.equal(b.value,0)
+  assert.equal(b.seal,null)
+  assert.equal(a.seal,null)
+  Object.assign(a,EXITS[0])
+  step(g,[{}],3.05)
+  const profile={stock:[],history:[],wins:0,matches:0,kills:0}
+  record(profile,a,true,g.time)
+  assert.equal(profile.stock[0].value,SEAL_VALUE)
+  assert.equal(profile.stock[0].count,1)
+  assert.equal(profile.wins,1)
+})
+
+test('J15: a new selection is required after each sealed exchange, even if the offer was better',()=>{
+  const g=both(),[a]=g.players
+  g.bots=[]
+  start(a,4)
+  a.bag=Array.from({length:6},(_,i)=>({name:'stock'+i,value:i?200:9000}))
+  a.value=10000
+  step(g,[{search:true}],1.1)
+  assert.equal(g.opened.length,0)
+  step(g,[{search:true,offer:packOffer(a,0)}],1.1)
+  assert.equal(a.value,10000)
+  const pickup=g.events.find(e=>e.type==='loot')
+  assert.equal(pickup.item.name,'潮汐底图')
+  assert.ok(pickup.kept)
+  assert.equal(a.exchange,null)
+  step(g,[{}])
+  start(a,5)
+  step(g,[{search:true,offer:packOffer(a,1)}],1.1)
+  assert.equal(a.value,16600)
+  assert.equal(a.bag[1].name,'引航密钥')
+})
+
+test('J15: responders investigate opposite sides for 12 seconds, never pulling a pursuer or revealing the carrier',()=>{
+  for(const {id} of SEALS){
+    const g=both(),[a]=g.players
+    const busy=g.bots[0],down=g.bots[1]
+    Object.assign(busy,{target:0,_assignment:0})
+    down.hp=0
+    inspectSeal(g,id)
+    assert.ok(!busy._watch&&!down._watch)
+    const responders=g.bots.filter(b=>b._watch)
+    assert.equal(responders.length,2)
+    const posts=responders.map(b=>({...b._watch}))
+    assert.ok(posts[0].x!==posts[1].x)
+    for(const b of responders){
+      assert.ok(b._watch.seal===id && patrolClear(b._watch.x,b._watch.z))
+      assert.ok(patrolRoute(b,b._watch).length)
+      assert.equal(b.target,null)
+    }
+    a.x=39
+    g.time=11.99
+    coordinate(g,()=>false,()=>{})
+    assert.deepEqual(responders.map(b=>b._watch),posts)
+    assert.deepEqual(g._reports,[null,null])
+    g.time=12
+    coordinate(g,()=>false,()=>{})
+    assert.ok(responders.every(b=>!b._watch))
+  }
+})
+
+test('J15: both banks are reachable on foot in the live rules with all six guards',()=>{
+  const g=both()
+  const run=(dt,input)=>step(g,[{yaw:0,...input},{yaw:Math.PI,...input}],dt)
+  run(2.27,{right:1,sprint:true})
+  run(3.03,{forward:1,sprint:true})
+  for(const p of g.players){
+    assert.equal(p.seal,5-p.id)
+    assert.equal(approach(p,p.seal).length,1)
+  }
+  run(1.13,{search:true})
+  assert.equal(g.players[0].value,SEAL_VALUE)
+  assert.equal(g.players[1].value,SEAL_VALUE)
+  assert.deepEqual(g.opened,[5,4])
+  // Both teams were already pursuing the two runners. Neither of those
+  // live pursuits should be discarded to investigate its own target's box.
+  assert.ok(g.bots.every(b=>b._assignment!=null && !b._watch))
+})
+
+test('J15: a solo search actually brings free guards to the lock once, only on completion',()=>{
+  const g=createGame(1,900)
+  step(g,[{sprint:true,right:1}],2.29)
+  step(g,[{sprint:true,forward:1}],3.08)
+  step(g,[{search:true}],.95)
+  assert.ok(g.bots.every(b=>!b._watch))
+  step(g,[{search:true}],.18)
+  const responders=g.bots.filter(b=>b._watch?.seal===5)
+  assert.equal(responders.length,2)
+  assert.ok(responders.every(b=>b.intent==='guard' && b.target==null && b.moving))
+})
+
+test('J15: following only the live turn arrow from each spawn gets within actual search range on both banks',()=>{
+  for(const index of [0,1])for(const {id} of SEALS){
+    const guide=routeGuide(),g=both(),p=g.players[index]
+    g.bots=[]
+    const frame=[{},{}]
+    while(p.seal!==id && g.time<12){
+      const {point}=guide(g,p,id)
+      frame[index]={sprint:true,forward:1,yaw:Math.atan2(point.x-p.x,p.z-point.z)}
+      step(g,frame,1/30)
+    }
+    assert.equal(p.seal,id)
+    frame[index]={search:true}
+    step(g,frame,1.1)
+    assert.equal(p.value,SEAL_VALUE)
+    assert.equal(guide(g,p,id),null)
+    const home=returnGuide()
+    while(!p.inExit && g.time<28){
+      const point=home(g,p,true)?.point||EXITS[index]
+      frame[index]={sprint:true,forward:1,yaw:Math.atan2(point.x-p.x,p.z-point.z)}
+      step(g,frame,1/30)
+    }
+    assert.ok(p.inExit)
+    assert.equal(home(g,p,true),null)
+    step(g,[],3.01)
+    assert.equal(p.status,'escaped')
+  }
+})
+
+test('J15: holding search in empty space cannot opt into a radio alarm on approach',()=>{
+  const g=both(),[p]=g.players
+  g.bots=[]
+  Object.assign(p,{x:18,z:9.15})
+  step(g,[{search:true}],.14)
+  assert.equal(p.near,null)
+  step(g,[{forward:1,search:true}],.25)
+  step(g,[{search:true}],1.3)
+  assert.equal(p.seal,5)
+  assert.equal(p.releaseSearch,true)
+  assert.equal(p.value,0)
+  assert.equal(g.opened.length,0)
+  step(g,[{}])
+  step(g,[{search:true}],1.1)
+  assert.equal(p.value,6800)
+})

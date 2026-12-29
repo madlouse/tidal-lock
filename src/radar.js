@@ -1,4 +1,5 @@
 import { BLOCKS, CACHES, EXITS, EXIT_RADIUS, BOUNDS as limit } from './map.js'
+import { sealAt } from './manifest.js'
 
 function circle(c,x,z,r){
   c.beginPath()
@@ -60,6 +61,19 @@ export function chart(canvas,index){
     base.fillStyle='#ffb452'
     CACHES.forEach(({x,z},i)=>{
       if(opened.includes(i))return
+      if(sealAt(i)){
+        base.save()
+        base.fillStyle='#c587ff'
+        base.strokeStyle='#321240'
+        polygon(base,x,z,cache.map(([u,v])=>[u*1.7,v*1.7]))
+        base.stroke()
+        base.fill()
+        base.fillStyle='#270a39'
+        circle(base,x,z,1.2)
+        base.fill()
+        base.restore()
+        return
+      }
       polygon(base,x,z,cache)
       base.stroke()
       base.fill()
@@ -80,11 +94,28 @@ export function chart(canvas,index){
   const view=c.createLinearGradient(0,-22,0,0)
   view.addColorStop(0,'#adedff0d')
   view.addColorStop(1,'#acfdff97')
-  return (state,p,yaw)=>{
+  return (state,p,yaw,bearing)=>{
     if(state.opened.join('.')!==old)survey(state.opened)
     c.resetTransform()
     c.drawImage(harbour,0,0)
     c.setTransform(k,0,0,k,w/2,w/2)
+    if(bearing){
+      c.save()
+      c.strokeStyle=bearing.id==null?'#8dffce':'#edd4ff'
+      c.lineWidth=1.16
+      c.setLineDash([1.95,1.04])
+      c.beginPath()
+      c.moveTo(p.x,p.z)
+      for(const point of bearing.route)c.lineTo(point.x,point.z)
+      c.stroke()
+      c.setLineDash([])
+      if(bearing.id!=null){
+        const {x,z}=CACHES[bearing.id]
+        circle(c,x,z,4.8)
+        c.stroke()
+      }
+      c.restore()
+    }
     c.save()
     c.translate(p.x,p.z)
     c.rotate(yaw)

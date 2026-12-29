@@ -82,6 +82,7 @@ test('J2: releasing, moving away or switching sources cancels the search', () =>
 test('J2: six items fill the bag without consuming a seventh source', () => {
   const g = quiet(), p = g.players[0]
   for (const cache of CACHES.slice(0,7)) {
+    step(g,[{}]) // release before opening a sealed box
     Object.assign(p, cache)
     step(g, [{search:true}], 1)
   }

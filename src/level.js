@@ -300,10 +300,10 @@ function coast(batch,low) {
   return lines.build()
 }
 
-function lootCase(batch, {x,z}, lidMaterial) {
+function lootCase(batch, {x,z}, lidMaterial,id) {
   const side = z>0?1:-1
   const lid = new Batch(), latch = new Batch()
-  drawCase(batch,lid,latch,x,z)
+  drawCase(batch,lid,latch,x,z,id)
   const mesh = lid.mesh(lidMaterial)
   const clasps = latch.mesh(lidMaterial)
   clasps.position.set(0,PIN_Y,PIN_Z)
@@ -434,7 +434,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   water.connect([dome,far,stays,lines.mesh,...boats],[hemi,bounce,sun],software?far:null)
   const crate=dock('metal',{map:painted(low&&!crisp?768:1536,caseAtlas,low)})
   crate.userData.supply=true
-  const caches = CACHES.map(cache => lootCase(cases,cache,crate))
+  const caches = CACHES.map((cache,id) => lootCase(cases,cache,crate,id))
   const lids = caches.map(cache => cache.lid)
   const boxes = cases.mesh(crate)
   boxes.name='Supply cases'

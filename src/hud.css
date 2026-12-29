@@ -48,7 +48,14 @@
 .vitals.critical{background:linear-gradient(90deg,#371115eb,#160e11c2)}
 .vitals.critical :is(.health,#hp){color:#ff856c}
 .hud aside{left:var(--hud-left);top:var(--hud-top);width:var(--radar);background:var(--shade);outline:1px solid #c8e9f247}
-#radar{display:block;width:100%;opacity:.92}
+#routeBtn{display:block;width:100%;text-align:left}
+#routeBtn[hidden]{display:none}
+#routeBtn:disabled{opacity:1;cursor:default}
+#routeBtn[aria-pressed=true]{outline:1px solid #d59aff}
+#radar{display:block;width:100%;height:auto;opacity:.92}
+#routeKey{float:right;color:#deacff;letter-spacing:0}
+#heading.sealed{color:#ecd5ff}
+#heading.sealed #needle{background:#dd9aff}
 .maplabel{padding:.28em .68em;border-top:1px solid var(--line);letter-spacing:.09em;color:#f2f8f6;font-size:.91em}
 .maplabel span{color:#d2ddde}
 #watch,#heading,#task,.keys{left:50%;transform:translateX(-50%);white-space:nowrap}
@@ -183,7 +190,11 @@
  .hud{--pad:12px;--radar:min(21vw,27vh);font-size:12px}
  .vitals{min-width:12.4em}
  .vitals,#weapon{padding:6px 10px}
- .keys,.maplabel{display:none}
+ .keys,.maplabel #missionMode{display:none}
+ .maplabel{position:absolute;inset:auto auto 1px 1px;border:0;background:#101524db;
+   font-size:10px;line-height:1.2;padding:.2em .36em;pointer-events:none}
+ .maplabel #routeKey{float:none}
+ #routeBtn:disabled .maplabel{display:none}
  #watch{font-size:1.33em}
  #heading{top:calc(var(--hud-top) + 2.65em)}
  #message{top:calc(var(--hud-top) + var(--radar) + .8em);max-width:32vw}

@@ -89,10 +89,33 @@ try{
       for(const touch of [true,false]){
         let priorX
         for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','aid-full','aid-reload','aid-empty','aid-swap','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
-          'pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
+          'seal','seal-search','seal-open','seal-dual','seal-lost','exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
           const title=(touch?'touch':'keys')+'-'+label
+          if(label==='exit-body'){
+            const hint=document.getElementById('hint').textContent
+            if(!hint.includes('撤离 3s') || !hint.includes('守卫包会报警'))
+              issues.push({title,problem:'unannounced search in exit'})
+          }
+          if(label.startsWith('seal')){
+            const goal=document.querySelector('#distance').textContent
+            if(label==='seal-dual'){
+              if(!document.querySelector('#contact').textContent.includes('东西箱报警') ||
+                sounds.filter(s=>s==='seal').length!==1 || !document.getElementById('routeBtn').disabled)
+                issues.push({title,problem:'dual pickup warnings not combined'})
+            }else if(label==='seal-lost'){
+              if(!document.getElementById('actionNote').textContent.includes('另搜物资') ||
+                !document.querySelector('#contact').textContent.includes('东箱报警'))
+                issues.push({title,problem:'wrong empty bag instruction'})
+            }else if(label==='seal-open'){
+              if(!goal.includes('撤离点') || !document.querySelector('#contact').textContent.includes('东箱报警') ||
+                !sounds.includes('seal') || !document.querySelector('#actionNote').textContent.includes('引航密钥'))
+                issues.push({title,problem:'sealed pickup lost its alarm, cargo or exit'})
+            }else if(!goal.includes('东箱') || !document.querySelector('#hint').textContent.includes('会报警') ||
+              !document.querySelector('#routeBtn[aria-pressed="true"]'))
+              issues.push({title,problem:'missing risk before opening'})
+          }
           if((label.startsWith('aid-') || label==='treat') && document.querySelector('.vitals.rescue,#useAid.rescue'))
             issues.push({title,problem:'unavailable treatment is pulsing'})
           if(label.startsWith('aid-')){
@@ -236,6 +259,7 @@ try{
               if(!node.contains(document.elementFromPoint(x+w/2,y+h/2)))warn('blocked')
             }
             for(const other of rectangles){
+              if(id==='routeBtn' && other.id==='aside')continue // same map and its hit area
               if(Math.min(x+w,other.right)-Math.max(x,other.left)>1 &&
                 Math.min(y+h,other.bottom)-Math.max(y,other.top)>1)warn('covers '+other.id)
             }

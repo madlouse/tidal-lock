@@ -2,11 +2,12 @@
 // Fields starting with _ are simulation details, never required by the view.
 import { BOTS, CACHES, EXITS, EXIT_RADIUS } from './map.js'
 import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
-import { coordinate, advance, turn, regroup, alertBanks } from './squad.js'
+import { coordinate, advance, turn, regroup, alertBanks, inspectSeal } from './squad.js'
 
 import { SLOTS, SWAP, SCOPE_RETURN, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
 import { caseContact, caseGuard, LID_TRAVEL } from './cases.js'
 import { CAPACITY, exchangeSlot, receiveItem, leaveCargo, recoverItem } from './cargo.js'
+import { sealAt, SEAL_VALUE } from './manifest.js'
 import { rangeTick } from './range.js'
 import { riseAt, strideWeight, searchBend } from './footing.js'
 import { difficulty, LEVELS } from './challenge.js'
@@ -82,6 +83,7 @@ function finish(game, p, status) {
   p.stowed = p.swap = p.cycle = p.reload = p.heal = p.healPose = p.bend = p.search = 0
   p.next = null
   p.near = null
+  p.seal=null
   if (status !== 'escaped') p.extract = 0
   emit(game, p.id, 'end', {status})
 }
@@ -209,6 +211,7 @@ function loot(game, p, source) {
     return
   }
   const body = source.kind === 'body'
+  const seal=!body && sealAt(source.index)
   if (body) {
     game.bots[source.index].looted = true
     alertBanks(game)
@@ -221,7 +224,10 @@ function loot(game, p, source) {
   const roll = random(game) * (!body && source.index < 2 ? 1.7 : 1)
   const [rarity, items] = LOOT[roll < .055 ? 3 : roll < .24 ? 2 : roll < .62 ? 1 : 0]
   const [name, value] = items[Math.floor(random(game) * items.length)]
-  const item = {name, value, rarity}
+  // Consume the normal roll to keep subsequent supply rolls independent
+  // of the reward type. Only a completed search breaks this radio seal.
+  const item = seal?{name:seal.cargo,value:SEAL_VALUE,rarity:'epic'}:{name, value, rarity}
+  if(seal)inspectSeal(game,source.index)
   const exchange=receiveItem(p,item)
   const meds = p.meds < 4 && random(game) < .25 ? 1 : 0
   const precision=p.weapon==='sr'
@@ -237,9 +243,10 @@ function loot(game, p, source) {
 function searchSource(game, p, held) {
   const source = nearby(game, p)
   if (!held) p._pressSource = undefined
-  else if (source) p._pressSource ??= source.id
+  else p._pressSource ??= source?.id??'empty'
   p.near = source?.kind ?? null
-  p.releaseSearch = !!held && (p.near==='body' || p.near==='rival') && p._pressSource!==source.id
+  p.seal=p.near==='cache' && sealAt(source.index)?source.index:null
+  p.releaseSearch = !!held && (p.near==='body' || p.near==='rival' || p.seal!=null) && p._pressSource!==source.id
   p.rivalItems=p.near==='rival'?game.players[source.index].unclaimed:0
   return source
 }

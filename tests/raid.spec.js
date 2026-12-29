@@ -193,6 +193,23 @@ test('J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵�
 })
 test.describe('触屏',()=>{
   test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
+  test('J15 · 横屏点地图切换两翼与撤离指引，无误射',async({page})=>{
+    await deploy(page)
+    const button=page.locator('#routeBtn')
+    await expect(page.locator('#routeKey')).toHaveText('点图 紫箱')
+    await expect(page.locator('#routeKey')).toBeInViewport()
+    for(const label of ['东箱','西箱','撤离点']){
+      await button.tap()
+      await expect(page.locator('#distance')).toContainText(label)
+      if(label==='东箱'){
+        await expect(page.locator('#actionNote')).toContainText('开箱报警')
+        await capture(page,'touch-route')
+      }
+    }
+    await expect(page.locator('#ammo')).toHaveText('30')
+    await expect(page.locator('#bagCount')).toHaveText('0')
+    await expect(button).toHaveAttribute('aria-pressed','false')
+  })
   test('J6 · 横屏触控开火、开镜、换弹和暂停',async({page})=>{
     await deploy(page)
     for(const name of ['开火','瞄准','搜索','换弹','治疗']){
@@ -345,4 +362,53 @@ test('J13 · 守卫背包先提示风险，取消保留物资，取得后才报�
   await expect(mark).toBeVisible()
   expect(await mark.evaluate(el=>getComputedStyle(el,'::before').clipPath)).toMatch(/^polygon/)
   await capture(page,'seal-open')
+})
+
+test('J15 · 东翼密件，切换导航、打开紫封箱与撤离提示',async({page})=>{
+  test.setTimeout(60_000)
+  await page.setViewportSize({width:960,height:540})
+  await deploy(page)
+  const bearing=page.locator('#distance')
+  await expect(bearing).toHaveText('撤离点 · 68 m')
+  await page.keyboard.press('g')
+  await expect(bearing).toHaveText('东箱 · 32 m')
+  await expect(page.locator('#actionNote')).toContainText('开箱报警')
+  await expect(page.locator('#routeKey')).toBeInViewport()
+  await page.locator('#routeBtn').click()
+  await expect(bearing).toHaveText('西箱 · 42 m')
+  await page.keyboard.press('g')
+  await expect(bearing).toHaveText('撤离点 · 68 m')
+  await page.keyboard.press('g')
+  await expect(page.locator('#routeBtn')).toHaveAttribute('aria-pressed','true')
+  await capture(page,'chart')
+  // Skirt the short concrete wall on the starting quay, then sprint
+  // parallel to the freight stacks to reach the actual case collision.
+  await page.keyboard.down('Shift')
+  await page.keyboard.down('d')
+  await page.waitForFunction(()=>document.getElementById('distance').textContent==='东箱 · 27 m',null,{polling:24})
+  await page.keyboard.up('Shift')
+  await page.waitForFunction(()=>{
+    const range=document.getElementById('distance').textContent
+    const arrow=document.getElementById('needle').style.transform
+    const angle=Number(arrow.slice(7,-4))
+    return range==='东箱 · 26 m' && Math.abs(angle)<.022
+  },null,{polling:16,timeout:6200})
+  await page.keyboard.up('d')
+  await page.keyboard.down('Shift')
+  await page.keyboard.down('w')
+  await page.waitForFunction(()=>document.getElementById('hint').textContent.includes('东箱'),null,{polling:30,timeout:8100})
+  await page.keyboard.up('w')
+  await page.keyboard.up('Shift')
+  await expect(page.locator('#hint')).toContainText('会报警')
+  await capture(page,'east')
+  await search(page)
+  await expect(page.locator('#value')).toHaveText('6,800')
+  await expect(bearing).toContainText('撤离点')
+  await expect(page.locator('#actionNote')).toContainText('引航密钥')
+  await expect(page.locator('#contact')).toContainText('东箱报警')
+  await capture(page,'east-alarm')
+  await page.keyboard.press('g')
+  await expect(bearing).toContainText('西箱')
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.entry')).toContainText('引航密钥')
 })
