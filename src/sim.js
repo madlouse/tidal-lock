@@ -6,6 +6,7 @@ import { coordinate, advance, turn, regroup, alertBanks } from './squad.js'
 
 import { SLOTS, SWAP, SCOPE_RETURN, WEAPON_BY_ROLE, validWeapon, weapon, spread, sightline, damageAt } from './weapons.js'
 import { caseContact, caseGuard, LID_TRAVEL } from './cases.js'
+import { CAPACITY, exchangeSlot, receiveItem, leaveCargo, recoverItem } from './cargo.js'
 import { rangeTick } from './range.js'
 import { riseAt, strideWeight, searchBend } from './footing.js'
 import { difficulty, LEVELS } from './challenge.js'
@@ -75,6 +76,8 @@ export function createGame(count = 1, seed = 1, options = {}) {
 function finish(game, p, status) {
   if (!p || p.status !== 'alive') return
   p.status = status
+  p.exchange=null
+  if(game.players.length===2)leaveCargo(p)
   p.moving = p.sprint = p.ads = p.aiming = false
   p.stowed = p.swap = p.cycle = p.reload = p.heal = p.healPose = p.bend = p.search = 0
   p.next = null
@@ -192,10 +195,19 @@ function nearby(game, p) {
   game.bots.forEach((b, i) => {
     if (!b.hp && !b.looted) consider(b, 'body', i)
   })
+  for(const other of game.players){
+    if(other!==p && other.status==='dead' && other.unclaimed>0 && game.time-other.fellAt>=.78)
+      consider(other,'rival',other.id)
+  }
   return found
 }
 
 function loot(game, p, source) {
+  if(source.kind==='rival'){
+    const item=recoverItem(game.players[source.index])
+    emit(game,p.id,'loot',{item,rival:true,...receiveItem(p,item)})
+    return
+  }
   const body = source.kind === 'body'
   if (body) {
     game.bots[source.index].looted = true
@@ -210,14 +222,13 @@ function loot(game, p, source) {
   const [rarity, items] = LOOT[roll < .055 ? 3 : roll < .24 ? 2 : roll < .62 ? 1 : 0]
   const [name, value] = items[Math.floor(random(game) * items.length)]
   const item = {name, value, rarity}
-  p.bag.push(item)
-  p.value += value
+  const exchange=receiveItem(p,item)
   const meds = p.meds < 4 && random(game) < .25 ? 1 : 0
   const precision=p.weapon==='sr'
   const ammo=meds?0:Math.max(0,Math.min((precision?35:180)-p.reserve,precision?(body?4:2):body?20:12))
   p.reserve += ammo
   p.meds += meds
-  emit(game, p.id, 'loot', {item, ammo, meds, weapon:p.weapon, caseId:body?undefined:source.index})
+  emit(game, p.id, 'loot', {item, ammo, meds, ...exchange, weapon:p.weapon, caseId:body?undefined:source.index})
 }
 
 // A player may keep holding through two ordinary crates. A different
@@ -228,7 +239,8 @@ function searchSource(game, p, held) {
   if (!held) p._pressSource = undefined
   else if (source) p._pressSource ??= source.id
   p.near = source?.kind ?? null
-  p.releaseSearch = !!held && p.near === 'body' && p._pressSource !== source.id
+  p.releaseSearch = !!held && (p.near==='body' || p.near==='rival') && p._pressSource!==source.id
+  p.rivalItems=p.near==='rival'?game.players[source.index].unclaimed:0
   return source
 }
 
@@ -251,7 +263,7 @@ function hinges(game,dt){
 
 function interact(game, p, held, free, dt) {
   const source = searchSource(game, p, held)
-  if (!held || !free || !source || p.releaseSearch || p.bag.length >= 6) {
+  if (!held || !free || !source || p.releaseSearch || (p.bag.length>=CAPACITY && p.exchange==null)) {
     p.search = 0
     p._searchId = null
     return
@@ -269,6 +281,7 @@ function interact(game, p, held, free, dt) {
   }
   if (p.search >= 1-EPS) {
     loot(game, p, source)
+    if(source.kind==='rival')p._pressSource='spent'
     p.search = 0
     searchSource(game, p, held)
   }
@@ -565,6 +578,9 @@ function tickPlayer(game, p, input, dt, lids) {
   if (free && input.fire && (w.id!=='sr' || !p._held) && p._cooldown<=EPS && p.mag>0)
     firePlayer(game,p,w,lids)
   p._held=!!input.fire
+  const slot=exchangeSlot(p,input.offer)
+  if(p.search && p.exchange!==slot && p.bag.length===CAPACITY)p.search=0
+  p.exchange=slot
   interact(game, p, input.search, free && !input.fire, dt)
   if(p.moving || p.walk){
     p.walk=(p.moving?1:0)+((p.walk||0)-(p.moving?1:0))*Math.exp(-16*dt)

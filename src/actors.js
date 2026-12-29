@@ -48,7 +48,7 @@ function fighter(kits,material,human,soft,pickupMaterial,low,software) {
         }
       }
     }
-    pickup.visible=fall===1 && !human && !a.looted
+    pickup.visible=fall===1 && (human?a.status==='dead' && a.unclaimed>0:!a.looted)
     pickup.position.set(a.x,.79+.06*Math.sin(time*4),a.z)
     pickup.rotation.y=time*3
   }
@@ -77,6 +77,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   const fx=effects(world)
   if(renderer && !software)fx.prepare(renderer,camera,scene)
   const pickup=new T.MeshBasicMaterial({color:0xffc347,wireframe:true})
+  const recovered=new T.MeshBasicMaterial({color:0x84ddff,wireframe:true})
   const instances=[]
   let external=false,scoped=false
   function glass(unit){
@@ -123,7 +124,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
     for(const a of characters) {
       if((a.id===playerIndex && !external && !link) || instances[a.id])continue
       const human=a.id<2
-      const unit=instances[a.id]=fighter(kits,human?materials[1]:guards[a.role]||guards.sentry,human,soft,pickup,low,software)
+      const unit=instances[a.id]=fighter(kits,human?materials[1]:guards[a.role]||guards.sentry,human,soft,human?recovered:pickup,low,software)
       unit.root.userData.id=a.id
       if(human || a.role==='marksman')unit.glass=glass(unit)
       world.add(unit.root,unit.shadow,unit.pickup)
@@ -168,6 +169,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
       unit.update(dt,state.time,pose,scoped?distance*.41:distance,ads,local?[]:footfalls,
         Math.max(tuck(a,state),pose.caseLift||0),fallen)
       if(local){
+        unit.pickup.visible=false
         // Keep the helmet and carrier until the eye has passed them.
         // The moving stock and both forearms are rendered only once.
         if(link && !framing.passing)unit.root.visible=unit.shadow.visible=false
@@ -180,7 +182,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
         for(const limb of unit.limbs)limb.fore.visible=limb.upper.visible=!link
       }
       if(unit.pickup.visible){
-        const reading=viewer.search && viewer.near==='body' && distance<=2.501
+        const reading=viewer.search && viewer.near===(a.id<2?'rival':'body') && distance<=2.501
         const size=reading?1-T.MathUtils.smoothstep(viewer.search,0,.21):1
         unit.pickup.visible=size>0
         unit.pickup.scale.setScalar(size)
@@ -202,7 +204,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   }
 
   function dispose() {
-    const resources=new Set([fabric,soft,...materials,view,pickup,...Object.values(fx.shapes)])
+    const resources=new Set([fabric,soft,...materials,view,pickup,recovered,...Object.values(fx.shapes)])
     // Far and near meshes may no longer be attached to the scene at exit.
     for(const tier of Object.values(kits))for(const g of Object.values(tier))resources.add(g)
     for(const node of [world,gun.mount,gun.dot]) {

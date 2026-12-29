@@ -11,7 +11,7 @@ import {combatCamera} from '../src/camera.js'
 import {createGame} from '../src/sim.js'
 import {setUpRange} from '../src/range.js'
 import {makeHud} from '../src/hud.js'
-import {backpackContents} from '../src/backpack.js'
+import {backpackContents,bindCargo} from '../src/backpack.js'
 import {show,roomStatus,hide} from '../src/ui.js'
 
 window.pack=(count,online)=>{
@@ -22,6 +22,8 @@ window.pack=(count,online)=>{
   ][i%3])
   const player={bag,kills:6,value:bag.reduce((v,a)=>v+a.value,0)}
   show('行动背包'+(online?roomStatus():''),backpackContents(player,online))
+  window.offer=null
+  bindCargo(document.getElementById('sheet'),player,value=>{window.offer=value})
   if(online){
     document.getElementById('roomTime').textContent='03:00'
     document.getElementById('roomHealth').textContent='100'

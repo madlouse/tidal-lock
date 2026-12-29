@@ -27,6 +27,8 @@ function input(msg) {
   const state = {forward:limit('forward',1),right:limit('right',1),yaw:limit('yaw',Math.PI),pitch:limit('pitch',1.4)}
   for (const key of ['sprint','ads','fire','search','reload','heal']) state[key] = msg[key] === true
   if(validWeapon(msg.weapon))state.weapon=msg.weapon
+  if(Number.isInteger(msg.offer?.slot) && Number.isInteger(msg.offer.version))
+    state.offer={slot:msg.offer.slot,version:msg.offer.version}
   return state
 }
 

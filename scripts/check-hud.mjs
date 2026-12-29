@@ -58,6 +58,16 @@ try{
           el.scrollIntoView({block:'nearest'})
           check(el,el.textContent)
         }
+        if(count===6){
+          const slots=list.querySelectorAll('[data-offer]')
+          if(slots.length!==6)throw Error('missing exchange options')
+          slots[5].click()
+          if(window.offer?.slot!==5 || window.offer?.version!==0)throw Error('offer not selected')
+          slots[0].click()
+          if(window.offer.slot!==0 || slots[5].getAttribute('aria-pressed')!=='false')throw Error('wrong offer')
+          slots[0].click()
+          if(window.offer!==null)throw Error('offer not cancelled')
+        }
         check(document.querySelector('#resume'),'after last item')
         document.querySelector('#close').click()
         if(d.open)throw Error('failed to close '+name)
@@ -65,6 +75,7 @@ try{
       }
       return n
     },insets)
+    if(process.argv.includes('--packs'))continue
     const {issues,count}=await page.evaluate(insets=>{
       const probe=document.createElement('div')
       probe.style.padding='env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'

@@ -56,6 +56,77 @@ test('J5 · 等待中可取消，原房号不再接受玩家', async ({page}) =>
   await expect(page.locator('#go')).toHaveText('开始行动')
 })
 
+test('J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离',async({page:host,browser,baseURL})=>{
+  test.setTimeout(100_000)
+  const viewport={width:844,height:475}
+  const context=await browser.newContext({baseURL,viewport,deviceScaleFactor:1})
+  try{
+    const guest=await context.newPage()
+    await host.setViewportSize(viewport)
+    const both=[host,guest]
+    await Promise.all(both.map(page=>rooms(page,true)))
+    await joinRoom(guest,await createRoom(host))
+    const values=await Promise.all(both.map(async page=>{
+      await expect(page.locator('#ammo')).toHaveText('30',{timeout:30000})
+      await page.keyboard.down('e')
+      await expect(page.locator('#bagCount')).toHaveText('1',{timeout:18000})
+      await page.keyboard.up('e')
+      return Number((await page.locator('#value').textContent()).replace(/\D/g,''))
+    }))
+    expect(Math.min(...values)).toBeGreaterThan(0)
+    // Aimed fire clears both sentries before the five-second truce ends.
+    await host.mouse.move(viewport.width/2,viewport.height/2)
+    await host.mouse.down({button:'right'})
+    await host.keyboard.down('Space')
+    await expect(host.locator('#ammo')).toHaveText(/^(?:2[0-4]|1\d)$/)
+    await host.keyboard.up('Space')
+    await expect(host.locator('#time')).toHaveText(/^02:(?:[0-4]\d|5[0-4])$/,{timeout:10000})
+    await host.keyboard.down('Space')
+    try{
+      await expect(host.locator('#message')).toContainText('击倒玩家',{timeout:9000})
+    }finally{
+      await host.keyboard.up('Space')
+      await host.mouse.up({button:'right'})
+    }
+    await host.keyboard.down('Shift')
+    await host.keyboard.down('w')
+    await expect(host.locator('#distance')).toHaveText(/· (?:1[0-3]|\d) m/,{timeout:20000})
+    await host.keyboard.up('Shift')
+    await expect(host.locator('#distance')).toHaveText(/· [3-6] m/,{timeout:8500})
+    await host.keyboard.up('w')
+    await expect(host.locator('#hint')).toContainText('对手背包')
+    const capture=async key=>{
+      if(process.env.EVIDENCE_DIR)await host.screenshot({path:join(process.env.EVIDENCE_DIR,'rival-'+key+'.jpg'),quality:91})
+    }
+    await capture('approach')
+    await host.keyboard.down('e')
+    await expect(host.locator('#bagCount')).toHaveText('2')
+    await host.keyboard.up('e')
+    await expect(host.locator('#message')).toContainText('回收')
+    await expect(host.locator('#contact')).not.toContainText('背包报警')
+    await capture('claimed')
+    const sum=values[0]+values[1]
+    const total=sum.toLocaleString('en-US')
+    await expect(host.locator('#value')).toHaveText(total)
+    await expect(guest.locator('#modalTitle')).toHaveText('行动阵亡')
+    await expect(guest.locator('.stats b').last()).toHaveText(values[1].toLocaleString('en-US'))
+    await host.keyboard.down('w')
+    await expect(host.locator('#distance')).toHaveText(/· [0-2] m/)
+    await host.keyboard.up('w')
+    await host.keyboard.down('q')
+    await expect(host.locator('#modalTitle')).toHaveText('撤离成功',{timeout:17000})
+    await host.keyboard.up('q')
+    await expect(host.locator('.stats b').last()).toHaveText(total)
+    await Promise.all(both.map(page=>page.locator('#back').click()))
+    await expect(host.locator('#balance')).toHaveText(total)
+    await expect(guest.locator('#balance')).toHaveText('0')
+    console.log('Recovered',values,'extracted',sum)
+    for(const page of both)expect(await page.pageErrors()).toEqual([])
+  }finally{
+    await context.close()
+  }
+})
+
 test('J4 · 两个独立浏览器加入同一局，搜物、实战击倒、双方分别结算', async ({page:host, browser, baseURL}) => {
   test.setTimeout(75_000)
   const viewport = {width:640, height:360}

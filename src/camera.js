@@ -92,7 +92,7 @@ export function combatCamera(camera){
           handSpeed=0
         }
       }
-      const reaching=!view.reduced && p.search && p.near==='body'?smooth(p.search,0,.38)-smooth(p.search,.66,1):0
+      const reaching=!view.reduced && p.search && (p.near==='body'||p.near==='rival')?smooth(p.search,0,.38)-smooth(p.search,.66,1):0
       detail=damp(detail,reaching,22,elapsed)
       if(detail<.0001)detail=0
       const aside=previousHand*Math.min(.78+.52*detail,camera.aspect*.77)

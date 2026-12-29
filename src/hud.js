@@ -2,6 +2,7 @@ import { $,icon } from './ui.js'
 import { EXITS, BOUNDS } from './map.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
+import { CAPACITY } from './cargo.js'
 import { dispatch, burstTiming, gearCues, spatialCue, sniperWarning, reflections } from './dispatch.js'
 import { aidReadout, magazineReadout } from './presentation.js'
 import { sound as playSound } from './audio.js'
@@ -77,7 +78,7 @@ export function makeHud(index,online,sound=playSound){
     if(pickup){
       const amount=document.createElement('span')
       amount.className='credits'
-      amount.textContent=fmt(pickup.item.value)
+      amount.textContent=fmt(pickup.kept?pickup.previous.value:pickup.item.value)
       const extra=pickup.meds?'　药包\u00a0+1':pickup.ammo?'　弹药\u00a0+'+pickup.ammo:''
       actionNote.replaceChildren(msg,amount,extra)
     }else set('actionNote',msg)
@@ -148,7 +149,7 @@ export function makeHud(index,online,sound=playSound){
     for(const e of events){
       // A broken radio seal is public. Only its owner hears the clasp.
       // When both sides open one together, the channel chirps just once.
-      if(e.type==='loot' && e.caseId==null){
+      if(e.type==='loot' && e.caseId==null && !e.rival){
         if(t-e.t<.5 && e.t-lastSeal>.38)sound('seal')
         lastSeal=e.t
       }
@@ -203,7 +204,10 @@ export function makeHud(index,online,sound=playSound){
         if(e.type==='loot' && e.caseId!=null)sound('cache')
         else if(e.type!=='end')sound(e.type,0,1,e.weapon)
         else if(e.status==='dead')sound('fall')
-        if(e.type==='loot')note('+ '+e.item.name+'　',t,2.2,'#ffce80',e)
+        if(e.type==='loot'){
+          const text=e.kept?'保留 '+e.previous.name:e.previous?'换入 '+e.item.name:e.rival?'回收 '+e.item.name:'+ '+e.item.name
+          note(text+'　',t,2.2,e.rival?'#97e8ff':'#ffce80',e)
+        }
       }else if(e.type==='alert' && e.target===index && t>noteUntil && t>radioUntil)note('被守卫发现',t,1,'#ff966d')
       else if(online && e.type==='end' && e.status!=='dead'){
         set('peerNotice',e.status==='escaped'?'对手已撤离':'对手已离开')
@@ -364,10 +368,18 @@ export function makeHud(index,online,sound=playSound){
       set('distance','撤离点 · '+Math.round(Math.hypot(dx,dz))+' m')
     }
     const touch=$('field').classList.contains('touch')
-    const prompt=me.near==='cache'?'物资箱':'守卫背包 · 会报警'
+    const rival=me.near==='rival'
+    const prompt=me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
     let hint='',progress=0
-    if(me.inExit){
-      hint=me.bag.length?'撤离中 · 保持在圈内 '+Math.ceil(3-me.extract*3)+'s':'空背包 · 请先搜索物资'
+    const pickup=me.near && !treating && !me.reload && !me.swap && !me.cycle && !focusing
+    if(me.inExit && (me.bag.length || !pickup)){
+      const left=Math.max(0,Math.ceil(3-me.extract*3))
+      hint=me.bag.length?'撤离中 · 保持在圈内 '+left+'s':'空背包 · 请先搜索物资'
+      if(rival && pickup && me.bag.length){
+        const action=me.search?'回收中':me.releaseSearch?'松开再搜':me.bag.length>=CAPACITY && me.exchange==null?
+          (touch?'背包选换出':'Tab 选换出'):(touch?'长按搜索':'长按 E')
+        hint='撤离 '+left+'s · 对手背包 · '+action
+      }
       progress=me.extract
     }else if(treating){hint='治疗中 · 可移动';progress=1-me.heal/2}
     else if(me.reload){hint='更换弹匣';progress=reloadProgress(me)}
@@ -375,8 +387,12 @@ export function makeHud(index,online,sound=playSound){
     else if(me.cycle>0 && w.id==='sr'){hint='复进';progress=1-me.cycle/w.interval}
     else if(reading.seating){hint='更换弹匣 · 已可射击';progress=1}
     else if(me.near && (me.search || (!focusing && t-lastRound>.58))){
-      if(me.bag.length>=6)hint='背包已满'
-      else if(me.releaseSearch)hint='松开后再搜 · 背包会报警'
+      if(me.bag.length>=CAPACITY && me.exchange==null)hint=touch?'包满 · 点背包选换出':'包满 · Tab 选换出'
+      else if(me.releaseSearch)hint=rival?'松开后再搜 · 剩 '+me.rivalItems+' 件':'松开后再搜 · 背包会报警'
+      else if(me.exchange!=null){
+        const risk=me.near==='body'?' · 会报警':rival?' · 对手包':''
+        hint=(me.search?'比价中':touch?'长按搜索':'长按 E')+' · 换 '+me.bag[me.exchange].name+risk
+      }
       else hint=me.search>0?'正在搜索'+prompt:(touch?'长按搜索键 · ':'长按 E 搜索')+prompt
       progress=me.search
     }else if(!me.mag)hint=!me.reserve?trial?'弹药耗尽 · 请换枪':'弹药耗尽 · 搜索补给':touch?'请换弹':'按 R 换弹'

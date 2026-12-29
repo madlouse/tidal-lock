@@ -12,7 +12,7 @@ export function reachWeight(t){
 }
 export function searchBend(a,dt){
   const bend=a.bend||0
-  const target=a.search?reachWeight(a.search)*(a.near==='body'?1:-1):0
+  const target=a.search?reachWeight(a.search)*(a.near==='body'||a.near==='rival'?1:-1):0
   // A re-press starts an empty meter immediately. The player still
   // has to straighten up before changing the direction of the reach.
   const rate=bend<0?4.4:6

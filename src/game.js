@@ -3,7 +3,8 @@ import { startDisplay, submitter } from './display.js'
 import { setUpRange } from './range.js'
 import { step, createGame } from './sim.js'
 import { profile, save, clock } from './profile.js'
-import { backpackContents } from './backpack.js'
+import { backpackContents, bindCargo } from './backpack.js'
+import { exchangeSlot } from './cargo.js'
 import { controls } from './controls.js'
 import { aimAmount } from './weapons.js'
 import { silence, unlock, equipAudio } from './audio.js'
@@ -51,6 +52,15 @@ export async function run(net,finish,trial,progress){
       $('roomVitals').classList.toggle('critical',me.hp<35)
     }
   }
+  // Send the intent with each held input until a search is settled.
+  // The authority advances the bag revision even if the original item wins.
+  let offer=null
+  function sample(dt){
+    const next=input.sample(dt)
+    if(exchangeSlot(state.players[index],offer)==null)offer=null
+    if(offer)next.offer=offer
+    return next
+  }
   function freeze(){
     trackFrame=false
     settling=true
@@ -58,7 +68,7 @@ export async function run(net,finish,trial,progress){
     if(!net)silence()
     input.reset()
     if(document.pointerLockElement===canvas)document.exitPointerLock()
-    if(net)net.connection.send(input.sample(0))
+    if(net)net.connection.send(sample(0))
   }
   function resume(){
     hide()
@@ -112,7 +122,8 @@ export async function run(net,finish,trial,progress){
     if(ended || fallAt!=null || trial)return
     freeze()
     const p=state.players[index]
-    show('行动背包'+onlineBar(),backpackContents(p,!!net),resume)
+    show('行动背包'+onlineBar(),backpackContents(p,!!net,offer),resume)
+    bindCargo($('sheet'),p,value=>{offer=value})
     if(net)syncStatus()
     $('resume').onclick=resume
   }
@@ -188,9 +199,9 @@ export async function run(net,finish,trial,progress){
       const connection=net.connection
       state=connection.state||state
       if(connection.lost && state.players[index].status==='alive')return end('lost')
-      connection.send(input.sample(dt))
+      connection.send(sample(dt))
       if(frozen)syncStatus()
-    } else if(!frozen && dt)step(state,[input.sample(dt)],dt)
+    } else if(!frozen && dt)step(state,[sample(dt)],dt)
     const status=state.players[index].status
     if(status!=='alive'){
       if(status!=='dead' || frozen || document.hidden)return end()

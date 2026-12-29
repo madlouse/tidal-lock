@@ -525,6 +525,16 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
 .packList .entry{padding:9px 2px}
 .packList .entry:first-child{border-top:1px solid var(--line)}
 .packStats b{font-variant-numeric:tabular-nums}
+.packList .offers button{width:100%;min-height:44px;gap:6px;outline-offset:-2px;touch-action:pan-y}
+.offers b{margin-left:auto}
+.offers small{padding:3px 6px;border:1px solid var(--line);white-space:nowrap}
+.offers button[aria-pressed=true]{background:#154640;box-shadow:inset 2px 0 var(--mint)}
+.offers button[aria-pressed=true] small{color:var(--mint);border-color:var(--mint)}
+.offers button[aria-pressed=true] span{padding-left:5px}
+@media(max-width:585px) and (max-height:465px){
+  .packList .offers button{font-size:13px;gap:3px}
+  .offers small{padding:3px}
+}
 @media(max-height:610px),(max-width:480px){
   #sheet:has(.packList){padding:7px 16px 13px;gap:10px}
   #sheet:has(.packList) h2{font-size:19px;padding-bottom:0}
@@ -538,6 +548,7 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
   #sheet:has(.packList){padding:1px 15px 10px;gap:7px}
   .packStats span{display:flex;gap:10px;align-items:center}
   .packList section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+  .packList section.offers{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:0 12px}
   .packList .entry{padding-block:4px}
   .packList .entry:first-child{border-top:0}
   .packList .entry:only-child{grid-column:1/-1}
