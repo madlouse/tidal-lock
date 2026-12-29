@@ -1,0 +1,26 @@
+[
+  [
+    9209.10000038147,
+    "pointerlockchange",
+    "world",
+    true
+  ],
+  [
+    9923.200000286102,
+    "pointerlockchange",
+    null,
+    true
+  ],
+  [
+    10433.200000286102,
+    "pointerlockchange",
+    "world",
+    true
+  ],
+  [
+    10633.60000038147,
+    "pointerlockchange",
+    null,
+    false
+  ]
+]
