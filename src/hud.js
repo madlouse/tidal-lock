@@ -3,7 +3,7 @@ import { EXITS, BOUNDS } from './map.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
 import { dispatch, burstTiming, gearCues, spatialCue, sniperWarning, reflections } from './dispatch.js'
-import { magazineReadout } from './presentation.js'
+import { aidReadout, magazineReadout } from './presentation.js'
 import { sound as playSound } from './audio.js'
 import { weapon, SLOTS, SWAP, SCOPE_RETURN, ROLE_LABEL, reloadProgress } from './weapons.js'
 import { LEVELS } from './challenge.js'
@@ -37,6 +37,7 @@ export function makeHud(index,online,sound=playSound){
       </svg>
       <div id="task"><span id="hint"></span><div id="meter"></div></div>
       <div class="vitals"><div><b class="health">✚</b> <b id="hp"></b><span class="max" id="capacity">/ 100</span>
+        <span id="aidHint" role="status" hidden></span>
         <span id="treatment" hidden>治疗中<span id="treatmentBar" role="progressbar" aria-label="治疗进度"></span></span>
         <div class="med">${icon('Cross')}<strong id="meds"></strong><kbd>Q</kbd></div></div>
          <div class="bar"><div id="wound"></div><div id="life"></div></div></div>
@@ -48,7 +49,7 @@ export function makeHud(index,online,sound=playSound){
       <div class="keys" id="keyGuide"><b>WASD</b> 移动　 <b>Shift</b> 冲刺　 <b>右键</b> 瞄准　 <b>1 / 2 / 3</b> 换枪</div>
       <div class="touchKeys"><div id="pad"><div id="nub"></div></div>
         <button data-input="reload" aria-label="换弹">${icon('RotateCw')}</button>
-        <button data-input="heal" aria-label="治疗">${icon('Cross')}</button>
+        <button id="useAid" data-input="heal" aria-label="治疗">${icon('Cross')}</button>
         <button data-input="fire" aria-label="开火">${icon('Target')}</button>
         <button data-input="ads" id="aimBtn" aria-label="瞄准">${icon('Focus')}</button>
         <button data-input="search" aria-label="搜索">${icon('PackageOpen')}</button>
@@ -59,7 +60,7 @@ export function makeHud(index,online,sound=playSound){
   const scope=scopeGlass($('scope'),prepareGlass),sampleGlass=scopeReading(index)
   const map=chart($('radar'),index)
   let targets,woundedFrom=0,previousHp=100,engaged=false
-  let impact,glassHit=false,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
+  let impact,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
   let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,lastSeal=-10
   // The other player can leave in the same snapshot as a hit or pickup.
   // Give that event its own lifetime, in either order. Neither motion nor
@@ -69,7 +70,8 @@ export function makeHud(index,online,sound=playSound){
   const bruise=$('damage'),vitals=$('hp').closest('.vitals')
   let strength=0
   const comms=dispatch(),nearby=gearCues(),rounds=burstTiming()
-  const magazine=magazineReadout()
+  const magazine=magazineReadout(),aid=aidReadout()
+  const aidButton=$('useAid'),aidHint=$('aidHint')
   const target=EXITS[index]
   const note=(msg,t,duration=2,color='white',pickup)=>{
     if(pickup){
@@ -185,7 +187,6 @@ export function makeHud(index,online,sound=playSound){
         }
         if(e.who===index && e.target!==null){
           impact=e
-          glassHit=!!frame?.scoped
           impactAt=t
           flash=e.kill?'#ff6648':e.head?'#ffbd65':'white'
           amount=(e.head?'头部  ':'')+e.damage
@@ -226,6 +227,7 @@ export function makeHud(index,online,sound=playSound){
     $('direction').style.transform='translate(-50%,-50%) rotate('+arc+'rad)'
     if(dead){
       $('field').classList.add('fallen')
+      vitals.classList.remove('rescue')
       set('hp',0)
       $('life').style.width=$('wound').style.width='0%'
       $('whiz').hidden=true
@@ -233,6 +235,7 @@ export function makeHud(index,online,sound=playSound){
       // dressing. Never keep its timer running beside zero health.
       $('treatment').hidden=true
       $('capacity').hidden=false
+      aidHint.hidden=true
       if(me.defeatedBy){
         const {role,weapon:id,distance}=me.defeatedBy
         set('lastHit',(ROLE_LABEL[role]||'对手')+'　/　'+weapon(id).name+'　·　'+distance+' m')
@@ -266,9 +269,9 @@ export function makeHud(index,online,sound=playSound){
     const reply=hitResponse(t-impactAt,missed)
     const marker=reply && impactPosition(frame,impact,innerWidth,innerHeight)
     $('hit').hidden=!marker || !reply.pulse
-    // Finish the short confirmation pulse, but do not leave a floating
-    // damage label on open sky as the rifle drops out of magnification.
-    $('hitText').hidden=!marker || (glassHit && !frame?.scoped && !reply.pulse)
+    // The receipt stays on the world hit as the bolt moves the glass.
+    // Only a visible point is labelled, even during a quick pan.
+    $('hitText').hidden=!marker
     if(marker){
       for(const el of [$('hit'),$('hitText')]){
         el.style.left=50+marker.x*50+'%'
@@ -308,14 +311,37 @@ export function makeHud(index,online,sound=playSound){
     const percent=Math.round(100*(1-me.heal/2))
     if(treating)$('aidArc').setAttribute('stroke-dashoffset',100-percent)
     const dressing=me.inExit && treating
-    $('capacity').hidden=dressing
+    const {reason,hint:why}=aid(me,t,view.aidPress)
+    // Highlight a usable dressing, never prompt for an empty kit or
+    // steal attention while the player is already treating a wound.
+    const rescue=me.hp<=25 && !reason && !trial
+    vitals.classList.toggle('rescue',rescue)
+    aidButton.classList.toggle('rescue',rescue)
+    if(rescue){
+      // Use match time so pause, reduced motion and playback agree.
+      const glow=view.reduced?.5:.5+.5*Math.cos(t*5.2)
+      const amount=(.28+.52*glow).toFixed(2)
+      vitals.style.setProperty('--glow',amount)
+      aidButton.style.setProperty('--glow',amount)
+    }
+    if(aidButton.dataset.reason!==reason){
+      aidButton.dataset.reason=reason
+      aidButton.setAttribute('aria-description',reason||'恢复最多 50 点生命')
+      vitals.classList.toggle('unavailable',!!reason && !treating)
+    }
+    // Borrow only the space normally used by /100. Keep loot, hit,
+    // extraction and dressing indications legible on narrow displays.
+    aidHint.hidden=!why
+    set('aidHint',why)
+    $('capacity').hidden=dressing || !!why
     $('treatment').hidden=!dressing
     if(dressing){
       $('treatmentBar').style.setProperty('--progress',percent+'%')
       $('treatmentBar').setAttribute('aria-valuenow',percent)
     }
     previousHp=me.hp
-    const tail=Math.min(1,Math.max(0,(injury+.58-t)/.34))
+    const lifetime=me.hp<35 ? .31 : .51
+    const tail=Math.min(1,Math.max(0,(lifetime-since)/.29))
     $('wound').style.width=me.hp+Math.max(0,woundedFrom-me.hp)*tail+'%'
     $('life').style.width=me.hp+'%'
     $('life').style.background=me.hp<35?'#ff6445':'var(--mint)'

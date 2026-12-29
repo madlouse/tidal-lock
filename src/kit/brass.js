@@ -23,6 +23,9 @@ function caseMesh(tall,neck){
   for(let i=0;i<=20;i++)for(const [x,y,tint] of rings){
     const shine=1+.082*Math.sin(3*i*Math.PI/5+y)+.059*Math.cos(i*Math.PI/2+x)
     color.setHex(tint).multiplyScalar(shine)
+    const grey=.22*color.r+.69*color.g+.09*color.b
+    color.r+=.153*(grey-color.r)
+    color.b+=.18*(grey-color.b)
     const v=y < -11.5 ? .008+.185*x/5 : .217+.75*(y+11.5)/23.5
     uv.setY(paint.length/3,Math.min(.997,v))
     paint.push(color.r,color.g,color.b)
@@ -76,9 +79,9 @@ export function spentCases(){
       vec3 r=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
       float sky=smoothstep(-.02,.24,r.y);
       vec3 ambient=mix(vec3(.105,.082,.056),vec3(.61,.75,.81),sky);
-      outgoingLight+=diffuseColor.rgb*ambient*.92;
+      outgoingLight+=diffuseColor.rgb*ambient*.73;
       float sheen=exp(-45.*(r.y-.52)*(r.y-.52));
-      outgoingLight+=diffuseColor.rgb*sheen*.45;
+      outgoingLight+=diffuseColor.rgb*sheen*.36;
       outgoingLight/=1.+.53*max(0.,max(max(outgoingLight.r,outgoingLight.g),outgoingLight.b)-.74);
       #include <opaque_fragment>
     `)

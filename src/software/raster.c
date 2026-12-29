@@ -23,7 +23,8 @@ typedef struct {Face *face;float u,v;} Sample;
 static Face visible[65000];
 static Sample resolve[PIXELS];
 static int faceCount,settled,frozen,cachedW,cachedH;
-static int depthOnly;
+static int depthOnly,inFigure;
+static float fieldFocal;
 static word dockPixels[PIXELS];
 static float dockDepth[PIXELS];
 static Face *face(const Vertex *a,const Vertex *b,const Vertex *c){
@@ -97,8 +98,24 @@ INLINE v3 illuminate(Vertex *a,Vertex *b,Vertex *c,float o,float p,float q,float
   v3 local=a->local*o+b->local*p+c->local*q;
   v3 lit=a->lit*o+b->lit*p+c->lit*q;
   if(viewer)return displayLight(color,lit,local,norm,(int)(u*16),v,z,x,y);
-  color=weave(color,lit,local,norm,(int)(u*16),v,z,NIL);
-  if(material!=HELD)color=mix(color,fog,smooth(19,140,z));
+  int part=(int)(u*16);
+  color=weave(color,lit,local,norm,part,v,z,NIL);
+  if(material>=SENTRY && material<=SNIPER){
+    // Same projected fabric footprint as fieldDye in the WebGL path.
+    float span=z/fieldFocal;
+    float field=smooth(.011f,.063f,span);
+    if(part==6){
+      v3 red=color*1.58f+V(.392f,.015f,.006f);
+      color=mix(color,V(clamp(red.x),__builtin_fminf(red.y,.17f),__builtin_fminf(red.z,.09f)),field);
+    }else if(part==5){
+      color=mix(color,color*1.17f+visorRGB[material-PLAYER]*.16f,field);
+    }else color*=1.f-.39f*smooth(.028f,.102f,span);
+  }
+  if(material!=HELD){
+    float mist=smooth(19,140,z);
+    if(material>=SENTRY)mist*=1.f-.48f*smooth(.026f,.106f,z/fieldFocal);
+    color=mix(color,fog,mist);
+  }
   return color;
 }
 // For opaque layers the last depth winner shades once. Until resolve,
@@ -122,15 +139,17 @@ static void triangle(Vertex *a,Vertex *b,Vertex *c){
   float ux=b->x-a->x,uy=b->y-a->y,vx=c->x-a->x,vy=c->y-a->y;
   float area=ux*vy-uy*vx;
   if(area<1.e-7f)return;
+  // Many subpixel parts cover no sample centres along one axis.
   int xmin=(int)__builtin_ceilf(min3(a->x,b->x,c->x)-.5f);
   int xmax=(int)floor32(max3(a->x,b->x,c->x)-.5f);
+  if(xmin<0)xmin=0;
+  if(xmax>=width)xmax=width-1;
+  if(xmin>xmax)return;
   int ymin=(int)__builtin_ceilf(min3(a->y,b->y,c->y)-.5f);
   int ymax=(int)floor32(max3(a->y,b->y,c->y)-.5f);
-  if(xmin<0)xmin=0;
   if(ymin<0)ymin=0;
-  if(xmax>=width)xmax=width-1;
   if(ymax>=height)ymax=height-1;
-  if(xmin>xmax || ymin>ymax)return;
+  if(ymin>ymax)return;
   float inv=1.f/area;
   Face *fragment=NIL;
   float dx1=vy*inv,dy1=-vx*inv,dx2=-uy*inv,dy2=ux*inv;
@@ -167,7 +186,9 @@ static void triangle(Vertex *a,Vertex *b,Vertex *c){
         if(cy+cx*lx<zbuffer[at]-.0002f)continue;
         float k1=lx*dx1+ly*dy1,k2=lx*dx2+ly*dy2;
         float k0=1-k1-k2;
-        if(min3(k0,k1,k2)<-.000006f)continue;
+        // Reject all three edges together. Keep the same tolerance
+        // on the panel shared with its adjacent triangles.
+        if((k0<-.000006f)|(k1<-.000006f)|(k2<-.000006f))continue;
         float o=baseR*k0,p=b->r*k1,q=c->r*k2;
         float r=o+p+q;
         if(r<=zbuffer[at] || r<1.f/far)continue;
@@ -191,7 +212,7 @@ static void triangle(Vertex *a,Vertex *b,Vertex *c){
       float lx=x+.5f-a->x;
       float k1=lx*dx1+ly*dy1,k2=lx*dx2+ly*dy2;
       float k0=1-k1-k2;
-      if(min3(k0,k1,k2)<-.000006f)continue;
+      if((k0<-.000006f)|(k1<-.000006f)|(k2<-.000006f))continue;
       int at=y*width+x;
       float o=a->r*k0,p=b->r*k1,q=c->r*k2;
       float r=o+p+q;
@@ -209,7 +230,7 @@ static void triangle(Vertex *a,Vertex *b,Vertex *c){
       if(material==HELD && (pupil.z>0 || focus>0)){
         float du=(x+.5f-sx)/fx,dv=(y+.5f-sy)/fy;
         if(pupil.z>0 && sq(du-pupil.x)+sq(dv-pupil.y)<sq(pupil.z))continue;
-        if(focus>0)alpha=1.f+(smooth(.022f,.154f,sqrtf32(du*du+dv*dv))-1.f)*focus;
+        if(focus>0)alpha=1.f+(smooth(.016f,.083f,sqrtf32(du*du+dv*dv))-1.f)*focus;
       }
       if(!settled)resolve[at].face=NIL;
       if(deferKit){
@@ -358,9 +379,10 @@ static void dock(const float *data,int count,const word *indices,int size,v3 ori
 
 static void viewport(int w,int h){
   width=w;height=h;
-  faceCount=settled=frozen=0;
+  faceCount=settled=frozen=inFigure=0;
   sx=.5f*w;sy=.5f*h;
   fx=uniforms[16]*sx;fy=uniforms[17]*sy;
+  fieldFocal=fy;
   close=uniforms[18];far=uniforms[19];
   right=read3(uniforms);up=read3(uniforms+4);
   back=read3(uniforms+8);eye=read3(uniforms+12);
@@ -392,6 +414,7 @@ EX(draw) void draw(int kind,const float *data,int count,const word *indices,int 
                    word *texture,int texSide){
   if(count>VERTICES || count<=0 || size<3 || size%3)__builtin_trap();
   if(inspecting && (kind<PLAYER || kind>SNIPER))__builtin_trap();
+  if(inFigure && (kind<SENTRY || kind>SNIPER))__builtin_trap();
   // Keep the dock deferred through the actors and opaque equipment.
   // A transparent reticle must read the finished colour under every hit.
   if(kind==HELD && uniforms[51]>0 && !settled)applyDock();
@@ -448,6 +471,78 @@ EX(reflectCoast) void reflectCoast(int w,int h,word *image,float *depth,
   draw(COAST,vertices,count,indices,size,NIL,0);
   pixels=frameColor;zbuffer=frameDepth;
 }
+// Small figures need more than one sample across an armband. Run the
+// existing triangle and lighting code at twice the linear resolution
+// only inside this actor's projected bounds. Initialise all four depths
+// from the same opaque scene, without resolving the rest of the dock.
+#define PATCH_SIDE 112
+#define PATCH_CELLS (PATCH_SIDE*PATCH_SIDE*4)
+static word detailRGB[PATCH_CELLS];
+static float detailDepth[PATCH_CELLS];
+static int patchX,patchY,sceneW,sceneH,wasSettled;
+INLINE int fitsPatch(int x,int y,int w,int h){
+  return !inspecting && pixels==frameColor && w>0 && h>0 && w<=PATCH_SIDE &&
+    h<=PATCH_SIDE && x>=0 && y>=0 && x<=width-w && y<=height-h;
+}
+// The box encloses the entire posed figure, including equipment.
+// Require an unbroken nearer surface before skipping even one triangle.
+EX(behindCover) int behindCover(int x,int y,int w,int h,float nearest){
+  if(!fitsPatch(x,y,w,h) || !(nearest>close && nearest<far))return 0;
+  float limit=1.0006f/nearest+.00001f;
+  for(int j=0;j<h;j++){
+    const float *row=zbuffer+width*(y+j)+x;
+    for(int i=0;i<w;i++)if(row[i]<limit)return 0;
+  }
+  return 1;
+}
+EX(beginFigure) int beginFigure(int x,int y,int w,int h){
+  if(!fitsPatch(x,y,w,h))return 0;
+  inFigure=1;
+  patchX=x;patchY=y;sceneW=width;sceneH=height;wasSettled=settled;
+  for(int j=0;j<h;j++){
+    float *src=frameDepth+(y+j)*width+x,*p=detailDepth+4*j*w;
+    for(int i=0;i<w;i++)p[2*i]=p[2*i+1]=src[i];
+    __builtin_memcpy(p+2*w,p,2*w*sizeof(float));
+  }
+  __builtin_memset(detailRGB,0,4*w*h*sizeof(word));
+  pixels=detailRGB;zbuffer=detailDepth;settled=1;
+  width=w*2;height=h*2;sx=(sx-x)*2;sy=(sy-y)*2;fx*=2;fy*=2;
+  return 1;
+}
+EX(endFigure) void endFigure(void){
+  if(pixels!=detailRGB)__builtin_trap();
+  inFigure=0;
+  int w=width/2,h=height/2;
+  width=sceneW;height=sceneH;sx=sx*.5f+patchX;sy=sy*.5f+patchY;fx*=.5f;fy*=.5f;
+  pixels=frameColor;zbuffer=frameDepth;settled=wasSettled;
+  for(int j=0;j<h;j++)for(int i=0;i<w;i++){
+    int u=(2*j*w+i)*2;
+    word a=detailRGB[u],b=detailRGB[u+1],c=detailRGB[u+2*w],d=detailRGB[u+2*w+1];
+    if(!(a|b|c|d))continue;
+    int x=patchX+i,y=patchY+j,at=y*width+x;
+    float r=zbuffer[at];
+    if(!a || !b || !c || !d){
+      word backColor;
+      if(!r)backColor=sky(direction(x+.5f,y+.5f));
+      else if(!settled && resolve[at].face){
+        Sample source=resolve[at];
+        backColor=shadeDock(source.face,x,y,source.u,source.v,r);
+      }else backColor=pixels[at];
+      if(!a)a=backColor;
+      if(!b)b=backColor;
+      if(!c)c=backColor;
+      if(!d)d=backColor;
+    }
+    if(!settled)resolve[at].face=NIL;
+    // Resolve in linear light so a thin sunlit edge or strip of
+    // reflective tape contributes its share of the pixel's energy.
+    pixels[at]=a==b && b==c && c==d ? a :
+      encode((unorm(a)+unorm(b)+unorm(c)+unorm(d))*.25f);
+    zbuffer[at]=__builtin_fmaxf(max3(detailDepth[u],detailDepth[u+1],detailDepth[u+2*w]),
+      detailDepth[u+2*w+1]);
+  }
+}
+
 EX(skyline) void skyline(void){
   if(frozen)return;
   for(int y=0;y<height;y++){

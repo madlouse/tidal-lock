@@ -90,6 +90,15 @@ INLINE void lightKit(v3 p,v3 n,int kind,v3 *color,v3 *high){
     +V(.59f,.73f,.86f)*(rim*(cloth?.036f:.051f)+(alloy?.006f:.002f))
     +V(1,.72f,.42f)*((alloy?.177f:.083f)*p8(beam)*beam*key)
     +V(1,.61f,.31f)*((.029f+.14f*rim)*direct);
+  if(material==HELD && alloy){
+    float upper=smooth(-.36f,.90f,n.y);
+    float band=smooth(-.08f,.61f,reflection.y);
+    float glaze=p8(clamp(dot(reflection,V(.437f,.467f,.765f))));
+    float roll=(.003f+.041f*band+.032f*glaze)*(.26f+.74f*upper);
+    *color*=.86f+.21f*upper;
+    *high+=V(.37f,.63f,.96f)*(roll*(.32f+.3f*uniforms[55]));
+    *high+=V(.015f,.019f,.024f)*clamp(.36f+edge)*(.13f+.76f*upper);
+  }
 }
 // Only the inspection light rig reads the close-range coating. In the
 // game the compiler removes this branch and the extra material outputs.
@@ -141,7 +150,7 @@ INLINE v3 weave(v3 c,v3 high,v3 local,v3 norm,int kind,float wear,float z,Coatin
     if(kind!=6)c=mix(c,coat?V(.28f,.21f,.12f):V(.072f,.058f,.039f),.23f*smooth(.50f,.79f,tex.x)*smooth(.58f,.76f,micro.w));
   }else{
     float scrape=(tex.w-.5f)*.81f+(tex.x-.5f)*.67f+(micro.w-.5f)*.31f;
-    c*=1.f+.56f*abrasions;
+    c*=1.f+((kind==3 || kind==4 || kind==7)?.265f:.56f)*abrasions;
     c+=(coat?V(.22f,.235f,.21f)*coat->wear:V(.092f,.096f,.10f)*smooth(.46f,.72f,scrape+.39f*wear))
       *((kind==3 || kind==4 || kind==7)?.223f:.047f);
   }
@@ -159,6 +168,29 @@ INLINE v3 weave(v3 c,v3 high,v3 local,v3 norm,int kind,float wear,float z,Coatin
     c*=material==PLAYER || material==HELD?V(1,.2195f,.0116f):V(1,.0307f,.0331f);
     c*=1-.34f*salt-.33f*grit;
     c=(c+V(.1f,.061f,.026f)*p4(thread)*sq(thread))*(coat?1.f:1.14f);
+  }
+  if(!coat && material==HELD){
+    // Keep the wear attached to the moving stock. The compressed
+    // viewmodel is 0.32 of its authored size. Fade the fine scratches
+    // first while preserving the broad scuffs on the receiver.
+    if(kind==3 || kind==4 || kind==7 || kind==2){
+      v4 score=yarn(.163f*p.z+.062f*p.x+.051f*p.y,2.46f*p.y-2.29f*p.x+.012f*p.z,lod);
+      float ridge=smooth(.106f,.64f,wear);
+      float rub=smooth(.37f,.69f,.43f*tex.x+.32f*tex.w+.26f*score.x);
+      float bare=smooth(.39f,.83f,score.w*.66f+tex.z*.34f);
+      float pass=1.f-smooth(.55f,2.9f,scale);
+      float nick=smooth(.674f,.842f,.59f*micro.x+.31f*score.w+.21f*tex.w)*pass;
+      float loss=ridge*(.102f+.71f*rub+.28f*bare)*(.59f+.41f*pass);
+      float fleck=smooth(.67f,.908f,rub*.39f+score.w*.64f+micro.z*.23f)*pass;
+      float scratch=(.2f*nick+.3f*fleck)*(.25f+.75f*ridge);
+      c*=.89f+.22f*rub+.43f*(score.w-.5f)*pass;
+      float light=__builtin_fminf(.54f,.20f+dot(c,V(1.8f,1.8f,1.8f)));
+      v3 worn=kind==2?V(.068f,.065f,.053f):V(.31f,.303f,.271f);
+      c+=worn*((.269f*loss+.565f*scratch)*light);
+    }else if(cloth || kind==12){
+      c*=.771f+.43f*thread+.27f*(micro.w-.5f);
+      c+=V(.016f,.014f,.011f)*smooth(.43f,.76f,tex.z)*thread;
+    }
   }
   if(kind==10)c*=2.1f;
   return c+high*(cloth?.77f:.9f);

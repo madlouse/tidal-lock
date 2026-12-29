@@ -10,8 +10,23 @@
 html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-height:44px}
 #localLab .exit{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:3px}
 #localLab .exit>a{padding:0 5px}
+#localLab #testResult>.exit{grid-column:1/-1;justify-content:start;gap:10px;flex-wrap:wrap}
+html:not([data-hosted]) #localLab #testExit{display:none}
 #localLab #testRaid,#localLab #testReturn,#localLab .cta{line-height:1.36}
 #localLab #readSample{flex:none;color:var(--mint);padding-inline:10px}
+#localLab #testCloud{flex:none;display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--mint);border-color:#65dcc975;background:#12433f70;padding-inline:12px}
+#localLab #testCloud svg{width:18px;height:18px}
+#localLab #testCloud:hover{background:#194b48;border-color:var(--mint)}
+@media(max-width:556px){
+  #localLab .lab-head:has(#testCloud:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+  #localLab .lab-head:has(#testCloud:not([hidden])) .lab-flag,#localLab #testCloud svg{display:none}
+  #localLab #testCloud{padding-inline:7px}
+  #localLab .lab-head:has(#testCloud:not([hidden])) h2{font-size:clamp(14px,4.5vw,18px)}
+}
+@media(max-width:320px){
+  #localLab .lab-head:has(#testCloud:not([hidden])) #scheme{font-size:0}
+  #localLab .lab-head #testQuality{font-size:12px}
+}
 #localLab #shareSample{min-width:44px;padding-inline:8px}
 #localLab .exportGroup button{min-height:44px}
 #localLab #shareTip:empty{display:none}
@@ -46,7 +61,6 @@ html[data-hosted] #localLab .out{display:inline-flex;align-items:center;min-heig
 @media(max-width:556px){
   #localLab .lab-head{flex-wrap:wrap;gap:4px 8px}
   #localLab .lab-head .exit:not([hidden]){order:1;width:100%;justify-content:start;margin:-4px 0 -4px -5px}
-  html:not([data-hosted]) #testExit{display:none}
 }
 @media(max-width:340px){
   #localLab #scheme{font-size:11px}
@@ -179,7 +193,8 @@ body:has(#probeTick:not([hidden])) #keyGuide{display:none}
 <dialog aria-labelledby="testTitle" id="localLab">
   <div class="lab-head"><div><span class="lab-flag">TIDAL LOCK　/　LOCAL</span><h2 id="testTitle">本机实战测试</h2></div>
     <div class="exit" id="testExit"><a class="out" href="/">正式大厅</a><a class="out" href="/compare.html" target="_blank" rel="noreferrer">画质对照 ↗</a></div>
-    <label id="scheme">画质　<select id="testQuality"><option value="auto">自动</option><option value="high">精细</option><option value="low">节能</option></select></label>
+    <button id="testCloud" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2v14h15M6 13V8m4 5V3m4 10V6"/></svg>对比云电脑</button>
+    <label id="scheme">画质　<select id="testQuality" aria-label="画质"><option value="auto">自动</option><option value="high">精细</option><option value="low">节能</option></select></label>
   </div>
   <div id="testIntro">
     <p>固定顺序测试开火、举镜、转向和换枪。先用自动画质，测完可换档对比。</p>
@@ -240,6 +255,7 @@ const ms=x=>x==null?'—':round(x)+'\u00a0ms'
 const clock=()=>performance.now()
 let run,last,auto=false,opening
 const historyByMode=new Map(),curves=new Map()
+const cloudTrials=CLOUD_TRIALS
 let sampleId=0
 function remember(data){
   if(!data.requested || data.interrupted || data.resized || !data.gaps.length ||
@@ -296,7 +312,13 @@ function open(data){
   $('testAuto').hidden=$('scheme').hidden=(live||menu.open)&&!repeat
   $('testAuto').textContent=repeat?'结束本轮并重测':'试射采样 · 18 秒'
   $('testReturn').textContent=menu.open?'返回游戏菜单':'测试大厅'
-  $('testExit').hidden=live||menu.open
+  const exits=$('testExit')
+  exits.hidden=live||menu.open
+  // Reopening the last result from the test lobby also exposes both
+  // external links. Keep the header clear for the Cloud and quality controls.
+  if(data)$('testResult').append(exits)
+  else $('testCloud').before(exits)
+  $('testCloud').hidden=true
   if(data){
     const stat=describe(data)
     last=structuredClone({...data,activeMs:round(data.activeMs),summary:stat})
@@ -304,6 +326,7 @@ function open(data){
     const raid=raidTrace(data)
     $('readSample').hidden=!raid && (!curves.has(data.sampleId)||!!data.resumed||!!data.resized)
     $('readSample').textContent=!raid && curves.size>1?'对比':'看曲线'
+    $('testCloud').hidden=!cloudTrials.length || raid || $('readSample').hidden || !data.auto
     $('readerTitle').textContent=raid?'实战曲线':'试射曲线'
     $('shareTip').textContent=''
     $('shareSample').hidden=true
@@ -413,18 +436,23 @@ function open(data){
 }
 $('testReturn').onclick=()=>box.close()
 const reader=$('readDialog')
-$('readSample').onclick=()=>{
+let readerOrigin
+$('readSample').onclick=()=>showReader(false)
+$('testCloud').onclick=()=>showReader(true)
+function showReader(cloud){
+  readerOrigin=$(cloud?'testCloud':'readSample')
   const rows=raidTrace(last)?[{title:'手动实战',data:last}]:[...curves].map(([id,data])=>({title:'第 '+id+' 轮',data}))
+  if(!raidTrace(last))rows.push(...cloudTrials)
   const content=JSON.stringify(rows).replaceAll('<','\\u003c')
   const html=READER_DOCUMENT
   $('readFrame').srcdoc=html.replace('<script id="builtin" type="application/json">[]',
-    ()=>'<script id="builtin" data-trial type="application/json">'+content)
+    ()=>'<script id="builtin" data-trial'+(cloud?' data-pair':'')+' type="application/json">'+content)
   reader.showModal()
 }
 $('closeReader').onclick=()=>reader.close()
 reader.onclose=()=>{
   $('readFrame').removeAttribute('srcdoc')
-  if(box.open)$('readSample').focus({preventScroll:true})
+  if(box.open)readerOrigin?.focus({preventScroll:true})
 }
 function sampleFile(){
   const name=['Tidal-Lock',last.resolution.join('x'),last.requested,last.sampleId||'manual'].join('-')

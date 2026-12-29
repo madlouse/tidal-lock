@@ -90,6 +90,13 @@ export function aimAmount(p,previous,dt) {
     // and precision still end on the very first frame without p.ads.
     if(p.weapon==='sr' && !p.swap && !p.reload && !p.heal && !p.sprint)
       return Math.max(0,previous-3.5*dt)
+    if(p.weapon!=='sr' && !p.swap && !p.heal && !p.sprint){
+      if(previous<=0 || !dt)return previous
+      // Invert the same smoothstep used for raising. An interrupted lift
+      // starts from its current phase, with no fresh delay or overshoot.
+      const phase=.5-Math.sin(Math.asin(1-2*previous)/3)
+      return ease(phase-dt/(p.weapon==='smg'?.14:.16))
+    }
     const amount=previous*Math.exp(-dt*19)
     return amount<.0005?0:amount
   }

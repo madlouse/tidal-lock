@@ -8,6 +8,8 @@ test.beforeEach(async ({page}) => {
   // The sound button is initialized by the app after the module graph loads.
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true')
   await expect(page.locator('#field')).toBeHidden()
+  await expect(page.locator('#port')).toBeVisible()
+  expect(await page.locator('#port').evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true)
 })
 
 test.afterEach(async ({page}) => {
@@ -104,6 +106,47 @@ test('J6 · 静音与画质、灵敏度可修改，刷新后仍保留', async ({
   await audio.check()
   await page.getByRole('button',{name:'完成'}).click()
   await expect(sound).toHaveAttribute('aria-pressed','true')
+})
+
+test('J6 · 分屏和收起地址栏后，标题避开人物，主操作仍能点中', async ({page}) => {
+  await page.evaluate(()=>document.fonts.ready)
+  for(const [width,height,top=0,bottom=0] of [
+    [600,601,24,20],[480,481,24,20],[375,523,44,34],[390,459,42,21],
+    [320,350,24,20],[320,284,24,20],[485,475],[568,266],[667,365,24,20],
+    [844,390,24,20],[1512,621],[1280,720]
+  ]){
+    await page.setViewportSize({width,height})
+    const problems=await page.evaluate(({top,bottom})=>{
+      document.documentElement.style.cssText='--safe-top:'+top+'px;--safe-bottom:'+bottom+'px'
+      const failures=[]
+      const rect=n=>n.getBoundingClientRect()
+      const blocks=[...document.querySelectorAll('#home button,.brand,header img')].filter(b=>b.offsetWidth)
+      for(const [i,node] of blocks.entries()){
+        const a=rect(node),name=node.id||node.tagName
+        if(a.top<top-1 || a.bottom>innerHeight-bottom+1 || a.left<0 || a.right>innerWidth+1)failures.push(name+' clipped')
+        if(node.tagName==='BUTTON' && !node.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)))
+          failures.push(name+' covered')
+        for(const other of blocks.slice(i+1)){
+          const b=rect(other)
+          if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)
+            failures.push(name+' overlaps '+(other.id||other.tagName))
+        }
+      }
+      const plan=document.getElementById('deployPlan')
+      if(plan.scrollWidth>plan.clientWidth+2)failures.push('loadout overflows')
+      // The visor of the actual 1672 × 941 cover, before object-fit.
+      const image=document.getElementById('port'),p=rect(image)
+      const scale=Math.max(p.width/image.naturalWidth,p.height/image.naturalHeight)
+      const x=p.left+(p.width-image.naturalWidth*scale)*parseFloat(getComputedStyle(image).objectPosition)/100+1201*scale
+      const y=p.top+182*scale
+      if(x<0 || x>innerWidth || y<rect(document.querySelector('header')).bottom)failures.push('visor cropped')
+      const title=rect(document.querySelector('h1'))
+      if(x+55*scale>=title.left && x-55*scale<=title.right && y+24*scale>=title.top && y-24*scale<=title.bottom)
+        failures.push('title covers visor')
+      return failures
+    },{top,bottom})
+    expect(problems,width+'x'+height).toEqual([])
+  }
 })
 
 test.describe('触屏大厅', () => {

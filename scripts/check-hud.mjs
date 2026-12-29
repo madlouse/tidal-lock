@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import assert from 'node:assert/strict'
 
 const sizes=[[320,568],[320,640],[350,580],[360,640],[370,740],[375,812],[375,667],[390,844],[412,615],[412,915],[428,926],[540,720],[540,960],[541,813],[640,768],[720,960],[760,1080],
-  [558,320],[568,320],[610,344],[640,360],[667,375],[740,360],[844,390],[932,430],[1024,768],
+  [667,287],[558,320],[568,320],[610,344],[640,360],[667,375],[740,360],[844,390],[932,430],[1024,768],
   [720,720],[762,1024],[768,1024],[800,600],[980,720],[1080,768],[960,540],[980,560],[1024,600],[1152,648],[1170,690],
   [1280,720],[1440,900],[2560,1440]]
 // CSS pixel insets. Include a one-sided display cutout and a tablet status bar.
@@ -77,11 +77,28 @@ try{
       let count=0
       for(const touch of [true,false]){
         let priorX
-        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+        for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','scope','raider-scope','empty-scope','extract','aid-full','aid-reload','aid-empty','aid-swap','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
           'pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
           const title=(touch?'touch':'keys')+'-'+label
+          if((label.startsWith('aid-') || label==='treat') && document.querySelector('.vitals.rescue,#useAid.rescue'))
+            issues.push({title,problem:'unavailable treatment is pulsing'})
+          if(label.startsWith('aid-')){
+            const expected={'aid-full':'已满血','aid-empty':'无药包','aid-swap':'换枪中','aid-reload':'换弹中'}[label]
+            const hint=document.getElementById('aidHint'),btn=document.getElementById('useAid')
+            if(hint.hidden || hint.innerText!==expected || btn.dataset.reason!==expected ||
+               btn.getAttribute('aria-description')!==expected || !document.getElementById('capacity').hidden ||
+               !document.getElementById('firstAid').hasAttribute('hidden') || !document.querySelector('.vitals.unavailable'))
+              issues.push({title,problem:'incorrect unavailable treatment cue'})
+          }
+          if(label==='crossfire'){
+            const box=id=>document.getElementById(id).getBoundingClientRect()
+            const life=box('life'),lost=box('wound')
+            if(lost.width<=life.width || lost.height>life.height*.4 || Math.abs(lost.bottom-life.bottom)>.1 ||
+               Math.abs(life.width/lost.width-.24)>.002 || document.querySelector('.vitals.unavailable'))
+              issues.push({title,problem:'incorrect recent damage trace'})
+          }
           if(label.startsWith('peer-')){
             const root=document.getElementById('message')
             const line=root.innerText.replace(/\s+/gu,'')
@@ -180,7 +197,7 @@ try{
             const miss=document.getElementById('whiz')
             if(!(dx>0 && dy<0 && Math.abs(dx+dy)<.02*innerWidth) ||
                miss.hidden || !miss.style.transform.includes('rotate(-') ||
-               !document.querySelector('.vitals.critical') ||
+               !document.querySelector('.vitals.critical.rescue') || !document.querySelector('#useAid.rescue') ||
                Math.abs(Number(hurt.opacity)-(touch ? .58 : 1))>.01)
               issues.push({title,problem:'wrong impact bearing, near miss or reduced flash'})
           }
@@ -224,7 +241,7 @@ try{
       record.count++
       record.sizes.add(size)
     }
-    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','peer-late','peer-scope','peer-loot','crossfire','double-lock','extract','lost-heal','moving-heal','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
+    if(out && [320,568,740,844,1280].includes(width))for(const view of ['entry','scope','peer-late','peer-scope','peer-loot','crossfire','double-lock','extract','aid-full','aid-empty','lost-heal','moving-heal','treat','range-scope','down-left','down-glass','pack','pack-held','pack-open','pack-other']){
       await page.evaluate(label=>window.layout(label,true),view)
       await page.screenshot({path:join(out,(width===320 && height===640?'320x640':size)+'-'+view+'.png')})
     }

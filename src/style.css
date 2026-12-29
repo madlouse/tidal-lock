@@ -22,7 +22,13 @@ svg{width:1.32em;height:1.32em;flex:none;stroke-width:1.9}
 /* Keep the helmet behind the glass edge and the visor below the
    navigation bar, even on extra-wide phones and inset displays. */
 #home{isolation:isolate;--bar:clamp(66px,9.7vh,100px);--overlap:min(2.8vw,5vh);--anchor:50%;background:#061316}
-#home:after{content:"";position:absolute;inset:calc(var(--bar) + var(--safe-top) - var(--overlap)) 0 0;z-index:-2;background:url('/port.webp') var(--anchor) top / cover no-repeat}
+/* Keep the loaded image when the lobby is hidden for a round. A CSS
+   background can be released and revalidated on the first frame back. */
+#port{
+ --start:calc(var(--bar) + var(--safe-top) - var(--overlap));
+ position:absolute;top:var(--start);left:0;z-index:-2;width:100%;height:calc(100% - var(--start));
+ object-fit:cover;object-position:var(--anchor) top;pointer-events:none
+}
 #home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#031012aa,transparent 19%,transparent 65%,#021013a1),linear-gradient(85deg,#04131789,transparent 64%)}
 @media(orientation:portrait){
   #home{--anchor:83%;--overlap:4.1vh}
@@ -149,7 +155,7 @@ input[type=text]{background:#112125;width:100%;height:54px;border:1px solid var(
 }
 @media(max-width:600px) and (orientation:portrait){
  #home{--anchor:74%;--overlap:4vh}
- #home:after{background-size:auto 78%}
+ #port{height:calc((100% - var(--start)) * .78)}
  #home:before{background:linear-gradient(180deg,transparent 25%,#061316 79%),linear-gradient(85deg,#03101299,transparent 72%)}
  h1{font-size:16.9vw}
  .brand p{font-size:3.4vw}
@@ -167,7 +173,6 @@ input[type=text]{background:#112125;width:100%;height:54px;border:1px solid var(
  :root{--bottom:7vh}
  #home{--bar:48px}
  header img{width:37px}
- .brand{top:22%}
  .brand p{margin-top:7px;font-size:13px}
  .eyebrow{font-size:12px;margin-bottom:5px}
  h1{font-size:14vh}
@@ -230,11 +235,76 @@ input[type=text]{background:#112125;width:100%;height:54px;border:1px solid var(
  .guns label{padding-inline:0}
 }
 @media(max-height:620px) and (orientation:landscape){
- .brand{top:18%;bottom:auto}
+ .brand{top:max(18%, calc(60px + var(--safe-top)));bottom:auto}
  .brand p{display:none}
  .modes{margin-bottom:6px}
- #deployPlan{min-height:34px;margin-bottom:6px;font-size:12px}
+ #deployPlan{min-height:34px;margin-bottom:6px;font-size:12px;gap:5px;padding-inline:9px}
  .brief{bottom:max(var(--bottom), var(--safe-bottom))}
+}
+
+@media(max-height:343px) and (orientation:landscape){
+ .eyebrow{display:none}
+}
+@media(min-width:761px) and (min-height:621px) and (max-height:710px){
+ .brand{top:24%}
+}
+/* Short portrait windows include phone browser bars and narrow split views.
+   Keep the title to the left of the face and stack the actual touch targets. */
+@media(max-width:600px) and (orientation:portrait) and (max-height:700px){
+ #home{--bar:50px;--bottom:4vh;--anchor:70%}
+ .brand{margin-bottom:2.7vh}
+ .brand h1{font-size:min(13vw,11vh)}
+ .brand p{margin-top:.7em;font-size:min(3.25vw,15px)}
+ .eyebrow{font-size:clamp(10px,3.1vw,13px);gap:12px}
+ .brief{height:clamp(44px,8.1vh,55px);margin-bottom:10px}
+ .modes{margin-bottom:10px}
+ .modes button{min-height:46px}
+ #deployPlan{margin-bottom:10px}
+ #go{height:clamp(52px,9vh,64px);font-size:22px}
+}
+@media(max-width:600px) and (orientation:portrait) and (max-height:520px){
+ .brand p{display:none}
+ .brand{margin-bottom:10px}
+ #home{--bottom:3vh}
+ .brief,.modes,#deployPlan{margin-bottom:6px}
+ .modes button,#deployPlan{min-height:42px}
+ .brief{height:42px}
+ #go{height:48px;font-size:20px}
+}
+@media(max-width:565px) and (orientation:landscape){
+ #home{--inset:4vw;--bottom:4vh;--bar:48px}
+ .deploy{width:min(292px,60vw)}
+ .brief{width:30vw;height:66px}
+ .brief-arrow{right:.32em}
+ header img{display:none}
+ nav{gap:3vw;font-size:13px}
+ .tools{gap:0}
+ #deployPlan{padding-inline:7px}
+ #deployPlan svg:first-child{display:none}
+ .modes button{font-size:13px}
+}
+@media(max-width:469px) and (orientation:landscape),(max-height:399px) and (orientation:portrait){
+ #home{--bar:48px;--bottom:3vh;--inset:5vw;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:max(var(--bottom), var(--safe-bottom))}
+ header{flex:none;width:100%}
+ .brand,.brief,.deploy{position:relative;inset:auto;flex:none;margin-left:max(var(--inset), var(--safe-left))}
+ .brand{margin-top:auto;margin-bottom:auto}
+ .brand h1{font-size:clamp(22px,min(12.8vw,11.8vh, (100vh - 210px - var(--safe-top) - var(--safe-bottom)) * .78),50px)}
+ .eyebrow,.brand p{display:none}
+ .brief,.deploy{width:min(90vw,360px)}
+ .brief{order:1;height:clamp(33px,10.5vh,44px);margin-bottom:5px;flex-direction:row;align-items:center;justify-content:flex-start;gap:13px}
+ .brief canvas{width:55%;left:auto;right:0}
+ .brief strong{font-size:16px}
+ .deploy{order:2}
+ .modes,#deployPlan{margin-bottom:5px}
+ .modes button,#deployPlan{min-height:clamp(33px,10.5vh,44px);font-size:13px}
+ #go{height:clamp(40px,12.4vh,49px)}
+}
+@media(max-width:325px){
+ #deployPlan{font-size:12px;padding-inline:6px}
+ #deployPlan svg:last-child{display:none}
+ nav{gap:2.3vw}
+ .tools{gap:0}
+ .tools button{min-width:28px}
 }
 
 @media(max-height:630px) and (orientation:portrait){
@@ -300,6 +370,14 @@ dialog:has(.finalActions){max-height:min(94dvh,var(--dialog-h))}
  .breakdown .entry{font-size:14px;padding-block:3px}
  .breakdown .stats b{font-size:19px}
 }
+/* Keep the range report together above the fixed action row, including
+   landscape phones with the browser bars showing. */
+@media(min-width:541px) and (max-height:339px){
+ #sheet:has([data-finish=range]){gap:5px}
+ .breakdown:has(+ [data-finish=range]){gap:5px}
+ .breakdown:has(+ [data-finish=range]) .stats b{display:inline;margin-left:8px}
+ .breakdown:has(+ [data-finish=range]) .entry{padding-block:2px}
+}
 @media(max-width:360px){
  #sheet:has(.finalActions){padding-inline:12px}
  .finalActions{gap:6px}
@@ -319,6 +397,9 @@ dialog:has(.finalActions){max-height:min(94dvh,var(--dialog-h))}
 .moreControls>.grid+p{margin-top:14px}
 .pauseActions{display:grid;gap:12px;grid-template-columns:1.17fr 1fr}
 .pauseSound{font-size:14px;min-height:44px;border-top:1px solid var(--line)}
+.viewStats{display:grid;gap:1px;min-width:0}
+#scenePace{display:flex;flex-wrap:wrap;column-gap:10px;color:#c5dfe0}
+#scenePace span{white-space:nowrap}
 .pauseSound input{width:18px;height:18px}
 .pauseSound label{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;cursor:pointer}
 .pauseSound small{color:#aec6cd;font-size:12px;line-height:1.42;font-variant-numeric:tabular-nums;text-wrap:balance;word-break:keep-all}

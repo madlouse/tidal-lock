@@ -44,7 +44,7 @@ export function combatCamera(camera){
   const eye=new T.Vector3(),offset=new T.Vector3(),axis=new T.Vector3(),point=new T.Vector3()
   const clip=new T.Matrix4(),rise=new T.Vector3(),carry=new T.Vector3()
   const {smoothstep:smooth,damp}=T.MathUtils
-  let detail=0,scan=0,boom,wide,lastTime,blocked=false,close=false,behind=false
+  let detail=0,scan=0,boom,wide,presented,blocked=false,close=false,behind=false
   let previousHand,handSpeed=0
 
   return (state,index,view,ads,dt)=>{
@@ -57,8 +57,13 @@ export function combatCamera(camera){
     const sink=view.reduced?0:fall
     const hand=view.side===-1?-1:1
     const shoulder=!!view.third && !p.ads && !p.aiming && ads<.22
-    const elapsed=Math.max(dt,lastTime==null?0:state.time-lastTime)
-    lastTime=state.time
+    // Integrate each displayed interval once. The next simulation tick
+    // often overlaps two draws. Retain the authority's clock for a seek
+    // or stall, but don't pay for a packet already covered between draws.
+    presented??=state.time-dt
+    const gap=state.time-presented
+    const elapsed=gap>dt+.05?gap:dt
+    presented+=elapsed
     boom??=shoulder?1:0
     wide??=view.third?1:0
     let external=false
@@ -148,7 +153,10 @@ export function combatCamera(camera){
       offset.copy(carry).multiplyScalar(-(2.15-0.47*detail)*boom*(.35+.65*boom))
       offset.x+=bodyCos*(aside*arc)
       offset.z+=bodySin*(aside*arc)
-      offset.addScaledVector(rise,(height+.092*Math.sin(boom*Math.PI))*(1-(1-boom)**6.3))
+      // Follow a shallow arc over the crown as the eye catches the
+      // receiver. Never move the final shoulder or first-person sights.
+      const crown=1-smooth(boom,.408,.783)
+      offset.addScaledVector(rise,(height+(.092+.323*crown)*Math.sin(boom*Math.PI))*(1-(1-boom)**6.3))
       offset.multiplyScalar(limitArm(offset.x,offset.y,offset.z))
       external=!blocked && !close && boom>(behind?.47:.51) && offset.length()>.53
       behind=external

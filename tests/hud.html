@@ -112,6 +112,12 @@ window.layout=(name,touch)=>{
         events.push({...pickup,who:name==='pack-other'?1:0})
         if(name==='pack-both')events.push({...pickup,who:1})
       }
+    }else if(name.startsWith('aid-')){
+      if(name==='aid-empty')Object.assign(me,{hp:4,meds:0})
+      if(name==='aid-reload')Object.assign(me,{hp:97,reload:.23})
+      if(name==='aid-swap')Object.assign(me,{hp:9,swap:.4})
+      me.inExit=true
+      me.extract=.84
     }else if(name==='lost-heal'){
       Object.assign(me,{inExit:true,extract:.37,hp:5,meds:2,heal:.19,healPose:1})
       hud(state,events,0,false,[],false,camera,{side:1,third:true})
@@ -133,7 +139,7 @@ window.layout=(name,touch)=>{
       events.push({type:'shot',who:0,target:9,kill:true,weapon:'smg',hit:'cloth',damage:27})
     }
   }
-  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,reduced:touch && name==='crossfire'})
+  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,aidPress:+name.startsWith('aid-'),reduced:touch && name==='crossfire'})
   return sounds
 }
 </script>

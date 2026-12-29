@@ -132,6 +132,22 @@ test('shoulder motion accelerates from rest and follows the same path at 24–14
   }
 })
 
+test('a 60 Hz simulation and a 30 Hz room snapshot keep the same shoulder travel time',()=>{
+  for(const rate of [30,60])for(const hz of [24,30,60,90,120,144]){
+    const game=createGame(1,28),eye=camera(),compose=combatCamera(eye)
+    const view={third:true,side:1,yaw:0,pitch:0}
+    assert.ok(compose(game,0,view,0,0).external)
+    view.third=false
+    for(let n=1;n<=Math.ceil(hz*.2);n++){
+      game.time=Math.floor(n*rate/hz)/rate
+      const frame=compose(game,0,view,0,1/hz)
+      const boom=Math.max(0,1-n/(hz*.195))
+      near(eye.position.z-game.players[0].z,2.15*boom*(.35+.65*boom))
+      if(!boom)assert.ok(!frame.external && !frame.link)
+    }
+  }
+})
+
 test('a second shoulder tap carries velocity, and reduced motion snaps to the chosen side',()=>{
   const game=createGame(1,19),eye=camera(),compose=combatCamera(eye)
   const view={third:true,side:1,yaw:0,pitch:0}

@@ -194,6 +194,7 @@ test.describe('换防 · 双指操作',()=>{
     await expect(page.locator('.gestures svg')).toHaveCount(8)
     await expect(page.locator('#resume')).toBeInViewport({ratio:.98})
     await expect(page.locator('#abandon')).toBeInViewport({ratio:.98})
+    await expect(page.locator('#scenePace')).toHaveText(/^近 [\d.]+ 秒 · 场景 [\d.]+ 次\/秒 最长间隔 \d+ ms$/)
     await capture(page,'mobile-pause')
     await page.locator('#abandon').tap()
     await page.locator('#confirmLeave').tap()
@@ -411,6 +412,32 @@ test('J11 · 锁定鼠标可先观察，开枪前试射不计时',async({page,br
   await expect(page.locator('#world')).toHaveCount(0)
 })
 
+test('J11 · 主线程积压时，短点射按扳机起止时间结算',async({page})=>{
+  await load(page)
+  await page.locator('#deployPlan').click()
+  await page.locator('#kitForm [value="smg"]').check()
+  await page.locator('#tryGun').click()
+  await shown(page,'held','smg')
+  const ammo=page.locator('#ammo')
+  await expect(ammo).toHaveText('36')
+  // Give the browser both events in one task. A timer cannot sample
+  // the hold in between. No game state, virtual clock or frame hooks.
+  const held=await page.locator('#world').evaluate(canvas=>{
+    const key=type=>new KeyboardEvent(type,{code:'Space',bubbles:true,cancelable:true})
+    const time=performance.now(),start=key('keydown')
+    while(performance.now()-time<164){}
+    const end=key('keyup')
+    canvas.dispatchEvent(start)
+    canvas.dispatchEvent(end)
+    return end.timeStamp-start.timeStamp
+  })
+  const fired=1+Math.floor(Math.min(held,350)*15/1000)
+  expect(fired).toBeGreaterThan(1)
+  await expect(ammo).toHaveText(String(36-fired))
+  await page.waitForTimeout(260)
+  await expect(ammo).toHaveText(String(36-fired))
+})
+
 test('J11 · 试射三靶，第一枪计时，重试与退出不写战绩或仓库',async({page})=>{
   test.setTimeout(115000)
   await page.setViewportSize({width:1280,height:720})
@@ -430,7 +457,7 @@ test('J11 · 试射三靶，第一枪计时，重试与退出不写战绩或仓�
   // Right-drag at the default sensitivity. The near runner is stationary
   // until the opening shot, so these three visible marks are reproducible.
   let count=0
-  for(const [x,name] of [[109,'突击手'],[640,'巡卫'],[775,'狙击手']]){
+  for(const [x,name] of [[109,'突击手'],[640,'巡卫'],[746,'狙击手']]){
     await page.mouse.move(x,360,{steps:5})
     await shown(page,'camera','scope')
     await expect(page.locator('#identify')).toBeVisible()

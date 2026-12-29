@@ -48,7 +48,7 @@ test('range drill gives time to inspect. No loot, return fire, training flag in 
 
 test('a clean three-shot drill ends on the last contact. A restart restores the same targets',()=>{
   const {g,p,move,r}=setup()
-  for(const yaw of [Math.atan2(-2.47,8),0,Math.atan2(2.9,38)]){
+  for(const yaw of [Math.atan2(-2.47,8),0,Math.atan2(2.28,38)]){
     move({yaw,ads:true},1.35)
     move({yaw,ads:true,fire:true})
   }
@@ -70,7 +70,7 @@ test('per-weapon range totals account for every burst, single shot and miss',()=
   move({fire:true},.25)
   move({weapon:'smg'},.45)
   move({fire:true,pitch:.7},.32)
-  move({weapon:'sr',pitch:0,yaw:Math.atan2(2.9,38)},.45)
+  move({weapon:'sr',pitch:0,yaw:Math.atan2(2.28,38)},.45)
   move({ads:true},.39)
   move({fire:true,ads:true},1.5)
   assert.deepEqual(r.stats.ar,{rounds:3,hits:2,kills:1})

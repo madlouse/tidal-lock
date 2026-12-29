@@ -141,11 +141,12 @@ export function component(parts,material,parent,name) {
   return mesh
 }
 
-// Rest each receiver across the vest with clearance for the scope and mag.
+// Settle each receiver at two separated points on the vest. The stock,
+// handguard, magazine and scope have different contact planes in each kit.
 const gunRest={
-  ar:{pitch:-.215,yaw:1.31,roll:.37,depth:.292},
-  smg:{pitch:-.19,yaw:1.31,roll:0,depth:.281},
-  sr:{pitch:-.13,yaw:1.36,roll:-.28,depth:.289},
+  ar:{pitch:-.491,yaw:1.3455,roll:-.307,x:.2021,y:.2594,depth:.254},
+  smg:{pitch:.1881,yaw:1.2543,roll:-.7374,x:.2594,y:.2983,depth:.2992},
+  sr:{pitch:.2396,yaw:1.3435,roll:-.5351,x:.372,y:.2625,depth:.2717},
 }
 
 // Each pack compresses to a different thickness. Wrist targets and
@@ -200,9 +201,11 @@ export function handWeapon(parts,material,parent) {
   muzzle.position.set(0,-.076,-.552)
   root.add(muzzle)
   const wrists=[vec(),vec()]
-  function update(reload,kick,carry,actor) {
-    const grab=smooth(reload,.025,.215)-smooth(reload,.755,.956)
-    const pull=smooth(reload,.245,.43)-smooth(reload,.505,.715)
+  function update(reload,kick,carry,actor,grip=1) {
+    // Return a partly extracted magazine to the well while the glove
+    // still travels with it. Only then let the fingers clear the rim.
+    const grab=(smooth(reload,.025,.215)-smooth(reload,.755,.956))*smooth(grip,0,.68)
+    const pull=(smooth(reload,.245,.43)-smooth(reload,.505,.715))*smooth(grip,.626,1)
     const arc=sin(grab*PI)
     mag.position.set(-pull*.04,-pull*.186,-pull*.052)
     if(carry)mag.position.add(carry)
@@ -217,8 +220,8 @@ export function handWeapon(parts,material,parent) {
     // below. A straight slide cuts through the body of a long magazine.
     left.position.set(-.025*arc*arc,-.105*arc,rail-.028*arc)
       .addScaledVector(offset,grab).add(mag.position)
-    const stroke=long && actor?boltStroke(actor):0
-    const reach=long && actor?boltReach(actor):0
+    const stroke=long && actor?boltStroke(actor)*grip:0
+    const reach=long && actor?boltReach(actor)*grip:0
     slide.position.z=long?stroke*.085:kick*(short?.035:.048)
     slide.position.y=stroke*.007
     right.quaternion.identity()
@@ -269,11 +272,11 @@ export function handWeapon(parts,material,parent) {
       wrist.y+=lerp(-.067*arc,.219*arc*arc,rest.sling)
       wrist.z+=lerp(-.089,.044,rest.sling)*arc
     }else if(side){
-      wrist.x+=.135*arc
-      wrist.y-=.039*arc
+      wrist.x+=(rest===rightRest.patrol?.193:.135)*arc
+      wrist.y+=(rest===rightRest.patrol?.028:-.039)*arc
       wrist.z-=.122*arc
     }else{
-      wrist.x-=.076*arc
+      wrist.x-=(rest===leftRest.raider?.108:.076)*arc
       if(rest.collect){
         wrist.y+=.012*arc
         wrist.z+=.035*arc
@@ -314,6 +317,9 @@ export function operator(parts,material,human) {
   let walk=0, run=0, brace=0, aim=0, alarm=0, kick=0, hit=0, fall=0
   let direction=1,still=0,dx=0,prevX,prevZ,yaw,scan,follow=0
   let fired=false,struck=false
+  let lastHead=false,hitX=0,hitZ=0
+  let carried=0,lowered=0
+  const lastBolt={weapon:'sr',cycle:0,reload:0}
 
   let costume='',issued='ar'
   function dress(role) {
@@ -342,6 +348,7 @@ export function operator(parts,material,human) {
     prevX=a.x
     prevZ=a.z
     root.visible=!a.status || a.status==='alive' || a.status==='dead'
+    if(alive || fall>=.58){lastHead=false;hitX=hitZ=0}
     if(!alive && fall===1){
       // Online snapshots and the other player's pose use fresh objects
       // even though the settled rig and its support field can be reused.
@@ -352,6 +359,19 @@ export function operator(parts,material,human) {
     // If the authority has stopped, still finish the last pose locally.
     const sinceHit=a.fellAt==null?0:Math.max(0,t-a.fellAt)
     fall=alive?0:Math.min(1,Math.max(fall+dt*1.29,sinceHit*1.29))
+    // The authority clears tuck, reload and bolt timers on a kill. Keep
+    // their last visible pose long enough to release a raised weapon or
+    // the half-seated magazine, without starting another action.
+    const lettingGo=!human && !alive
+    const grip=lettingGo?1-smooth(fall,0,.243):1
+    if(lettingGo){
+      crowd=carried*(1-smooth(fall,0,.384))
+    }else if(!human){
+      carried=crowd
+      lowered=reloadProgress(a)
+      lastBolt.cycle=a.cycle||0
+      lastBolt.reload=a.reload||0
+    }
     const prone=smooth(fall,.09,.93), collapse=sin(PI*fall)
     const angleDown=prone*PI*.5
     const assault=costume==='raider'
@@ -361,10 +381,9 @@ export function operator(parts,material,human) {
     const spotter=costume==='marksman'
     const fold=side*(assault?-1:1)
     const spin=restTurn(a)
-    // The square patrol pack takes the landing broadside. A lighter
-    // pack or rolled cape lets one hip come out and the boot rotate.
-    const turnOut=assault || spotter
-    const settle=turnOut?smooth(fall,.55,.975):0
+    // Even a square pack can land on one hip. Let the unsupported knee
+    // open first, then turn the weight-bearing toe as the heel settles.
+    const patrol=!assault && !spotter
     // The load on the back compresses after the heels hit. Let the
     // hips and the back of the helmet settle around it independently.
     const sunk=smooth(fall,.56,.984)
@@ -427,8 +446,9 @@ export function operator(parts,material,human) {
     // presence must not trigger the search for a different landing.
     if(fallen.length && !fallen.some(b=>(a.x-b.x)**2+(a.z-b.z)**2<5.29))fallen=[]
     const hipTurn=-dx*(1-prone)
-    const reload=reloadProgress(a)
-    const tilt=smooth(reload,0,.19)-smooth(reload,.79,1)
+    const reload=lettingGo?lowered:reloadProgress(a)
+    const leanOver=smooth(reload,0,.19)-smooth(reload,.79,1)
+    const tilt=leanOver*(grip+.86*grip*(1-grip))
     // At ease an operator settles over one boot. The lookout
     // supports the long receiver across the carrier. The raider
     // is already leaning forward. Load comes off that hip before
@@ -500,9 +520,17 @@ export function operator(parts,material,human) {
     }
     const swing=sin(phase*TAU)*walk, beat=cos(phase*TAU*2)*walk
     const breath=alive?sin(t*2.5+a.id*.63):0
-    const impact=hit*(1-prone)
+    const impact=hit*(1-prone)*(lettingGo?smooth(fall,0,.08):1)
+    // When the knees give, the weight of the weapon pulls the support
+    // arm down before the pack lands. Sample the same fall clock as the
+    // roots so a late snapshot cannot restart the reaction. The final
+    // resting angle and boot contacts do not depend on an event packet.
+    const give=lettingGo?smooth(fall,.012,.18)*(1-smooth(fall,.23,.58)):0
+    const snap=give && lastHead?smooth(fall,0,.085)*(1-smooth(fall,.103,.29)):0
+    const shove=give?hitX*cos(yaw)+hitZ*sin(yaw):0
     const low=a.healPose??(a.heal?1:0), swap=drawAmount(a)
-    const cycle=boltStroke(a)
+    const action=lettingGo && issued==='sr'?lastBolt:a
+    const cycle=boltStroke(action)*grip
     // Smooth the shoulder transfer during the bolt cycle. Between two
     // room updates the hand continues to move on the same clock.
     cyclePose=damp(cyclePose,cycle,20,dt)
@@ -572,9 +600,9 @@ export function operator(parts,material,human) {
     const braceCase=human?(a.caseLift||0):0
     const margin=issued==='ar'?.029:(issued==='sr'?.014*(1-up):0)+.022*smooth(pitch,.76,1)*up
     body.position.copy(hip)
-    body.rotation.set(-.056-lean-easy*(assault?.013:.017)-.057*rush-.099*run-.063*alarm+.19*crowd+.18*impact-.07*collapse-.184*sunk,
+    body.rotation.set(-.056-lean-easy*(assault?.013:.017)-.057*rush-.099*run-.063*alarm+.19*crowd+.18*impact-.07*collapse-.184*sunk+.065*give+.05*snap,
       -.13+.042*handover-.088*gather-easy*(assault?.042:.174)-.18*rush-.046*swing-.141*up+.13*hipTurn-(human?.30*crowd:0),
-      .91*shift-.02*swing*(1-lateralRun)-.019*transfer-.092*impact+.14*fold*collapse+.046*prone,'YXZ')
+      .91*shift-.02*swing*(1-lateralRun)-.019*transfer-.092*impact+.14*fold*collapse+.046*prone+(.072*fold-.086*shove)*give,'YXZ')
     pack.position.copy(hip)
     pack.rotation.copy(body.rotation)
     pack.position.y+=.012*beat+.038*sunk
@@ -596,8 +624,8 @@ export function operator(parts,material,human) {
     const looking=alive && !human && a.target==null
     const glance=looking?.17*sin(1.72*t+a.id)+.07*sin(2.41*t):0
     scan=damp(scan??glance,glance,looking?7:12,dt)
-    head.rotation.set(-.052-(atCase?.37:.7)*gather-.39*readLabel+(human?pitch:a.pitch||0)*(.56-.168*gather)+.018*breath+.21*impact+.19*collapse+.178*sunk,
-      scan-.08*up+fold*(assault?.68:spotter?.39:.44)*prone,-.059-.155*up+.042*swing-.21*prone,'YXZ')
+    head.rotation.set(-.052-(atCase?.37:.7)*gather-.39*readLabel+(human?pitch:a.pitch||0)*(.56-.168*gather)+.018*breath+.21*impact+.19*collapse+.178*sunk+.18*snap,
+      scan-.08*up+(.11*fold+.18*shove)*give+fold*(assault?.68:spotter?.39:.44)*prone,-.059-.155*up+.042*swing-.21*prone+.105*fold*snap,'YXZ')
     kit.position.copy(head.position)
     kit.rotation.copy(head.rotation)
     // Pivot at the stock on the shoulder. The hands remain on the prop when
@@ -669,6 +697,15 @@ export function operator(parts,material,human) {
         lerp(gun.rotation.z,.36,crowd),'YXZ')
       ready.lerp(tucked.set(.171,.248,-.264).applyQuaternion(body.quaternion).add(hip),crowd)
       ready.z-=.005*sin(PI*crowd)
+      // Turn the well towards the supporting hand instead of reaching
+      // around a nearly vertical weapon in a confined space.
+      if(tilt){
+        const access=tilt*smooth(lettingGo?lerp(crowd,carried,.76):crowd,.366,.965)
+        gun.rotation.z=lerp(gun.rotation.z,-.877,access)
+        ready.z-=.041*access
+        ready.y+=.026*access
+        ready.x+=.017*access
+      }
     }
     if(dressingNow){
       // Let the rifle hang below the elbows to free both hands.
@@ -677,27 +714,59 @@ export function operator(parts,material,human) {
         lerp(gun.rotation.z,.17,hang),'YXZ')
       ready.lerp(tucked.set(.212,.126,-.351).add(hip),hang)
     }
+    if(give){
+      // Rotate out of a vertical tuck before swinging across the body.
+      const raised=carried*(1-smooth(fall,.13,.463))
+      const slack=give*(1-lerp(crowd,raised,.784))
+      // Let a raised stock swing farther than a weapon at low ready.
+      // Preserve room between the vest and the magazine as it rolls.
+      gun.rotation.set(lerp(gun.rotation.x,spotter?-.416:-.51,slack),
+        lerp(gun.rotation.y,.51+.085*shove,slack),lerp(gun.rotation.z,-.302,slack),'YXZ')
+      ready.lerp(tucked.set(.175,.421,-.235).add(hip),slack)
+      if(lowered){
+        const arc=sin(PI*grip)*smooth(leanOver,0,.28)
+        ready.z+=(.005+.008*carried)*arc
+        ready.x-=(.052+.01*carried)*arc
+        ready.y+=.025*arc
+      }
+      if(carried){
+        const room=carried*sin(PI*smooth(fall,0,.372))
+        ready.z+=.051*room
+        ready.x+=.044*room
+        ready.y+=.018*room
+        gun.rotation.x+=.053*room
+      }
+    }
     // As the back takes the weight, let the rifle roll across the rig.
     // Stagger the two releases and allow the elbows to follow the wrists.
-    const seat=smooth(fall,.24,.94)
+    const seat=smooth(fall,.24,.877)
     if(fall>0) {
       const bounce=sin(PI*smooth(fall,.78,1))
       // The released stock trails the rolling shoulder. Press it down
       // onto the vest as the back panel compresses under the torso.
       const bed=gunRest[issued]
-      const laid=smooth(fall,.65,1)
-      gun.rotation.set(lerp(lerp(gun.rotation.x,-.215,seat)-.045*bounce,bed.pitch,laid),
+      const laid=smooth(fall,.655,1)
+      gun.rotation.set(lerp(lerp(gun.rotation.x,assault?-.289:-.315,seat)-.039*bounce,bed.pitch,laid),
         lerp(lerp(gun.rotation.y,issued==='smg'?1.466:1.614,seat),bed.yaw,laid),
-        lerp(lerp(gun.rotation.z,.37,seat),bed.roll,laid),'YXZ')
+        lerp(lerp(gun.rotation.z,.19,seat),bed.roll,laid),'YXZ')
+      // As the shoulders tip back, the muzzle keeps falling until the
+      // support elbow takes its weight. Then it swings across the vest.
+      if(!human){
+        const trail=smooth(fall,.146,.47)*(1-smooth(fall,.47,.82))*(1-crowd)
+        gun.rotation.x-=.314*trail
+        gun.rotation.y+=.24*trail
+        ready.y-=.024*trail
+        ready.z-=.032*trail
+      }
       const reach=(spec(issued).butt-.259)*.7
       // A roll onto the radio side has to clear one more raised pouch.
       const rock=issued==='ar' && fold<0?.023*sin(PI*laid):0
-      const offset=lerp(.347+reach,bed.depth,laid)+.024*bounce+rock
-      ready.lerp(tucked.set(.197,.35,-offset).add(hip),seat)
+      const offset=lerp(.347+reach,bed.depth,laid)+.016*bounce+rock+.011*sin(PI*laid)
+      ready.lerp(tucked.set(lerp(.218,bed.x,laid),lerp(.324,bed.y,laid),-offset).add(hip),seat)
     }
     stock.set(0,-.109,lerp(spec(issued).butt,.259,seat)).applyQuaternion(gun.quaternion)
     gun.position.copy(ready).sub(stock)
-    weapon.update(reload,kick,null,a)
+    weapon.update(reload,kick,null,action,grip)
     if(gather>0){
       if(scanPack)drag=Math.max(drag-4.7*dt,smooth(searchClock,.39,.71))
       else if(reaching<.05)drag=0
@@ -727,7 +796,9 @@ export function operator(parts,material,human) {
     const release=smooth(fall,.46,1)
     const rest=leftRest[costume]||leftRest.patrol
     if(release)weapon.releaseGrip(hip,release,rest)
-    const loosen=smooth(fall,.395,.983)
+    // A longer release keeps the firing hand from snapping through
+    // the last quarter turn on the wider raider and marksman rigs.
+    const loosen=smooth(fall,(assault || spotter)?.471:.566,.983)
     const trailing=rightRest[costume]||rightRest.patrol
     if(loosen)weapon.releaseGrip(hip,loosen,trailing,1)
     for(let i=0;i<2;i++) {
@@ -739,6 +810,9 @@ export function operator(parts,material,human) {
       if(span>.586)shoulder.lerp(weapon.wrists[i],Math.min(human?.048:.032,span-.586)/span)
       pole.set(s*(.96-(s===1?.36:.66)*rush),-1,-.57-.12*rush)
       if(dressingNow && i)pole.lerp(tucked.set(1.16,-.83,-.51),dressingNow)
+      if(grip<1 && grip>0 && lowered){
+        pole.x+=(i?.144:-.084)*sin(PI*grip)*smooth(leanOver,0,.18)
+      }
       if(fall>0)pole.lerp(tucked.set(s*1.56,-.83,.82),smooth(fall,.24,.87))
       if(crowd>0)pole.lerp(human?tucked.set(s*.16,.17,-1):tucked.set(s*.31,-1,.22),crowd)
       if(!i && handover)pole.lerp(tucked.set(-2,-.34,-.73),handover*up)
@@ -762,7 +836,8 @@ export function operator(parts,material,human) {
       start.set((.098+.006*walk+.004*easy+open)*s,0,0).applyQuaternion(belt.quaternion).add(hip)
       // World-space foot plants in a moving or tumbling pelvis frame.
       const loose=s===fold
-      const bootTwist=loose?(assault?1.24:.91):(spotter?.33:.45)
+      const settle=smooth(fall,patrol?(loose?.524:.576):.55,.975)
+      const bootTwist=loose?(assault?1.24:spotter?.91:1.02):(spotter?.33:patrol?.257:.45)
       // The last step onto a raised surface needs a flatter toe than
       // a stride over level ground. Apply this to the final pose only,
       // keeping the stride and the next foot placement independent.
@@ -779,17 +854,17 @@ export function operator(parts,material,human) {
       const reach=foot.base<lift?start.y+lift-
         Math.sqrt(Math.max(0,.864**2-(start.x-foot.localX)**2-(start.z-foot.localZ)**2)):0
       const ankleY=Math.max(reach,sole+Math.max(height,lowering))
-      const slide=smooth(fall,.16+.05*s,.95)
-      const toe=turnOut?(loose?(assault?.267:.391):.682):.59+.037*s
+      const slide=smooth(fall,patrol?(loose?.129:.221):.16+.05*s,patrol && loose?.934:.95)
+      const toe=loose?(assault?.267:spotter?.391:.522):patrol?.697:.682
       const ankleZ=lerp(foot.localZ,-toe,slide)
       const heightFromPivot=ankleY-root.position.y
       const forwardFromPivot=ankleZ+.79*prone
-      const spread=loose?(assault?.401:.32):.218
-      end.set(turnOut?lerp(foot.localX,s*spread,slide):foot.localX+s*.14*prone,
+      const spread=loose?(assault?.401:spotter?.32:.299):patrol?.193:.218
+      end.set(lerp(foot.localX,s*spread,slide),
         cos(angleDown)*heightFromPivot+sin(angleDown)*forwardFromPivot,
         -sin(angleDown)*heightFromPivot+cos(angleDown)*forwardFromPivot)
       const clearElbow=.89*smooth(foot.floor-lift,.21,.48)
-      const lateral=s*lerp(.18+.24*alarm-.18*lateralRun+.74*lift+clearElbow,loose?(assault?2.5:1.34):.56,settle)
+      const lateral=s*lerp(.18+.24*alarm-.18*lateralRun+.74*lift+clearElbow,loose?(assault?2.5:spotter?1.34:.88):patrol?.39:.56,settle)
       pole.set(lateral*cos(hipTurn)-sin(hipTurn),0,-cos(hipTurn)-lateral*sin(hipTurn))
       if(!human && alive && !fallen.length){
         // The foot can be planted through a change of course. Let its
@@ -824,8 +899,23 @@ export function operator(parts,material,human) {
     recenter(){
       yaw=prevX=prevZ=undefined
       still=lastSpeed=stepDrive=delay=reaching=recover=searchClock=cyclePose=0
+      carried=lowered=lastBolt.reload=lastBolt.cycle=0
+      lastHead=false
+      hitX=hitZ=0
       gait.reset()
     },
     fire(age=0){kick=Math.exp(-age*23);follow=.45;fired=true},
-    impact(age=0){hit=Math.exp(-age*9);struck=true}}
+    impact(age=0,event){
+      hit=Math.exp(-age*9)
+      struck=true
+      if(event?.kill && !human){
+        // Keep only the horizontal impulse and cue. A caller can recycle
+        // its network event buffer as soon as this function returns.
+        const x=event.x-event.fromX,z=event.z-event.fromZ
+        const reach=Math.hypot(x,z)
+        lastHead=Boolean(event.head)
+        hitX=hitZ=0
+        if(Number.isFinite(reach) && reach>.001){hitX=x/reach;hitZ=z/reach}
+      }
+    }}
 }

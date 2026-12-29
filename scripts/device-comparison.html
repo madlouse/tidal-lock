@@ -222,6 +222,78 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
   .trial.single.has-peak #triggers button{scroll-snap-align:center}
   .trial.single.has-peak #shots .row{row-gap:3px}
 }
+#compareCloud{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;color:var(--blue);font-size:14px;padding:6px 12px}
+#compareCloud svg{width:17px;height:17px}
+#compareCloud[aria-pressed=true]{color:var(--gold);background:#35281e;border-color:#b48046}
+#benchRead{display:flex;flex-wrap:wrap;gap:5px 22px;align-items:center;background:var(--surface);padding:9px 12px;margin-top:9px;font-size:14px}
+#benchRead b{color:var(--key);margin-right:8px}
+#spread{margin:18px 0 0;border-block:1px solid var(--line);padding:14px 0}
+#spread h2{font-size:16px}
+#spread p{color:var(--label);font-size:13px;margin:6px 0 0}
+#spread .group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:10px 0 12px}
+#spread .group b{font-size:14px}
+#spread .group span{display:block;font-size:13px;color:var(--key);overflow-wrap:anywhere}
+#spread svg{display:block;width:100%;height:24px;overflow:visible}
+#benchRead{position:relative}
+#benchRead:has(button){padding-right:116px;min-height:46px}
+#benchRead button{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:13px;padding:4px 9px;min-height:44px}
+#spread{scroll-margin-top:4px;outline-offset:-2px}
+#spread h2{margin:0}
+#spread .back{float:right;min-height:44px;font-size:13px;padding:4px 8px}
+#spread .group{clear:both}
+@media(max-height:390px) and (min-width:401px){
+  #spread{padding:4px 0}
+  #spread .group svg{height:21px}
+  #spread p{line-height:1.4}
+  #spread .group{gap:6px 14px;margin:6px 0}
+  #spread .group b{font-size:13px}
+  #spread .group span,#spread p{font-size:12px}
+  #spread p{margin-top:4px}
+}
+@media(max-width:524px) and (min-height:391px),(max-width:400px){
+  #benchRead:has(button){padding:8px 10px}
+  #benchRead button{position:static;transform:none;width:100%}
+  #spread .group{grid-template-columns:1fr;gap:8px}
+  #spread .group div{display:grid;grid-template-columns:auto 1fr;gap:0 10px}
+  #spread .group span{text-align:right}
+  #spread svg{grid-column:span 2}
+}
+#benchRead small{flex-basis:100%;line-height:1.6}
+@media(max-width:645px){
+  .trial .bench .legend{order:3;margin-left:0!important;flex-basis:100%}
+  .trial .panel .bench{row-gap:0}
+  .trial .bench h2{font-size:16px}
+  #compareCloud{padding-inline:9px;font-size:13px}
+  #benchRead{font-size:13px;gap:3px 13px}
+}
+@media(max-width:320px){#compareCloud svg{display:none}}
+@media(max-height:330px) and (min-width:430px) and (max-width:645px){
+  .trial .bench h2{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .trial .bench .legend{order:0;flex:1}
+  .trial .trace .bench .legend{gap:3px 8px}
+}
+/* Put both readings above the time scrubber on short screens. The
+   source and window remain beside the two numbers, even on a phone. */
+@media(min-width:401px) and (max-height:357px){
+  .trial.cloud-on .trace{display:flex;flex-direction:column}
+  .trial.cloud-on #benchRead{order:-1;padding:4px 7px;gap:2px 12px;font-size:12px;margin:0 0 3px}
+  .trial.cloud-on #benchRead small{font-size:12px;line-height:1.35}
+  .trial.cloud-on #benchRead:has(button){padding-right:106px;margin-bottom:6px}
+  .trial.cloud-on #benchRead span{white-space:nowrap}
+  @media(max-width:495px){
+    .trial.cloud-on #benchRead{column-gap:4px}
+    .trial.cloud-on #benchRead:has(button){padding-right:92px}
+    .trial.cloud-on #benchRead button{font-size:12px;padding:4px 5px}
+    .trial.cloud-on #benchRead b{margin-right:4px}
+  }
+  .trial.cloud-on .panel .graph{height:clamp(104px,calc(100dvh - 176px),165px)}
+}
+@media(min-width:401px) and (max-height:235px){
+  .trial.cloud-on #benchRead:has(button){
+    row-gap:0;line-height:1.32;padding-block:2px;margin-bottom:5px
+  }
+  .trial.cloud-on #benchRead small{line-height:1.25}
+}
 </style>
 <header>
 <div class="logo"><svg viewBox="0 0 66 54" aria-hidden="true"><path d="M0 7h35l-6 10H6zm10 16h16l-6 10h-4zm12 16L43 3h13L29 51z" fill="#ff902e"/><path d="M66 7L45 43H33L54 7zM47 49l15-26v14L55 49z" fill="#f5fbfc"/></svg>TIDAL LOCK<span>封锁港　/　设备测试</span></div>
@@ -267,14 +339,17 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div class="pair"></div>
 </template>
 <p id="flags"></p>
+<div id="spread" hidden></div>
 <div id="charts" hidden>
 <section class="panel">
 <div class="trace">
 <div class="row"><h2>哪一刻画面变慢了</h2>
-<div class="legend"><span class="a"><i></i>A 场景</span><span class="b"><i></i>B 场景</span><span id="triggerKey"><i class="hit"></i>按下开火</span></div></div>
+<div class="legend"><span class="a"><i></i>A 场景</span><span class="b"><i></i>B 场景</span><span id="triggerKey"><i class="hit"></i>按下开火</span></div>
+<button type="button" id="compareCloud" hidden aria-pressed="false" aria-controls="benchRead slots chart spread"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v12h14M5 12V7m4 5V2m4 10V5"/></svg><span>对比云电脑</span></button></div>
 <canvas class="graph" id="chart" aria-label="两份记录每段最长场景更新间隔，纵轴为毫秒"></canvas>
 <div class="readout"><output id="cursorText" for="cursor"></output><input type="range" id="cursor" aria-label="查看采样时刻" min="0" max="18400" value="1200" step="10"><button type="button" id="fullScale" aria-pressed="false" aria-controls="chart" hidden>完整纵轴</button></div>
 <div id="instant" aria-live="polite"></div>
+<div id="benchRead" hidden role="status"></div>
 </div>
 <div id="peaks"></div>
 <p class="fine" id="caption"></p>
@@ -428,7 +503,15 @@ if(trial){
   $('readings').tabIndex=-1
   document.querySelector('.title h1').textContent='试射记录'
 }
-const original=JSON.parse($('builtin').textContent).map(x=>({...parse(x.data,x.title,!trial),trial}))
+const entries=JSON.parse($('builtin').textContent)
+const original=entries.filter(x=>!trial||!x.cloud).map(x=>({...parse(x.data,x.title,!trial),trial}))
+const latest=original.at(-1)
+const cloud=entries.filter(x=>trial && x.cloud && latest && !latest.raid && x.data.base===latest.data.base)
+  .map(x=>({...parse(x.data,x.title,true),cloud:x.cloud}))
+const bench=$('compareCloud')
+bench.hidden=!cloud.length
+bench.parentElement.classList.toggle('bench',!!cloud.length)
+let previous=null
 const nodes=[$('slotA'),$('slotB')],picks=[]
 let records=[],current=[],plot,session=0
 const chart=$('chart'),slider=$('cursor'),fullScale=$('fullScale')
@@ -479,6 +562,124 @@ function bridge(show){
   $('pairing').setAttribute('aria-expanded',String(show))
 }
 $('pairing').onclick=()=>bridge($('bridge').hidden)
+// Match CSS viewport, not user agent or device name. A simulated
+// viewport uses the same Linux software renderer as the other two.
+function nearestCloud(){
+  const [w,h]=latest.data.resolution
+  const distance=r=>{
+    const [x,y]=r.data.resolution
+    return Math.log(x/w)**2+Math.log(y/h)**2
+  }
+  return [...cloud].sort((a,b)=>distance(a)-distance(b))[0]
+}
+function setCloud(on){
+  if(!cloud.length || !!previous===on)return
+  session++
+  if(on){
+    previous=picks.map(p=>p.selectedIndex)
+    records.push(...cloud)
+    choices(records.indexOf(latest),records.indexOf(nearestCloud()))
+  }else{
+    const pair=previous
+    previous=null
+    records=records.filter(r=>!r.cloud)
+    choices(...pair)
+  }
+}
+bench.onclick=()=>{
+  setCloud(!previous)
+  window.scrollTo(0,0)
+}
+// Each blue/amber marker is a measured value. Start each axis at zero.
+// Never compare a partial series, a different build, or a live raid
+// against the repeatable six-shot drill.
+function spread(){
+  const box=$('spread')
+  box.replaceChildren()
+  box.hidden=true
+  const source=current.find(r=>r.cloud?.series)
+  const local=current.find(r=>!r.cloud && r.trial && !r.raid)
+  if(!source || !local || source.data.base!==local.data.base)return
+  const {series,n}=source.cloud
+  const shots=local.measures[1]
+  const y=current.indexOf(source),key='ab'[y],name='AB'[y]
+  const mine='AB'[1-y],tint=y?'--blue':'--gold'
+  const metrics=[['hz','场景更新','次/秒',local.hz],['p95','间隔 P95','ms',local.p95],
+    ['fireMs','开火回执','ms',shots.total===6 && shots.n===6?shots.median:null]]
+  const group=el('div',null,'group')
+  for(const [k,label,unit,here] of metrics){
+    const values=series.map(r=>r[k])
+    const lo=Math.min(...values),hi=Math.max(...values)
+    const scale=100/Math.max(hi,here,1)
+    const part=el('div',null,key)
+    const range=format(lo)+'–'+format(hi)+' '+unit
+    const mineValue=here==null?'回执不全':format(here)+' '+unit
+    part.append(el('b',label),el('span',mine+' '+mineValue,'ab'[1-y]))
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('aria-hidden','true')
+    const mark=(x,end,y1,y2,color,weight)=>{
+      const bar=document.createElementNS(svg.namespaceURI,'line')
+      for(const [a,v] of Object.entries({x1:scale*x+'%',x2:scale*end+'%',y1,y2,
+        stroke:'var('+color+')','stroke-width':weight}))bar.setAttribute(a,v)
+      svg.append(bar)
+    }
+    // Separate the two sides of the axis so even identical readings
+    // remain visible. Distance along the axis always starts at zero.
+    mark(0,100/scale,10,10,'--line',2)
+    mark(lo,hi,10,10,'--key',3)
+    for(const v of values)mark(v,v,10,18,'--key',2)
+    if(here!=null)mark(here,here,0,10,tint,4)
+    part.append(svg,el('span',name+' '+range))
+    group.append(part)
+  }
+  const back=el('button','回到曲线 ↑','back')
+  back.onclick=()=>{
+    window.scrollTo(0,0)
+    $('jumpSpread').focus({preventScroll:true})
+  }
+  box.append(back,el('h2','本机与云电脑 '+n+' 轮'),
+    el('p',mine+' 在上方，'+name+' 各轮在下方。更新越多越好，耗时越短越好。'),
+    group,el('p','各项从零开始。开火取每轮 6 次首发的中位数。仅凭这 '+n+' 轮无法判断硬件差距。'))
+  box.tabIndex=-1
+  box.setAttribute('role','region')
+  box.setAttribute('aria-label','对比本机与云端试射范围')
+  box.hidden=false
+}
+function showCloud(){
+  bench.setAttribute('aria-pressed',String(!!previous))
+  bench.querySelector('span').textContent=previous?'收起云对照':'对比云电脑'
+  const info=$('benchRead'),chosen=[...new Set(current.filter(r=>r.cloud))]
+  const [example]=chosen
+  document.body.classList.toggle('cloud-on',!!example)
+  info.hidden=!example
+  info.replaceChildren()
+  spread()
+  if(!example)return
+  for(const [i,r] of current.entries()){
+    const line=el('span',null,i?'b':'a')
+    line.append(el('b','AB'[i]+' '+(r.cloud?'云电脑':r.trial?'本机':'导入')),
+      '场景 '+format(r.hz)+' 次/秒　开火 '+ms(r.measures[1].median))
+    info.append(line)
+  }
+  const {n,version}=example.cloud
+  const windows=chosen.map(r=>size(r.data.resolution)).join('、')
+  info.append(el('small','云电脑 · Linux 软件绘制 · 模拟窗口 '+windows))
+  const box=$('spread')
+  if(!box.hidden){
+    const link=el('button','看 '+n+' 轮范围 ↓')
+    link.id='jumpSpread'
+    link.setAttribute('aria-controls','spread')
+    link.onclick=()=>{
+      box.scrollIntoView({block:'start'})
+      box.focus({preventScroll:true})
+    }
+    info.append(link)
+  }
+  const medians=chosen.map(r=>size(r.data.resolution)+' 为 '+r.cloud.median+' 次/秒')
+  $('source').textContent='云电脑使用 Chromium '+version+'、4 个逻辑处理器，在本地预览同版游戏。'+
+    '各窗口试射 '+n+' 轮，取最接近场景更新中位数的一整轮。各轮的场景更新中位数按窗口统计，'+
+    medians.join('，')+'。模拟窗口不代表手机或平板真机性能。进场时间不含公网加载，文件只在本机读取。'
+}
 function refresh(){
   current=picks.map(p=>records[p.selectedIndex]).filter(Boolean)
   const [a,b]=current
@@ -500,14 +701,15 @@ function refresh(){
   nodes.forEach((box,i)=>detail(box,current[i]))
   if(trial)for(const [i,r] of current.entries()){
     const tag=document.querySelector('.legend .'+(i?'b':'a'))
-    const name=r.trial?r.title:modes[r.data.requested]
-    tag.lastChild.textContent='AB'[i]+' '+name+(r.trial?' · '+modes[r.data.requested]:'')
+    const name=r.cloud?'云电脑':r.trial?r.title:modes[r.data.requested]
+    tag.lastChild.textContent='AB'[i]+' '+name+(r.trial||r.cloud?' · '+modes[r.data.requested]:'')
   }
   const builtin=current.some(r=>r.builtin)
   $('source').replaceChildren(el('b',builtin?'云端样本使用 Linux 软件渲染。':'导入记录只在本机显示。'),
     builtin?' 手机、平板表示模拟窗口。实际设备的帧率需要单独测量。':' 设备名称沿用你选择的文件名，页面不会判断硬件型号。')
   const raid=current.some(r=>r.raid)
-  if(current.some(r=>r.trial))$('source').textContent=(original[0]?.raid?'当前实战仅展示已记录的时段。':'本页保留最近两轮完整试射。')+'导入的文件只在本机读取，返回读数时清除。'
+  if(!builtin && current.some(r=>r.trial))$('source').textContent=(original[0]?.raid?'当前实战仅展示已记录的时段。':'本页保留最近两轮完整试射。')+'导入的文件只在本机读取，返回读数时清除。'
+  if(cloud.length)showCloud()
   if(trial)$('readings').querySelector('h1').textContent=raid?'实战读数':'试射记录'
   const flags=[]
   const varying=current.some(r=>r.data.scales)
@@ -518,6 +720,9 @@ function refresh(){
   if(varying)flags.push('采样过程中自动调整了场景分辨率。拖动时间轴可查看每次变化。')
   if(one)flags.push(records.length===1?'只有一份记录。再导入一份即可对比。':'当前两栏为同一份记录。')
   else{
+    if(a.data.requested!==b.data.requested || a.data.quality!==b.data.quality)
+      flags.push('画质选择或实际绘制档位不同。')
+    if(a.path!==b.path || a.data.thread!==b.data.thread)flags.push('绘制方式或线程不同。')
     if(a.data.base!==b.data.base)flags.push('两份入口文件不同，可能是不同版本或离线包。')
     if(size(a.data.resolution)!==size(b.data.resolution)||a.data.dpr!==b.data.dpr)
       flags.push('窗口尺寸或像素比不同，不能只凭读数判断画质档位的影响。')
@@ -777,6 +982,7 @@ chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))point(e)}
 new ResizeObserver(()=>{plot=null;paint()}).observe(chart)
 const reset=()=>{
   session++
+  previous=null
   records=[...original]
   slider.value=1200
   $('status').textContent=''
@@ -788,6 +994,7 @@ const reset=()=>{
 $('restore').onclick=reset
 $('add').onclick=()=>$('files').click()
 async function addFiles(files){
+  if(previous)setCloud(false)
   const id=++session,limit=Math.max(0,20-records.length+original.length)
   const status=$('status')
   const issues=[],added=[]
@@ -824,5 +1031,6 @@ document.addEventListener('drop',e=>{
   addFiles(Array.from(e.dataTransfer.files))
 })
 reset()
+if(trial && $('builtin').hasAttribute('data-pair'))setCloud(true)
 </script>
 </html>

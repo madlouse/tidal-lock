@@ -8,6 +8,7 @@ import { controls } from './controls.js'
 import { aimAmount } from './weapons.js'
 import { silence, unlock, equipAudio } from './audio.js'
 import { fieldAudio } from './field-audio.js'
+import { sceneCadence } from './presentation.js'
 import { makeHud } from './hud.js'
 import './hud.css'
 
@@ -28,12 +29,14 @@ export async function run(net,finish,trial,progress){
   canvas.dataset.requested=profile.quality
   field.append(canvas)
   const hud=makeHud(index,!!net)
-  // Sample a fresh press at its own time. Charge the elapsed time once,
-  // leaving repeat fire, cooldowns and held input on the normal clock.
-  // Rooms keep their fixed message cadence and server-side authority.
-  const input=controls(canvas,state.players[index],pause,backpack,trial,net?null:()=>{
-    if(!frozen && !ended && fallAt==null && !document.hidden)simulate(true)
-  })
+  const cadence=sceneCadence()
+  let trackFrame=false
+  // Sample both edges locally. A release only settles the unpolled tail
+  // of a hold. Rooms keep their fixed cadence and server-side authority.
+  const trigger=net?null:(at,released)=>{
+    if(!frozen && !ended && fallAt==null && !document.hidden)simulate(at,released)
+  }
+  const input=controls(canvas,state.players[index],pause,backpack,trial,trigger)
   // In a room the other player and the guards keep moving behind the
   // dialog. Show time and HP on the sheet, including the leave confirmation.
   const onlineBar=()=>net?roomStatus():''
@@ -49,6 +52,7 @@ export async function run(net,finish,trial,progress){
     }
   }
   function freeze(){
+    trackFrame=false
     settling=true
     frozen=true
     if(!net)silence()
@@ -59,6 +63,7 @@ export async function run(net,finish,trial,progress){
   function resume(){
     hide()
     if(ended)return
+    cadence.clear()
     frozen=false
     previous=performance.now()
     input.lock()
@@ -73,7 +78,7 @@ export async function run(net,finish,trial,progress){
       (trial?'':'　长按 E 搜索　Q 治疗　Tab 背包')+'</p>'
     show(trial?'试射暂停':net?'在线行动'+onlineBar():'行动暂停',
       '<p class="pauseGoal">'+goal+'</p>'+controlsHelp+
-      '<div class="line pauseSound"><small id="raidQuality"></small><label>游戏声音<input type="checkbox" id="raidSound" '+(profile.volume?'checked':'')+'></label></div>'+
+      '<div class="line pauseSound"><div class="viewStats"><small id="raidQuality"></small><small id="scenePace"></small></div><label>游戏声音<input type="checkbox" id="raidSound" '+(profile.volume?'checked':'')+'></label></div>'+
       '<div class="pauseActions">'+action('resume',trial?'继续试射':'继续行动')+
       action('abandon',trial?'结束试射':'放弃行动',true)+'</div>',resume)
     if(net)syncStatus()
@@ -81,6 +86,13 @@ export async function run(net,finish,trial,progress){
     const mode=cpu==='true'?'软件绘制':compat==='true'?'兼容绘制':'WebGL 2'
     const detail=(profile.quality==='auto'?'自动 · ':'')+(quality==='low'?'节能':'精细')
     $('raidQuality').textContent=detail+' / '+mode+'　'+canvas.width+' × '+canvas.height
+    const stats=cadence.recent()
+    const pace=$('scenePace')
+    if(stats){
+      const span=stats.seconds.toFixed(1).replace(/\.0$/,'')
+      pace.innerHTML='<span>近 '+span+' 秒 · 场景 '+stats.rate.toFixed(1)+' 次/秒</span> '+
+        '<span>最长间隔 '+Math.round(stats.longest)+' ms</span>'
+    }else pace.textContent='场景更新样本不足'
     $('raidSound').onchange=e=>{
       profile.volume=e.target.checked
       if(profile.volume){unlock();equipAudio(fieldAudio,state.players[index].weapon)}
@@ -134,7 +146,11 @@ export async function run(net,finish,trial,progress){
     if(!frozen || !software || now-lastBehind>=320){
       const playing=!frozen && fallAt==null && !document.hidden
       waiting=!submit(state,view,ads,events,now,cue,playing && !settling)
-      if(!waiting && playing)settling=false
+      if(!waiting){
+        if(playing)settling=false
+        if(background)trackFrame=playing
+        else if(playing)cadence.frame(performance.now())
+      }
       if(frozen)lastBehind=now
     }
     hud(state,events,view.yaw,canvas.dataset.weapon==='sighted',display.footfalls(),display.reloadPhase(),canvas.framing,view)
@@ -145,13 +161,22 @@ export async function run(net,finish,trial,progress){
   // Present only that one. Leave input, room messages and the simulation
   // on their own clock, even when a renderer can finish in a single tick.
   if(background)display.onPresent=()=>{
-    if(waiting && !ended && !frozen && !document.hidden)draw(performance.now())
+    const now=performance.now()
+    if(trackFrame && !frozen && !ended && !document.hidden)cadence.frame(now)
+    trackFrame=false
+    if(waiting && !ended && !frozen && !document.hidden)draw(now)
   }
-  function simulate(press=false){
+  function simulate(at,released=false){
     if(ended)return
     const now=performance.now()
-    const dt=Math.max(0,Math.min(.35,(now-previous)/1000))
-    previous=now
+    // Both events can be waiting in the same task. Count the hold up to
+    // each timestamp, without charging a queued release for delivery lag.
+    // A stale press still gets its edge. Never rewind a completed tick.
+    const edge=at!=null
+    const until=at>previous?Math.min(at,now):released?previous:now
+    if(until<=previous)return
+    const dt=Math.min(.35,(until-previous)/1000)
+    previous=until
     if(fallAt!=null){
       // The authority has already settled the round. Only the final pose,
       // impact sound and the direction of the last shot are still playing.
@@ -178,7 +203,7 @@ export async function run(net,finish,trial,progress){
     if(background && (!frozen||net))draw(now)
     // On a hardware adapter leave the draw on requestAnimationFrame.
     // Give the HUD and the sound the same immediate cue as the worker.
-    else if(press)draw(now,true)
+    else if(edge)draw(now,true)
   }
   function tick(now){
     if(ended)return
@@ -187,7 +212,7 @@ export async function run(net,finish,trial,progress){
   }
   hud(state,[],input.view.yaw,false)
   previous=lastDraw=performance.now()
-  const interval=setInterval(simulate,net?33:16)
+  const interval=setInterval(()=>simulate(),net?33:16)
   if(!background)frame=requestAnimationFrame(tick)
   return {dispose(){
     ended=true

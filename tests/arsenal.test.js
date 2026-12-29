@@ -5,6 +5,7 @@ import * as T from 'three'
 import { createGame, step, EYE } from '../src/sim.js'
 import { decodeModels } from '../src/kit/tiers.js'
 import { operator } from '../src/kit/pose.js'
+import { footfall } from '../src/kit/shadow.js'
 import { foothold } from '../src/kit/support.js'
 import { combatCamera } from '../src/camera.js'
 import { capturePort } from '../src/kit/surface.js'
@@ -41,6 +42,44 @@ async function create(low){
   }
   return {g,kits,scene,actors,eye,draw,p,visible}
 }
+
+test('boot contact follows the loaded end of each sole, lifts, and fades at distance',async()=>{
+  const {actors,g,draw}=await create(true)
+  draw()
+  const units=g.bots.map(a=>actors.instances[a.id])
+  for(const unit of units){
+    const shadow=footfall(unit,null,false)
+    unit.root.visible=true
+    unit.root.position.set(3,0,5)
+    unit.root.rotation.set(0,.43,0)
+    for(let i=0;i<2;i++){
+      const {shoe}=unit.limbs[i]
+      const foot=shadow.group.children.at(-2+i)
+      const place=(pitch,y,distance=5)=>{
+        shoe.position.set(.1,y,.2)
+        shoe.rotation.set(pitch,0,0)
+        shadow.update({x:3,z:5},0,distance)
+        return foot.material.opacity
+      }
+      assert.ok(place(0,.089)>.95)
+      const flat=foot.scale.z
+      assert.ok(place(0,.308)<.1)
+      assert.ok(place(-.7,.162)>.94)
+      assert.ok(foot.scale.z<flat)
+      const toe=new T.Vector3(0,-.089,-.148).applyMatrix4(shoe.matrixWorld).setY(.014)
+      const heel=new T.Vector3(0,-.089,.051).applyMatrix4(shoe.matrixWorld).setY(.014)
+      assert.ok(foot.position.distanceTo(toe)<.3*foot.position.distanceTo(heel))
+      assert.ok(place(.8,.099)>.96)
+      toe.set(0,-.089,-.148).applyMatrix4(shoe.matrixWorld).setY(.014)
+      heel.set(0,-.089,.051).applyMatrix4(shoe.matrixWorld).setY(.014)
+      assert.ok(foot.position.distanceTo(heel)<.3*foot.position.distanceTo(toe))
+      assert.ok(place(0,.089,25)<.13)
+      place(0,.089,26)
+      assert.equal(foot.visible,false)
+    }
+  }
+  actors.dispose()
+})
 
 test('the reflection probe excludes active waypoints and restores their visibility on errors',t=>{
   const scene=new T.Scene()
@@ -145,6 +184,7 @@ for(const low of [false,true])test('assembled kit, sight paths, glints, flashes 
     eye.updateProjectionMatrix()
     draw([],false,false,1)
     assert.equal(eye.getObjectByName('Carbine').geometry,kits.near[w.model])
+    assert.equal(visible('Sight inlays').length,low && id==='ar'?1:0)
     assert.equal(eye.getObjectByName('Magazine').geometry,eye.getObjectByName('Spare').geometry)
     assert.equal(barrel.position.z,-w.muzzle)
     const ray=new T.Raycaster()
@@ -163,6 +203,7 @@ for(const low of [false,true])test('assembled kit, sight paths, glints, flashes 
     draw([],false,false,0,.1)
     draw()
     assert.equal(visible('Muzzle flash').length,0)
+    Object.assign(p,{ads:true,steady:1})
     draw([shot],false,id==='sr',1)
     if(id==='sr'){
       assert.equal(actors.weaponPose(),'scope')
@@ -171,6 +212,15 @@ for(const low of [false,true])test('assembled kit, sight paths, glints, flashes 
     }else{
       assert.equal(actors.weaponPose(),'sighted')
       assert.ok(visible('Muzzle flash')[0].position.distanceTo(barrel.getWorldPosition(new T.Vector3()))<1e-6)
+    }
+    Object.assign(p,{ads:false,steady:0})
+    if(id!=='sr'){
+      draw([],false,false,.99,1/120)
+      assert.notEqual(actors.weaponPose(),'sighted','dot lingered past release')
+      Object.assign(p,{ads:true,steady:.05})
+      draw([],false,false,.99,1/120)
+      assert.notEqual(actors.weaponPose(),'sighted','quick re-press did not settle')
+      Object.assign(p,{ads:false,steady:0})
     }
     for(let i=0;i<50;i++)draw()
     assert.equal(visible('Ejected brass').length+visible('Drift').length,0)

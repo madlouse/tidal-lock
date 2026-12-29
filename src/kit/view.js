@@ -1,3 +1,4 @@
+import { shape } from './prop.js'
 import { reader, searchMotion } from './reader.js'
 import { dressing } from './dressing.js'
 import * as T from 'three'
@@ -12,31 +13,95 @@ const {smoothstep:smooth,damp}=T.MathUtils
 function collimator(root,camera,{pier,pupil}) {
   const pane=eyepiece(pier,pupil)
   root.add(pane.glass)
-  const dot=new T.Mesh(new T.CircleGeometry(.000335,20),new T.MeshBasicMaterial({
-    color:0xff4322,transparent:true,depthTest:false,depthWrite:false,fog:false
+  // Keep the red centre at a fixed angle with just enough coverage for
+  // the smallest buffer. A hard ring can replace the whole head of a
+  // 47 m silhouette, or miss every sample between two scanlines.
+  const coverage={value:0},size=new T.Vector2()
+  const dot=new T.Mesh(new T.CircleGeometry(.0012,20),new T.ShaderMaterial({
+    transparent:true,depthTest:false,depthWrite:false,toneMapped:false,
+    uniforms:{coverage},
+    vertexShader:`
+      varying vec2 axis;
+      void main(){
+        axis=position.xy*1000.;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 axis;
+      uniform float coverage;
+      void main(){
+        float pixel=max(.0001,length(dFdx(axis)));
+        float d=length(axis)/pixel;
+        // At a low sample density a red core can fall exactly between
+        // four pixels. Carry its light into the adjacent samples, then
+        // taper back to the angular dot at native resolution.
+        float small=smoothstep(.075,.162,pixel);
+        float light=max(1.,.169/pixel);
+        // Keep the point narrow enough for a far silhouette. When the
+        // entire buffer is downsampled, light up neighbouring samples.
+        light=max(light,max(coverage,1.+.34*smoothstep(0.,1.,coverage)));
+        float edge=max(max(.75,.083/pixel),.58*coverage);
+        float red=1.-smoothstep(light-.48,light+.48,d);
+        float core=1.-smoothstep(.25*light-.29,.46*light+.29,d);
+        core=mix(core,1.-smoothstep(.33,1.06,d),.91*small);
+        float ring=1.-smoothstep(light+edge-.53,light+edge+.53,d);
+        core=max(core,1.-smoothstep(.25*coverage,.68*coverage+.04,d));
+        vec3 ink=mix(vec3(.041,.004,.002),vec3(1.,.044,.005),red);
+        gl_FragColor=vec4(mix(ink,vec3(1.,.646,.222)+vec3(0.,.316,.222)*min(1.,coverage),core),ring*(.64+.36*red+.10*small*(1.-red)));
+        #include <colorspace_fragment>
+      }`
   }))
-  const rim=new T.Mesh(new T.RingGeometry(.00032,.00045,20),new T.MeshBasicMaterial({
-    color:0x410900,transparent:true,depthTest:false,depthWrite:false,fog:false
-  }))
-  const core=new T.Mesh(new T.RingGeometry(.000001,.000154,20),new T.MeshBasicMaterial({
-    color:0xffd381,transparent:true,depthTest:false,depthWrite:false,fog:false
-  }))
+  // Angular dots can disappear between samples in a short landscape
+  // viewport. Taper the minimum in CSS pixels as the view gets taller.
+  dot.onBeforeRender=renderer=>{
+    const h=renderer.getSize(size).y
+    coverage.value=(1-smooth(h,420,680))*renderer.getPixelRatio()*1.32
+  }
   dot.renderOrder=10
-  rim.renderOrder=11
-  core.renderOrder=12
-  dot.add(rim,core)
   dot.position.z=-.084
   camera.add(dot)
   return {dot,cut:pane.cut,relief:pane.relief}
 }
 
-export function viewWeapon(camera,parts,material) {
+// The mid-detail mesh simplifier drops the sub-millimetre inlays.
+// Preserve their model-space seats from artwork/rig/cinder.py. Keep
+// them part of the receiver, not the camera or the projected dot.
+function sightInlays(material){
+  const marks=new T.Mesh(shape((box,add)=>{
+    box(0,-.024,.03455,.009,.00114,.0006,0xff8736,0,10)
+    for(const s of [-1,1]){
+      box(s*.0011,.02525,.02007,.003,.00082,.0005,0xb1b4a1,s*.506,3)
+      box(s*.006,.025,.02007,.003,.00074,.0005,0x848f93,0,4)
+    }
+    // Connect each run of the original AR-30 stencil. Keeping just
+    // the ink face avoids both internal seams and tiny side triangles.
+    const letters=['010101111101101','110101110101101','000000111000000',
+      '111001111001111','111101101101111']
+    letters.forEach((glyph,i)=>{
+      for(let y=0;y<5;y++){
+        const row=glyph.slice(y*3,y*3+3)
+        for(const span of row.matchAll(/1+/g)){
+          const n=span[0].length
+          const z=-.036+.007*i+.00155*(span.index+(n-1)*.5)
+          const ink=new T.PlaneGeometry(.00155*n,.00155).rotateY(-Math.PI*.5)
+          add(ink,0xc4bea1,-.02724,-.062-.00155*y,z,0,3)
+        }
+      }
+    })
+  }),material)
+  marks.name='Sight inlays'
+  return marks
+}
+
+export function viewWeapon(camera,parts,material,light=false) {
   const mount=new T.Group()
   // Real perspective within the collision envelope of the local camera.
   mount.scale.setScalar(.32)
   camera.add(mount)
   const weapon=handWeapon(parts,material,mount)
   const gun=weapon.root
+  const marks=light?sightInlays(material):null
+  if(marks)gun.add(marks)
   const treat=dressing(mount,material),scanner=reader(mount,material)
   const magazine=gun.getObjectByName('Magazine')
   const spare=component(parts,material,gun,'Magazine')
@@ -69,6 +134,7 @@ export function viewWeapon(camera,parts,material) {
     kickTime=1
     const long=selected==='sr',short=selected==='smg'
     cut(selected)
+    if(marks)marks.visible=selected==='ar'
     tape.color.setHex(short?0x328a7b:long?0xc3bd9a:0xc98c32)
     spare.children.forEach((mark,i)=>{
       const y=(long?-.18:short?-.225:-.23)-i*.01
@@ -200,7 +266,9 @@ export function viewWeapon(camera,parts,material) {
       }else if(long)coating.value=.28
     }
     mount.visible=!hidden
-    dot.visible=mount.visible && !long && !link && zoom>.9
+    // The sight can still be in front of the eye during a quick re-press.
+    // Keep the spread reticle until the shot itself has settled.
+    dot.visible=mount.visible && !long && !link && zoom>.9 && !!p.ads && p.steady>=1
     // Retain the outgoing magazine below the camera. The support hand
     // follows both paths, including while the loaded mesh changes.
     const stow=smooth(r,.391,.46)-smooth(r,.485,.568)

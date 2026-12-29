@@ -58,7 +58,7 @@ export async function readTake(dir,width){
   assert.deepEqual(images,report.map((_,i)=>String(i).padStart(5,'0')+'.'+format),
     'Missing, duplicate or mixed-format frames in '+name)
   const guards=new Map(game.bots.map(b=>[b.id,ROLE_LABEL[b.role]]))
-  let id=0,tick=0,hurt,miss,hit,until
+  let id=0,tick=0,hurt,miss,hit,until,receipt,receiptAt,missed
   for(const [n,r] of report.entries()){
     const at=name+' '+n
     assert.equal(r.n,n,at)
@@ -77,10 +77,15 @@ export async function readTake(dir,width){
         shots.push({n,id:e.weapon,mag:r.mag,target:guards.get(e.target),damage:e.damage,head:e.head,kill:e.kill,
           hit:e.hit,m:e.hit==='air'?null:+distance.toFixed(1)})
         if(e.target!=null){
-          hit=e
+          receipt=hit=e
+          receiptAt=t
+          missed=false
           // Capture records the short cross. The separate text fades longer.
           until=t+.098
-        }else hit=null
+        }else{
+          hit=null
+          missed=true
+        }
       }else{
         const bearing={t,yaw:Math.atan2(e.fromX-p.x,p.z-e.fromZ)}
         if(e.target===0){hurt=bearing;stats.received++}
@@ -97,6 +102,11 @@ export async function readTake(dir,width){
     // The end vignette hides all earlier hit markers.
     if(escaped)assert.equal(r.hit,null,at+' reticle on report')
     else if(p.hp>0){
+      // A short hit cross and a separate world-space damage label.
+      // A later miss shortens the label's fade without flashing a new cross.
+      const shown=receipt && t-receiptAt<(missed?.285:.36) && marker(receipt,r.cam,width,width*9/16)
+      const amount=shown?(receipt.head?'头部  ':'')+receipt.damage:null
+      assert.equal(r.hitText,amount,at+' damage label')
       const projected=hit && t<until && marker(hit,r.cam,width,width*9/16)
       if(projected){
         assert.ok(r.hit,at+' missing hit')

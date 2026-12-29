@@ -55,11 +55,24 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
     }
   }
   const keymap={KeyE:'search',KeyR:'reload',KeyQ:'heal',Space:'fire'}
-  function press(owner,key){
+  function press(owner,key,event){
     const edge=!held(key)
     if(edge && ['reload','heal','fire'].includes(key))pulse.add(key)
+    // One local cue per press. Keep the held state for continuous care.
+    if(edge && key==='heal')view.aidPress=(view.aidPress||0)+1
     down.set(owner,key)
-    if(edge && key==='fire')onTrigger?.()
+    if(edge && key==='fire')onTrigger?.(event.timeStamp,false)
+  }
+  // If the main thread was busy, there may have been no poll between
+  // press and release. Close the hold at the browser's release timestamp
+  // while the final owner is still present. A cancellation only clears it.
+  function lift(owner,event){
+    if(onTrigger && down.get(owner)==='fire'){
+      let last=true
+      for(const [id,key] of down)if(id!==owner && key==='fire'){last=false;break}
+      if(last)onTrigger(event.timeStamp,true)
+    }
+    down.delete(owner)
   }
   const pad=$('pad'),nub=$('nub')
   function centreStick(){
@@ -105,9 +118,9 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
     // Keep the parked pointer off the target during keyboard fire and
     // look. The next deliberate mouse motion restores it without a click.
     if(e.code==='Space'||e.code.startsWith('Arrow'))canvas.classList.add('keyAim')
-    press(e.code,keymap[e.code]||e.code)
+    press(e.code,keymap[e.code]||e.code,e)
   })
-  on(window,'keyup',e=>down.delete(e.code))
+  on(window,'keyup',e=>lift(e.code,e))
   on(canvas,'wheel',e=>{
     e.preventDefault()
     if(!$('modal').open && e.deltaY && e.timeStamp-wheel>125){
@@ -140,11 +153,11 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
         canvas.classList.add('tracking')
         press('right','ads')
       }
-      if(e.button===0){press('left','fire');if(!abort.signal.aborted)lock(true)}
+      if(e.button===0){press('left','fire',e);if(!abort.signal.aborted)lock(true)}
     }
   })
   on(window,'mouseup',e=>{
-    if(e.button===0)down.delete('left')
+    if(e.button===0)lift('left',e)
     if(e.button===2){
       canvas.classList.remove('tracking')
       down.delete('right')
@@ -183,7 +196,8 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
   // A pointer can be retargeted before the browser actually grants
   // capture. The original button then sees neither lost capture nor up.
   const release=e=>{
-    down.delete(e.pointerId)
+    if(e.type==='pointerup')lift(e.pointerId,e)
+    else down.delete(e.pointerId)
     if(e.pointerId===drag?.id)drag=null
     if(e.pointerId===stick?.id)centreStick()
   }
@@ -219,7 +233,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger){
         el.classList.toggle('selected',aim)
       }else{
         if(key==='fire' && !drag)drag={id:e.pointerId,x:e.clientX,y:e.clientY}
-        press(e.pointerId,key)
+        press(e.pointerId,key,e)
       }
     })
     on(el,'lostpointercapture',release)

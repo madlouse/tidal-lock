@@ -62,14 +62,15 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   const cpu=software
   const flash=cpu?new T.Vector4():null
   const fabric=fabricMap(), soft=radialMap()
-  const materials=[false,true].map(human=>finishMaterial(fabric,{cpu,flash,human,probe}))
+  const pixelAngle={value:0}
+  const materials=[false,true].map(human=>finishMaterial(fabric,{cpu,flash,human,probe,pixelAngle:human?null:pixelAngle}))
   const guards={sentry:materials[0]}
   for(const role of ['raider','marksman']){
-    guards[role]=finishMaterial(fabric,{cpu,flash,probe,role})
+    guards[role]=finishMaterial(fabric,{cpu,flash,probe,role,pixelAngle})
     materials.push(guards[role])
   }
   const view=finishMaterial(fabric,{cpu,flash,human:true,probe,view:true})
-  const gun=viewWeapon(camera,kits.near,view)
+  const gun=viewWeapon(camera,kits.near,view,low)
   const magazine=gun.mount.getObjectByName('Magazine')
   const world=new T.Group()
   scene.add(world)
@@ -109,6 +110,9 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   }
 
   function update(dt,state,playerIndex,ads,events=[],viewer=state.players[playerIndex],framing={}) {
+    // Projection already includes optic magnification. Use actual
+    // raster samples, including the active automatic quality scale.
+    if(renderer?.domElement?.height)pixelAngle.value=2/(renderer.domElement.height*camera.projectionMatrix.elements[5])
     external=!!framing.external
     scoped=!!framing.scoped
     const link=framing.link||0
@@ -137,7 +141,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
       const late=e.t==null?0:shotLag(state.time-e.t)
       if(late>.18)continue
       if(e.target===playerIndex)hurt=true
-      instances[e.target]?.impact(late)
+      instances[e.target]?.impact(late,e)
       if(!equipped(e))continue
       if(e.who===playerIndex){
         localShot=true

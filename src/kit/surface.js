@@ -36,7 +36,24 @@ export function fabricMap() {
   return map
 }
 
+// Metres spanned by a sample at this depth. Leave full-size fabric
+// and glass untouched. Fade the weave into the red tape and helmet
+// reflections before the individual threads become subpixel noise.
+const distanceDye=`
+  vec3 fieldDye(vec3 rgb,float part,float span,vec3 visor){
+    float farField=smoothstep(.011,.063,span);
+    if(farField==0.)return rgb;
+    if(part==6.){
+      return mix(rgb,min(vec3(1.,.17,.09),rgb*1.58+vec3(.392,.015,.006)),farField);
+    }
+    if(part==5.)return mix(rgb,rgb*1.17+visor*.16,farField);
+    float silhouette=smoothstep(.028,.102,span);
+    return rgb*(1.-silhouette*.39);
+  }
+`
+
 const interfaceGLSL = `
+  uniform float pixelAngle;
   varying vec3 localSurface;
   varying vec3 localNormal;
   varying vec2 fabric;
@@ -94,6 +111,7 @@ const finish = `
   float nearPanel=1.-smoothstep(.009,.056,max(length(dFdx(localSurface)),length(dFdy(localSurface))));
   float quilt=woven?.31:.115;
   float grain=(tex.b-.5)*.19+(tex.r-.5)*.54+(micro.b-.5)*quilt;
+  if(alloy || kind==2.)grain*=.48;
   float scrape=(tex.a-.5)*.81+(tex.r-.5)*.67+(micro.a-.5)*.31;
   float wear=smoothstep(.45,.72,scrape+.39*fabric.y);
   float thread=tex.g-.5;
@@ -114,8 +132,8 @@ const finish = `
       diffuseColor.rgb*=1.-.31*grid*fade;
     }
   } else if (!lens) {
-    diffuseColor.rgb*=1.+grain*.56;
-    diffuseColor.rgb+=vec3(.22,.235,.21)*wear*(alloy?.223:.047);
+    diffuseColor.rgb*=1.+grain*(alloy?.265:.56);
+    diffuseColor.rgb+=vec3(.22,.235,.21)*wear*(alloy?.16:.043);
     // Chips in the pale enamel expose dark primer around the lip and
     // fasteners. They share coordinates with the baked bevel wear.
     float glaze=smoothstep(.19,.51,diffuseColor.g)*float(kind==3.);
@@ -134,8 +152,8 @@ const finish = `
   float threadWear=smoothstep(.29,.72,tex.b*.47+tex.a*.28+tex.r*.39);
   if (leather) {
     float grainSide=sin(41.*p.z+4.3*tex.a+3.*tex.r);
-    diffuseColor.rgb*=.82+.35*grainSide*.39+.28*threadWear;
-    diffuseColor.rgb+=vec3(.077,.072,.053)*pow(threadWear,4.)*(.47+fabric.y);
+    diffuseColor.rgb*=.865+.091*grainSide+.223*threadWear;
+    diffuseColor.rgb+=vec3(.043,.039,.031)*pow(threadWear,5.)*(.47+fabric.y);
   }
   if(kind==9. || kind==1.) {
     float salt=smoothstep(.49,.82,.61*tex.a+.29*tex.g+.29*micro.b);
@@ -164,23 +182,24 @@ const finish = `
   // on the bevel first. The marks stay local to the part as it cycles.
   float edgeLoss=0.,nick=0.,tooling=0.;
   if(alloy || kind==2.) {
-    // A coarse rub along the long axis and shorter, crossed drag marks.
-    vec2 travel=vec2(.385*p.z+.11*p.x+.08*p.y,1.83*p.y-1.21*p.x-.17*p.z);
+    // Long shallow machining grooves run along the receiver. Vary
+    // by face so a flat top doesn't inherit the side panel's pitch.
+    vec2 travel=vec2(.113*p.z+.043*p.x+.028*p.y,1.56*p.y-1.44*p.x+.012*p.z);
     vec4 score=texture2D(fibres,travel);
     float ridge=smoothstep(.106,.64,fabric.y);
-    float rub=smoothstep(.37,.69,.43*tex.r+.32*tex.a+.26*score.r);
+    float rub=smoothstep(.37,.69,.51*tex.r+.22*tex.a+.27*score.r);
     float bare=smoothstep(.39,.83,score.a*.66+tex.b*.34);
     float pass=1.-smoothstep(.0013,.0074,max(length(dFdx(localSurface)),length(dFdy(localSurface))));
     nick=smoothstep(.674,.842,.59*micro.r+.31*score.a+.21*tex.a)*pass;
-    tooling=(score.a-.5)*pass;
+    tooling=(.36*score.a+.64*score.b-.5)*pass;
     edgeLoss=ridge*(.102+.71*rub+.28*bare)*(.59+.41*pass);
     float fleck=smoothstep(.67,.908,rub*.39+score.a*.64+micro.b*.23)*pass;
     float scratch=(.2*nick+.3*fleck)*(.25+.75*ridge);
     // Polished high spots pick up a thin cold line. The centres of the
     // broad panels keep their dye and the cloudy residue from the grip.
-    diffuseColor.rgb*=.87+.28*rub+.41*tooling;
+    diffuseColor.rgb*=.928+.145*rub+.218*tooling;
     vec3 substrate=kind==2.?vec3(.068,.065,.053):vec3(.31,.319,.294);
-    diffuseColor.rgb=mix(diffuseColor.rgb,substrate,clamp(edgeLoss*.237+scratch,0.,.82)*nearPanel);
+    diffuseColor.rgb=mix(diffuseColor.rgb,substrate,clamp(edgeLoss*.306+scratch*.72,0.,.82)*nearPanel);
   }
   if(kind==10.) totalEmissiveRadiance+=diffuseColor.rgb*1.1;
   if(kind==5.) diffuseColor.rgb*=visorColor;
@@ -190,7 +209,7 @@ const finish = `
   if(alloy)metalnessFactor+=edgeLoss*(kind==4.?.15:.36);
   roughnessFactor=lens?.18:clamp((kind==4.?.49:alloy?.572:leather?.59:woven?.78:.68)
     -grain*.18-wear*.138-(leather?.10:.034)*threadWear,kind==4.?.367:.411,.94);
-  if(alloy)roughnessFactor=clamp(roughnessFactor-.098*edgeLoss+.116*tooling+.068*nick,.314,.89);
+  if(alloy)roughnessFactor=clamp(roughnessFactor-.145*edgeLoss+.086*tooling+.056*nick,.314,.89);
 `
 
 const relief = `
@@ -198,7 +217,7 @@ const relief = `
   // normal response. Fade by projected footprint before it shimmers at range.
   float bump=woven?thread*.56+(tex.r-.5)*.79+(micro.b-.5)*.24:
              (tex.r-.5)*.49+wear*.43+(tex.a-.5)*.13+(micro.b-.5)*.17;
-  if(alloy)bump+=.21*tooling+.29*nick;
+  if(alloy || kind==2.)bump=.226*bump+.133*tooling+.13*nick;
   if(leather) bump=.91*(tex.a-.5)+.66*(micro.b-.5);
   if(kind==9. || kind==6. || kind==1.) bump+=.41*threadWear+.33*(tex.g-.5);
   vec3 tx=dFdx(-vViewPosition),ty=dFdy(-vViewPosition);
@@ -206,14 +225,14 @@ const relief = `
   float det=dot(tx,a);
   vec3 grad=sign(det)*(dFdx(bump)*a+dFdy(bump)*b);
   if(!lens && abs(det)>1.e-14) {
-    float strength=woven?.000231:leather?.00014:.000034;
+    float strength=woven?.000231:leather?.000068:.000034;
     #ifdef VIEW_GUN
       // At grazing angles a single exposed thread can otherwise
       // alternate between sky and direct sun in adjacent pixels.
       if(woven)strength=.000116;
     #endif
     vec3 relief=grad*(strength/abs(det));
-    if(woven)relief*=inversesqrt(1.+6.75*dot(relief,relief));
+    if(woven || leather)relief*=inversesqrt(1.+6.75*dot(relief,relief));
     normal=normalize(normal-relief);
   }
 `
@@ -285,7 +304,7 @@ const reflection = `
       vec3 cool=vec3(.37,.63,.96);
       float luma=dot(outgoingLight,vec3(.219,.686,.095));
       if(alloy){
-        float burnish=.47+edgeLoss*.49+.74*wear+.47*nick;
+        float burnish=.54+edgeLoss*.71+.38*wear+.32*nick;
         float openSky=.26+.74*upper;
         float roll=(.003+.041*band+.032*glaze)*openSky;
         float rubbed=smoothstep(.46,.76,tex.a*.42+micro.r*.14+tex.r*.33+.17*micro.a);
@@ -326,6 +345,7 @@ const reflection = `
     #endif
 
   }
+  if(pixelAngle>0.)outgoingLight=fieldDye(outgoingLight,kind,vViewPosition.z*pixelAngle,visorColor);
 `
 
 // Open sight line down the quay, clear of the large lettering on the
@@ -399,7 +419,7 @@ function lightSurface(shader){
     fabric=uv;
     viewDirection=(modelViewMatrix*vec4(position,1.)).xyz;
   `)
-  shader.fragmentShader=vary+`
+  shader.fragmentShader=distanceDye+vary+`
     uniform vec3 teamColor,uniformColor,visorColor;
     uniform float focusThrough;
     uniform vec3 exitPupil;
@@ -410,19 +430,21 @@ function lightSurface(shader){
     #ifdef VIEW_GUN
     vec2 ray=viewDirection.xy/max(.001,-viewDirection.z);
     if(exitPupil.z>0. && distance(ray,exitPupil.xy)<exitPupil.z)discard;
-    if(focusThrough>0.)diffuseColor.a*=mix(1.,smoothstep(.022,.154,length(ray)),focusThrough);
+    if(focusThrough>0.)diffuseColor.a*=mix(1.,smoothstep(.016,.083,length(ray)),focusThrough);
     #endif
     vec3 totalEmissiveRadiance=vec3(0.);
     float metalnessFactor,roughnessFactor;
     ${finish}
     if(lens)diffuseColor.rgb*=textureLod(harbor,reflected,.42).rgb+vec3(.07);
     else diffuseColor.rgb+=highlight+totalEmissiveRadiance;
+    if(pixelAngle>0.)diffuseColor.rgb=fieldDye(diffuseColor.rgb,kind,-viewDirection.z*pixelAngle,visorColor);
   `)
 }
 
-export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,flash}={}) {
+export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,flash,pixelAngle}={}) {
   const mat=cpu?new T.MeshBasicMaterial({vertexColors:true,fog:!view}):new T.MeshStandardMaterial({vertexColors:true,fog:!view})
   mat.userData.view=view
+  if(pixelAngle)mat.defines={...mat.defines,FIELD_DYE:1}
   if(cpu){
     mat.userData.software=view?'held':human?'player':role||'sentry'
     mat.userData.kit={map,flash,probe}
@@ -442,6 +464,19 @@ export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,
     mat.userData.pupil=pupil
   }
   mat.onBeforeCompile=shader=>{
+    shader.uniforms.pixelAngle=pixelAngle||{value:0}
+    if(pixelAngle){
+      // Fade the port's linear fog over the last few visible samples.
+      shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
+        #if defined(USE_FOG) && !defined(FOG_EXP2)
+          float mist=smoothstep(fogNear,fogFar,vFogDepth);
+          mist*=1.-.48*smoothstep(.026,.106,vFogDepth*pixelAngle);
+          gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,mist);
+        #else
+          #include <fog_fragment>
+        #endif
+      `)
+    }
     shader.uniforms.focusThrough=focus
     shader.uniforms.sunShade=sunShade
     shader.uniforms.exitPupil=pupil
@@ -470,7 +505,7 @@ export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,
       directLight.color*=1.-sunShade*step(.98,dot(inverseTransformDirection(directLight.direction,viewMatrix),
                                             normalize(vec3(-37.,21.,-53.))));
     `)
-    shader.fragmentShader=interfaceGLSL+`
+    shader.fragmentShader=distanceDye+interfaceGLSL+`
       uniform float sunShade;
       uniform float focusThrough;
       uniform vec3 exitPupil;
@@ -487,7 +522,7 @@ export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,
             discard;
           if (focusThrough>0.) {
             float offset=length(vViewPosition.xy)/max(.001,abs(vViewPosition.z));
-            diffuseColor.a*=mix(1.,smoothstep(.022,.154,offset),focusThrough);
+            diffuseColor.a*=mix(1.,smoothstep(.016,.083,offset),focusThrough);
           }
         #endif
       `).replace('#include <metalnessmap_fragment>',

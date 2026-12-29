@@ -138,6 +138,25 @@ function checkSeat(kit,tier){
 // also changes the download, so count the complete set against that build.
 const baselineBytes=951232+259036+95740
 let previous=Infinity,addedBytes=0,allBytes=0
+// An inward-facing screw cap or a second coplanar face gives a noisy
+// flash as the rifle crosses a light. Sample the centre of each socket
+// just off the fan vertex. Even an unlit backface must not hide the cap.
+function checkSockets(geometry,x,y,front) {
+  const steel=new T.MeshBasicMaterial({side:T.DoubleSide})
+  const mesh=new T.Mesh(geometry,steel)
+  const normals=geometry.attributes.normal
+  for(const side of [-1,1]){
+    const from=new T.Vector3(.001*x*side+.00013,.001*y+.00014,.1)
+    const ray=new T.Raycaster(from,new T.Vector3(0,0,-1))
+    const [socket,plate]=ray.intersectObject(mesh,false)
+    assert.ok(socket && plate && Math.abs(socket.point.z-.001*front)<.00004,'missing socket')
+    assert.ok(plate.distance-socket.distance>.000045,'socket overlaps face')
+    const {a,b,c,normal}=socket.face
+    assert.ok(normal.z>.99 && [a,b,c].every(i=>normals.getZ(i)>.99),'socket cap not axial')
+  }
+  steel.dispose()
+}
+
 for(const name of ['rig','field','far']) {
   const bytes=await readFile(new URL('../src/kit/'+name+'.glb',import.meta.url))
   const kit=await readKit(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength))
@@ -146,6 +165,10 @@ for(const name of ['rig','field','far']) {
   const addon=await readFile(new URL('../src/kit/'+tier+'.glb',import.meta.url))
   const gear=await readKit(addon.buffer.slice(addon.byteOffset,addon.byteOffset+addon.byteLength))
   assert.deepEqual(Object.keys(gear).sort(),issued.sort())
+  if(name==='rig'){
+    checkSockets(kit.Carbine,26,-24,19.918)
+    checkSockets(gear.Compact,23,-28,38.141)
+  }
   allBytes+=bytes.length+addon.length
   addedBytes+=addon.length
   assert.ok(addedBytes<=1.2*1024*1024,`Combined high-detail additions exceed 1.2 MiB at ${tier}: ${addedBytes} bytes`)

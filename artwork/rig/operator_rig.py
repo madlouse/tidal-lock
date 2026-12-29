@@ -231,7 +231,10 @@ def scarf(m):
         f=(z-424)/204
         z-=94*fall*(1-f*.76)+x*.16+6*cos(t*3+f*8)
         dy=3.8*cos(t*9+f*11)+1.6*sin(t*13-f*12)
-        return (x+dy*cos(t),y+dy*sin(t),z),.97+dy*.024
+        # Undersides, the rolled selvage, then the next layer. Each
+        # tint follows an actual return of the cloth around the collar.
+        fold = (.66,.82,1.03,.64,.91,1.06,.79,.59,1.04,1.09,.82,.62,1.03,1.06,.9,.7,.7)
+        return (x+dy*cos(t),y+dy*sin(t),z),(.95+dy*.032)*fold[k]
     m.loft(shemagh,[(453,113,100,42),(460,126,122,44),(475,143,132,41),
         (482,132,126,43),(493,157,134,39),(510,159,141,41),(520,142,132,45),
         (524,139,128,45),(538,156,139,43),(553,148,136,40),(561,132,126,43),
@@ -245,7 +248,7 @@ def scarf(m):
             x=127*sin(a)
             pts.append((x,44+(138-i*4)*cos(a),
                         495+i*30-(72-10*i)*cos(a)**3-x*(.16-.025*i)))
-        m.tube(shade(shemagh,.87+(.09*i)),pts,(14,9),10,(0,0,1))
+        m.tube(shade(shemagh,.74+(.14*i)),pts,(14,9),10,(0,0,1))
         if m.mid:
             m.tube(trim,[(x,y+7,z-4) for x,y,z in pts],1.6,6)
     if m.mid:
@@ -420,13 +423,19 @@ def cargo_pockets(m):
 def pack(m):
     m.padded(canvas,[(36,122,58,-134),(54,165,84,-143),(106,172,89,-148),
         (163,160,85,-151),(245,175,92,-148),(365,174,96,-142),
-        (440,163,98,-133),(485,138,88,-122),(517,97,69,-114)],28,.58,5)
+        (440,163,98,-133),(458,151,95,-125),(471,149,96,-121),
+        (485,138,88,-122),(503,112,72,-118),(517,97,69,-114)],28,.58,5)
     cargo_pockets(m)
     m.box(plate,(0,-273,365),(131,12,66),4)
     m.box(dark,(0,-281,365),(118,6,56),2)
     for i in range(3):
         m.box(stripe,((i-1)*24,-285,366),(13,6,35),1,(0,-23,0))
-    m.tube(dark,[(-69,-132,493),(-54,-144,537),(-32,-146,553),
+    if m.fine:
+        # Piping around the top seam under both compression straps.
+        m.tube(shade(harness,.64),[(-144,-147,470),(-136,-176,470),(-116,-200,472),
+               (-81,-213,473),(-49,-215,474),(8,-217,469),(57,-214,466),(99,-210,467),
+               (126,-198,470),(144,-162,471)],3.7,6)
+    m.tube(shade(dark,.76),[(-69,-132,493),(-54,-144,537),(-32,-146,553),
              (31,-146,553),(54,-145,541),(73,-134,491)],(14,8),10,(0,1,0))
     for s in (-1,1):
         points=[(s*89,-97,53),(s*91,-198,60),(s*96,-268,100),
@@ -523,34 +532,39 @@ def upper(m,s):
         30,.85,6.7,s)
     m.box(kevlar,(0,-60,-284),(84,28,86),12,(4,0,0))
     m.box(plate,(0,-73,-281),(54,16,65),7,(4,0,0))
-    # Shoulder patch and edging.
-    m.box(shade(cloth,.86),(s*78,7,-73),(28,111,140),12,(0,5*s,0))
-    m.box(dark,(s*93,7,-65),(9,81,88),4,(0,6*s,0))
-    m.box(kevlar,(s*98,7,-67),(7,72,79),3,(0,6*s,0))
+    # Shorter patch clear of the upper tape. The edge piping follows
+    # the sleeve cap around to the tighter back of the upper arm.
+    m.box(shade(cloth,.74),(s*78,6,-62),(26,97,107),10,(0,5*s,0))
+    m.box(dark,(s*93,6,-58),(9,72,75),4,(0,6*s,0))
+    m.box(kevlar,(s*98,6,-60),(7,65,68),3,(0,6*s,0))
     for i in range(3):
-        m.box(trim,(s*103,(i-1)*16+7,-62),(3,9,28),1,(23*s,6*s,0))
+        m.box(trim,(s*103,(i-1)*14+6,-56),(3,8,23),1,(23*s,6*s,0))
     if m.mid:
-        m.tube(webbing,[(s*78,-52,-23),(s*90,-47,-38),(s*91,-46,-117),
-                        (s*83,-31,-126),(s*82,38,-124),(s*90,58,-102),(s*93,56,-25)],2.6,7)
-        m.tube(dark,[(s*76,-48,-10),(s*92,-34,-14),(s*99,8,-15),(s*91,59,-14)],2.4,7)
+        m.tube(webbing,[(s*80,-43,-21),(s*91,-39,-33),(s*87,-40,-97),
+                        (s*84,-27,-109),(s*84,34,-108),(s*88,51,-91),(s*93,48,-24)],2.3,7)
+        m.tube(dark,[(s*80,-38,-14),(s*92,-30,-17),(s*95,8,-16),(s*91,50,-16)],2.3,7)
     def armband(p,t,k):
         x,y,z=p
         fold=sin(5*t+.04*z)+.32*sin(11*t-.05*z)
-        return (x+1.9*fold*cos(t),y+1.9*fold*sin(t),
-            z+7*cos(t-.8*s)+3*sin(3*t)+1.7*sin(7*t)),1+.094*fold-.12*max(0,cos(t*2+.077*z))
+        # A narrow binding pulled tight round the arm. Apply the same
+        # bias and taper to the hems, flap and stitching as the tape.
+        radial=2.45*fold-4.4+.048*(z+164)
+        return (x+radial*cos(t),y+radial*sin(t),
+            -166+.724*(z+164)+8.6*cos(t-.8*s)+3*sin(3*t)+1.7*sin(7*t)),(
+            1+.123*fold-.15*max(0,cos(t*2+.077*z)))*(.72 if k in (1,4,8) else 1)
     if m.fine:
         for z,w,d in [(-191,82.65,86.7),(-135,85.35,89.45)]:
             stitches=[]
-            for i in range(41):
-                t=i*2*pi/40
+            for i in range(33):
+                t=i*2*pi/32
                 v,_=armband((w*supercos(t,.89),5+d*supercos(t-pi/2,.89),z),t,0)
                 stitches.append(v)
-            m.tube(shade(stripe,.68),stitches,.94,5)
+            m.tube(shade(stripe,.68),stitches,.94,4)
         # Rolled edge along the patch, with separate punched eyelets.
-        for y in (-22,37):
-            for z in (-96,-36):
-                m.rod(dark,(s*99,y,z),(s*104,y,z),3,10,rim=.5)
-                m.rod(steel,(s*104,y,z),(s*105,y,z),1.66,9)
+        for y in (-19,31):
+            for z in (-85,-35):
+                m.rod(dark,(s*99,y,z),(s*104,y,z),3,8,rim=.5)
+                m.rod(steel,(s*104,y,z),(s*105,y,z),1.66,6)
     m.loft(stripe,[(-196,60,61,5),(-197,79,84,5),(-193,82,86,5),(-175,83,86,5),
         (-164,83,87,5),(-164,86,89,5),(-158,85,89,5),
         (-133,85,89,5),(-129,84,89,5),(-130,64,69,5)],40 if m.fine else 28,.89,armband,cap=False)

@@ -158,6 +158,8 @@ try{
   await $('readSample').click()
   await expect(curves.locator('#slotB')).toBeHidden()
   await expect(curves.locator('#slotA')).toContainText('本机试射')
+  await expect(curves.locator('#compareCloud')).toBeHidden()
+  await expect($('testCloud')).toBeHidden()
   await expect(curves.locator('#slotA')).toContainText('首次更新 '+wait+' ms')
   await expect(curves.locator('#pickA option')).toHaveCount(1)
   await expect(curves.locator('#triggers button')).toHaveCount(6)

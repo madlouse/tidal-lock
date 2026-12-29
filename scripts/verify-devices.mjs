@@ -102,8 +102,10 @@ try{
     page.setDefaultTimeout(50000)
     page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
     page.on('websocket',()=>errors.push('unexpected connection'))
+    let posters=0
     page.on('request',r=>{
       const url=new URL(r.url())
+      if(url.pathname==='/port.webp')posters++
       if(/^https?:$/.test(url.protocol) && (r.method()!=='GET'||url.origin!==root.origin)){
         errors.push('unexpected '+r.method()+' '+url.pathname)
       }
@@ -151,6 +153,7 @@ try{
       await fits('localLab')
       await unobstructed('#localLab,#testAuto')
       await expect($('testAuto')).toBeInViewport({ratio:.98})
+      await expect($('testCloud')).toBeHidden()
       await shot('intro')
       if(touch){
         await rotate(true)
@@ -218,8 +221,22 @@ try{
         await page.waitForFunction(()=>window.testShare)
         assert.deepEqual(JSON.parse(await page.evaluate(()=>window.testShare)),record)
       }
-      await tap('readSample')
       const reader=page.frameLocator('#readFrame')
+      const cloudButton=$('testCloud')
+      if(process.env.TIDAL_CLOUD==='1')await expect(cloudButton).toBeVisible()
+      const paired=await cloudButton.isVisible()
+      if(paired){
+        await unobstructed('#testCloud,#scheme')
+        await expect(cloudButton).toBeInViewport({ratio:.98})
+        await tap('testCloud')
+        await expect(reader.locator('#compareCloud')).toHaveAttribute('aria-pressed','true')
+        await expect(reader.locator('#slotA')).toContainText('本机试射')
+        await expect(reader.locator('#slotB .detail')).toContainText('云电脑')
+        await expect(reader.locator('#benchRead')).toContainText('Linux 软件绘制')
+        await tap('closeReader')
+        await expect($('readDialog')).toBeHidden()
+      }
+      await tap('readSample')
       await expect(reader.locator('#slots')).toBeVisible()
       await expect(reader.locator('#slotB')).toBeHidden()
       await expect(reader.locator('#pickA option')).toHaveCount(1)
@@ -229,6 +246,58 @@ try{
       await unobstructed('#readDialog,#closeReader')
       await expect(reader.locator('#chart')).toBeInViewport({ratio:.87})
       await shot('trace')
+      const toggle=reader.locator('#compareCloud')
+      if(process.env.TIDAL_CLOUD==='1')await expect(toggle).toBeVisible()
+      if(await toggle.isVisible()){
+        const window=id==='small'?cases.phone:cases[id]
+        const cloudSize=window.slice(0,2).join(' × ')
+        const selection=reader.locator('#pickB')
+        await expect(toggle).toBeInViewport({ratio:.95})
+        await press(toggle)
+        await expect(toggle).toHaveAttribute('aria-pressed','true')
+        await expect(selection.locator('option')).toHaveCount(4)
+        await expect(reader.locator('#slotA')).toContainText('本机试射')
+        await expect(reader.locator('#slotB .detail')).toContainText('云电脑')
+        await expect(reader.locator('#slotB .detail')).toContainText(cloudSize)
+        await expect(reader.locator('#benchRead')).toContainText('软件绘制')
+        await expect(reader.locator('#source')).toContainText('6 轮')
+        const spread=reader.locator('#spread')
+        await expect(spread).toBeVisible()
+        await expect(spread.locator('.group svg')).toHaveCount(3)
+        await expect(spread.locator('.group svg').first().locator('line')).toHaveCount(9)
+        await expect(reader.locator('#key')).toContainText(base+'　/　B 入口摘要　'+base)
+        await expect(reader.locator('#chart')).toBeInViewport({ratio:.87})
+        await shot('reference')
+        const jump=reader.locator('#jumpSpread')
+        await press(jump)
+        await expect(spread).toBeFocused()
+        await expect(spread.locator('.group')).toBeInViewport({ratio:.98})
+        await shot('spread')
+        await press(spread.locator('button'))
+        await expect(jump).toBeFocused()
+        await expect(reader.locator('#chart')).toBeInViewport({ratio:.87})
+        assert.ok(await reader.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+        await press(reader.locator('#triggers button').last())
+        await expect(reader.locator('#response>div')).toHaveCount(2)
+        await selection.selectOption({index:window===cases.desktop?2:1})
+        await expect(reader.locator('#slotB .detail')).not.toContainText(cloudSize)
+        await reader.locator('#pickA').selectOption({index:window===cases.desktop?1:2})
+        await expect(spread).toBeHidden()
+        await expect(reader.locator('#benchRead')).toContainText('1280 × 720')
+        await expect(reader.locator('#benchRead')).toContainText('844 × 390')
+        await expect(reader.locator('#source')).toContainText('模拟窗口')
+        await press(toggle)
+        await expect(toggle).toHaveAttribute('aria-pressed','false')
+        await expect(reader.locator('#slotB')).toBeHidden()
+        await expect(reader.locator('#pickA option')).toHaveCount(1)
+        await reader.locator('#files').setInputFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(raw)})
+        await expect(reader.locator('#slotB')).toContainText('本地导入')
+        await press(toggle)
+        await expect(reader.locator('#slotB .detail')).toContainText('云电脑')
+        await press(toggle)
+        await expect(reader.locator('#slotB')).toContainText('本地导入')
+        console.log(prefix,'same-build cloud overlay and import restore',cloudSize)
+      }
       const excess=await reader.locator('html').evaluate(el=>el.scrollWidth-el.clientWidth)
       assert.ok(excess<=1,'overflow '+excess)
       await press(reader.locator('#triggers button').last())
@@ -275,6 +344,7 @@ try{
         await tap('localReport')
         await expect($('localLab')).toBeVisible()
         await expect($('readSample')).toBeHidden()
+        await expect($('testCloud')).toBeHidden()
         const live=JSON.parse(await exportTrial())
         const extra=live.inputs.slice(inputs.length)
         assert.ok(live.resumed && extra.length===1 && extra[0].kind==='turn' && extra[0].receipt>0,JSON.stringify(extra))
@@ -312,15 +382,24 @@ try{
       await expect($('back')).toBeInViewport({ratio:.97})
       await expect($('localReport')).toBeInViewport({ratio:.98})
       await shot('test-end')
+      // Revalidate neither the poster nor a CSS fallback on return.
+      // The response can land after the empty lobby is already visible.
+      const beforeBack=posters
+      const port=$('port')
+      assert.ok(await port.evaluate(img=>img.complete && img.naturalWidth>0))
       await tap('back')
       await $('home').waitFor()
       await shot('lobby')
+      await expect(port).toBeVisible()
+      assert.ok(await port.evaluate(img=>img.complete && img.naturalWidth>0))
+      assert.equal(posters,beforeBack,'Returned lobby had to request its poster again')
       assert.equal(await storage(),before)
       if(direct){
         const clicks=await page.evaluate(()=>window.menuClicks)
         // Starting the fixed run also commits its settings and launches
         // the range. Count these two programmatic clicks separately.
-        const expected=['testAuto','done','tryGun','saveSample',...(sharing?['shareSample']:[]),'readSample','closeReader','testReturn']
+        const expected=['testAuto','done','tryGun','saveSample',...(sharing?['shareSample']:[]),
+          ...(paired?['testCloud','closeReader']:[]),'readSample','closeReader','testReturn']
         if(name==='chromium'){
           expected.push('resume','localReport','saveSample','testReturn')
           for(let i=0;i<Number(process.env.TIDAL_TOUCH_CYCLES??0);i++)expected.push('resume')
@@ -331,7 +410,14 @@ try{
       }
       await tap('multi')
       await $('testResult').waitFor()
+      await unobstructed('#testTitle,#scheme,#testAuto,#testReturn,#testCloud')
+      const exits=page.locator('#testResult #testExit')
+      await expect(exits.locator('a')).toHaveCount(2)
+      await exits.scrollIntoViewIfNeeded()
+      await unobstructed('#testResult #testExit a')
+      assert.ok(await exits.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
       await tap('testReturn')
+      assert.equal(posters,beforeBack,'Reopened report revalidated the lobby poster')
       await tap('hall')
       // Some WebKit ports defer the top-level load event on a return
       // navigation, even after the lobby has bound its controls. Check
@@ -381,6 +467,8 @@ try{
         const path=await $('world').evaluate(c=>[c.width,c.height,c.dataset.software,c.dataset.compat])
         await expect($('raidQuality')).toContainText(path.slice(0,2).join(' × '))
         await expect($('raidQuality')).toContainText(path[2]==='true'?'软件绘制':path[3]==='true'?'兼容绘制':'WebGL 2')
+        await expect($('scenePace')).toBeVisible()
+        await expect($('scenePace')).toHaveText(/^(场景更新样本不足|近 [\d.]+ 秒 · 场景 [\d.]+ 次\/秒 最长间隔 \d+ ms)$/)
         await expect(page.locator('.gestures svg')).toHaveCount(5)
         await unobstructed('.pauseActions button')
         await expect($('resume')).toBeInViewport({ratio:.98})

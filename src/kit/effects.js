@@ -186,6 +186,7 @@ export function effects(world) {
     shell.mount=muzzle
     shell.family=muzzle.parent.name
     shell.who=e.who
+    shell.tight=local && !long?T.MathUtils.smoothstep(ads,.34,1):0
     // The local port follows the receiver, then the case is free in
     // world space. Use the event number so two views share the tumble.
     const phi=2.4*(e.id??nextCase),c=Math.cos(phi),s=Math.sin(phi)
@@ -193,8 +194,8 @@ export function effects(world) {
     shell.v.set(1.24+.16*c,1.18+.26*s,.17+.073*c)
     shell.spin=27+4*s
     shell.axis.set(.32+1.25*s,.24*c,.86+.36*c).normalize()
-    if(!hidden)cloud(origin,0xc3c9c9,power*scale*(1+.4*seat),T.MathUtils.lerp(.32-.19*ads,.48,seat),
-      long?.63:.46,.09*scale,.33*scale,-.016,false,age)
+    if(!hidden)cloud(origin,0xc3c9c9,power*scale*(1+.4*seat),T.MathUtils.lerp(.245-.148*ads,.36,seat),
+      long?.63:.46,.147*scale,.402*scale,-.016,false,age)
     for(let i=0;i<(hidden?0:local && ads>.7?3:5);i++){
       const a=i*2.39996+phi
       const length=.054+.081*Math.sin(a*2.71)**2
@@ -225,7 +226,7 @@ export function effects(world) {
         // Keep the densest smoke away from the sight centre after a hit.
         const color=metal?0xbfcbc8:fabric?0xb3a180:earth?0xb7ac97:0xe5d9bf
         const size=(fabric?.48:metal?.65:.96)*power
-        cloud(end,color,size,fabric?.52:.82,.47,(e.nx||0)*.33,.29,(e.nz||0)*.33,true,age)
+        cloud(end,color,size,fabric?.41:.82,.47,(e.nx||0)*.33,.29,(e.nz||0)*.33,true,age)
         if(!fabric)cloud(end,color,size*.78,.46,.72,(e.nx||0)*.48+.12,.45,(e.nz||0)*.48,true,age)
       }
       for(let i=0;i<n;i++){
@@ -301,7 +302,11 @@ export function effects(world) {
         obj.mount.getWorldQuaternion(rotation)
         obj.mount.parent.localToWorld(obj.mesh.position.set(.041,-.067,-.008))
         obj.scale=obj.mount.getWorldScale(offset).x
-        obj.mesh.scale.setScalar(.96*obj.scale)
+        // The compressed first-person camera sits within a handspan
+        // of the port. Compensate its perspective only at the sight.
+        const tight=obj.tight*(1-T.MathUtils.smoothstep(obj.scale,.32,.6))
+        obj.mesh.scale.setScalar(.96*obj.scale*(1-.276*tight))
+        obj.v.z-=.246*tight
         obj.mesh.quaternion.copy(rotation).multiply(eject)
         obj.v.multiplyScalar(obj.scale).applyQuaternion(rotation)
         obj.mount=null

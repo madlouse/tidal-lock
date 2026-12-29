@@ -583,8 +583,11 @@ def boarding_pad(m,s):
     def shape(p,t,k):
         x,y,z=p
         outer=s*cos(t)
-        taper=1-.24*max(0,-outer)
-        return (x*taper+s*8,y*taper,z+(22*outer+9*sin(t))*v),1+.036*cos(5*t)
+        # Cut away the inside and back edge for the armpit. The hard
+        # shell rides above the soft tape instead of a concentric cuff.
+        taper=1-.34*max(0,-outer)
+        relief=max(0,-z/136)*(16+16*max(0,-outer)+8*sin(t))
+        return (x*taper+s*8,y*taper,z+(13*outer+8*sin(t)+relief)*v),1+.036*cos(5*t)
     def cap(material,sites):
         m.loft(material,[(z*v,r*v+18*(1-v),d*v+60*(1-v),-5,s*x)
                for z,r,d,x in sites],32,.7,shape)
@@ -595,7 +598,7 @@ def boarding_pad(m,s):
     cap(pearl,[(-76,101,111,10),(-69,122,126,10),(-54,124,127,9),
                (18,111,109,10),(72,76,87,-7),(94,44,52,-17),(97,32,43,-19)])
     cap(carbon,[(-74,115,119,9),(-67,125,127,10),(-61,125,128,10),(-57,120,125,9)])
-    cap(stripe,[(-44,121,124,10),(-40,125,128,10),(-24,123,126,10),(-22,118,120,9)])
+    cap(stripe,[(-41,121,124,10),(-38,125,128,10),(-28,123,126,10),(-26,118,120,9)])
     # Raised vent guard with a ribbed recess, small fasteners and ID bars.
     x=s*(130 if s<0 else 110)
     m.box(slate,(x,-4,32),(18,91,48),6,(0,-13*s,0))

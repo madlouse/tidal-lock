@@ -5,7 +5,9 @@ import { SLOTS, weapon } from './weapons.js'
 const lanes=[
   {id:4,x:-2.47,z:24},
   {id:2,x:0,z:15},
-  {id:6,x:2.9,z:-6}
+  // Keep a clean strip of background between the visor and the first
+  // warning stripe. The lane stays 38 m from the starting position.
+  {id:6,x:2.28,z:-6}
 ]
 export const DRILL_SECONDS=30
 

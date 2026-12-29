@@ -131,10 +131,19 @@ export function scopeGlass(canvas,prepare=false){
       line(-14-4*j,y,14+4*j,y)
       c.fillText(String(2*j),23+4*j,y+4)
     }
-    ring(12,0,2*Math.PI,2.3,'#101820')
-    ring(12,0,2*Math.PI,1.25,'#ff773d')
-    ring(2,0,2*Math.PI,3.5,'#18110c')
-    ring(1,0,2*Math.PI,2.4,'#ff572d')
+    // Below ~500 CSS pixels a hairline smaller than one pixel can
+    // disappear against the tape. Keep the angular gaps and hash marks.
+    const px=400*dpr/r
+    // A complete heavy ring can obscure a distant helmet on a short
+    // screen. Open four sectors between the hairs and keep a dark keyline.
+    const fine=px>1.5
+    const gap=fine?.206:0
+    for(const [weight,ink] of [[Math.max(2.3,(fine?1.52:1.77)*px),'#101820'],
+      [Math.max(1.25,(fine?.676:.91)*px),'#ff773d']]){
+      for(let q=0;q<4;q++)ring(12,q*Math.PI/2+gap,(q+1)*Math.PI/2-gap,weight,ink)
+    }
+    ring(2,0,2*Math.PI,Math.max(3.5,3.35*px-4),'#18110c')
+    ring(1,0,2*Math.PI,Math.max(2.4,1.93*px-2),'#ff6332')
   }
   // Avoid rasterising the full glass on the first magnified frame.
   // Limit eager work to a single RGBA bitmap under 16 MiB. Larger

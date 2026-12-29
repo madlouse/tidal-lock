@@ -26,7 +26,11 @@ try{
     trigger.addEventListener('pointerdown',e=>window.triggerIds.add(e.pointerId))
     surface.addEventListener('gotpointercapture',e=>window.triggerIds.delete(e.pointerId))
     window.presses=0
-    window.input=controls(surface,{yaw:0,pitch:0,weapon:'ar'},()=>{},()=>{},{third:false},()=>window.presses++)
+    window.lifts=[]
+    window.input=controls(surface,{yaw:0,pitch:0,weapon:'ar'},()=>{},()=>{},{third:false},(at,released)=>{
+      if(released)window.lifts.push(at)
+      else window.presses++
+    })
   })
   const read=()=>page.evaluate(()=>window.input.sample(0))
   const results={}
@@ -70,11 +74,13 @@ try{
   const remaining=await read()
   await touch('touchEnd',[])
   const last=await read()
+  results.touchUp=await page.evaluate(()=>window.lifts.length===1 && window.lifts[0]>0)
   results.sameKey=count===1&&first.fire&&first.trigger&&second.fire&&!second.trigger&&remaining.fire&&!remaining.trigger&&!last.fire
   await touch('touchStart',[a])
   const beforeCancel=await read()
   await touch('touchCancel',[])
   const cancelled=await read()
+  results.noCancelledShot=await page.evaluate(()=>window.lifts.length===1)
   results.cancel=beforeCancel.fire&&beforeCancel.trigger&&!cancelled.fire&&!cancelled.trigger
   // An off-centre press already has direction. A second touch over
   // the stick cannot steal the first thumb, even while firing.
@@ -151,6 +157,7 @@ try{
     turned.yaw!==locked.yaw&&turned.pitch!==locked.pitch
   await page.evaluate(()=>document.exitPointerLock())
   await page.waitForFunction(()=>document.pointerLockElement===null)
+  const releases=await page.evaluate(()=>window.lifts.length)
   const start=await page.evaluate(()=>window.presses)
   await page.keyboard.down('Space')
   await page.keyboard.down('Space')
@@ -165,10 +172,12 @@ try{
   const mouseUp=await read()
   await page.mouse.up({button:'right'})
   const rightUp=await read()
+  results.keepHolding=(await page.evaluate(()=>window.lifts.length))===releases
   await page.keyboard.up('Space')
   results.chord=held.fire&&held.trigger&&middle.fire&&chord.ads&&!chord.trigger&&
     mouseUp.ads&&mouseUp.fire&&!rightUp.ads&&rightUp.fire&&!(await read()).fire
   await page.keyboard.press('Space')
+  results.releaseEdge=(await page.evaluate(()=>window.lifts.length))===releases+2
   results.triggerEdge=(await page.evaluate(()=>window.presses))===start+2
   const quick=await read(),after=await read()
   results.tap=!!quick.trigger&&!quick.fire&&!after.trigger&&!after.fire

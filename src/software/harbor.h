@@ -18,16 +18,22 @@ static v3 harborColor(const Face *f,v3 p,v3 ray,float u,float v,float depth){
     float y=p.y+p.z*absf(normal.y);
     float patch=.5f+(grain(x*.0221f,y*.0221f)-.5f)*(1-.73f*smooth(8,65,range));
     float salt=depth>12?.5f:.5f+(grain(x*.191f,y*.0068f)-.5f)*(1-smooth(1,12,depth));
-    float chip=smooth(.77f,.98f,salt*.73f+patch*.27f);
     c*=.69f+salt*.24f+patch*.35f;
-    c=mix(c,V(.23f,.075f,.034f),chip*.51f);
-    c*=.62f+.38f*smooth(.02f,.83f,p.y);
+    // Beyond 12 m salt is 0.5. Even the highest patch value
+    // gives 0.635, below the first exposed chip at 0.77.
+    if(depth<=12.f){
+      float chip=smooth(.77f,.98f,salt*.73f+patch*.27f);
+      c=mix(c,V(.23f,.075f,.034f),chip*.51f);
+    }
+    float h=absf(p.y-3.05f*floor32(p.y*(1.f/3.05f)+.5f));
+    if(h<.243f)c*=.58f+.42f*smooth(.012f,.243f,h);
+    if(p.y<.83f)c*=.62f+.38f*smooth(.02f,.83f,p.y);
   }else if(type==ROAD){
     float stain=.5f+(grain(p.x*.023f,p.z*.023f)-.5f)*(1.f-smooth(4,16,range)*.85f);
     float grit=depth>5?.5f:.5f+(grain(p.x*.47f,p.z*.47f)-.5f)*.49f;
     float wet=smooth(.69f,.85f,stain*.8f+grit*.2f);
     c*=.64f+.28f*stain+.52f*grit-.39f*wet;
-    c+=V(.084f,.131f,.166f)*(wet*(1-smooth(0,.59f,-unit(ray).y)));
+    if(wet>0)c+=V(.084f,.131f,.166f)*(wet*(1-smooth(0,.59f,-unit(ray).y)));
   }else if(type==CASE){
     c*=.96f+.05f*(grain(p.x*.632f,p.y*.372f)-.5f);
   }else if(type==COAST){
@@ -151,5 +157,5 @@ static v3 harborColor(const Face *f,v3 p,v3 ray,float u,float v,float depth){
     }
     return fogged;
   }
-  return mix(c,fog,blend);
+  return depth>17.f?mix(c,fog,blend):c;
 }

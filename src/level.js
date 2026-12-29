@@ -489,7 +489,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
       sun.shadow.autoUpdate=!low && !software
       sun.shadow.normalBias=.022
     },
-    update(seconds, opened, activeExitIndex, openedAt, throughGlass=0, player) {
+    update(seconds, opened, activeExitIndex, openedAt, throughGlass=0, player, fall=0) {
       water.update(seconds)
       for(const [i,boat] of boats.entries()) {
         const t=seconds*1.47+i*PI
@@ -509,7 +509,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
         // Fade the overhead signal before its projection runs behind the
         // timer. The physical boundary and the distance cue remain visible.
         const distance=player?Math.hypot(player.x-signal.position.x,player.z-signal.position.z):Infinity
-        const opacity=(1-throughGlass)*T.MathUtils.smoothstep(distance,12,18)
+        const opacity=(1-throughGlass)*T.MathUtils.smoothstep(distance,12,18)*(1-T.MathUtils.smoothstep(fall,0,.29))
         arrow.visible = opacity>0
         arrow.material.opacity = opacity
         arrow.position.y = 6.2+.16*Math.sin(seconds*3.5)

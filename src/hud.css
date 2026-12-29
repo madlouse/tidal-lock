@@ -119,13 +119,19 @@
 .vitals>div:first-child,.med{display:flex;gap:.51em;align-items:center}
 .med{margin-left:auto}.max{font:600 .93em Arial;color:#c4d3d6}
 .health,.med svg{color:var(--mint)}
+.vitals.unavailable .med svg{color:#acc0c5}
+#aidHint{color:#ffce91;font-size:max(11px,.92em);font-weight:700;white-space:nowrap}
 #treatment{display:grid;gap:2px;min-width:3.4em;text-align:center;font-size:max(11px,.9em);color:var(--mint);white-space:nowrap}
 #treatmentBar{height:3px;background:linear-gradient(to right,var(--mint) var(--progress),#a1f8ed44 var(--progress))}
 #hp,.health,#ammo{font:900 2.04em/1.14 Arial;letter-spacing:-.018em}
 .health{font-size:1.46em}
 .bar{height:7px;background:#b0c1ca54;margin-top:.54em;position:relative}
 #life,#wound{position:absolute;left:0;top:0;height:100%}
-#wound{background:#ff944f}
+/* Lost HP is a thin trace under the full-height life bar. At critical
+   health the trace must never look like a usable block of armour. */
+#wound{top:auto;bottom:0;height:43%;background:#ffa560b3}
+.critical .bar{background:#eccaca38}
+.critical #wound{height:32%;background:#ffc09791}
 .bar:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent calc(100% - 1px),#0b2028cd 0) left top/20% 100%;right:-1px}
 #weapon{right:var(--hud-right);text-align:right;font:bold 1.06em/1.2 Arial,sans-serif;min-width:16em;align-items:stretch;flex-direction:column;gap:.21em;padding-bottom:.46em;background:linear-gradient(270deg,#07141be8,#06121bbb)}
 .weaponTitle,.counter,.rack{display:flex;align-items:center;justify-content:space-between;gap:1em}
@@ -155,6 +161,18 @@
 [data-input=fire]{width:76px;height:76px;font-size:36px;right:var(--fire-right);bottom:23%;color:#ffac50}
 [data-input=reload]{right:calc(var(--fire-right) + 95px);bottom:21%}
 [data-input=heal]{right:calc(var(--fire-right) + 155px);bottom:21%}
+#useAid{color:var(--mint);border-color:#9bfdd3d1;background:#092521aa}
+#useAid:not([data-reason=""]):not([data-reason="治疗中"]){
+  color:#b7c4cb;border-color:#c6d5d990;background:#0b202880
+}
+#useAid[data-reason="治疗中"]{background:#125744df}
+#useAid.rescue,.vitals.rescue .med kbd{
+  color:#eefff8;border-color:#91fcd1;
+  background:rgb(15 97 80 / calc(.54 + var(--glow)*.55));
+  box-shadow:inset 0 0 0 2px rgb(125 255 199 / var(--glow)),0 0 9px rgb(71 234 178 / var(--glow))
+}
+.vitals.rescue{box-shadow:inset 3px 0 rgb(255 100 70 / var(--glow))}
+#useAid:active{box-shadow:inset 0 0 0 2px currentColor}
 [data-input=ads]{bottom:calc(23% + 87px);right:var(--fire-right)}
 [data-input=search]{bottom:calc(23% + 65px);right:calc(var(--fire-right) + 85px);color:#ffcd83}
 @media(max-width:1160px),(max-height:640px){
@@ -212,13 +230,20 @@
 }
 @media(max-height:560px) and (min-width:541px){
  #sightInfo{top:calc(50% - 16vmin)}
+ /* The thin band under the scope markings stays clear of the right
+    thumb and the readout above the action buttons. */
+ .trial #sightInfo{top:calc(50% + 24.5vmin)}
+ .scoped #sightInfo{grid-template-columns:10.6em 6.4em}
+ .scoped #identify,.scoped #rangeValue{padding-block:.15em}
+ .scoped #identify{background:#120f09a6}
+ .scoped #rangeValue{background:#041519b8}
  /* Use the empty navigation row above the scope's distance reading. */
  .throughGlass .duel #message{top:calc(var(--hud-top) + 3.3em)}
  #message{max-width:37vw;top:calc(var(--hud-top) + 5.6em);left:50%;transform:translateX(-50%);white-space:nowrap}
- .touchKeys{--thumb-y:max(23%, 61px + var(--safe-bottom))}
+ .touchKeys{--clearance:calc(64px + var(--hud-bottom));--thumb-y:max(23%, var(--clearance))}
  .touchKeys>*{width:46px;height:46px}
  #pad,[data-input=fire]{bottom:var(--thumb-y)}
- [data-input=heal],[data-input=reload]{bottom:max(21%, 58px + var(--safe-bottom))}
+ [data-input=heal],[data-input=reload]{bottom:max(21%, var(--clearance))}
  #pad{width:92px;height:92px}
  [data-input=fire]{width:64px;height:64px}
  [data-input=ads]{bottom:calc(var(--thumb-y) + 74px)}

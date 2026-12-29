@@ -154,7 +154,7 @@ const enamel=`
   paint=mix(paint,vec3(.058,.033,.019),max(gouge,spots));
   paint=mix(paint,vec3(.37,.38,.342),smoothstep(.69,.999,beds+.074*streak)*.2);
   paint*=1.-splash*.43;
-  paint*=.755+.245*smoothstep(.192,.3,min(h,3.05-h));
+  paint*=.537+.463*smoothstep(.012,.261,min(h,3.05-h));
   float uBar=abs(coating.z);
   float bar=min(abs(uBar-.143),abs(uBar-1.14));
   float grip=1.-smoothstep(.035,.117,abs(h-.981));
@@ -260,6 +260,8 @@ function lightDock(surface,noise,config,[hemi,sun,bounce],wet,software) {
     diffuseColor.rgb*=.71+.28*salt+.32*u;
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.075,.034),chip*.51);
     diffuseColor.rgb*=.62+.38*smoothstep(.02,.83,harborPos.y);
+    float h=mod(harborPos.y,3.05);
+    diffuseColor.rgb*=.58+.42*smoothstep(.012,.243,min(h,3.05-h));
   `:`
     vec2 uvw=harborPos.xz;
     float stain=texture2D(grainField,uvw*.023).r;

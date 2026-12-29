@@ -23,7 +23,11 @@ def stud(m, pos, axis=(1,0,0), size=3, color=steel):
     c,d = V(pos), V(axis)*size
     m.rod(color,c,c+.37*d,size,12,rim=size*.19)
     if m.mid:
-        m.rod(inset,c+.37*d,c+.4*d,.52*size,6)
+        # Socket seen end-on under the point light. Sharing the sidewall
+        # normals across its cap makes them cancel at the centre.
+        with m.place(c, d.to_track_quat('Z','Y').to_matrix()):
+            m.faces.append(tuple(m.vertex((.52*size*cos(a), .52*size*sin(a),
+                                           .408*size), inset, (0,0,1)) for a in angles(6)))
 
 
 def hood(m, filename):
@@ -279,6 +283,62 @@ def finger(m, path, width):
         m.rod(goat,path[-1]-d*9,path[-1]+d*2,w*1.09,13,r2=w*.8,rim=1.9)
 
 
+def thumb_web(m):
+    """One continuous glove panel from the heel of the palm to the pad."""
+    # Ring centre, radial half widths and bias of the sewn panel in mm.
+    # The back is convex over each knuckle, flatter against the receiver.
+    shape=[
+        (30,-74,-153,16,14,0),(25,-77,-149,20,17,-2),
+        (17,-76,-145,21,17.7,-2),(10,-73,-138,19.8,16.6,-1),
+        (5,-71,-134,18.1,15.6,0),(-1,-68,-130,16.6,15.1,0),
+        (-5,-67,-128,16.5,15.1,0),(-9,-65,-126,15.6,14.7,0),
+        (-14,-63,-124,14,14.2,1),(-18,-61,-123,13.2,13.8,1),
+        (-21,-58,-122,13.5,13.4,1.2),(-23,-54,-121,13,12.5,1),
+        (-24,-50,-121,12.7,12,1),(-25,-44,-121,12.1,11.7,.5),
+        (-26,-38,-121,11.4,11.4,.5),(-26,-34,-121,11,11,.4),
+        (-26,-31,-122,11.9,11.7,.4),(-25,-28,-123,11.2,11.3,.4),
+        (-24,-22,-125,10.8,11,.4),(-23,-16,-128,10.6,10.3,.4),
+        (-22,-12,-129,10.5,10.1,0),(-21,-9,-130,9.6,9.6,0),
+        (-20,-6,-131,7.5,7.3,0),(-20,-4,-132,3.4,3.9,0)]
+    centres=[V(row[:3]) for row in shape]
+    last=len(shape)-1
+    n=18 if m.fine else 12 if m.mid else 8
+    rings=[]
+    seam=[]
+    for i,(_,_,_,a,b,lean) in enumerate(shape):
+        along=(centres[min(last,i+2)]-centres[max(0,i-2)]).normalized()
+        outside=V((-along.y,along.x,0)).normalized()
+        top=along.cross(outside)
+        def point(t,puff=0):
+            u,v=supercos(t,.84),supercos(t-pi/2,.88)
+            load=max(0,-u)
+            return (centres[i]+outside*((a+puff)*u+.08*a*load+lean*v)
+                    +top*(b+puff)*v)
+        ring=[]
+        flex={6:.78,7:-.83,8:.9,11:-.47,14:.51,15:-.51,16:.6}.get(i,0)
+        for t in angles(n):
+            ridge=max(0,cos(t-.1))
+            # Leather rolls on the outside of the bend. Lost volume
+            # appears on the palm side, leaving the pad uninterrupted.
+            lift=ridge*flex
+            seamline=abs(sin(t-.36))<.13 and cos(t)>0
+            mat=goat if i>=19 or sin(t-.36)<-.36 else glove
+            tint=(.81 if seamline else 1)*(1+.16*lift+.08*sin(t*3+i*.83))
+            ring.append(m.vertex(point(t,lift),shade(mat,tint)))
+        rings.append(ring)
+        seam.append(point(.36,.76+flex))
+    m.surface(rings)
+    if m.fine:
+        m.tube(goat,seam[1:-3],.87,6)
+        # Individual raised stitches, broken at the flex line.
+        for i in (2,3,4,5,8,9,10,11,12,13,16,17,18):
+            v=seam[i]
+            d=seam[i+1]-v
+            u=centres[i]-v
+            out=-u.normalized()*.81
+            m.tube(shade(thread,.82),[v+out+d*.11,v+out+d*.68],.47,5)
+
+
 def make_gloves(parts):
     # Right wrist at (+47, -99, -162), support wrist at (-64, +166, -129).
     m=parts('Trigger')
@@ -310,7 +370,7 @@ def make_gloves(parts):
     m=parts('TriggerIndex')
     finger(m,[(43,-34,-133),(36,-9,-124),(22,9,-119),(12,15,-120),(5,14,-122)],10.6)
     m=parts('TriggerThumb')
-    finger(m,[(29,-76,-149),(3,-69,-128),(-22,-57,-121),(-26,-31,-122),(-21,-10,-130)],13)
+    thumb_web(m)
     m=parts('Cradle')
     m.tube(goat,[(-75,154,-130),(-58,185,-124),(-43,211,-117),(-31,244,-116)],
            [(40,33),(43,34),(38,30),(36,25)],19,(.7,-.4,.2))

@@ -95,8 +95,9 @@ export async function softwareLayer(renderer,scene,camera){
     if(o.userData.fixed)fixed[id].push(o)
     else groups[id].push(o)
   }
-  function draw(id,list=groups[id],keep=false){
-    for(const o of list){
+  function draw(id,list=groups[id],keep=false,startAt=0,end=list.length){
+    for(let i=startAt;i<end;i++){
+      const o=list[i]
       const mat=o.material
       const {ptr,index,v,count}=attributes(o.geometry)
       const tex=texture(mat.map)
@@ -114,6 +115,57 @@ export async function softwareLayer(renderer,scene,camera){
       if(n>0)wasm.draw(id,ptr,v,index+start*4,n,tex,mat.map?.image.width||0)
     }
     if(!keep)list.length=0
+  }
+  // Preserve the normal draw order and group contiguous meshes by
+  // guard. A scope or nearby figure can outgrow the scratch tile.
+  const center=new T.Vector3()
+  function guard(mesh){
+    while(mesh && mesh.name!=='Guard')mesh=mesh.parent
+    return mesh
+  }
+  function drawFigures(id,w,h){
+    const list=groups[id]
+    if(!list.length)return
+    const fy=h*.5*camera.projectionMatrix.elements[5]
+    const fx=w*.5*camera.projectionMatrix.elements[0]
+    const inverse=camera.matrixWorldInverse
+    for(let i=0;i<list.length;){
+      const root=guard(list[i])
+      let end=i+1
+      while(end<list.length && guard(list[end])===root)end++
+      let tiled=false
+      if(root && -center.setFromMatrixPosition(root.matrixWorld).applyMatrix4(inverse).z>fy*.034){
+        let l=w,r=0,b=h,t=0,front=Infinity
+        for(let j=i;j<end;j++){
+          const mesh=list[j]
+          if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere()
+          const ball=mesh.geometry.boundingSphere
+          center.copy(ball.center).applyMatrix4(mesh.matrixWorld).applyMatrix4(inverse)
+          const radius=ball.radius*mesh.matrixWorld.getMaxScaleOnAxis()
+          const z=-center.z
+          if(z<=radius+camera.near){front=0;break}
+          front=Math.min(front,z-radius)
+          const x=w*.5+fx*center.x/z,y=h*.5+fy*center.y/z
+          const dx=fx*radius*(1+Math.abs(center.x/z))/(z-radius)
+          const dy=fy*radius*(1+Math.abs(center.y/z))/(z-radius)
+          l=Math.min(x-dx,l);r=Math.max(x+dx,r)
+          b=Math.min(y-dy,b);t=Math.max(y+dy,t)
+        }
+        l=Math.max(0,Math.floor(l));r=Math.min(w,Math.ceil(r))
+        b=Math.max(0,Math.floor(b));t=Math.min(h,Math.ceil(t))
+        if(front>camera.near){
+          if(wasm.behindCover(l,b,r-l,t-b,front)){
+            i=end
+            continue
+          }
+          tiled=wasm.beginFigure(l,b,r-l,t-b)
+        }
+      }
+      draw(id,list,true,i,end)
+      if(tiled)wasm.endFigure()
+      i=end
+    }
+    list.length=0
   }
   // Reflect the same, empty port as the hardware path into the visors.
   // Rasterize just its fixed elements, before any characters are added.
@@ -238,7 +290,8 @@ export async function softwareLayer(renderer,scene,camera){
         for(let i=1;i<=5;i++)draw(i,fixed[i])
         if(hold)wasm.storeDock()
       }
-      for(let i=1;i<=9;i++)draw(i)
+      for(let i=1;i<=6;i++)draw(i)
+      for(let i=7;i<=9;i++)drawFigures(i,w,h)
       wasm.skyline()
       draw(10)
       wasm.resolveDock()

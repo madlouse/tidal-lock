@@ -67,6 +67,71 @@ test('TL-05: returning to the shoulder after a first-person run forgets both old
   }
 })
 
+test('TL-05: a lethal hit takes the muzzle off line before the carrier lands',async()=>{
+  const {medium}=await load(true)
+  const material=new T.MeshStandardMaterial()
+  for(const hz of [24,30,60,120]){
+    function impact(head,side,extra={}){
+      const unit=operator(medium,material,false)
+      const a={id:2,role:'sentry',weapon:'ar',hp:100,x:0,z:0,pitch:0,yaw:0,target:0}
+      for(let n=0;n<hz;n++)unit.update(1/hz,n/hz,a)
+      const gun=unit.weapon.root,helmet=unit.root.getObjectByName('Head')
+      const muzzle=()=>unit.weapon.muzzle.getWorldPosition(new T.Vector3())
+      const start=muzzle(),forward=gun.getWorldDirection(new T.Vector3())
+      const packet={kill:true,head,x:0,z:0,fromX:-side,fromZ:0,...extra}
+      unit.impact(0,packet)
+      // The transport may immediately reuse its object for another event.
+      Object.assign(packet,{head:!head,fromX:side})
+      Object.assign(a,{target:null,hp:0,fellAt:1})
+      for(let n=1;n<=Math.ceil(.08*hz);n++)unit.update(1/hz,1+n/hz,a)
+      const early=helmet.rotation.clone()
+      const drop=start.y-muzzle().y
+      const angle=forward.angleTo(gun.getWorldDirection(new T.Vector3()))
+      assert(drop>.23 && angle>.3,`${hz} Hz: ${drop} m, ${angle} rad`)
+      unit.update(1,2,a)
+      unit.root.updateMatrixWorld(true)
+      const settled=gun.matrixWorld.clone()
+      unit.impact(0,{kill:true,head:true,fromZ:.1})
+      unit.update(1/hz,2+1/hz,a)
+      unit.root.updateMatrixWorld(true)
+      assert.ok(settled.equals(gun.matrixWorld),'late event moved a resting gun')
+      return {early,settled}
+    }
+    const left=impact(true,-1),right=impact(true,1),body=impact(false,-1)
+    const unknown=impact(true,0,{fromX:undefined})
+    assert.ok(right.early.y-left.early.y>.12)
+    assert.ok(left.early.x-body.early.x>.09)
+    assert.ok(Math.abs(unknown.early.y-(left.early.y+right.early.y)/2)<1e-6)
+    for(const other of [right,body,unknown])assert.ok(left.settled.equals(other.settled))
+  }
+  material.dispose()
+})
+
+test('TL-05: a guard losing a magazine or a raised weapon has no single-frame snap',async()=>{
+  const {medium}=await load(true)
+  const material=new T.MeshStandardMaterial()
+  const unit=operator(medium,material,false)
+  const muzzle=unit.weapon.muzzle,mag=unit.weapon.root.getObjectByName('Magazine')
+  const dt=1/120
+  const a={id:2,role:'sentry',weapon:'ar',hp:100,x:0,z:0,pitch:0,yaw:0}
+  for(const tucked of [0,1]){
+    Object.assign(a,{hp:100,reload:.8})
+    for(let n=0;n<120;n++)unit.update(dt,n*dt,a,tucked)
+    const before=muzzle.getWorldPosition(new T.Vector3())
+    assert(mag.position.y<-.18)
+    unit.impact(0,{kill:true,head:true})
+    Object.assign(a,{hp:0,reload:0,fellAt:1})
+    unit.update(dt,1+dt,a)
+    assert(mag.position.y<-.17)
+    assert(before.distanceTo(muzzle.getWorldPosition(new T.Vector3()))<.045)
+    unit.update(.35,1.36,a)
+    assert.equal(mag.position.length(),0)
+    unit.update(1,2.36,a)
+    unit.recenter()
+  }
+  material.dispose()
+})
+
 test('TL-05: a patrol glance settles into aim and returns without snapping on radio state changes',async()=>{
   const {medium}=await load(true)
   const material=new T.MeshStandardMaterial()
@@ -110,10 +175,12 @@ async function inspect(low, index) {
     }
   }
   const actors = createActors(scene, camera, { low,kits })
+  Object.assign(self,{ads:true,steady:1})
   actors.update(0, game, index, 1, [])
   scene.updateMatrixWorld()
   checkSight(camera)
   assert.equal(actors.weaponPose(),'sighted')
+  Object.assign(self,{ads:false,steady:0})
   const remote=scene.getObjectByName('Operator'), sentry=scene.getObjectByName('Guard')
   assert.equal(remote.userData.id,1-index)
   assert.ok(remote.getObjectByName('Optics') && !remote.getObjectByName('Watch'))
@@ -312,9 +379,11 @@ test('TL-05: pocket the first magazine below the frame, seat a spare and restore
       assert.equal(units.weaponPose(),'ready')
       camera.fov=46
       camera.updateProjectionMatrix()
+      Object.assign(p,{ads:true,steady:1})
       units.update(1/60,game,0,1)
       scene.updateMatrixWorld()
       checkSight(camera)
+      Object.assign(p,{ads:false,steady:0})
       camera.fov=70
       camera.updateProjectionMatrix()
     }

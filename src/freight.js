@@ -257,16 +257,18 @@ const stud=new T.CylinderGeometry(.43,.5,1,6).rotateX(Math.PI/2)
 
 export function shade(enamel,tier,i){
   const base=tier?[0xd09c52,0x2f6a84,0x913b2a,0xcac3aa][i%4]:enamel
-  return new T.Color(base).lerp(new T.Color(0x475f67),.08+(i*43%11)*.009).multiplyScalar(.8+(i*7%9)*.028)
+  const tint=new T.Color(base).lerp(new T.Color(0x475f67),.08+(i*43%11)*.009).multiplyScalar(.8+(i*7%9)*.028)
+  const grey=.2126*tint.r+.7152*tint.g+.0722*tint.b
+  return tint.lerp(new T.Color(grey,grey,grey),.048)
 }
 
 export function freight(batch,block,tier,i,low) {
   const {x,z,w,d}=block, span=Math.max(w,d),top=tier*3.05
   const color=shade(block.color,tier,i)
-  const deep=color.clone().multiplyScalar(.5), rib=color.clone().multiplyScalar(.81)
+  const deep=color.clone().multiplyScalar(.419), rib=color.clone().multiplyScalar(.81)
   const door=(z>=0?0:Math.PI)+(w>d?Math.PI/2:0)
   const letter=serial(i),livery=brand(markings(i).line),code=span<10?short:rating
-  const corner=i%3===1?new T.Color(0x75503c):rib.clone().multiplyScalar(.92)
+  const corner=i%3===1?new T.Color(0x75503c):rib.clone().multiplyScalar(.867)
   // All dimensions stay inside the server's box. Recesses in corrugations
   // and castings are cosmetic, just like the vanes of the ventilators.
   for(let f=0;f<4;f++){
@@ -386,7 +388,9 @@ export function barricade(batch,{x,z,w,d,h,color},low){
   const angle=spin.setFromAxisAngle(up,yaw).clone()
   const side=sn,depth=Math.min(w,d)*.5
   const count=3,width=Math.max(w,d)/count
-  const bank=[[0,0],[.241,0],[.292,.016],[.458,.044],[h-.34,.044],[h-.092,.044],
+  // Keep the warning strip at waist height. With a scoped view down
+  // the lane the first chevron used to meet the far guard's visor.
+  const bank=[[0,0],[.241,0],[.292,.016],[.458,.044],[h-.93,.044],[h-.682,.044],
     [h-.041,.044],[h,.084]]
   const p=[],uv=[],idx=[],colors=[]
   const vert=(v,u,b,tone)=>{p.push(...v);uv.push(u,b);colors.push(tone,tone,tone)}

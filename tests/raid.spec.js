@@ -199,6 +199,10 @@ test.describe('触屏',()=>{
       await expect(page.getByRole('button',{name,exact:true})).toBeInViewport()
     }
     await capture(page,'touch')
+    await page.locator('[data-input=heal]').tap()
+    await expect(page.locator('#aidHint')).toHaveText('已满血')
+    await expect(page.locator('#meds')).toHaveText('2')
+    await expect(page.locator('#firstAid')).toBeHidden()
     await page.locator('#aimBtn').tap()
     await expect(page.locator('#crosshair')).toBeHidden()
     await page.locator('[data-input=fire]').tap()

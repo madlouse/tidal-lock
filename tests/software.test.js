@@ -180,6 +180,87 @@ test('late dock colour leaves opaque actors intact and precedes the sight blend'
   }
 })
 
+test('guard coverage resolves once against the pier and survives fresh and cached occlusion',async()=>{
+  const {cpu,begin,depth,size,vertex,indices}=await surface()
+  const memory=cpu.memory.buffer
+  const rgb=new Uint32Array(memory,cpu.address(1),size*size)
+  const encode=new Uint32Array(memory,cpu.address(3),4096)
+  const decode=new Float32Array(memory,cpu.address(4),256)
+  for(let i=0;i<4096;i++)encode[i]=Math.round(i*255/4095)
+  for(let i=0;i<256;i++)decode[i]=i/255
+  function quad(kind,z,l,r,y0,y1,color){
+    for(const [i,[x,y]] of [[l,y0],[r,y0],[r,y1],[l,y1]].entries()){
+      vertex.set([(x/48-1)*z,(y/48-1)*z,-z,0,0,1,...color,.15625,.32,0],i*12)
+    }
+    cpu.draw(kind,cpu.base(),4,indices,6,0,0)
+  }
+  const mid=48*size
+  function dock(){
+    quad(2,8,-64,160,-64,160,[.07,.24,.93])
+    quad(2,2,-64,43,-64,160,[.02,.82,.44])
+  }
+  function render(cached,offset,role=7){
+    begin()
+    if(cached)assert.equal(cpu.restoreDock(1),1)
+    else dock()
+    // The edge of the foreground dock is x=43. One exposed
+    // column, one pinhole or a coplanar surface must keep the draw.
+    assert.equal(cpu.behindCover(21,30,22,38,3.6),1)
+    assert.equal(cpu.behindCover(21,30,23,38,3.6),0)
+    assert.equal(cpu.behindCover(21,30,22,38,2),0)
+    const pixel=39+54*size,old=depth[pixel]
+    depth[pixel]=0
+    assert.equal(cpu.behindCover(21,30,22,38,3.6),0)
+    depth[pixel]=old
+    assert.equal(cpu.beginFigure(19,22,55,52),1)
+    assert.equal(cpu.behindCover(0,0,8,8,3.6),0)
+    assert.equal(cpu.beginFigure(0,0,8,8),0)
+    quad(role,4,23,offset,26,68,[.98,.02,.03])
+    cpu.endFigure()
+    // The next draw is at the normal resolution and can be in front.
+    quad(6,1,68,89,31,58,[.35,.35,.35])
+    cpu.background()
+    return {color:rgb.slice(),depth:depth.slice()}
+  }
+  begin()
+  for(const args of [[0,0,113,12],[0,0,12,0],[-1,4,10,10],[95,92,8,8],[0,7,9,90]]){
+    assert.equal(cpu.beginFigure(...args),0)
+    assert.equal(cpu.behindCover(...args,3.6),0)
+  }
+  dock()
+  cpu.background()
+  const back=rgb.slice(),z=depth.slice()
+  const half=render(false,55.5)
+  const full=render(false,56)
+  const probe=mid+55
+  assert.notEqual(full.color[probe],back[probe])
+  for(const shift of [0,8,16]){
+    const channel=p=>(p[probe]>>>shift)&255
+    assert.ok(Math.abs(channel(half.color)-.5*(channel(back)+channel(full.color)))<=1)
+  }
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const i=y*size+x
+    if(x>=68 && x<89 && y>=31 && y<58)assert.ok(Math.abs(half.depth[i]-1)<1e-6)
+    else if(x>=43 && x<=55 && y>=26 && y<68)assert.ok(Math.abs(half.depth[i]-.25)<1e-6)
+    else {
+      assert.equal(half.depth[i],z[i])
+      assert.equal(half.color[i],back[i])
+    }
+  }
+  begin()
+  cpu.expand()
+  dock()
+  cpu.storeDock()
+  assert.deepEqual(render(true,55.5),half)
+  const hidden=render(true,42,8)
+  assert.equal(hidden.color[probe],back[probe])
+  assert.equal(hidden.depth[probe],z[probe])
+  assert.deepEqual(render(true,55.5),half)
+  begin()
+  assert.equal(cpu.beginFigure(2,3,10,12),1)
+  assert.throws(()=>quad(2,6,0,24,0,24,[1,1,1]),WebAssembly.RuntimeError)
+})
+
 test('inspection resolves the nearest kit, respects view offsets and leaves game buffers intact',async()=>{
   // The studio can exceed the 800 px gameplay collar in both directions.
   const w=1920,h=1024,bytes=w*h*4

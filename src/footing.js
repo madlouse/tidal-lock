@@ -56,11 +56,10 @@ export function stepHeight(x,z,fallen,t,foot=true,weight=1) {
       const span=.204+.046*smooth(along,-.74,-.53)
       // When one knee rolls outward only the upper leg remains
       // wide enough to carry both boots. Step down between the shins.
-      const split=b.role==='raider' || b.role==='marksman'
-      const supportEnd=split?smooth(along,.042,.234):smooth(along,.39,.72)
+      const supportEnd=smooth(along,.042,.234)
       const core=(1-smooth(cross,.035,span))*smooth(along,-.88,-.59)*(1-supportEnd)
       // One boot can settle against the lower side of a folded carrier.
-      const standing=Math.min(walking,(split?.36:.398)*core)
+      const standing=Math.min(walking,.36*core)
       height=Math.max(height,(standing+(walking-standing)*weight)*smooth(t-b.fellAt,.34,.74))
       continue
     }

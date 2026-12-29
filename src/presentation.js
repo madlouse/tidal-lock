@@ -1,5 +1,33 @@
 import { weapon } from './weapons.js'
 
+// Keep only recent scene receipts in this match. Hardware reports the
+// draw submission, a worker reports back after its fence. Neither clock
+// measures the physical screen or the HUD animation loop.
+export function sceneCadence(){
+  const ticks=[]
+  return {
+    frame(ms){
+      ticks.push(ms)
+      // Bound even a high-refresh desktop session without shifting
+      // thousands of values on each draw.
+      if(ticks.length>3072)ticks.splice(0,512)
+    },
+    clear(){ticks.length=0},
+    recent(){
+      const end=ticks.length-1
+      if(end<1)return null
+      let start=end-1,longest=0
+      // End on the newest receipt. Keep whole intervals, including
+      // the one that spans the five-second boundary after a stall.
+      while(start>0 && ticks[end]-ticks[start]<5000)start--
+      const elapsed=ticks[end]-ticks[start]
+      if(elapsed<1000)return null
+      for(let i=start+1;i<=end;i++)longest=Math.max(longest,ticks[i]-ticks[i-1])
+      return {seconds:elapsed*.001,rate:(end-start)*1000/elapsed,longest}
+    }
+  }
+}
+
 // The room and the input clock keep advancing while a frame is in flight.
 // During a reload, sample the moving parts at the estimated presentation
 // time. A device stall must never replay an old withdrawal over a full mag.
@@ -34,6 +62,21 @@ export function presentation(index) {
       }
       return {players,shots}
     }
+  }
+}
+
+// Rejections are local feedback, never a prediction of healing. A held
+// control can become usable after a hit or reload without another press.
+export function aidReadout(){
+  let press=0,last='',until=0
+  return (p,time,seq=0)=>{
+    const reason=p.heal || p.healPose===1 ? '治疗中' :
+      !p.meds?'无药包':p.hp>=100?'已满血':p.swap?'换枪中':p.reload?'换弹中':''
+    if(last!==reason)until=0
+    if(seq!==press && seq && reason && reason!=='治疗中')until=time+1.25
+    press=seq
+    last=reason
+    return {reason,hint:time<until?reason:''}
   }
 }
 

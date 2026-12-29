@@ -1,7 +1,61 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step } from '../src/sim.js'
-import { magazineReadout, presentation, reloadPhase } from '../src/presentation.js'
+import { aidReadout, sceneCadence, magazineReadout, presentation, reloadPhase } from '../src/presentation.js'
+
+test('recent scene rate uses receipts, retains a long interval and clears between attempts',()=>{
+  const meter=sceneCadence()
+  assert.equal(meter.recent(),null)
+  meter.frame(13000)
+  meter.frame(13800)
+  assert.equal(meter.recent(),null)
+  meter.frame(14000)
+  assert.deepEqual(meter.recent(),{seconds:1,rate:2,longest:800})
+  for(let t=14040;t<=18960;t+=40)meter.frame(t)
+  assert.equal(meter.recent().longest,200)
+  meter.frame(19000)
+  assert.deepEqual(meter.recent(),{seconds:5,rate:25,longest:40})
+  meter.clear()
+  meter.frame(45000)
+  assert.equal(meter.recent(),null)
+  meter.frame(53000)
+  assert.deepEqual(meter.recent(),{seconds:8,rate:.125,longest:8000})
+  for(let t=53004;t<=85000;t+=4)meter.frame(t)
+  assert.deepEqual(meter.recent(),{seconds:5,rate:250,longest:4})
+})
+
+test('treatment hints require a new local press, clear on changes and never promise HP',()=>{
+  const show=aidReadout(),p={hp:100,meds:2,heal:0}
+  const check=(t,seq,reason,hint='')=>assert.deepEqual(show(p,t,seq),{reason,hint})
+  check(0,undefined,'已满血')
+  check(1,1,'已满血','已满血')
+  check(2.24,1,'已满血','已满血')
+  check(2.25,1,'已满血')
+  check(3,2,'已满血','已满血')
+  p.hp=17
+  check(3.1,2,'')
+  p.reload=.5
+  check(3.2,2,'换弹中')
+  check(3.3,3,'换弹中','换弹中')
+  p.reload=0
+  p.swap=.5
+  check(3.4,3,'换枪中')
+  check(3.5,4,'换枪中','换枪中')
+  p.swap=0
+  p.heal=1.8
+  check(4,4,'治疗中')
+  check(5,5,'治疗中')
+  p.heal=0
+  p.healPose=1
+  check(5.8,5,'治疗中')
+  p.healPose=0
+  p.meds=0
+  check(5.9,5,'无药包')
+  check(6,6,'无药包','无药包')
+  p.meds=1
+  check(6.1,6,'')
+  assert.equal(p.hp,17)
+})
 
 function testReload(period,offset=0){
   const game=createGame(1)

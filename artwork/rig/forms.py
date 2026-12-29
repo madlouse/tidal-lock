@@ -50,7 +50,12 @@ upper_folds = [
     (-264, .41,1.49, 17, 6, 7.6), (-246,-2.76,1.64, 18, 8, 6.4),
     (-228,-.32,1.78,-26, 7, 8.9), (-213, 2.24,1.25,-14, 7, 8.1),
     ( -99,1.87,1.38,-28, 7, 7.7), ( -85,-1.79,1.21, 21,10, 9.5),
-    ( -52, .82,1.62,-44,10, 6.8), ( -13,-1.86,1.73, 17,10, 6.2)
+    ( -52, .82,1.62,-44, 9, 8.3), ( -13,-1.86,1.73, 17, 9, 8.1),
+    ( -40,-1.46,1.47,-32, 8, 8.7), ( -27, 2.16,1.32, 19, 7, 7.2),
+    # Tension above the badge pulls into the crown of the sleeve. A
+    # broad tuck starts at the shoulder seam and forks toward the back.
+    (  16,-1.87,1.92,-24, 8, 9.5), (  38,-1.41,1.74,-19, 7, 9.2),
+    (  25, 1.42,1.96,-24, 8, 8.2), (  47, 2.02,1.66, 17, 8,10.1)
 ]
 
 
@@ -150,10 +155,23 @@ class Part:
             value = 1+.06*wave
             if arm:
                 crease, tint = wrinkle(folds,t,z,seed)
-                d = .63*d+crease
-                value += tint
+                # Deepest near the short side of the bent elbow. Preserve
+                # the rounded seam on the far side of each valley.
+                d = .56*d+crease*(1.18 if folds is upper_folds else 1.06)
+                value += tint*(1.68 if folds is upper_folds else 1.29)
                 tuck *= .65
                 if folds is upper_folds:
+                    # A double-stitched shoulder panel. The curved return
+                    # runs from below the strap around the deltoid.
+                    u = t if seed>0 else pi-t
+                    hem = (z-8+19*cos(u)+10*sin(2*u-.53))/6
+                    valley = math.exp(-hem*hem)
+                    crown = math.exp(-.83*(hem-1.26)**2)
+                    d += -3.7*valley+2.1*crown
+                    value *= .94-.44*valley+.23*crown
+                    # A narrow compression fold marks the underside of
+                    # the sleeve tape. No extra geometry under the cuff.
+                    value *= 1-.35*math.exp(-((z+196-7*cos(t-.8*seed))/9)**2)
                     # Dark reinforcement on the same panel. A loose second
                     # shell can break through the sleeve when the elbow flexes.
                     shade_edge = max(0,min(1,(-z-242-8*cos(t))/16,(z+326)/14))
@@ -162,6 +180,11 @@ class Part:
                     pressure = max(0,min(1,(z+220)/20,(-95-z)/20))
                     d = d*(1-.72*pressure)-4*pressure
                     tuck *= 1-.75*pressure
+            elif self.name == 'Pack' and z>434 and y<-90:
+                # Carry handle rooted in two stitched tabs. The loop is
+                # attached to the same mesh, so the shadow rolls with it.
+                ramp = max(0,min(1,(z-434)/48))
+                value *= 1-ramp*(.11+.34*math.exp(-((abs(x)-61)/26)**2-((y+139)/46)**2))
             elif sleeve:
                 # Compression makes narrow, dark troughs on one side and
                 # wider, lower ridges on the other side of a gathered sleeve.

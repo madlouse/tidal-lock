@@ -119,6 +119,44 @@ test('last selection wins and a weapon stays down until treatment completes',()=
   assert.equal(p.meds,1)
 })
 
+test('a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates',()=>{
+  for(const id of ['smg','ar']){
+    const {p,play}=practice(id)
+    const hip=spread(p)
+    play({ads:true},.3)
+    const full=aimAmount(p,0,.3)
+    assert.equal(full,1)
+    play({},1/120)
+    assert.equal(p.steady,0)
+    assert.equal(spread(p),hip)
+    const seconds=id==='smg'?.14:.16
+    const move=(from,dt)=>aimAmount(p,from,dt)
+    for(const hz of [24,30,60,90,120,144]){
+      const dt=1/hz
+      let current=full
+      for(let i=1;i<=Math.ceil(seconds*hz)+1;i++){
+        const next=move(current,dt)
+        assert.ok(next<=current && next>=0)
+        if(i===1)assert.ok(next<1 && next>.78)
+        if(hz>=30)assert.ok(current-next<=.36)
+        near(next,move(full,i*dt))
+        current=next
+      }
+      assert.equal(current,0)
+    }
+    near(move(full,seconds/2),.5)
+    for(const from of [.03,.35,.81,1]){
+      near(move(from,0),from)
+      near(move(move(from,.02),.037),move(from,.057))
+      assert.equal(move(from,1),0)
+      const back=move(from,.019)
+      play({ads:true},1/120)
+      assert.ok(aimAmount(p,back,1/120)>=back)
+      play({},1/120)
+    }
+  }
+})
+
 test('ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute',()=>{
   const {p,play}=practice('sr')
   const initial=spread(p)

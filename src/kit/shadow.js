@@ -134,12 +134,26 @@ export function footfall(person,soft,low) {
         q.y=.012
         leg.scale.set(.53,1,.94)
       }
-      const p=foot.position.set(0,-.046,-.035).applyMatrix4(shoe.matrixWorld)
-      foot.material.opacity=T.MathUtils.clamp(.96-2.78*p.y,.14,.78)
+      // Track the loaded end of the sole. A rising heel must let the
+      // wet ground show through even while the toe is still planted.
+      const p=foot.position.set(0,-.089,-.148).applyMatrix4(shoe.matrixWorld)
+      dir.set(0,-.089,.051).applyMatrix4(shoe.matrixWorld)
+      const toe=1-T.MathUtils.smoothstep(p.y,.012,.148)
+      const heel=1-T.MathUtils.smoothstep(dir.y,.012,.148)
+      const load=Math.max(toe,heel),tilt=toe-heel
+      foot.rotation.y=Math.atan2(dir.x-p.x,dir.z-p.z)
+      // During a bound, a dark stamp glued to the ascending sole reads
+      // as a sliding plant. Separate the diffuse print from the toe
+      // along the direction of the sun, then sharpen it on landing.
+      const clearance=Math.max(0,Math.min(p.y,dir.y)-.013)*(1-rest)
+      p.lerp(dir,.5-.36*tilt)
+      const lift=T.MathUtils.smoothstep(clearance,.002,.145)
+      const castRise=Math.min(.13,clearance)*.65
+      p.x-=SUN.x/SUN.y*castRise
+      p.z-=SUN.z/SUN.y*castRise
       p.y=.014
-      dir.set(0,0,1).transformDirection(shoe.matrixWorld)
-      foot.rotation.y=Math.atan2(dir.x,dir.z)
-      foot.scale.set(.295,1,.54)
+      foot.scale.set(.349+.32*lift,1,.623-.18*Math.abs(tilt)+.28*lift)
+      foot.material.opacity=(.088+.90*load)*(1-.63*lift)*(1-T.MathUtils.smoothstep(distance,20,26))
     }
     if(cast) {
       cast.visible=near

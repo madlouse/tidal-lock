@@ -76,7 +76,7 @@ export async function createView(canvas,context,options,progress){
         camera.aspect=w/h
       }
       const framing=compose(state,index,{yaw,pitch,third,side,fall,reduced},ads,elapsed)
-      level.update(state.time,new Set(state.opened),state.range?-1:index,state.openedAt,framing.throughGlass,player)
+      level.update(state.time,new Set(state.opened),state.range?-1:index,state.openedAt,framing.throughGlass,player,fall)
       const footfalls=actors.update(elapsed,state,index,ads,shots,player,framing)
       framing.eyeGuard=actors.eyeGuard()
       if(turn)framing.turn=turn
