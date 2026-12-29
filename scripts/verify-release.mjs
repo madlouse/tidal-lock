@@ -7,6 +7,7 @@ import {relative,join,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {chromium} from '@playwright/test'
 import config from '../playwright.config.js'
+import { JOIN_DELAYS,DIAL_MS } from '../src/invite.js'
 
 assert.ok(process.env.GAME_URL,'Set GAME_URL to the authorized deployment or a local preview')
 const base=new URL(process.env.GAME_URL)
@@ -35,16 +36,16 @@ try{
     console.log('MATCH',received.sha,received.size,name)
   }
   console.log('PASS',files.length,'files at',base.origin)
-  const result=await page.evaluate(async()=>{
+  const result=await page.evaluate(async({delays,dial})=>{
     const sockets=[],states=[],timers=[]
     const endpoint=new URL('/api/ws',location.href)
     endpoint.protocol=location.protocol==='https:'?'wss:':'ws:'
-    const record={joined:[],opened:[],dropped:false}
+    const record={joined:[],opened:[],dropped:false,joinMisses:0}
     let closing=false
     try{
       return await new Promise((resolve,reject)=>{
         timers.push(setTimeout(()=>reject(Error('Room failed to settle')),45000))
-        function connect(i,code) {
+        function connect(i,code,deadline=Date.now()+dial) {
           const ws=sockets[i]=new WebSocket(endpoint)
           const send=data=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(data))}
           ws.onopen=()=>send(code?{type:'join',code}:{type:'create'})
@@ -52,7 +53,17 @@ try{
           ws.onmessage=event=>{
             try{
               const msg=JSON.parse(event.data)
-              if(msg.type==='error')throw Error(msg.reason)
+              if(msg.type==='error'){
+                if(i===1 && !states[i] && msg.reason==='missing'){
+                  const delay=delays[record.joinMisses++]
+                  if(delay!=null && Date.now()+delay<deadline){
+                    ws.close()
+                    timers.push(setTimeout(()=>connect(i,code,deadline),delay))
+                    return
+                  }
+                }
+                throw Error(msg.reason+' after '+record.joinMisses+' join misses')
+              }
               if(msg.type==='waiting'){connect(1,msg.code);return}
               if(!msg.game)return
               const game=states[i]=msg.game
@@ -86,7 +97,7 @@ try{
       timers.forEach(id=>clearTimeout(id))
       sockets.forEach(ws=>ws.close())
     }
-  })
+  },{delays:JOIN_DELAYS,dial:DIAL_MS})
   console.log('Room',JSON.stringify(result))
   assert.deepEqual(result.joined,[0,1])
   assert.ok(result.dropped && result.opened.length===2 && result.opened.every(n=>n>0))

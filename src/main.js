@@ -204,9 +204,12 @@ function offerCopy(button,text,label){
 }
 
 function dial(code){
-  show('连接中','<p>正在连接封锁港服务器…</p>',cancel)
+  show('连接中','<p id="dialStatus" role="status">正在连接封锁港服务器…</p>',cancel)
   let cancelled=false,countdown
   const connection=connect(code,{
+    retry(n,total){
+      if(!cancelled)$('dialStatus').textContent='正在查找房间 '+code+' · 重试 '+n+' / '+total
+    },
     waiting(id){
       if(cancelled)return
       show('等待对手','<div class="line"><span>把邀请发给一位好友</span><b id="waitLeft" role="timer"></b></div>'+
@@ -230,7 +233,8 @@ function dial(code){
     failure(reason){
       clearInterval(countdown)
       if(cancelled)return
-      show('连接失败','<p>'+reason+'</p>'+action('retry','返回房间'))
+      show('连接失败','<p>'+reason+'</p>'+(code?action('rejoin','重试 '+code):'')+action('retry','返回房间',!!code))
+      if(code)$('rejoin').onclick=()=>dial(code)
       $('retry').onclick=room
     }
   },p.weapon)

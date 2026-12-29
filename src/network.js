@@ -1,7 +1,8 @@
-import { WAIT_MS } from './invite.js'
+import { WAIT_MS, JOIN_DELAYS, DIAL_MS } from './invite.js'
 
 export function connect(code,callbacks,weapon='ar'){
   const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/ws'
+  const deadline=Date.now()+DIAL_MS
   let ws,timer,retries=0,done=false,started=false,heartbeat
   const api={
     preparing(stage){
@@ -18,8 +19,12 @@ export function connect(code,callbacks,weapon='ar'){
     else callbacks.failure(message)
   }
   function attempt(){
+    if(done || started)return
+    const left=deadline-Date.now()
+    const timeout=()=>fail('连接超时，请检查网络后重试。')
+    if(left<=0)return timeout()
     const client=ws=new WebSocket(url)
-    timer=setTimeout(()=>fail('连接超时，请检查网络后重试。'),9000)
+    timer=setTimeout(timeout,left)
     client.onmessage=e=>{
       if(done || ws!==client)return
       clearTimeout(timer)
@@ -29,10 +34,13 @@ export function connect(code,callbacks,weapon='ar'){
         callbacks.waiting(msg.code)
       }
       if(msg.type==='error'){
-        if(msg.reason==='missing' && retries++<2){
-          client.onclose=null
+        const delay=JOIN_DELAYS[retries]
+        if(!started && code && msg.reason==='missing' && delay!=null && Date.now()+delay<deadline){
+          ws=null
           client.close()
-          timer=setTimeout(attempt,400)
+          timer=setTimeout(attempt,delay)
+          retries++
+          callbacks.retry?.(retries,JOIN_DELAYS.length)
         } else fail(({missing:'房间不存在、已满或已过期，请核对房间码或重新建房。',expired:'等待已超时，请重新创建房间。',busy:'房间已满，请稍后再试。'})[msg.reason]||'连接异常，请稍后重试。')
       }
       if(msg.type==='start' || msg.type==='state'){
@@ -47,7 +55,9 @@ export function connect(code,callbacks,weapon='ar'){
         if(!started){started=true;callbacks.start(msg.game,msg.index)}
       }
     }
-    client.onopen=()=>client.send(JSON.stringify(code?{type:'join',code,weapon}:{type:'create',weapon}))
+    client.onopen=()=>{
+      if(!done && ws===client)client.send(JSON.stringify(code?{type:'join',code,weapon}:{type:'create',weapon}))
+    }
     client.onclose=()=>{if(ws===client)fail('服务器连接已断开，请检查网络后重试。')}
   }
   attempt()
