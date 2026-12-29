@@ -97,7 +97,15 @@ export function toast(msg){
   const box=$('toast')
   box.hidden=false
   box.textContent=msg
-  notice=setTimeout(()=>box.hidden=true,3200)
+  const timer=notice=setTimeout(()=>box.hidden=true,3200)
+  // A newer notification may have replaced this one before dismissal.
+  return ()=>{
+    if(notice!==timer)return
+    clearTimeout(timer)
+    notice=undefined
+    box.hidden=true
+    box.textContent=''
+  }
 }
 export function chart(){
   const c=$('chart').getContext('2d')
