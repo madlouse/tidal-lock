@@ -1,0 +1,188 @@
+{
+  "bank": "east",
+  "level": "scout",
+  "long": "short",
+  "steps": [
+    {
+      "label": "start",
+      "x": 0,
+      "z": 32,
+      "time": "03:00",
+      "hp": "100",
+      "bag": "0",
+      "value": "0",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "引航台 · 涨潮前带货到对岸",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 35.7",
+      "x": 0,
+      "z": 35.71,
+      "time": "02:58",
+      "hp": "100",
+      "bag": "1",
+      "value": "380",
+      "hint": "",
+      "contact": "",
+      "message": "+ 防水胶带　380　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 45.9",
+      "x": 45.96,
+      "z": 35.71,
+      "time": "02:52",
+      "hp": "100",
+      "bag": "1",
+      "value": "380",
+      "hint": "",
+      "contact": "守卫呼援 · 警戒侧翼",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "z -5.45",
+      "x": 45.96,
+      "z": -5.51,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "1",
+      "value": "380",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 43",
+      "x": 41.48,
+      "z": -5.51,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "1",
+      "value": "380",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "interrupted",
+      "x": 41.48,
+      "z": -5.51,
+      "time": "02:46",
+      "hp": "100",
+      "bag": "1",
+      "value": "380",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    }
+  ],
+  "inputs": [
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618414195
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618414518
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618414652
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618415815
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618415818
+    },
+    {
+      "letter": "s",
+      "down": true,
+      "at": 1798618415818
+    },
+    {
+      "letter": "s",
+      "down": false,
+      "at": 1798618416273
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618416274
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618416358
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618416359
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618422100
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618422101
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618422227
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618422227
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618427384
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618427385
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618427468
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618427470
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618428012
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618428021
+    }
+  ],
+  "error": "movement outside expected range"
+}

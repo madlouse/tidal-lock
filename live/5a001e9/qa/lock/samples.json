@@ -1,0 +1,191 @@
+[
+  {
+    "stage": "before",
+    "at": 2446,
+    "focus": true,
+    "lock": null,
+    "hint": "按 F 锁定鼠标 · 右键瞄准",
+    "ammo": "30",
+    "notice": [
+      "按 F 锁定鼠标 · 右键瞄准"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\n第一人称\nV\nEsc\n按 F 锁定鼠标 · 右键瞄准\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪"
+  },
+  {
+    "stage": "rejected",
+    "at": 2769,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\n第一人称\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪\n鼠标未锁定，按住右键拖动或用方向键转向"
+  },
+  {
+    "stage": "right",
+    "at": 3084,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n右肩\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪\n鼠标未锁定，按住右键拖动或用方向键转向"
+  },
+  {
+    "stage": "left",
+    "at": 3401,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n左肩\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪\n鼠标未锁定，按住右键拖动或用方向键转向"
+  },
+  {
+    "stage": "after-toast",
+    "at": 7447,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n左肩\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪"
+  },
+  {
+    "stage": "keyboard",
+    "at": 7872,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定"
+    ],
+    "turn": 7,
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n左肩\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪"
+  },
+  {
+    "stage": "drag",
+    "at": 8253,
+    "focus": true,
+    "lock": null,
+    "hint": "",
+    "ammo": "30",
+    "notice": [],
+    "turn": 16,
+    "weapon": "sighted",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n左肩\nV\nEsc\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5"
+  },
+  {
+    "stage": "native-retry",
+    "at": 9444,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定"
+    ],
+    "turn": 16,
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n左肩\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5"
+  },
+  {
+    "stage": "esc",
+    "at": 9923,
+    "focus": true,
+    "lock": null,
+    "hint": "",
+    "ammo": "",
+    "notice": [
+      "WASD 移动　Shift 冲刺　F 锁定鼠标"
+    ],
+    "turn": 16,
+    "weapon": "ready",
+    "hud": "试射暂停\n\n从第一枪开始计时，30 秒内击倒三个模拟目标。可在射击区移动，试射不计入战绩。\n\nWASD 移动　Shift 冲刺　F 锁定鼠标\n左键开火　右键瞄准　1 / 2 / 3 换枪\nV 切换视角　X 换肩　R 换弹\n\n自动 · 精细 / WebGL 2　1600 × 900\n近 5 秒 · 场景 119.9 次/秒\n最长间隔 16 ms\n游戏声音\n继续试射\n结束试射"
+  },
+  {
+    "stage": "resume",
+    "at": 10551,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定"
+    ],
+    "turn": 16,
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\nX\n左肩\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5"
+  },
+  {
+    "stage": "fresh",
+    "at": 11622,
+    "focus": true,
+    "lock": null,
+    "hint": "按 F 锁定鼠标 · 右键瞄准",
+    "ammo": "30",
+    "notice": [
+      "按 F 锁定鼠标 · 右键瞄准"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\n第一人称\nV\nEsc\n按 F 锁定鼠标 · 右键瞄准\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪"
+  },
+  {
+    "stage": "missing-api",
+    "at": 11937,
+    "focus": true,
+    "lock": null,
+    "hint": "按住右键拖动或用方向键转向 · F 重试锁定",
+    "ammo": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\n第一人称\nV\nEsc\n按住右键拖动或用方向键转向 · F 重试锁定\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪\n鼠标未锁定，按住右键拖动或用方向键转向"
+  },
+  {
+    "stage": "unlocked-shot",
+    "at": 12516,
+    "focus": true,
+    "lock": null,
+    "hint": "",
+    "ammo": "29",
+    "notice": [
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n32\n狙击手\n38 m\n100\n00:30\n命中　1 / 1\n第一人称\nV\nEsc\nAR-30\n突击步枪\n29\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\n鼠标未锁定，按住右键拖动或用方向键转向"
+  },
+  {
+    "stage": "final-reset",
+    "at": 13518,
+    "focus": true,
+    "lock": null,
+    "hint": "按 F 锁定鼠标 · 右键瞄准",
+    "ammo": "30",
+    "notice": [
+      "按 F 锁定鼠标 · 右键瞄准"
+    ],
+    "weapon": "ready",
+    "hud": "试射　\n0 / 3\n突击手\n8 m\n100\n巡卫\n17 m\n100\n狙击手\n38 m\n100\n00:30\n首发计时 · 3 个模拟目标\n第一人称\nV\nEsc\n按 F 锁定鼠标 · 右键瞄准\nAR-30\n突击步枪\n30\n/ 90\nR\n1AR-30\n2SM-36\n3SR-5\nWASD 移动　 Shift 冲刺　 右键 瞄准　 1 / 2 / 3 换枪"
+  }
+]

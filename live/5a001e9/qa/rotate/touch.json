@@ -1,0 +1,359 @@
+[
+  {
+    "name": "start",
+    "width": 844,
+    "ms": 2319,
+    "viewport": [
+      844,
+      390
+    ],
+    "ammo": 30,
+    "time": "03:00",
+    "range": "撤离点 · 68 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "two fingers moving and firing",
+    "width": 844,
+    "ms": 2813,
+    "viewport": [
+      844,
+      390
+    ],
+    "ammo": 25,
+    "time": "03:00",
+    "range": "撤离点 · 66 m",
+    "pad": "translate(0px, -24px)",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "portrait while still held",
+    "width": 844,
+    "ms": 3104,
+    "viewport": [
+      390,
+      844
+    ],
+    "ammo": 25,
+    "time": "02:59",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "portrait-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "portrait 780ms later",
+    "width": 844,
+    "ms": 3937,
+    "viewport": [
+      390,
+      844
+    ],
+    "ammo": 25,
+    "time": "02:59",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "portrait-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "landscape still held",
+    "width": 844,
+    "ms": 4432,
+    "viewport": [
+      844,
+      390
+    ],
+    "ammo": 25,
+    "time": "02:58",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "new press",
+    "width": 844,
+    "ms": 4720,
+    "viewport": [
+      844,
+      390
+    ],
+    "ammo": 24,
+    "time": "02:58",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "pause and resume",
+    "width": 844,
+    "ms": 5343,
+    "viewport": [
+      844,
+      390
+    ],
+    "ammo": 24,
+    "time": "02:57",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "start",
+    "width": 1180,
+    "ms": 2202,
+    "viewport": [
+      1180,
+      820
+    ],
+    "ammo": 30,
+    "time": "03:00",
+    "range": "撤离点 · 68 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "two fingers moving and firing",
+    "width": 1180,
+    "ms": 2698,
+    "viewport": [
+      1180,
+      820
+    ],
+    "ammo": 25,
+    "time": "03:00",
+    "range": "撤离点 · 66 m",
+    "pad": "translate(0px, -30px)",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "portrait while still held",
+    "width": 1180,
+    "ms": 3009,
+    "viewport": [
+      820,
+      1180
+    ],
+    "ammo": 25,
+    "time": "02:59",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "portrait-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "portrait 780ms later",
+    "width": 1180,
+    "ms": 3852,
+    "viewport": [
+      820,
+      1180
+    ],
+    "ammo": 25,
+    "time": "02:59",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "portrait-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "landscape still held",
+    "width": 1180,
+    "ms": 4343,
+    "viewport": [
+      1180,
+      820
+    ],
+    "ammo": 25,
+    "time": "02:58",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "new press",
+    "width": 1180,
+    "ms": 4630,
+    "viewport": [
+      1180,
+      820
+    ],
+    "ammo": 24,
+    "time": "02:58",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "pause and resume",
+    "width": 1180,
+    "ms": 5270,
+    "viewport": [
+      1180,
+      820
+    ],
+    "ammo": 24,
+    "time": "02:57",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "start",
+    "width": 568,
+    "ms": 2093,
+    "viewport": [
+      568,
+      320
+    ],
+    "ammo": 30,
+    "time": "03:00",
+    "range": "撤离点 · 68 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "two fingers moving and firing",
+    "width": 568,
+    "ms": 2590,
+    "viewport": [
+      568,
+      320
+    ],
+    "ammo": 25,
+    "time": "03:00",
+    "range": "撤离点 · 66 m",
+    "pad": "translate(0px, -24px)",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "portrait while still held",
+    "width": 568,
+    "ms": 2876,
+    "viewport": [
+      320,
+      568
+    ],
+    "ammo": 25,
+    "time": "02:59",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "portrait-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "portrait 780ms later",
+    "width": 568,
+    "ms": 3690,
+    "viewport": [
+      320,
+      568
+    ],
+    "ammo": 25,
+    "time": "02:59",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "portrait-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "landscape still held",
+    "width": 568,
+    "ms": 4179,
+    "viewport": [
+      568,
+      320
+    ],
+    "ammo": 25,
+    "time": "02:58",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "new press",
+    "width": 568,
+    "ms": 4469,
+    "viewport": [
+      568,
+      320
+    ],
+    "ammo": 24,
+    "time": "02:58",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  },
+  {
+    "name": "pause and resume",
+    "width": 568,
+    "ms": 5089,
+    "viewport": [
+      568,
+      320
+    ],
+    "ammo": 24,
+    "time": "02:57",
+    "range": "撤离点 · 65 m",
+    "pad": "",
+    "orientation": "landscape-primary",
+    "full": true,
+    "tip": false,
+    "camera": "first"
+  }
+]

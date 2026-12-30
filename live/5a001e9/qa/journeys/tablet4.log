@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+(node:88530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (20.1s)
+
+  1 passed (20.8s)

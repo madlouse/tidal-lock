@@ -1,0 +1,2426 @@
+{
+  "starts": [
+    {
+      "type": "start",
+      "t": 0,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "patrol",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "patrol",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -16,
+          13,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          16,
+          -13,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          28,
+          9,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -28,
+          -9,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "start",
+      "t": 0,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "patrol",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "patrol",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -16,
+          13,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          16,
+          -13,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          28,
+          9,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -28,
+          -9,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        }
+      ]
+    }
+  ],
+  "loot": [
+    380,
+    380
+  ],
+  "startPack": {
+    "type": "state",
+    "t": 14.5667,
+    "roster": [
+      [
+        2,
+        "sentry",
+        "ar",
+        0,
+        15,
+        "push",
+        null
+      ],
+      [
+        3,
+        "sentry",
+        "ar",
+        0,
+        -15,
+        "search",
+        null
+      ],
+      [
+        4,
+        "raider",
+        "smg",
+        -7.6242,
+        11.0394,
+        "patrol",
+        null
+      ],
+      [
+        5,
+        "raider",
+        "smg",
+        2.3581,
+        -22.7483,
+        "push",
+        0
+      ],
+      [
+        6,
+        "marksman",
+        "sr",
+        10.4617,
+        12.6248,
+        "patrol",
+        null
+      ],
+      [
+        7,
+        "marksman",
+        "sr",
+        -19.3782,
+        -19.0834,
+        "hold",
+        0
+      ],
+      [
+        8,
+        "raider",
+        "smg",
+        -28.1295,
+        6.1936,
+        "patrol",
+        null
+      ],
+      [
+        9,
+        "raider",
+        "smg",
+        15.9335,
+        -13.6885,
+        "left",
+        null
+      ]
+    ],
+    "players": [
+      {
+        "hp": 100,
+        "bag": [
+          {
+            "name": "防水胶带",
+            "value": 380,
+            "rarity": "common"
+          },
+          {
+            "name": "防水胶带",
+            "value": 380,
+            "rarity": "common"
+          }
+        ],
+        "value": 760,
+        "status": "alive"
+      },
+      {
+        "hp": 0,
+        "bag": [
+          {
+            "name": "防水胶带",
+            "value": 380,
+            "rarity": "common"
+          }
+        ],
+        "value": 380,
+        "status": "dead"
+      }
+    ]
+  },
+  "pack": {
+    "before": [
+      "防水胶带",
+      "防水胶带"
+    ],
+    "moved": [
+      "防水胶带",
+      "防水胶带"
+    ],
+    "reopened": [
+      "防水胶带",
+      "防水胶带"
+    ],
+    "sorted": [
+      "防水胶带",
+      "防水胶带"
+    ]
+  },
+  "endPack": {
+    "type": "state",
+    "t": 15.1333,
+    "roster": [
+      [
+        2,
+        "sentry",
+        "ar",
+        0,
+        15,
+        "push",
+        null
+      ],
+      [
+        3,
+        "sentry",
+        "ar",
+        0,
+        -15,
+        "search",
+        null
+      ],
+      [
+        4,
+        "raider",
+        "smg",
+        -7.4653,
+        10.9514,
+        "patrol",
+        null
+      ],
+      [
+        5,
+        "raider",
+        "smg",
+        2.5287,
+        -25.2074,
+        "push",
+        0
+      ],
+      [
+        6,
+        "marksman",
+        "sr",
+        10.5853,
+        12.6248,
+        "patrol",
+        null
+      ],
+      [
+        7,
+        "marksman",
+        "sr",
+        -19.3782,
+        -19.0834,
+        "hold",
+        0
+      ],
+      [
+        8,
+        "raider",
+        "smg",
+        -27.3664,
+        6.1393,
+        "patrol",
+        null
+      ],
+      [
+        9,
+        "raider",
+        "smg",
+        15.1024,
+        -16.0993,
+        "left",
+        null
+      ]
+    ],
+    "players": [
+      {
+        "hp": 100,
+        "bag": [
+          {
+            "name": "防水胶带",
+            "value": 380,
+            "rarity": "common"
+          },
+          {
+            "name": "防水胶带",
+            "value": 380,
+            "rarity": "common"
+          }
+        ],
+        "value": 760,
+        "status": "alive"
+      },
+      {
+        "hp": 0,
+        "bag": [
+          {
+            "name": "防水胶带",
+            "value": 380,
+            "rarity": "common"
+          }
+        ],
+        "value": 380,
+        "status": "dead"
+      }
+    ]
+  },
+  "final": [
+    "760",
+    "0"
+  ],
+  "samples": [
+    377,
+    150
+  ],
+  "active": [
+    "patrol",
+    "push",
+    "right",
+    "left",
+    "search",
+    "hold"
+  ],
+  "rosterSizes": [
+    [
+      8
+    ],
+    [
+      8
+    ]
+  ],
+  "snapshots": [
+    {
+      "type": "start",
+      "t": 0,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "patrol",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "patrol",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -16,
+          13,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          16,
+          -13,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          28,
+          9,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -28,
+          -9,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 0.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "patrol",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "patrol",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -16,
+          13,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          16,
+          -13,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          28,
+          9,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -28,
+          -9,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [],
+          "value": 0,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 1.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          0
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "patrol",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -15.9526,
+          13.1423,
+          "right",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          16,
+          -13,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          27.8752,
+          9.0832,
+          "left",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -28,
+          -9,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 2.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -14.8416,
+          16.4753,
+          "search",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          15.419,
+          -12.2738,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          24.7183,
+          10.3504,
+          "search",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -28,
+          -9,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 3.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -14.0035,
+          18.9894,
+          "search",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          13.4825,
+          -9.8531,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          22.0752,
+          10.5423,
+          "search",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -26.7659,
+          -8.8237,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -34,
+          14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34,
+          -14,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 4.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -13.1655,
+          21.5034,
+          "search",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          11.7726,
+          -8.0422,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          19.4322,
+          10.7343,
+          "search",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -24.588,
+          -8.5126,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -35.8267,
+          12.1733,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          35.8267,
+          -12.1733,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 5.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -12.965,
+          20.7587,
+          "right",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          9.8057,
+          -7.8955,
+          "left",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          18.0226,
+          10.8366,
+          "hold",
+          0
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -22.9284,
+          -8.1666,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -38.0187,
+          9.9813,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          38.0187,
+          -9.9813,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 6.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -13.4352,
+          16.7797,
+          "search",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          9.2135,
+          -8.7097,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          14.4697,
+          10.6717,
+          "search",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -23.5918,
+          -7.0083,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -39.9702,
+          7.9587,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          34.6823,
+          -9.678,
+          "search",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 7.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -13.7462,
+          14.148,
+          "search",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          9.4344,
+          -10.0415,
+          "patrol",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          11.8226,
+          10.5488,
+          "search",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -24.3193,
+          -6.8946,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -38.9162,
+          7.1958,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          33.5836,
+          -9.096,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 8.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -13.428,
+          12.6884,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          9.7745,
+          -10.2219,
+          "left",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          8.1898,
+          10.3802,
+          "push",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -25.0536,
+          -6.8621,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -37.9865,
+          7.5606,
+          "right",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          32.4792,
+          -8.27,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 9.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -12.1018,
+          12.9409,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          7.9635,
+          -8.9406,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          10.8895,
+          10.2426,
+          "left",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -25.0463,
+          -7.8055,
+          "patrol",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -35.0236,
+          8.3492,
+          "right",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          33.4687,
+          -7.3673,
+          "patrol",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 10.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -10.7756,
+          12.9829,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          3.4746,
+          -8.9777,
+          "push",
+          null
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          12.2371,
+          10.8122,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -23.0536,
+          -8.5695,
+          "right",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -33.0831,
+          6.9507,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          30.8491,
+          -7.5453,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 11.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -9.4494,
+          13.2353,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          1.9309,
+          -10.7378,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          11.1271,
+          11.5805,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -20.3235,
+          -11.0421,
+          "right",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -31.8551,
+          6.4588,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          26.4044,
+          -8.2481,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 12.8,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -8.144,
+          13.3629,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          1.8261,
+          -15.0818,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          10.0835,
+          12.4022,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -19.7515,
+          -15.5055,
+          "right",
+          null
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -30.5085,
+          6.363,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          21.9936,
+          -9.1243,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 13.8333,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -7.8297,
+          12.0079,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          2.1372,
+          -19.566,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          10.3017,
+          12.6248,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -19.3782,
+          -19.0834,
+          "hold",
+          0
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -29.117,
+          6.2639,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          18.0262,
+          -11.2227,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 14.8333,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -7.5494,
+          10.9514,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          2.4384,
+          -23.9055,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          10.5199,
+          12.6248,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -19.3782,
+          -19.0834,
+          "hold",
+          0
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -27.7704,
+          6.1681,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          15.5424,
+          -14.823,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 100,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            },
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 760,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 15.8333,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -7.2777,
+          10.9514,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          2.7395,
+          -28.2451,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          10.738,
+          12.6248,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -19.3782,
+          -19.0834,
+          "hold",
+          0
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -26.4238,
+          6.0722,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          14.0758,
+          -19.0773,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 55,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            },
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 760,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 16.8333,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -7.8687,
+          10.9112,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          2.5363,
+          -32.5734,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          10.9562,
+          12.6248,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -19.3782,
+          -19.0834,
+          "hold",
+          0
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -25.0832,
+          6.14,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          12.6093,
+          -23.3316,
+          "left",
+          null
+        ]
+      ],
+      "players": [
+        {
+          "hp": 47,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            },
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 760,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "t": 17.8333,
+      "roster": [
+        [
+          2,
+          "sentry",
+          "ar",
+          0,
+          15,
+          "push",
+          null
+        ],
+        [
+          3,
+          "sentry",
+          "ar",
+          0,
+          -15,
+          "search",
+          null
+        ],
+        [
+          4,
+          "raider",
+          "smg",
+          -8.4759,
+          10.9112,
+          "patrol",
+          null
+        ],
+        [
+          5,
+          "raider",
+          "smg",
+          1.7635,
+          -36.8508,
+          "push",
+          0
+        ],
+        [
+          6,
+          "marksman",
+          "sr",
+          11.0769,
+          13.6435,
+          "patrol",
+          null
+        ],
+        [
+          7,
+          "marksman",
+          "sr",
+          -19.3782,
+          -19.0834,
+          "hold",
+          0
+        ],
+        [
+          8,
+          "raider",
+          "smg",
+          -23.7473,
+          6.3345,
+          "patrol",
+          null
+        ],
+        [
+          9,
+          "raider",
+          "smg",
+          11.5371,
+          -26.442,
+          "left",
+          0
+        ]
+      ],
+      "players": [
+        {
+          "hp": 32,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            },
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 760,
+          "status": "alive"
+        },
+        {
+          "hp": 0,
+          "bag": [
+            {
+              "name": "防水胶带",
+              "value": 380,
+              "rarity": "common"
+            }
+          ],
+          "value": 380,
+          "status": "dead"
+        }
+      ]
+    }
+  ]
+}

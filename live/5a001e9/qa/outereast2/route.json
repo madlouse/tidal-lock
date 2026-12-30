@@ -1,0 +1,345 @@
+{
+  "bank": "east",
+  "level": "scout",
+  "long": "short",
+  "steps": [
+    {
+      "label": "start",
+      "x": 0,
+      "z": 32,
+      "time": "03:00",
+      "hp": "100",
+      "bag": "0",
+      "value": "0",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "引航台 · 涨潮前带货到对岸",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 35.7",
+      "x": 0,
+      "z": 35.71,
+      "time": "02:58",
+      "hp": "100",
+      "bag": "1",
+      "value": "560",
+      "hint": "",
+      "contact": "",
+      "message": "+ 合金零件　560　药包 +1",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 45.9",
+      "x": 45.95,
+      "z": 35.71,
+      "time": "02:52",
+      "hp": "100",
+      "bag": "1",
+      "value": "560",
+      "hint": "",
+      "contact": "左侧狙击 · 找掩体",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "z -5.45",
+      "x": 45.95,
+      "z": -5.52,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "1",
+      "value": "560",
+      "hint": "",
+      "contact": "",
+      "message": "被守卫发现",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 43",
+      "x": 43,
+      "z": -5.52,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "1",
+      "value": "560",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-east",
+      "x": 43,
+      "z": -5.52,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "1",
+      "value": "560",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-east-open",
+      "x": 43,
+      "z": -5.52,
+      "time": "02:46",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,220",
+      "hint": "",
+      "contact": "",
+      "message": "+ 光纤模块　1,660　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 45.9",
+      "x": 45.89,
+      "z": -5.52,
+      "time": "02:45",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,220",
+      "hint": "",
+      "contact": "",
+      "message": "+ 光纤模块　1,660　弹药 +12",
+      "modal": "行动背包"
+    },
+    {
+      "label": "z -35.6",
+      "x": 45.89,
+      "z": -35.59,
+      "time": "02:41",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,220",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    },
+    {
+      "label": "x 0",
+      "x": -0.06,
+      "z": -35.59,
+      "time": "02:35",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,220",
+      "hint": "撤离中 · 保持在圈内 3s",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    }
+  ],
+  "inputs": [
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618585709
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618586027
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618586162
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618587325
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618587327
+    },
+    {
+      "letter": "s",
+      "down": true,
+      "at": 1798618587327
+    },
+    {
+      "letter": "s",
+      "down": false,
+      "at": 1798618587782
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618587783
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618587862
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618587862
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618593607
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618593608
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618593733
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618593734
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618598893
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618598894
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618598970
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618598970
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618599342
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618599343
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618599457
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618600650
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618600859
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618600859
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618601224
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618601224
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618601304
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618601304
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618605064
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618605064
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618605141
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618605141
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618610894
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618610895
+    }
+  ],
+  "layout": {
+    "before": [
+      [
+        "合金零件",
+        560
+      ],
+      [
+        "光纤模块",
+        1660
+      ]
+    ],
+    "after": [
+      [
+        "光纤模块",
+        1660
+      ],
+      [
+        "合金零件",
+        560
+      ]
+    ],
+    "sorted": [
+      [
+        "光纤模块",
+        1660
+      ],
+      [
+        "合金零件",
+        560
+      ]
+    ],
+    "original": "容量\n2 / 6\n价值\n2,220\n击倒\n0"
+  },
+  "report": "撤离成功\n行动用时\n00:27\n击倒\n0\n带出价值\n2,220\n\n物资已存入本机仓库。\n\n侦察 · 命中 0 / 0 发 · 头部 0 发\n合金零件\n560\n光纤模块\n1,660\n再来一局\n返回大厅",
+  "won": true,
+  "balance": 2220
+}

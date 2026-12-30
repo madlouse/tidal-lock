@@ -1,0 +1,2 @@
+2026-12-30 08:35 UTC · macOS Safari 27.0.1 · https://tidal-lock.vercel.app/check.html
+The background window title matched 潮汐禁区 · 本机实战测试. The locked macOS session returned screen_locked on two targeted Accessibility reads. No page interaction or FPS measurement. No permission changes.

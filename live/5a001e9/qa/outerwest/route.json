@@ -1,0 +1,345 @@
+{
+  "bank": "west",
+  "level": "scout",
+  "long": "short",
+  "steps": [
+    {
+      "label": "start",
+      "x": 0,
+      "z": 32,
+      "time": "03:00",
+      "hp": "100",
+      "bag": "0",
+      "value": "0",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "引航台 · 涨潮前带货到对岸",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 35.7",
+      "x": 0,
+      "z": 35.72,
+      "time": "02:58",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,660",
+      "hint": "",
+      "contact": "",
+      "message": "+ 光纤模块　1,660　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x -45.9",
+      "x": -45.94,
+      "z": 35.72,
+      "time": "02:52",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,660",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 8.55",
+      "x": -45.94,
+      "z": 8.59,
+      "time": "02:49",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,660",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "x -43",
+      "x": -42.99,
+      "z": 8.59,
+      "time": "02:48",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,660",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-west",
+      "x": -42.99,
+      "z": 8.59,
+      "time": "02:48",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,660",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-west-open",
+      "x": -42.99,
+      "z": 8.59,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "2",
+      "value": "3,140",
+      "hint": "",
+      "contact": "",
+      "message": "+ 航海罗盘　1,480　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x -45.9",
+      "x": -45.94,
+      "z": 8.59,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "2",
+      "value": "3,140",
+      "hint": "",
+      "contact": "",
+      "message": "+ 航海罗盘　1,480　弹药 +12",
+      "modal": "行动背包"
+    },
+    {
+      "label": "z -35.6",
+      "x": -45.94,
+      "z": -35.58,
+      "time": "02:41",
+      "hp": "100",
+      "bag": "2",
+      "value": "3,140",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    },
+    {
+      "label": "x 0",
+      "x": 0.02,
+      "z": -35.58,
+      "time": "02:35",
+      "hp": "100",
+      "bag": "2",
+      "value": "3,140",
+      "hint": "撤离中 · 保持在圈内 3s",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    }
+  ],
+  "inputs": [
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618382852
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618383170
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618383306
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618384468
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618384473
+    },
+    {
+      "letter": "s",
+      "down": true,
+      "at": 1798618384474
+    },
+    {
+      "letter": "s",
+      "down": false,
+      "at": 1798618384947
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618384948
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618385024
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618385024
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618390765
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618390766
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618390905
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618390905
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618394291
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618394293
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618394371
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618394372
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618394741
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618394741
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618394874
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618396065
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618396282
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618396282
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618396657
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618396658
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618396733
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618396734
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618402257
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618402258
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618402334
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618402334
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618408084
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618408085
+    }
+  ],
+  "layout": {
+    "before": [
+      [
+        "光纤模块",
+        1660
+      ],
+      [
+        "航海罗盘",
+        1480
+      ]
+    ],
+    "after": [
+      [
+        "航海罗盘",
+        1480
+      ],
+      [
+        "光纤模块",
+        1660
+      ]
+    ],
+    "sorted": [
+      [
+        "光纤模块",
+        1660
+      ],
+      [
+        "航海罗盘",
+        1480
+      ]
+    ],
+    "original": "容量\n2 / 6\n价值\n3,140\n击倒\n0"
+  },
+  "report": "撤离成功\n行动用时\n00:27\n击倒\n0\n带出价值\n3,140\n\n物资已存入本机仓库。\n\n侦察 · 命中 0 / 0 发 · 头部 0 发\n光纤模块\n1,660\n航海罗盘\n1,480\n再来一局\n返回大厅",
+  "won": true,
+  "balance": 3140
+}
