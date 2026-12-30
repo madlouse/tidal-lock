@@ -4,7 +4,7 @@ import { routeGuide,returnGuide,sealAt,SEALS } from './manifest.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
 import { CAPACITY } from './cargo.js'
-import { dispatch, burstTiming, gearCues, spatialCue, sniperWarning, reflections } from './dispatch.js'
+import { dispatch, burstTiming, gearCues, spatialCue, sniperReadout, reflections } from './dispatch.js'
 import { aidReadout, magazineReadout } from './presentation.js'
 import { sound as playSound } from './audio.js'
 import { weapon, SLOTS, SWAP, SCOPE_RETURN, ROLE_LABEL, reloadProgress } from './weapons.js'
@@ -23,7 +23,7 @@ export function makeHud(index,online,sound=playSound){
       <aside><button type="button" id="routeBtn" title="点地图或按 G 切换紫箱与撤离点" aria-label="切换紫箱导航" aria-keyshortcuts="G" aria-pressed="false"><canvas id="radar" width="360" height="360" aria-label="白箭头代表自己，橙色菱形代表物资，紫色菱形代表密件，红色三角代表正在锁定你的守卫，绿圈是撤离点"></canvas><div class="maplabel"><span id="missionMode"></span><span id="routeKey">G 紫箱</span></div></button></aside>
       <div id="watch">${icon('Timer')}<b id="time"></b></div>
       <div id="heading"><span id="needle" aria-hidden="true"></span> <span id="distance"></span></div>
-      <div id="message"><span id="actionNote"></span><span id="peerNotice" hidden></span></div><div id="contact" hidden></div>
+      <div id="message"><span id="actionNote"></span><span id="peerNotice" hidden></span></div><div id="contact" hidden><span id="liveContact"></span><span id="pastContact"></span></div>
       <div class="topButtons">
         <button id="sideBtn" aria-label="切换肩位" hidden>${icon('ArrowLeftRight')}<kbd>X</kbd></button>
         <button id="cameraBtn" aria-label="切换视角">${icon('View')}<span id="cameraLabel"></span><kbd>V</kbd></button>
@@ -72,7 +72,7 @@ export function makeHud(index,online,sound=playSound){
   const message=$('message'),actionNote=$('actionNote'),peerNotice=$('peerNotice')
   const bruise=$('damage'),vitals=$('hp').closest('.vitals')
   let strength=0
-  const comms=dispatch(),nearby=gearCues(),rounds=burstTiming()
+  const comms=dispatch(),nearby=gearCues(),rounds=burstTiming(),snipers=sniperReadout()
   const magazine=magazineReadout(),aid=aidReadout()
   const aidButton=$('useAid'),aidHint=$('aidHint')
   const target=EXITS[index]
@@ -290,16 +290,19 @@ export function makeHud(index,online,sound=playSound){
     guide.hidden=engaged || focusing || !!me.swap || !!me.search || !!(view.third && me.near)
     if(!guide.hidden)guide.style.opacity=Math.min(1,(6-t)*2)
     const contact=$('contact')
-    const alarm=sniperWarning(me,threats,yaw)
+    const {alarm,history,opacity}=snipers(me,game.bots,yaw,t,events)
     contact.classList.toggle('sniper',!!alarm)
     if(alarm)contact.style.setProperty('--lock',100*alarm.progress+'%')
+    else contact.style.removeProperty('--lock')
     const warning=alarm?alarm.text:
       t-lastSeal<3.2?warningText:t<=radioUntil?'守卫呼援 · 警戒侧翼':
       threats.length>1?'多名守卫锁定':threats.length?'守卫锁定':''
     // Never cover a hit, item value, healing timer or extraction progress.
     // Footstep direction is available even when the user has muted sound.
-    contact.hidden=!!trial || (!warning && !footHint)
-    set('contact',contact.hidden?'':[warning,footHint].filter(Boolean).join(innerWidth<=540?'\n':'  /  '))
+    contact.hidden=!!trial || (!warning && !footHint && !history)
+    set('liveContact',contact.hidden?'':[warning,footHint].filter(Boolean).join(innerWidth<=540?'\n':'  /  '))
+    set('pastContact',history)
+    if(history)$('pastContact').style.opacity=opacity
     $('whiz').hidden=t-miss>.35
     $('whiz').style.transform='translate(-50%,-50%) rotate('+(passAngle-yaw)+'rad)'
     $('crosshair').style.left=50+(frame?.x||0)*50+'%'

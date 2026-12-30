@@ -84,8 +84,16 @@ window.layout=(name,touch)=>{
       }else if(name==='peer-loot')events.push(loot,{...end,status:'escaped'})
       else if(name==='peer-reverse')events.push(end,kill)
       else events.push(kill,end)
-    }else if(name==='double-lock'){
-      Object.assign(state.bots[5],{target:0,lock:.83,x:me.x+17,z:me.z-6})
+    }else if(['double-lock','lost-lock','clear-lock'].includes(name)){
+      const right=Object.assign(state.bots[5],{target:0,lock:.83,x:me.x+17,z:me.z-6})
+      if(name!=='double-lock'){
+        hud(state,[],0,false,[],false,camera)
+        state.time+=1/60
+        right.lock=0
+        right.target=null
+        me.near='cache'
+        if(name==='clear-lock')Object.assign(b,{lock:0,target:null})
+      }
     }else if(name==='crossfire'){
       me.hp=24
       const {x,z}=me

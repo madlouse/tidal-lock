@@ -3,7 +3,7 @@ import test from 'node:test'
 import { takes } from './scenarios.js'
 import { createGame, step } from '../src/sim.js'
 import { weapon } from '../src/weapons.js'
-import { burstTiming, dispatch, gearCues, spatialCue, sniperWarning, reflections } from '../src/dispatch.js'
+import { burstTiming, dispatch, gearCues, spatialCue, sniperReadout, reflections } from '../src/dispatch.js'
 import { EXITS } from '../src/map.js'
 
 test('TL-05: one delayed frame preserves a burst without delaying unrelated fire',()=>{
@@ -58,20 +58,108 @@ test('J9: simultaneous overwatch gives both directions, earliest shot first, wit
   step(g,[],.25)
   assert.ok(a.lock>0 && b.lock===a.lock)
   const observers=g.bots.map(b=>b.id)
-  const warn=(yaw=0)=>sniperWarning(p,g.bots,yaw)
-  assert.deepEqual(warn(),{text:'前方、右侧狙击 · 隐蔽',progress:a.lock})
-  assert.equal(warn(Math.PI).text,'身后、左侧狙击 · 隐蔽')
+  const read=sniperReadout()
+  const warn=(yaw=0)=>read(p,g.bots,yaw,g.time).alarm
+  assert.deepEqual(warn(),{text:'前方、右侧狙击 · 找掩体',progress:a.lock})
+  assert.equal(warn(Math.PI).text,'身后、左侧狙击 · 找掩体')
   b.lock=.91
-  assert.deepEqual(warn(),{text:'右侧、前方狙击 · 隐蔽',progress:.91})
+  assert.deepEqual(warn(),{text:'右侧、前方狙击 · 找掩体',progress:.91})
   assert.deepEqual(g.bots.map(b=>b.id),observers)
   b.target=1
-  assert.deepEqual(warn(),{text:'前方狙击 · 横移避让',progress:a.lock})
+  assert.deepEqual(warn(),{text:'前方狙击 · 找掩体',progress:a.lock})
   Object.assign(b,{target:0,x:-a.x,z:a.z})
-  assert.deepEqual(warn(),{text:'前方两名狙击手 · 隐蔽',progress:.91})
+  assert.deepEqual(warn(),{text:'前方两名狙击手 · 找掩体',progress:.91})
   a.hp=0
-  assert.equal(warn().text,'前方狙击 · 横移避让')
+  assert.equal(warn().text,'前方狙击 · 找掩体')
   b.target=null
   assert.equal(warn(),undefined)
+})
+
+test('a one-frame crossing leaves a faded sector, never a delayed lock or an order to switch tactics',()=>{
+  const g=createGame(1,28*23281,{difficulty:'lockdown'}),p=g.players[0]
+  const read=sniperReadout()
+  let dual=0,lost
+  for(let i=0;i<300;i++){
+    step(g,[i<68?{search:true}:{forward:1,sprint:true}])
+    const {alarm,history,opacity}=read(p,g.bots,0,g.time)
+    const active=g.bots.filter(b=>b.hp && b.target===0 && b.lock)
+    assert.equal(alarm?.progress||0,Math.max(0,...active.map(b=>b.lock)))
+    if(alarm)assert.ok(alarm.text.endsWith(' · 找掩体'))
+    if(active.length===2){
+      dual++
+      assert.equal(alarm.text,'前方、右侧狙击 · 找掩体')
+      lost=i+1
+    }
+    if(i>=lost && i<lost+24){
+      assert.equal(history,'瞄准中断 · 右侧')
+      assert.ok(opacity>0 && opacity<=1)
+      if(i===lost+21)assert.ok(Math.abs(opacity-.5)<1e-6)
+    }
+    if(i===lost+24)assert.equal(history,'')
+  }
+  assert.equal(dual,1)
+})
+
+test('a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing',()=>{
+  for(const action of ['hit','miss','cover']){
+    const g=createGame(1,9,{difficulty:'lockdown'}),p=g.players[0],b=g.bots[4]
+    g.bots=[b]
+    Object.assign(b,{x:0,z:-6,yaw:Math.PI,_post:true})
+    p._advanced=true
+    const read=sniperReadout()
+    for(let i=0;i<150 && b.lock<.81;i++)step(g)
+    assert.ok(b.lock>=.81)
+    assert.equal(read(p,g.bots,0,g.time).alarm.progress,b.lock)
+    if(action==='cover')Object.assign(p,{x:-6,z:29})
+    for(let i=0;i<30 && b.lock;i++)step(g,[{right:action==='miss'?1:0}])
+    const shots=g.events.filter(e=>e.type==='shot' && e.who===b.id)
+    assert.equal(shots.length,action==='cover'?0:1)
+    assert.equal(p.hp,action==='hit'?63:100)
+    const result=read(p,g.bots,0,g.time,shots)
+    assert.equal(result.alarm,undefined)
+    assert.equal(result.history,action==='cover'?'瞄准中断 · 前方':'',action)
+    assert.equal(read(p,g.bots,0,g.time+.4).history,'')
+  }
+})
+
+test('a shot clears only its own warning, even across skipped frames or a missing shooter',()=>{
+  for(const eventAvailable of [true,false]){
+    const g=createGame(),p=g.players[0],read=sniperReadout()
+    const [a,b]=g.bots.slice(4)
+    Object.assign(a,{x:0,z:20,target:0,lock:.97})
+    Object.assign(b,{x:12,z:p.z,target:0,lock:.42})
+    read(p,[a,b],0,1)
+    Object.assign(a,{lock:0,cycle:1})
+    const bots=eventAvailable?[b]:[a,b]
+    const events=eventAvailable?[{type:'shot',who:a.id}]:[]
+    const next=read(p,bots,0,1.1,events)
+    assert.deepEqual(next.alarm,{text:'右侧狙击 · 找掩体',progress:.42})
+    assert.equal(next.history,'')
+    b.lock=0
+    assert.equal(read(p,bots,0,1.2,[{type:'shot',who:a.id}]).history,'瞄准中断 · 右侧')
+  }
+})
+
+test('only lost lines leave history, including on reacquisition, camera turns or overlapping bearings',()=>{
+  const g=createGame(),p=g.players[0],read=sniperReadout()
+  const [a,b]=g.bots.slice(4)
+  const sample=(t,yaw=0)=>read(p,[a,b],yaw,t)
+  for(const b of g.bots.slice(4))Object.assign(b,{x:0,z:20,lock:.5,target:0})
+  sample(1)
+  assert.equal(sample(1.1,Math.PI).history,'')
+  b.target=1
+  assert.equal(sample(1.2,Math.PI).history,'')
+  a.lock=0
+  const lost=sample(1.3)
+  assert.equal(lost.alarm,undefined)
+  assert.equal(lost.history,'瞄准中断 · 身后')
+  Object.assign(a,{x:-12,z:p.z})
+  assert.equal(sample(1.4).history,lost.history)
+  a.lock=.02
+  const back=sample(1.5)
+  assert.equal(back.history,'')
+  assert.deepEqual(back.alarm,{text:'左侧狙击 · 找掩体',progress:.02})
+  assert.equal(sniperReadout()(p,[],0,1.51).history,'')
 })
 
 test('TL-07: the same contact gives directional audio and a muted text cue',()=>{
@@ -200,8 +288,8 @@ test('J16: the moving patrol interrupts only its own firing lane in a full six-g
   const [a,b]=g.bots.slice(4)
   assert.equal(a.lock,0)
   assert.ok(b.lock>0)
-  assert.equal(sniperWarning(p,g.bots,0).text,'右侧狙击 · 横移避让')
+  assert.equal(sniperReadout()(p,g.bots,0,g.time).alarm.text,'右侧狙击 · 找掩体')
   step(g,[],.4)
   assert.ok(b.lock>a.lock && a.lock>0)
-  assert.deepEqual(sniperWarning(p,g.bots,0),{text:'右侧、前方狙击 · 隐蔽',progress:b.lock})
+  assert.deepEqual(sniperReadout()(p,g.bots,0,g.time).alarm,{text:'右侧、前方狙击 · 找掩体',progress:b.lock})
 })
