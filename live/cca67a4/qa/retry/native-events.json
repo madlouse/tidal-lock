@@ -1,0 +1,24 @@
+[
+  [
+    10522.199999809265,
+    "WrongDocumentError",
+    "The root document of this element is not valid for pointer lock."
+  ],
+  [
+    10525.099999904633,
+    "pointerlockerror",
+    null,
+    true
+  ],
+  [
+    11768.199999809265,
+    "WrongDocumentError",
+    "The root document of this element is not valid for pointer lock."
+  ],
+  [
+    11784.400000095367,
+    "pointerlockerror",
+    null,
+    true
+  ]
+]
