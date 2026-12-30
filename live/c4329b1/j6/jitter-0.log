@@ -1,0 +1,6 @@
+{"route":[18,13,8,4,14],"delay":2,"n":200,"down":200,"missed":24,"worstHP":0,"example":[3428989595,3576916120,2710938419,443779575],"alive":0}
+{"route":[18,13,8,4,14],"delay":6,"n":200,"down":200,"missed":39,"worstHP":0,"example":[3428989595,3189639203,3576916120,2710938419],"alive":1}
+{"route":[18,13,8,4,14],"delay":9,"n":200,"down":200,"missed":49,"worstHP":0,"example":[3041712678,3428989595,3189639203,3576916120],"alive":1}
+{"route":[18,13,8,6,-14],"delay":2,"n":200,"down":200,"missed":0,"worstHP":21,"example":[],"alive":0}
+{"route":[18,13,8,6,-14],"delay":6,"n":200,"down":200,"missed":0,"worstHP":28,"example":[],"alive":0}
+{"route":[18,13,8,6,-14],"delay":9,"n":200,"down":200,"missed":0,"worstHP":13,"example":[],"alive":0}
