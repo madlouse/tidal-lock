@@ -1,0 +1,34 @@
+total 72 anomalies 1 worst skew 0.146
+all/W+3..5 scene 63 11419 95.172 119.983 8.3 10.1 21.2 0 0 0
+all/empty-low-hp scene 62 7301 60.85 119.983 8.3 10.2 14.1 0 0 0
+all/before-call scene 52 1853 15.431 120.084 8.3 10.1 10.7 0 0 0
+all/call-sampled scene 52 10226 85.222 119.992 8.3 10.1 14.1 0 0 0
+all scene 72 81551 679.171 120.074 8.3 10.1 23.9 0 0 0
+all macLink 72 81461 678.829 120.002 8.326 10.134 10.403 0 0 0
+all drawSwap 72 81459 678.805 120.003 8.322 10.135 13.888 0 0 0
+all gpuSwap 72 81447 678.671 120.009 8.316 10.148 25.183 1 0 0
+all/rear-contact scene 45 5702 47.514 120.006 8.3 10.1 11.3 0 0 0
+all/combined scene 11 336 2.799 120.043 8.3 10.2 10.8 0 0 0
+all/combined-W scene 11 336 2.799 120.043 8.3 10.2 10.8 0 0 0
+all/W+4.0077 scene 52 52 0.43 120.987 8.3 9.8 10.1 0 0 0
+actions.csv 144 matches
+alerts.csv 1 matches
+channels.csv 288 matches
+counters.csv 75 matches
+events.csv 227 matches
+groups.csv 36 matches
+matches.csv 336 matches
+nearby.csv 42 matches
+runs.csv 72 matches
+states.csv 648 matches
+threads.csv 7 matches
+verified 72 runs, 11 tables
+
+Node independent checks
+scene 81551 10.1 23.9 0
+macLink 81461 10.134 10.403 0
+drawSwap 81459 10.135 13.888 0
+gpuSwap 81447 10.148 25.183 0
+first path 36 W+4007.7 23 similar 6 exact 0 long 0
+third path 36 W+4007.7 29 similar 5 exact 0 long 0
+checked 72 679170.9 ms

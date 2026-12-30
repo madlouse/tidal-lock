@@ -1,0 +1,66 @@
+{
+  "revision": "c4329b19dffee84de047e5730a7da509bb246fb8",
+  "requests": [
+    {
+      "time": "2026-12-30T12:36:53.924Z",
+      "resource": "index.html",
+      "sha256": "a9078df8caa7b0a3a72f17283235947cf13b79bd53ec8b697374ce26663fcc90"
+    },
+    {
+      "time": "2026-12-30T12:36:54.064Z",
+      "resource": "assets/index-CpUkWW5t.css",
+      "sha256": "611d763513a675ec868fa553c54c35736bf1837088b78c9a9b5c0541dadd34c0"
+    },
+    {
+      "time": "2026-12-30T12:36:54.084Z",
+      "resource": "assets/index-D5Whu2ze.js",
+      "sha256": "f267f38aa1695d590cb5eddacdf4ce03667fe25613d6a12f90b911d9ac2ab739"
+    },
+    {
+      "time": "2026-12-30T12:36:55.051Z",
+      "resource": "assets/rolldown-runtime-P3Pd_6ND.js",
+      "sha256": "2c55c133304e5e5f2cccfdb0cf7de66d8ee0f14725202fd1533084fe9f2f300e"
+    },
+    {
+      "time": "2026-12-30T12:36:55.053Z",
+      "resource": "assets/game-Slq-jEwn.css",
+      "sha256": "02bd671584c6cc3f6d23dacac1c75df15badc6220bb5324c7847f69a8a847743"
+    },
+    {
+      "time": "2026-12-30T12:36:55.077Z",
+      "resource": "assets/models-DdwK__H5.js",
+      "sha256": "38ca6eab27449af2f23eab128ef9dd09c2bbc8ee20e2420d1fc312ffa53567b5"
+    },
+    {
+      "time": "2026-12-30T12:36:55.091Z",
+      "resource": "assets/game-BR_GylcN.js",
+      "sha256": "c13b6ddb5c2025fd98d556f7510842ef72ac3e080ba51c2f3240589d723aec03"
+    },
+    {
+      "time": "2026-12-30T12:36:55.819Z",
+      "resource": "assets/signal-ClS97jfI.js",
+      "sha256": "99a068486b395858ab43d873a24541df6426de11db89623fcfef06c99a434ff6"
+    },
+    {
+      "time": "2026-12-30T12:36:55.823Z",
+      "resource": "assets/read--OwH-OvC.js",
+      "sha256": "95c4a27bff004491639e60e0580e77b86b05ae096826627efe141208ccbcc15d"
+    },
+    {
+      "time": "2026-12-30T12:36:55.864Z",
+      "resource": "assets/effects-eNKSxDdT.js",
+      "sha256": "611de5aba9fc0851eb5b3539c7b0f2d9b7176180bd15f7b41b7a600840f85e63"
+    },
+    {
+      "time": "2026-12-30T12:36:55.865Z",
+      "resource": "assets/render-BV7a5zP2.js",
+      "sha256": "4f9dcbcabd7eb10335bd3be5b2bdc27bb63e80829e335fac2efaea389b5b2d66"
+    },
+    {
+      "time": "2026-12-30T12:36:56.187Z",
+      "resource": "assets/three.core-CWszy6yG.js",
+      "sha256": "7a1486d0eeaec27667baf448b9a9170fd71c53679c13658046075174cff5e632"
+    }
+  ],
+  "web_console_messages": []
+}

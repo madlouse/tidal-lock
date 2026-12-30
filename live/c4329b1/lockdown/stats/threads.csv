@@ -1,0 +1,8 @@
+﻿round,channel,gap_start,gap_end,start_ms,wall_ms,cpu_ms,thread,event
+36,gpuSwap,7421.843,7447.026,7421.966,25.042,4.038,CrGpuMain,ThreadControllerImpl::RunTask
+36,gpuSwap,7421.843,7447.026,7421.967,25.04,4.037,CrGpuMain,Scheduler::RunTask
+36,gpuSwap,7421.843,7447.026,7421.967,25.038,4.036,CrGpuMain,GpuChannel::ExecuteDeferredRequest
+36,gpuSwap,7421.843,7447.026,7421.968,25.036,4.036,CrGpuMain,RendererRasterWorker
+36,gpuSwap,7421.843,7447.026,7421.968,25.036,4.036,CrGpuMain,CommandBuffer::Flush
+36,gpuSwap,7421.843,7447.026,7421.968,25.036,4.036,CrGpuMain,CommandBufferStub::OnAsyncFlush
+36,gpuSwap,7421.843,7447.026,7421.97,25.033,4.035,CrGpuMain,CommandBufferService:PutChanged

@@ -1,0 +1,1952 @@
+[
+  {
+    "round": 0,
+    "collect": false,
+    "heap": {
+      "usedSize": 2988120,
+      "totalSize": 5406720,
+      "embedderHeapUsedSize": 2348464,
+      "backingStorageSize": 60482
+    },
+    "counts": {
+      "documents": 8,
+      "nodes": 346,
+      "jsEventListeners": 62
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        3,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "round": 1,
+    "collect": false,
+    "heap": {
+      "usedSize": 31812528,
+      "totalSize": 60768256,
+      "embedderHeapUsedSize": 23648208,
+      "backingStorageSize": 72038895
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 745,
+      "jsEventListeners": 395
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        8,
+        4,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "round": 2,
+    "collect": false,
+    "heap": {
+      "usedSize": 22188204,
+      "totalSize": 104022016,
+      "embedderHeapUsedSize": 21409976,
+      "backingStorageSize": 63339431
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 737,
+      "jsEventListeners": 384
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        10,
+        5,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "round": 3,
+    "collect": false,
+    "heap": {
+      "usedSize": 42137540,
+      "totalSize": 107069440,
+      "embedderHeapUsedSize": 43033016,
+      "backingStorageSize": 125628475
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1361,
+      "jsEventListeners": 705
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        12,
+        7,
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "round": 4,
+    "collect": false,
+    "heap": {
+      "usedSize": 42180152,
+      "totalSize": 106381312,
+      "embedderHeapUsedSize": 26374488,
+      "backingStorageSize": 71777568
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 757,
+      "jsEventListeners": 378
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        14,
+        8,
+        5,
+        8
+      ]
+    }
+  },
+  {
+    "round": 4,
+    "collect": true,
+    "heap": {
+      "usedSize": 11781092,
+      "totalSize": 14041088,
+      "embedderHeapUsedSize": 2026136,
+      "backingStorageSize": 7797466
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 294,
+      "jsEventListeners": 72
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        14,
+        8,
+        5,
+        8
+      ]
+    }
+  },
+  {
+    "round": 5,
+    "collect": false,
+    "heap": {
+      "usedSize": 37328000,
+      "totalSize": 61030400,
+      "embedderHeapUsedSize": 24934960,
+      "backingStorageSize": 71777686
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 784,
+      "jsEventListeners": 409
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        16,
+        9,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "round": 6,
+    "collect": false,
+    "heap": {
+      "usedSize": 38544800,
+      "totalSize": 101138432,
+      "embedderHeapUsedSize": 21040848,
+      "backingStorageSize": 63340231
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 772,
+      "jsEventListeners": 391
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        18,
+        11,
+        8,
+        12
+      ]
+    }
+  },
+  {
+    "round": 7,
+    "collect": false,
+    "heap": {
+      "usedSize": 39841332,
+      "totalSize": 103071744,
+      "embedderHeapUsedSize": 45411016,
+      "backingStorageSize": 127555703
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1419,
+      "jsEventListeners": 737
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        20,
+        13,
+        10,
+        14
+      ]
+    }
+  },
+  {
+    "round": 8,
+    "collect": false,
+    "heap": {
+      "usedSize": 40198124,
+      "totalSize": 104284160,
+      "embedderHeapUsedSize": 25125520,
+      "backingStorageSize": 71778369
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 813,
+      "jsEventListeners": 418
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        22,
+        14,
+        11,
+        16
+      ]
+    }
+  },
+  {
+    "round": 9,
+    "collect": false,
+    "heap": {
+      "usedSize": 40550136,
+      "totalSize": 100876288,
+      "embedderHeapUsedSize": 35872824,
+      "backingStorageSize": 63641200
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 807,
+      "jsEventListeners": 530
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        24,
+        15,
+        12,
+        18
+      ]
+    }
+  },
+  {
+    "round": 10,
+    "collect": false,
+    "heap": {
+      "usedSize": 45947792,
+      "totalSize": 103497728,
+      "embedderHeapUsedSize": 13096696,
+      "backingStorageSize": 63316947
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 675,
+      "jsEventListeners": 212
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        26,
+        17,
+        14,
+        20
+      ]
+    }
+  },
+  {
+    "round": 11,
+    "collect": false,
+    "heap": {
+      "usedSize": 34010768,
+      "totalSize": 96944128,
+      "embedderHeapUsedSize": 25560208,
+      "backingStorageSize": 71636955
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 822,
+      "jsEventListeners": 429
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        28,
+        19,
+        15,
+        22
+      ]
+    }
+  },
+  {
+    "round": 12,
+    "collect": false,
+    "heap": {
+      "usedSize": 44392300,
+      "totalSize": 99827712,
+      "embedderHeapUsedSize": 22535944,
+      "backingStorageSize": 63479179
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 764,
+      "jsEventListeners": 429
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        30,
+        20,
+        16,
+        24
+      ]
+    }
+  },
+  {
+    "round": 13,
+    "collect": false,
+    "heap": {
+      "usedSize": 35883952,
+      "totalSize": 105463808,
+      "embedderHeapUsedSize": 44042944,
+      "backingStorageSize": 129447277
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1393,
+      "jsEventListeners": 742
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        32,
+        21,
+        17,
+        26
+      ]
+    }
+  },
+  {
+    "round": 14,
+    "collect": false,
+    "heap": {
+      "usedSize": 34862384,
+      "totalSize": 106643456,
+      "embedderHeapUsedSize": 27978536,
+      "backingStorageSize": 71637527
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 840,
+      "jsEventListeners": 414
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        34,
+        23,
+        18,
+        28
+      ]
+    }
+  },
+  {
+    "round": 15,
+    "collect": false,
+    "heap": {
+      "usedSize": 35117452,
+      "totalSize": 99041280,
+      "embedderHeapUsedSize": 21288792,
+      "backingStorageSize": 63337650
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 774,
+      "jsEventListeners": 412
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        39,
+        25,
+        20,
+        30
+      ]
+    }
+  },
+  {
+    "round": 16,
+    "collect": false,
+    "heap": {
+      "usedSize": 52919680,
+      "totalSize": 103563264,
+      "embedderHeapUsedSize": 46419088,
+      "backingStorageSize": 128755573
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1425,
+      "jsEventListeners": 789
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        41,
+        26,
+        21,
+        32
+      ]
+    }
+  },
+  {
+    "round": 17,
+    "collect": false,
+    "heap": {
+      "usedSize": 48931032,
+      "totalSize": 106381312,
+      "embedderHeapUsedSize": 33819056,
+      "backingStorageSize": 71781162
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 900,
+      "jsEventListeners": 481
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        43,
+        27,
+        22,
+        34
+      ]
+    }
+  },
+  {
+    "round": 18,
+    "collect": false,
+    "heap": {
+      "usedSize": 43450216,
+      "totalSize": 100352000,
+      "embedderHeapUsedSize": 23509784,
+      "backingStorageSize": 63338372
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 820,
+      "jsEventListeners": 471
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        45,
+        29,
+        23,
+        36
+      ]
+    }
+  },
+  {
+    "round": 19,
+    "collect": false,
+    "heap": {
+      "usedSize": 38127768,
+      "totalSize": 106381312,
+      "embedderHeapUsedSize": 45289680,
+      "backingStorageSize": 130216277
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1443,
+      "jsEventListeners": 792
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        47,
+        31,
+        25,
+        38
+      ]
+    }
+  },
+  {
+    "round": 20,
+    "collect": false,
+    "heap": {
+      "usedSize": 41236756,
+      "totalSize": 108478464,
+      "embedderHeapUsedSize": 30339544,
+      "backingStorageSize": 70978349
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 922,
+      "jsEventListeners": 502
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        49,
+        32,
+        26,
+        40
+      ]
+    }
+  },
+  {
+    "round": 21,
+    "collect": false,
+    "heap": {
+      "usedSize": 59718796,
+      "totalSize": 109920256,
+      "embedderHeapUsedSize": 54320944,
+      "backingStorageSize": 132229732
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1570,
+      "jsEventListeners": 852
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        51,
+        34,
+        27,
+        42
+      ]
+    }
+  },
+  {
+    "round": 22,
+    "collect": false,
+    "heap": {
+      "usedSize": 29231484,
+      "totalSize": 107429888,
+      "embedderHeapUsedSize": 38414456,
+      "backingStorageSize": 71657734
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 981,
+      "jsEventListeners": 606
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        53,
+        35,
+        28,
+        44
+      ]
+    }
+  },
+  {
+    "round": 23,
+    "collect": false,
+    "heap": {
+      "usedSize": 32061596,
+      "totalSize": 103825408,
+      "embedderHeapUsedSize": 26507424,
+      "backingStorageSize": 118855214
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1271,
+      "jsEventListeners": 536
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        55,
+        37,
+        29,
+        46
+      ]
+    }
+  },
+  {
+    "round": 24,
+    "collect": false,
+    "heap": {
+      "usedSize": 46733760,
+      "totalSize": 112082944,
+      "embedderHeapUsedSize": 58713256,
+      "backingStorageSize": 184274971
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1982,
+      "jsEventListeners": 1031
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        57,
+        39,
+        30,
+        48
+      ]
+    }
+  },
+  {
+    "round": 25,
+    "collect": false,
+    "heap": {
+      "usedSize": 41332736,
+      "totalSize": 113721344,
+      "embedderHeapUsedSize": 27651992,
+      "backingStorageSize": 82291464
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 943,
+      "jsEventListeners": 477
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        59,
+        40,
+        31,
+        50
+      ]
+    }
+  },
+  {
+    "round": 26,
+    "collect": false,
+    "heap": {
+      "usedSize": 54669204,
+      "totalSize": 114900992,
+      "embedderHeapUsedSize": 54295760,
+      "backingStorageSize": 143407288
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1611,
+      "jsEventListeners": 864
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        61,
+        42,
+        32,
+        52
+      ]
+    }
+  },
+  {
+    "round": 27,
+    "collect": false,
+    "heap": {
+      "usedSize": 53027500,
+      "totalSize": 107954176,
+      "embedderHeapUsedSize": 32980632,
+      "backingStorageSize": 71641514
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 983,
+      "jsEventListeners": 520
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        63,
+        43,
+        33,
+        54
+      ]
+    }
+  },
+  {
+    "round": 28,
+    "collect": false,
+    "heap": {
+      "usedSize": 34543568,
+      "totalSize": 104022016,
+      "embedderHeapUsedSize": 40529616,
+      "backingStorageSize": 63650758
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1023,
+      "jsEventListeners": 620
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        66,
+        45,
+        34,
+        56
+      ]
+    }
+  },
+  {
+    "round": 29,
+    "collect": false,
+    "heap": {
+      "usedSize": 52136300,
+      "totalSize": 109330432,
+      "embedderHeapUsedSize": 64851920,
+      "backingStorageSize": 129479179
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1664,
+      "jsEventListeners": 990
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        68,
+        47,
+        36,
+        58
+      ]
+    }
+  },
+  {
+    "round": 30,
+    "collect": false,
+    "heap": {
+      "usedSize": 38337604,
+      "totalSize": 112672768,
+      "embedderHeapUsedSize": 27792088,
+      "backingStorageSize": 71641283
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 955,
+      "jsEventListeners": 435
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        70,
+        49,
+        37,
+        60
+      ]
+    }
+  },
+  {
+    "round": 31,
+    "collect": false,
+    "heap": {
+      "usedSize": 44004940,
+      "totalSize": 104546304,
+      "embedderHeapUsedSize": 9565808,
+      "backingStorageSize": 63321363
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 804,
+      "jsEventListeners": 145
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        72,
+        50,
+        38,
+        62
+      ]
+    }
+  },
+  {
+    "round": 32,
+    "collect": false,
+    "heap": {
+      "usedSize": 42985908,
+      "totalSize": 101662720,
+      "embedderHeapUsedSize": 31339048,
+      "backingStorageSize": 63484296
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 979,
+      "jsEventListeners": 550
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        74,
+        51,
+        39,
+        64
+      ]
+    }
+  },
+  {
+    "round": 33,
+    "collect": false,
+    "heap": {
+      "usedSize": 47134804,
+      "totalSize": 105955328,
+      "embedderHeapUsedSize": 54227128,
+      "backingStorageSize": 127851378
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1623,
+      "jsEventListeners": 906
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        76,
+        52,
+        40,
+        66
+      ]
+    }
+  },
+  {
+    "round": 34,
+    "collect": false,
+    "heap": {
+      "usedSize": 39000472,
+      "totalSize": 109264896,
+      "embedderHeapUsedSize": 27091784,
+      "backingStorageSize": 72099874
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1007,
+      "jsEventListeners": 450
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        78,
+        53,
+        41,
+        68
+      ]
+    }
+  },
+  {
+    "round": 35,
+    "collect": false,
+    "heap": {
+      "usedSize": 41272608,
+      "totalSize": 109854720,
+      "embedderHeapUsedSize": 48752712,
+      "backingStorageSize": 133211144
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1637,
+      "jsEventListeners": 780
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        80,
+        55,
+        43,
+        70
+      ]
+    }
+  },
+  {
+    "round": 36,
+    "collect": false,
+    "heap": {
+      "usedSize": 28547280,
+      "totalSize": 106119168,
+      "embedderHeapUsedSize": 30240168,
+      "backingStorageSize": 71783525
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1023,
+      "jsEventListeners": 482
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        82,
+        56,
+        44,
+        72
+      ]
+    }
+  },
+  {
+    "round": 37,
+    "collect": false,
+    "heap": {
+      "usedSize": 27192600,
+      "totalSize": 103235584,
+      "embedderHeapUsedSize": 28359776,
+      "backingStorageSize": 63484012
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 992,
+      "jsEventListeners": 520
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        85,
+        58,
+        46,
+        74
+      ]
+    }
+  },
+  {
+    "round": 38,
+    "collect": false,
+    "heap": {
+      "usedSize": 52774368,
+      "totalSize": 106512384,
+      "embedderHeapUsedSize": 57054912,
+      "backingStorageSize": 128764186
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1661,
+      "jsEventListeners": 921
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        87,
+        60,
+        48,
+        76
+      ]
+    }
+  },
+  {
+    "round": 39,
+    "collect": false,
+    "heap": {
+      "usedSize": 37032656,
+      "totalSize": 109527040,
+      "embedderHeapUsedSize": 45088256,
+      "backingStorageSize": 71642508
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1118,
+      "jsEventListeners": 595
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        89,
+        62,
+        49,
+        78
+      ]
+    }
+  },
+  {
+    "round": 40,
+    "collect": false,
+    "heap": {
+      "usedSize": 40234928,
+      "totalSize": 102973440,
+      "embedderHeapUsedSize": 26983848,
+      "backingStorageSize": 63483719
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 990,
+      "jsEventListeners": 506
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        91,
+        64,
+        50,
+        80
+      ]
+    }
+  },
+  {
+    "round": 41,
+    "collect": false,
+    "heap": {
+      "usedSize": 60998512,
+      "totalSize": 107757568,
+      "embedderHeapUsedSize": 50521416,
+      "backingStorageSize": 128901560
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1637,
+      "jsEventListeners": 878
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        93,
+        66,
+        52,
+        82
+      ]
+    }
+  },
+  {
+    "round": 42,
+    "collect": false,
+    "heap": {
+      "usedSize": 45178480,
+      "totalSize": 110051328,
+      "embedderHeapUsedSize": 26760328,
+      "backingStorageSize": 71641493
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1049,
+      "jsEventListeners": 464
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        95,
+        68,
+        53,
+        84
+      ]
+    }
+  },
+  {
+    "round": 43,
+    "collect": false,
+    "heap": {
+      "usedSize": 40821880,
+      "totalSize": 110936064,
+      "embedderHeapUsedSize": 49785888,
+      "backingStorageSize": 136139945
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1696,
+      "jsEventListeners": 829
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        97,
+        69,
+        54,
+        86
+      ]
+    }
+  },
+  {
+    "round": 44,
+    "collect": false,
+    "heap": {
+      "usedSize": 33425172,
+      "totalSize": 107167744,
+      "embedderHeapUsedSize": 36141888,
+      "backingStorageSize": 68692687
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1129,
+      "jsEventListeners": 592
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        99,
+        70,
+        55,
+        88
+      ]
+    }
+  },
+  {
+    "round": 45,
+    "collect": false,
+    "heap": {
+      "usedSize": 36166912,
+      "totalSize": 104546304,
+      "embedderHeapUsedSize": 24386144,
+      "backingStorageSize": 63483665
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1022,
+      "jsEventListeners": 479
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        102,
+        73,
+        58,
+        90
+      ]
+    }
+  },
+  {
+    "round": 46,
+    "collect": false,
+    "heap": {
+      "usedSize": 45238012,
+      "totalSize": 107495424,
+      "embedderHeapUsedSize": 45834904,
+      "backingStorageSize": 128765698
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1647,
+      "jsEventListeners": 801
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        104,
+        75,
+        60,
+        92
+      ]
+    }
+  },
+  {
+    "round": 47,
+    "collect": false,
+    "heap": {
+      "usedSize": 33839384,
+      "totalSize": 110313472,
+      "embedderHeapUsedSize": 26291712,
+      "backingStorageSize": 74701538
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1101,
+      "jsEventListeners": 470
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        106,
+        77,
+        62,
+        94
+      ]
+    }
+  },
+  {
+    "round": 48,
+    "collect": false,
+    "heap": {
+      "usedSize": 40859888,
+      "totalSize": 110903296,
+      "embedderHeapUsedSize": 54254256,
+      "backingStorageSize": 135961895
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1774,
+      "jsEventListeners": 883
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        108,
+        78,
+        63,
+        96
+      ]
+    }
+  },
+  {
+    "round": 49,
+    "collect": false,
+    "heap": {
+      "usedSize": 44439388,
+      "totalSize": 106643456,
+      "embedderHeapUsedSize": 32046072,
+      "backingStorageSize": 71784175
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1124,
+      "jsEventListeners": 515
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        110,
+        80,
+        64,
+        98
+      ]
+    }
+  },
+  {
+    "round": 50,
+    "collect": false,
+    "heap": {
+      "usedSize": 35174156,
+      "totalSize": 103759872,
+      "embedderHeapUsedSize": 25504448,
+      "backingStorageSize": 63341482
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1063,
+      "jsEventListeners": 526
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        112,
+        81,
+        65,
+        100
+      ]
+    }
+  },
+  {
+    "round": 51,
+    "collect": false,
+    "heap": {
+      "usedSize": 46154944,
+      "totalSize": 106708992,
+      "embedderHeapUsedSize": 49527488,
+      "backingStorageSize": 128617202
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1714,
+      "jsEventListeners": 884
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        114,
+        83,
+        67,
+        102
+      ]
+    }
+  },
+  {
+    "round": 52,
+    "collect": false,
+    "heap": {
+      "usedSize": 46166504,
+      "totalSize": 112410624,
+      "embedderHeapUsedSize": 32825400,
+      "backingStorageSize": 82292041
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1169,
+      "jsEventListeners": 588
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        116,
+        84,
+        68,
+        104
+      ]
+    }
+  },
+  {
+    "round": 53,
+    "collect": false,
+    "heap": {
+      "usedSize": 45411384,
+      "totalSize": 113000448,
+      "embedderHeapUsedSize": 54129840,
+      "backingStorageSize": 143823994
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1797,
+      "jsEventListeners": 904
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        118,
+        86,
+        69,
+        106
+      ]
+    }
+  },
+  {
+    "round": 54,
+    "collect": false,
+    "heap": {
+      "usedSize": 44765384,
+      "totalSize": 109264896,
+      "embedderHeapUsedSize": 34931680,
+      "backingStorageSize": 71642087
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1197,
+      "jsEventListeners": 589
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        120,
+        88,
+        70,
+        108
+      ]
+    }
+  },
+  {
+    "round": 55,
+    "collect": false,
+    "heap": {
+      "usedSize": 51321620,
+      "totalSize": 104546304,
+      "embedderHeapUsedSize": 21764368,
+      "backingStorageSize": 63324730
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1086,
+      "jsEventListeners": 479
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        122,
+        90,
+        72,
+        110
+      ]
+    }
+  },
+  {
+    "round": 56,
+    "collect": false,
+    "heap": {
+      "usedSize": 60498228,
+      "totalSize": 111001600,
+      "embedderHeapUsedSize": 58378160,
+      "backingStorageSize": 134517885
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1795,
+      "jsEventListeners": 964
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        124,
+        92,
+        74,
+        112
+      ]
+    }
+  },
+  {
+    "round": 57,
+    "collect": false,
+    "heap": {
+      "usedSize": 47342192,
+      "totalSize": 110837760,
+      "embedderHeapUsedSize": 31032072,
+      "backingStorageSize": 71917257
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1179,
+      "jsEventListeners": 514
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        126,
+        93,
+        75,
+        114
+      ]
+    }
+  },
+  {
+    "round": 58,
+    "collect": false,
+    "heap": {
+      "usedSize": 45314728,
+      "totalSize": 111722496,
+      "embedderHeapUsedSize": 53871904,
+      "backingStorageSize": 136422341
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1815,
+      "jsEventListeners": 864
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        128,
+        94,
+        76,
+        116
+      ]
+    }
+  },
+  {
+    "round": 59,
+    "collect": false,
+    "heap": {
+      "usedSize": 44372548,
+      "totalSize": 108740608,
+      "embedderHeapUsedSize": 34067464,
+      "backingStorageSize": 71675345
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1227,
+      "jsEventListeners": 615
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        130,
+        95,
+        77,
+        118
+      ]
+    }
+  },
+  {
+    "round": 60,
+    "collect": false,
+    "heap": {
+      "usedSize": 50282684,
+      "totalSize": 106446848,
+      "embedderHeapUsedSize": 26200504,
+      "backingStorageSize": 118998554
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1541,
+      "jsEventListeners": 556
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        132,
+        96,
+        78,
+        120
+      ]
+    }
+  },
+  {
+    "round": 61,
+    "collect": false,
+    "heap": {
+      "usedSize": 45949004,
+      "totalSize": 113393664,
+      "embedderHeapUsedSize": 50771384,
+      "backingStorageSize": 186020828
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 2186,
+      "jsEventListeners": 922
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        134,
+        98,
+        79,
+        122
+      ]
+    }
+  },
+  {
+    "round": 62,
+    "collect": false,
+    "heap": {
+      "usedSize": 44733936,
+      "totalSize": 115032064,
+      "embedderHeapUsedSize": 27764048,
+      "backingStorageSize": 63345954
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1222,
+      "jsEventListeners": 554
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        136,
+        99,
+        80,
+        124
+      ]
+    }
+  },
+  {
+    "round": 63,
+    "collect": false,
+    "heap": {
+      "usedSize": 57102224,
+      "totalSize": 116178944,
+      "embedderHeapUsedSize": 53951696,
+      "backingStorageSize": 127566614
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1884,
+      "jsEventListeners": 984
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        138,
+        101,
+        81,
+        126
+      ]
+    }
+  },
+  {
+    "round": 64,
+    "collect": false,
+    "heap": {
+      "usedSize": 33831692,
+      "totalSize": 111624192,
+      "embedderHeapUsedSize": 34953008,
+      "backingStorageSize": 63488863
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1279,
+      "jsEventListeners": 607
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        140,
+        103,
+        82,
+        128
+      ]
+    }
+  },
+  {
+    "round": 65,
+    "collect": false,
+    "heap": {
+      "usedSize": 44373344,
+      "totalSize": 112738304,
+      "embedderHeapUsedSize": 63073016,
+      "backingStorageSize": 124742673
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1951,
+      "jsEventListeners": 995
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        142,
+        104,
+        83,
+        130
+      ]
+    }
+  },
+  {
+    "round": 66,
+    "collect": false,
+    "heap": {
+      "usedSize": 46031212,
+      "totalSize": 112672768,
+      "embedderHeapUsedSize": 27771080,
+      "backingStorageSize": 63346422
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1250,
+      "jsEventListeners": 517
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        144,
+        105,
+        84,
+        132
+      ]
+    }
+  },
+  {
+    "round": 67,
+    "collect": false,
+    "heap": {
+      "usedSize": 53830012,
+      "totalSize": 114343936,
+      "embedderHeapUsedSize": 51449992,
+      "backingStorageSize": 127845033
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1894,
+      "jsEventListeners": 864
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        146,
+        106,
+        85,
+        134
+      ]
+    }
+  },
+  {
+    "round": 68,
+    "collect": false,
+    "heap": {
+      "usedSize": 47490364,
+      "totalSize": 113721344,
+      "embedderHeapUsedSize": 28325912,
+      "backingStorageSize": 63488227
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1262,
+      "jsEventListeners": 537
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        148,
+        108,
+        87,
+        136
+      ]
+    }
+  },
+  {
+    "round": 69,
+    "collect": false,
+    "heap": {
+      "usedSize": 44068400,
+      "totalSize": 117030912,
+      "embedderHeapUsedSize": 51959928,
+      "backingStorageSize": 129455251
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1910,
+      "jsEventListeners": 917
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        150,
+        110,
+        88,
+        138
+      ]
+    }
+  },
+  {
+    "round": 70,
+    "collect": false,
+    "heap": {
+      "usedSize": 40210740,
+      "totalSize": 113590272,
+      "embedderHeapUsedSize": 29721424,
+      "backingStorageSize": 174655443
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1705,
+      "jsEventListeners": 631
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        152,
+        111,
+        89,
+        140
+      ]
+    }
+  },
+  {
+    "round": 71,
+    "collect": false,
+    "heap": {
+      "usedSize": 50609512,
+      "totalSize": 118472704,
+      "embedderHeapUsedSize": 55038992,
+      "backingStorageSize": 238880551
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 2367,
+      "jsEventListeners": 1041
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        154,
+        113,
+        90,
+        142
+      ]
+    }
+  },
+  {
+    "round": 72,
+    "collect": false,
+    "heap": {
+      "usedSize": 53678452,
+      "totalSize": 121323520,
+      "embedderHeapUsedSize": 30673832,
+      "backingStorageSize": 64730639
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 1248,
+      "jsEventListeners": 584
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        156,
+        115,
+        91,
+        144
+      ]
+    }
+  },
+  {
+    "round": 72,
+    "collect": true,
+    "heap": {
+      "usedSize": 16699216,
+      "totalSize": 19546112,
+      "embedderHeapUsedSize": 4199064,
+      "backingStorageSize": 7797901
+    },
+    "counts": {
+      "documents": 2,
+      "nodes": 816,
+      "jsEventListeners": 200
+    },
+    "live": {
+      "world": 0,
+      "host": 1,
+      "entries": 0,
+      "diagnostic": [
+        157,
+        116,
+        91,
+        144
+      ]
+    }
+  }
+]
