@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+ok 1 - duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+  ---
+  duration_ms: 14.896417
+  type: 'test'
+  ...
+# Subtest: an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+ok 2 - an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+  ---
+  duration_ms: 0.954584
+  type: 'test'
+  ...
+# Subtest: all eight guards and both players can fire in one room frame and reuse their own flashes
+ok 3 - all eight guards and both players can fire in one room frame and reuse their own flashes
+  ---
+  duration_ms: 72.960459
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 261.250375

@@ -1,0 +1,21 @@
+
+Running 4 tests using 1 worker
+
+(node:58804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Recovered [ 720, 560 ] extracted 1280
+  ✓  1 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (18.2s)
+(node:58926) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Recovered [ 720, 4680 ] extracted 5400
+  ✓  2 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (18.3s)
+(node:59201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Recovered [ 1480, 4680 ] extracted 6160
+  ✓  3 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (18.7s)
+(node:59391) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Recovered [ 560, 4680 ] extracted 5240
+  ✓  4 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (18.1s)
+
+  4 passed (1.3m)

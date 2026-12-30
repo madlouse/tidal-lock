@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+ok 1 - duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+  ---
+  duration_ms: 8.959833
+  type: 'test'
+  ...
+# Subtest: an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+ok 2 - an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+  ---
+  duration_ms: 0.427542
+  type: 'test'
+  ...
+# Subtest: all eight guards and both players can fire in one room frame and reuse their own flashes
+not ok 3 - all eight guards and both players can fire in one room frame and reuse their own flashes
+  ---
+  duration_ms: 39.655542
+  type: 'test'
+  location: '<qa>/crew/tests/red-crew.js:44:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'fresh')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.fire (file://<qa>/crew/src/kit/old-effects-qa.js:137:15)
+    TestContext.<anonymous> (file://<qa>/crew/tests/red-crew.js:58:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.179458

@@ -1,0 +1,56 @@
+
+Running 3 tests using 1 worker
+
+(node:55619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Recovered [ 2030, 720 ] extracted 2750
+  ✓  1 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (21.7s)
+(node:55705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Recovered [ 380, 720 ] extracted 1100
+  ✓  2 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (21.7s)
+(node:55957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (35.7s)
+
+
+  1) tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 ────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#modalTitle')
+    Expected: "撤离成功"
+    Received: "行动阵亡"
+    Timeout:  17000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#modalTitle') with timeout 17000ms
+      - waiting for locator('#modalTitle')
+        8 × locator resolved to <h2 id="modalTitle">部署中</h2>
+          - unexpected value "部署中"
+        30 × locator resolved to <h2 id="modalTitle">…</h2>
+           - unexpected value "行动阵亡"
+
+
+      115 |     await host.keyboard.up('w')
+      116 |     await host.keyboard.down('q')
+    > 117 |     await expect(host.locator('#modalTitle')).toHaveText('撤离成功',{timeout:17000})
+          |                                               ^
+      118 |     await host.keyboard.up('q')
+      119 |     await expect(host.locator('.stats b').last()).toHaveText(total)
+      120 |     await Promise.all(both.map(page=>page.locator('#back').click()))
+        at <qa>/wave/tests/online.spec.js:117:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../logs/repeat/online-J14-·-双端开箱，阵亡留下原货，回收后从对岸撤离-repeat2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../logs/repeat/online-J14-·-双端开箱，阵亡留下原货，回收后从对岸撤离-repeat2/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../logs/repeat/online-J14-·-双端开箱，阵亡留下原货，回收后从对岸撤离-repeat2/error-context.md
+
+  1 failed
+    tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 ─────────────────────────────────────────
+  2 passed (1.4m)

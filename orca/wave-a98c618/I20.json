@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I20",
+  "issue_number": 20,
+  "head_sha": "ba8011fe8b378cea5a8a0f90d8ad7ecceba0f291",
+  "branch": "orca/I20",
+  "worktree": "<local worktree omitted>",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T06:01:40.056325+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "orca/I19..HEAD",
+      "exit_code": 0,
+      "output_tail": "13 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "src/map.js,src/level.js,src/quayside.js,src/launch.js,src/paving.js,src/apron.js,src/shore.js,src/radar.js,src/cover.js,src/software/*.js,src/ocean.js,src/routing.js,src/game.js,src/main.js,src/sim.js,src/ui.js,tests/map.test.js,tests/camera.test.js,tests/harbor.test.js,tests/cover.test.js,tests/software.test.js,tests/expansion.test.js,artwork/rig/SHA256SUMS,docs/11-expedition.md,src/freight.js,src/squad.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/map.test.js",
+      "exit_code": 0,
+      "output_tail": "size=2697"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/expansion.test.js",
+      "exit_code": 0,
+      "output_tail": "size=968"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/camera.test.js",
+      "exit_code": 0,
+      "output_tail": "size=26589"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/harbor.test.js",
+      "exit_code": 0,
+      "output_tail": "size=25667"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=28936"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/map.test.js tests/expansion.test.js tests/camera.test.js tests/harbor.test.js",
+      "exit_code": 0,
+      "duration_ms": 1008,
+      "output_tail": "layer begins next to a cache, looking down the open lane to a guard and their far exit\nok 40 - each player begins next to a cache, looking down the open lane to a guard and their far exit\n  ---\n  duration_ms: 0.533416\n  type: 'test'\n  ...\n# Subtest: players can walk to both exits, all spawns and all twelve caches without crossing obstacles\nok 41 - players can walk to both exits, all spawns and all twelve caches without crossing obstacles\n  ---\n  duration_ms: 34.713625\n  type: 'test'\n  ...\n1..41\n# tests 41\n# suites 0\n# pass 41\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 954.259375"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 664,
+      "output_tail": "mix.js: OK\ntests/motion.html: OK\ntests/network.test.js: OK\ntests/offline.test.js: OK\ntests/online.spec.js: OK\ntests/orientation.spec.js: OK\ntests/orientation.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 796,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-jRrGorlx.js             15.72 kB │ gzip:   7.62 kB\ndist/assets/index-Cc_ULw4P.js              55.07 kB │ gzip:  25.26 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-XgDMcoyP.js            117.48 kB │ gzip:  50.94 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-suvY_NkY.js              439.29 kB │ gzip: 282.43 kB\ndist/assets/effects-D7TSH_N-.js           503.56 kB │ gzip: 151.96 kB\n\n✓ built in 261ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/11-expedition.md",
+    "src/freight.js",
+    "src/level.js",
+    "src/map.js",
+    "src/ocean.js",
+    "src/paving.js",
+    "src/quayside.js",
+    "src/radar.js",
+    "src/squad.js",
+    "tests/expansion.test.js",
+    "tests/harbor.test.js",
+    "tests/map.test.js"
+  ]
+}

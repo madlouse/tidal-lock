@@ -1,0 +1,21 @@
+
+Running 14 tests using 1 worker
+
+(node:59534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/inspection.spec.js:112:1 › J3 · 精细画质实战开镜、击倒与换弹 (5.3s)
+  ✓   2 tests/lobby.spec.js:28:1 › J6 · 大厅默认单人、双人模式和返回键盘焦点 (946ms)
+  ✓   3 tests/lobby.spec.js:57:1 › J6 · 仓库、资产入口、战绩空状态及操作指南 (835ms)
+  ✓   4 tests/lobby.spec.js:86:1 › J6 · 静音与画质、灵敏度可修改，刷新后仍保留 (773ms)
+  ✓   5 tests/lobby.spec.js:116:1 › J6 · 分屏和收起地址栏后，标题避开人物，主操作仍能点中 (531ms)
+  ✓   6 tests/lobby.spec.js:159:3 › 触屏大厅 › J6 · 小屏配装、试射与换肩提示完整显示 (1.2s)
+  ✓   7 tests/lobby.spec.js:179:3 › 触屏大厅 › J6 · 竖屏和横屏主操作均可触达，指南可滚动关闭 (1.6s)
+  ✓   8 tests/lobby.spec.js:207:3 › 触屏大厅 › J6 · 屏幕开孔和手势区避让导航、配装及设置 (5.0s)
+  ✓   9 tests/lobby.spec.js:241:1 › J18 · 残缺旧档可以进大厅，保留仓库和历史，在窄屏查看战利品 (677ms)
+  ✓  10 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 390 (1.7s)
+  ✓  11 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 820 (1.5s)
+  ✓  12 tests/pack-order.spec.js:6:1 › two collected items can be rearranged by tap and keyboard across bag opens (8.4s)
+  ✓  13 tests/patrol.spec.js:3:1 › standard deployment starts quiet and moving brings the patrol into contact (5.0s)
+  ✓  14 tests/recovery.spec.js:5:1 › J5 · 模型下载损坏后在同一标签页重试，不留旧画布或失败战绩 (1.3s)
+
+  14 passed (35.8s)
