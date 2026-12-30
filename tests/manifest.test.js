@@ -140,7 +140,7 @@ test('J15: responders investigate opposite sides for 12 seconds, never pulling a
   }
 })
 
-test('J15: both banks are reachable on foot in the live rules with all six guards',()=>{
+test('J15: both banks are reachable with six pursuers and two reserve guards',()=>{
   const g=both()
   const run=(dt,input)=>step(g,[{yaw:0,...input},{yaw:Math.PI,...input}],dt)
   run(2.27,{right:1,sprint:true})
@@ -149,13 +149,20 @@ test('J15: both banks are reachable on foot in the live rules with all six guard
     assert.equal(p.seal,5-p.id)
     assert.equal(approach(p,p.seal).length,1)
   }
+  const pursuing=g.bots.filter(b=>b._assignment!=null)
+  const reserve=g.bots.filter(b=>b._assignment==null)
+  assert.equal(pursuing.length,6)
+  assert.equal(reserve.length,2)
+  const orders=pursuing.map(b=>b._assignment)
   run(1.13,{search:true})
   assert.equal(g.players[0].value,SEAL_VALUE)
   assert.equal(g.players[1].value,SEAL_VALUE)
   assert.deepEqual(g.opened,[5,4])
-  // Both teams were already pursuing the two runners. Neither of those
-  // live pursuits should be discarded to investigate its own target's box.
-  assert.ok(g.bots.every(b=>b._assignment!=null && !b._watch))
+  // Neither pursuit should be discarded to investigate the lock.
+  // Only the previously idle guards may respond to a seal.
+  assert.deepEqual(pursuing.map(b=>b._assignment),orders)
+  assert.ok(pursuing.every(b=>!b._watch))
+  assert.ok(reserve.every(b=>g.opened.includes(b._watch?.seal) && b._assignment==null))
 })
 
 test('J15: a solo search actually brings free guards to the lock once, only on completion',()=>{
