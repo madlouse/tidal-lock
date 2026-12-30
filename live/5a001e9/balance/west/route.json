@@ -1,0 +1,345 @@
+{
+  "bank": "west",
+  "level": "lockdown",
+  "long": "short",
+  "steps": [
+    {
+      "label": "start",
+      "x": 0,
+      "z": 32,
+      "time": "03:00",
+      "hp": "100",
+      "bag": "0",
+      "value": "0",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "引航台 · 涨潮前带货到对岸",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 35.7",
+      "x": 0,
+      "z": 35.69,
+      "time": "02:58",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,480",
+      "hint": "",
+      "contact": "",
+      "message": "+ 航海罗盘　1,480　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x -45.9",
+      "x": -45.94,
+      "z": 35.69,
+      "time": "02:52",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,480",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 8.55",
+      "x": -45.94,
+      "z": 8.54,
+      "time": "02:49",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,480",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "x -43",
+      "x": -42.99,
+      "z": 8.54,
+      "time": "02:49",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,480",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-west",
+      "x": -42.99,
+      "z": 8.54,
+      "time": "02:49",
+      "hp": "100",
+      "bag": "1",
+      "value": "1,480",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-west-open",
+      "x": -42.99,
+      "z": 8.54,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,040",
+      "hint": "",
+      "contact": "",
+      "message": "+ 合金零件　560　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x -45.9",
+      "x": -45.92,
+      "z": 8.54,
+      "time": "02:47",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,040",
+      "hint": "",
+      "contact": "",
+      "message": "+ 合金零件　560　弹药 +12",
+      "modal": "行动背包"
+    },
+    {
+      "label": "z -35.6",
+      "x": -45.92,
+      "z": -35.61,
+      "time": "02:41",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,040",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    },
+    {
+      "label": "x 0",
+      "x": 0.04,
+      "z": -35.61,
+      "time": "02:35",
+      "hp": "100",
+      "bag": "2",
+      "value": "2,040",
+      "hint": "撤离中 · 保持在圈内 3s",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    }
+  ],
+  "inputs": [
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618013729
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618014050
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618014184
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618015347
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618015350
+    },
+    {
+      "letter": "s",
+      "down": true,
+      "at": 1798618015351
+    },
+    {
+      "letter": "s",
+      "down": false,
+      "at": 1798618015816
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618015817
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618015893
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618015894
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618021640
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618021641
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618021760
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618021760
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618025154
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618025155
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618025230
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618025231
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618025590
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618025591
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798618025716
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798618026907
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618027125
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618027125
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618027499
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618027499
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618027577
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798618027577
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618033090
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618033090
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618033166
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798618033166
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798618038911
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618038915
+    }
+  ],
+  "layout": {
+    "before": [
+      [
+        "航海罗盘",
+        1480
+      ],
+      [
+        "合金零件",
+        560
+      ]
+    ],
+    "after": [
+      [
+        "合金零件",
+        560
+      ],
+      [
+        "航海罗盘",
+        1480
+      ]
+    ],
+    "sorted": [
+      [
+        "航海罗盘",
+        1480
+      ],
+      [
+        "合金零件",
+        560
+      ]
+    ],
+    "original": "容量\n2 / 6\n价值\n2,040\n击倒\n0"
+  },
+  "report": "撤离成功\n行动用时\n00:27\n击倒\n0\n带出价值\n2,040\n\n物资已存入本机仓库。\n\n封锁 · 命中 0 / 0 发 · 头部 0 发\n航海罗盘\n1,480\n合金零件\n560\n再来一局\n返回大厅",
+  "won": true,
+  "balance": 2040
+}

@@ -1,0 +1,345 @@
+{
+  "bank": "east",
+  "level": "lockdown",
+  "long": "short",
+  "steps": [
+    {
+      "label": "start",
+      "x": 0,
+      "z": 32,
+      "time": "03:00",
+      "hp": "100",
+      "bag": "0",
+      "value": "0",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "引航台 · 涨潮前带货到对岸",
+      "modal": "部署中"
+    },
+    {
+      "label": "z 35.7",
+      "x": 0,
+      "z": 35.69,
+      "time": "02:58",
+      "hp": "100",
+      "bag": "1",
+      "value": "720",
+      "hint": "",
+      "contact": "",
+      "message": "+ 应急电池　720　弹药 +12",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 45.9",
+      "x": 45.96,
+      "z": 35.69,
+      "time": "02:52",
+      "hp": "87",
+      "bag": "1",
+      "value": "720",
+      "hint": "",
+      "contact": "守卫锁定",
+      "message": "被守卫发现",
+      "modal": "部署中"
+    },
+    {
+      "label": "z -5.45",
+      "x": 45.96,
+      "z": -5.4,
+      "time": "02:47",
+      "hp": "87",
+      "bag": "1",
+      "value": "720",
+      "hint": "",
+      "contact": "",
+      "message": "被守卫发现",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 43",
+      "x": 43.01,
+      "z": -5.4,
+      "time": "02:47",
+      "hp": "87",
+      "bag": "1",
+      "value": "720",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-east",
+      "x": 43.01,
+      "z": -5.4,
+      "time": "02:47",
+      "hp": "87",
+      "bag": "1",
+      "value": "720",
+      "hint": "长按 E 搜索物资箱",
+      "contact": "",
+      "message": "",
+      "modal": "部署中"
+    },
+    {
+      "label": "new-east-open",
+      "x": 43.01,
+      "z": -5.4,
+      "time": "02:46",
+      "hp": "87",
+      "bag": "2",
+      "value": "1,280",
+      "hint": "",
+      "contact": "",
+      "message": "+ 合金零件　560　药包 +1",
+      "modal": "部署中"
+    },
+    {
+      "label": "x 45.9",
+      "x": 45.93,
+      "z": -5.4,
+      "time": "02:45",
+      "hp": "87",
+      "bag": "2",
+      "value": "1,280",
+      "hint": "",
+      "contact": "",
+      "message": "+ 合金零件　560　药包 +1",
+      "modal": "行动背包"
+    },
+    {
+      "label": "z -35.6",
+      "x": 45.93,
+      "z": -35.6,
+      "time": "02:41",
+      "hp": "87",
+      "bag": "2",
+      "value": "1,280",
+      "hint": "",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    },
+    {
+      "label": "x 0",
+      "x": -0.03,
+      "z": -35.6,
+      "time": "02:35",
+      "hp": "87",
+      "bag": "2",
+      "value": "1,280",
+      "hint": "撤离中 · 保持在圈内 3s",
+      "contact": "",
+      "message": "",
+      "modal": "行动背包"
+    }
+  ],
+  "inputs": [
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798617982041
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798617982359
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798617982494
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798617983657
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798617983659
+    },
+    {
+      "letter": "s",
+      "down": true,
+      "at": 1798617983660
+    },
+    {
+      "letter": "s",
+      "down": false,
+      "at": 1798617984115
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798617984117
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798617984194
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798617984194
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798617989942
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798617989943
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798617990060
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798617990061
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798617995206
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798617995206
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798617995281
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798617995282
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798617995655
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798617995656
+    },
+    {
+      "letter": "e",
+      "down": true,
+      "at": 1798617995780
+    },
+    {
+      "letter": "e",
+      "down": false,
+      "at": 1798617996974
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798617997217
+    },
+    {
+      "letter": "d",
+      "down": true,
+      "at": 1798617997217
+    },
+    {
+      "letter": "d",
+      "down": false,
+      "at": 1798617997588
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798617997589
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798617997666
+    },
+    {
+      "letter": "w",
+      "down": true,
+      "at": 1798617997667
+    },
+    {
+      "letter": "w",
+      "down": false,
+      "at": 1798618001446
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618001447
+    },
+    {
+      "letter": "Shift",
+      "down": true,
+      "at": 1798618001521
+    },
+    {
+      "letter": "a",
+      "down": true,
+      "at": 1798618001522
+    },
+    {
+      "letter": "a",
+      "down": false,
+      "at": 1798618007273
+    },
+    {
+      "letter": "Shift",
+      "down": false,
+      "at": 1798618007273
+    }
+  ],
+  "layout": {
+    "before": [
+      [
+        "应急电池",
+        720
+      ],
+      [
+        "合金零件",
+        560
+      ]
+    ],
+    "after": [
+      [
+        "合金零件",
+        560
+      ],
+      [
+        "应急电池",
+        720
+      ]
+    ],
+    "sorted": [
+      [
+        "应急电池",
+        720
+      ],
+      [
+        "合金零件",
+        560
+      ]
+    ],
+    "original": "容量\n2 / 6\n价值\n1,280\n击倒\n0"
+  },
+  "report": "撤离成功\n行动用时\n00:27\n击倒\n0\n带出价值\n1,280\n\n物资已存入本机仓库。\n\n封锁 · 命中 0 / 0 发 · 头部 0 发\n应急电池\n720\n合金零件\n560\n再来一局\n返回大厅",
+  "won": true,
+  "balance": 1280
+}
