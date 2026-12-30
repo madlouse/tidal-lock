@@ -1,0 +1,31 @@
+[
+  {
+    "type": "longtask",
+    "origin": 1798632078839.5,
+    "t": 937980.7999997139,
+    "visible": "visible",
+    "focus": true,
+    "start": 937831.0999999046,
+    "duration": 121
+  },
+  {
+    "type": "long-animation-frame",
+    "origin": 1798632078839.5,
+    "t": 938068.5,
+    "visible": "visible",
+    "focus": true,
+    "start": 937823.5,
+    "duration": 95,
+    "blocking": 37.4,
+    "render": 937831.2999997139,
+    "style": 937847.6999998093,
+    "scripts": [
+      [
+        937837.8999996185,
+        9.800000190734863,
+        0,
+        "user-callback"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+﻿round,metric,start_ms,stop_ms,gap_ms,hud_ms,text,key,since_key_ms,started_during,call,overlapping_tasks
+7,scene,0.0,51.4,51.4,0,,,,,other,long-animation-frame @-566.5 | long-animation-frame @4.4
+29,scene,1192.6,1220.6,28,1051.8,,KeyE,1162.0,Space @1201.5 ms,other,
+69,scene,8324.0,8462.6,138.6,8280.3,多名守卫锁定  /  身后脚步,KeyW,4007.7,,other,longtask @8323.8 | long-animation-frame @8316.2
+69,scene,8482.2,8521.4,39.2,8462.6,多名守卫锁定  /  身后脚步,KeyW,4165.9,,other,
+69,scene,8532.6,8563.1,30.5,8521.4,多名守卫锁定  /  身后脚步,KeyW,4216.3,,other,

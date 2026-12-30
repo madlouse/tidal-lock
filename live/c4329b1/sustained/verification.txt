@@ -1,0 +1,25 @@
+direct button events 0 page time origins 1
+observer 348 0.2
+runs 148 active 1806.635 max clock delta 13.4
+all 148 120.044 117.87 10.1 10.3 138.6 1 90 53 148 118.158
+first 76 120.062 119.809 10.1 10.3 28 0 48 26 76 134.684
+block1 48 120.038 119.665 10.1 10.3 51.4 0 29 16 48 107.726
+third 72 120.024 117.87 10.1 10.3 138.6 1 42 27 72 117.48
+block2 50 120.03 117.87 10.1 10.3 138.6 1 32 19 50 163.479
+block3 50 120.063 119.888 10.1 10.3 23.3 0 29 18 50 171.936
+alerts 5 [{'round': 69, 'metric': 'scene', 'start_ms': 8324.0, 'stop_ms': 8462.6, 'gap_ms': 138.6, 'hud_ms': 8280.3, 'text': '多名守卫锁定  /  身后脚步', 'key': 'KeyW', 'since_key_ms': 4007.7, 'started_during': '', 'call': 'other', 'overlapping_tasks': 'longtask @8323.8 | long-animation-frame @8316.2'}]
+Q peak 18.4 swap 36 left 42
+task overlaps 151 Counter({'entry': 148, 'active': 3}) 121.0
+thermal checks 31 31 lock True
+alerts.csv 5 matches
+controls.csv 6 matches
+groups.csv 12 matches
+matches.csv 348 matches
+releases.csv 148 matches
+round-069-window.csv 168 matches
+rounds.csv 148 matches
+segments.csv 296 matches
+tasks.csv 151 matches
+treatment.csv 90 matches
+windows.csv 644 matches
+verified 148 runs, 11 tables

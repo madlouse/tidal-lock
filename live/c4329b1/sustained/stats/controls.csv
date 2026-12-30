@@ -1,0 +1,7 @@
+﻿input,presses,p95_local_peak_ms,max_local_peak_ms,activity_gt100,acks,p95_ack_ms,max_ack_ms,p95_queue_ms,max_queue_ms,p95_event_ack_ms,max_event_ack_ms
+Q,90,10.6,18.4,0,0,,,2.1,2.8,,
+X,36,14.8,22.2,0,0,,,4.8,7.2,,
+fire,148,10.7,28,0,148,9.3,22.3,0.9,14.9,9.6,37.2
+aim,74,10.7,11.7,0,0,,,2.7,9.3,,
+loot,148,14.4,23.3,0,0,,,4.4,5.5,,
+walk,148,10.5,14.9,0,0,,,0.3,1.3,,
