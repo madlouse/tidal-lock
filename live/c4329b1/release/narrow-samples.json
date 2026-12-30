@@ -1,0 +1,36 @@
+[
+  {
+    "label": "667-rush-1",
+    "dual": 8,
+    "invalid": 0,
+    "aimPx": 46,
+    "minGap": 12,
+    "off": 1601.6,
+    "order": 1601.6
+  },
+  {
+    "label": "667-cover-1",
+    "dual": 0,
+    "invalid": 0,
+    "minGap": null,
+    "off": 849.6,
+    "order": null
+  },
+  {
+    "label": "844-rush-1",
+    "dual": 15,
+    "invalid": 0,
+    "aimPx": 46,
+    "minGap": 78.4,
+    "off": 1600.5,
+    "order": 1600.5
+  },
+  {
+    "label": "1180-cover-1",
+    "dual": 0,
+    "invalid": 0,
+    "minGap": null,
+    "off": 842.3,
+    "order": null
+  }
+]

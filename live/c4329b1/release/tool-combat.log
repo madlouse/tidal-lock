@@ -1,0 +1,53 @@
+Component checks chromium 159.0.8154.113 encounter
+low start 132 calls 223802 triangles port=42 actors=77 gun=10 reflections=3 portShadow=0 actorShadow=0
+low promoted 131 calls 220424 triangles port=43 actors=76 gun=9 reflections=3 portShadow=0 actorShadow=0
+low hit 135 calls 221718 triangles port=43 actors=81 gun=8 reflections=3 portShadow=0 actorShadow=0
+low turn-61 112 calls 184688 triangles port=30 actors=79 gun=0 reflections=3 portShadow=0 actorShadow=0
+low turn-62 112 calls 184688 triangles port=30 actors=79 gun=0 reflections=3 portShadow=0 actorShadow=0
+low turn-66 112 calls 184688 triangles port=30 actors=79 gun=0 reflections=3 portShadow=0 actorShadow=0
+low turn-71 100 calls 179332 triangles port=30 actors=67 gun=0 reflections=3 portShadow=0 actorShadow=0
+low turn-76 93 calls 173964 triangles port=30 actors=60 gun=0 reflections=3 portShadow=0 actorShadow=0
+low turn-81 93 calls 173964 triangles port=30 actors=60 gun=0 reflections=3 portShadow=0 actorShadow=0
+low turn-86 100 calls 175760 triangles port=30 actors=67 gun=0 reflections=3 portShadow=0 actorShadow=0
+low both 128 calls 229127 triangles port=33 actors=82 gun=10 reflections=3 portShadow=0 actorShadow=0
+low case-435 186 calls 284881 triangles port=41 actors=129 gun=13 reflections=3 portShadow=0 actorShadow=0
+low case-477 190 calls 286788 triangles port=41 actors=134 gun=12 reflections=3 portShadow=0 actorShadow=0
+low case-505 196 calls 289022 triangles port=41 actors=140 gun=12 reflections=3 portShadow=0 actorShadow=0
+low case-552 192 calls 286796 triangles port=41 actors=136 gun=12 reflections=3 portShadow=0 actorShadow=0
+low stop-480 173 calls 266325 triangles port=42 actors=116 gun=12 reflections=3 portShadow=0 actorShadow=0
+low stop-510 167 calls 263559 triangles port=42 actors=110 gun=12 reflections=3 portShadow=0 actorShadow=0
+low stop-540 167 calls 263559 triangles port=42 actors=110 gun=12 reflections=3 portShadow=0 actorShadow=0
+low pressure 117 calls 242904 triangles port=42 actors=62 gun=10 reflections=3 portShadow=0 actorShadow=0
+low encirclement 133 calls 245588 triangles port=39 actors=91 gun=0 reflections=3 portShadow=0 actorShadow=0
+low {
+  baseline: { geometries: 42, textures: 10 },
+  geometries: 1,
+  textures: 0,
+  done: true
+}
+full start 202 calls 784969 triangles port=44 actors=75 gun=9 reflections=3 portShadow=4 actorShadow=67
+full promoted 205 calls 1156333 triangles port=42 actors=78 gun=8 reflections=3 portShadow=4 actorShadow=70
+full hit 210 calls 1157691 triangles port=42 actors=83 gun=8 reflections=3 portShadow=4 actorShadow=70
+full turn-61 182 calls 1115291 triangles port=31 actors=77 gun=0 reflections=3 portShadow=4 actorShadow=67
+full turn-62 182 calls 1115291 triangles port=31 actors=77 gun=0 reflections=3 portShadow=4 actorShadow=67
+full turn-66 182 calls 1115291 triangles port=31 actors=77 gun=0 reflections=3 portShadow=4 actorShadow=67
+full turn-71 184 calls 1115295 triangles port=31 actors=79 gun=0 reflections=3 portShadow=4 actorShadow=67
+full turn-76 184 calls 1115295 triangles port=31 actors=79 gun=0 reflections=3 portShadow=4 actorShadow=67
+full turn-81 184 calls 1115295 triangles port=31 actors=79 gun=0 reflections=3 portShadow=4 actorShadow=67
+full turn-86 191 calls 1117091 triangles port=31 actors=86 gun=0 reflections=3 portShadow=4 actorShadow=67
+full both 194 calls 1328923 triangles port=33 actors=78 gun=9 reflections=3 portShadow=4 actorShadow=67
+full case-435 351 calls 1243777 triangles port=43 actors=156 gun=12 reflections=3 portShadow=4 actorShadow=133
+full case-477 304 calls 1214895 triangles port=43 actors=132 gun=11 reflections=3 portShadow=4 actorShadow=111
+full case-505 310 calls 1217129 triangles port=43 actors=138 gun=11 reflections=3 portShadow=4 actorShadow=111
+full case-552 306 calls 1214903 triangles port=43 actors=134 gun=11 reflections=3 portShadow=4 actorShadow=111
+full stop-480 264 calls 1090043 triangles port=44 actors=113 gun=11 reflections=3 portShadow=4 actorShadow=89
+full stop-510 258 calls 1087277 triangles port=44 actors=107 gun=11 reflections=3 portShadow=4 actorShadow=89
+full stop-540 258 calls 1087277 triangles port=44 actors=107 gun=11 reflections=3 portShadow=4 actorShadow=89
+full pressure 208 calls 1052709 triangles port=44 actors=81 gun=9 reflections=3 portShadow=4 actorShadow=67
+full encirclement 273 calls 1234255 triangles port=43 actors=112 gun=0 reflections=3 portShadow=4 actorShadow=111
+full {
+  baseline: { geometries: 42, textures: 11 },
+  geometries: 1,
+  textures: 0,
+  done: true
+}

@@ -1,0 +1,21 @@
+Component checks chromium 159.0.8154.113 scene
+low { frame: 'start-0', calls: 44, shadowCalls: 0 }
+low { frame: 'start-1', calls: 44, shadowCalls: 0 }
+low { frame: 'view-0-0', calls: 35 }
+low { frame: 'view--29-26', calls: 44 }
+low { frame: 'view-39--18', calls: 22 }
+low { frame: 'view-0--34', calls: 24 }
+low { frame: 'view-0-34', calls: 22 }
+low { frame: 'searched', calls: 42 }
+low { frame: 'reset', calls: 39 }
+low { done: true }
+full { frame: 'start-0', calls: 46, shadowCalls: 5 }
+full { frame: 'start-1', calls: 46, shadowCalls: 0 }
+full { frame: 'view-0-0', calls: 35 }
+full { frame: 'view--29-26', calls: 45 }
+full { frame: 'view-39--18', calls: 23 }
+full { frame: 'view-0--34', calls: 27 }
+full { frame: 'view-0-34', calls: 25 }
+full { frame: 'searched', calls: 45 }
+full { frame: 'reset', calls: 42 }
+full { done: true }
