@@ -41,12 +41,18 @@ test('J1 · 搜箱、击倒、带出、持久化和下一局重置',async({page}
   expect(Number(value.replaceAll(',',''))).toBeGreaterThan(0)
   await page.keyboard.down('Shift')
   await page.keyboard.down('w')
-  // Use the live navigation range. Release sprint on approach to avoid
-  // overshooting the three-metre exit when browser frames are delayed.
-  await expect(page.locator('#distance')).toHaveText(/· (1[0-5]|[0-9]) m/,{timeout:24000})
+  // Sample the HUD on each paint. A slow poll can miss the short walk
+  // into the exit and leave too little time to finish the dressing.
+  const approach=(metres,timeout)=>page.waitForFunction(limit=>{
+    const range=document.querySelector('#distance')?.textContent.match(/· (\d+) m/)
+    return range && Number(range[1])<=limit
+  },metres,{timeout})
+  await approach(12,24000)
   await page.keyboard.up('Shift')
-  await expect(page.locator('#distance')).toHaveText(/· [0-2] m/,{timeout:10000})
+  await page.keyboard.down('q')
+  await approach(2,10000)
   await page.keyboard.up('w')
+  await page.keyboard.up('q')
   await expect(page.locator('#hint')).toContainText('撤离中')
   await page.keyboard.press('q')
   await capture(page,'extract')
