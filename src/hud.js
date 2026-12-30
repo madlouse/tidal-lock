@@ -290,7 +290,7 @@ export function makeHud(index,online,sound=playSound){
     guide.hidden=engaged || focusing || !!me.swap || !!me.search || !!(view.third && me.near)
     if(!guide.hidden)guide.style.opacity=Math.min(1,(6-t)*2)
     const contact=$('contact')
-    const {alarm,history,opacity}=snipers(me,threats,yaw,t)
+    const {alarm,history,opacity}=snipers(me,game.bots,yaw,t,events)
     contact.classList.toggle('sniper',!!alarm)
     if(alarm)contact.style.setProperty('--lock',100*alarm.progress+'%')
     else contact.style.removeProperty('--lock')
