@@ -26,8 +26,8 @@ export const SWAP=.38
 // A continuously held scope can recover its precision by the first
 // legal follow-up. The preceding cocking stroke is still out of view.
 export const SCOPE_RETURN=WEAPONS.sr.raise
-export const WEAPON_BY_ROLE={sentry:'ar',raider:'smg',marksman:'sr'}
-export const ROLE_LABEL={sentry:'巡卫',raider:'突击手',marksman:'狙击手'}
+export const WEAPON_BY_ROLE={sentry:'ar',signal:'ar',raider:'smg',marksman:'sr'}
+export const ROLE_LABEL={sentry:'巡卫',signal:'通信兵',raider:'突击手',marksman:'狙击手'}
 export const validWeapon=id=>typeof id==='string' && Object.hasOwn(WEAPONS,id)
 export const weapon=id=>validWeapon(id)?WEAPONS[id]:WEAPONS.ar
 

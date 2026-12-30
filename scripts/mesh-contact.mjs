@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import * as T from 'three'
 import { readKit } from '../src/kit/read.js'
+import { decodeModels } from '../src/kit/tiers.js'
 const trees=new WeakMap()
 function tree(geo) {
   if(trees.has(geo))return trees.get(geo)
@@ -71,9 +72,17 @@ function overlaps(a,b) {
   const size=new T.Vector3()
   return visit(tree(a.geometry),tree(b.geometry))
 }
-async function load(name) {
+async function bytes(name) {
   const data=await readFile(new URL('../src/kit/'+name+'.glb',import.meta.url))
-  return readKit(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength))
+  return data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)
+}
+async function load(name) {
+  return readKit(await bytes(name))
+}
+// Use the game's full assembly path, including generated attachments.
+export async function loadTiers(){
+  const names=['rig','field','far','arms','armsField','armsFar']
+  return decodeModels(await Promise.all(names.map(bytes)))
 }
 function meshes(group) {
   const list=[]

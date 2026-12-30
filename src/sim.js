@@ -52,7 +52,9 @@ export function createGame(count = 1, seed = 1, options = {}) {
     bag: [], value: 0, near: null, search: 0, releaseSearch: false, extract: 0, inExit: false,
     _cooldown: 0, _searchId: null, _advanced: false, _lastShot: -30, _shotPending:false,
   }))
-  const roles=['sentry','sentry','raider','raider','marksman','marksman']
+  // Preserve the first solo patrol and range target. In a room each
+  // bank faces the same radio operator, with unchanged AR stats.
+  const roles=[count===2?'signal':'sentry','signal','raider','raider','marksman','marksman']
   // Fix the complement at launch. Disconnects do not despawn the wing.
   const posts=count===2?[...BOTS,{x:-34,z:14},{x:34,z:-14}]:BOTS
   if(count===2)roles.push('raider','raider')
@@ -492,6 +494,7 @@ function shoot(game,actor,yaw,pitch,lids) {
       target.moving = false
       if (target.id >= 2) {
         target.target=null
+        if(target.callProgress!=null)target.callProgress=null
         target._shift=null
         target.holdFire=false
         target.lock=target.reload=target.cycle=0

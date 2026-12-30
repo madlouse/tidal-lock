@@ -89,6 +89,9 @@ try{
       for(const touch of [true,false]){
         let priorX
         for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','lost-lock','clear-lock','scope','raider-scope','empty-scope','extract','aid-full','aid-reload','aid-empty','aid-swap','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+          'relay-call','relay-other','relay-stop','relay-sent','relay-lock','relay-seal',
+          'relay-lock-zero','relay-lock-stop','relay-lock-sent','relay-lock-resume','relay-lock-other',
+          'relay-lock-expired','relay-lock-pair','relay-lock-history','relay-lock-seal',
           'seal','seal-search','seal-open','seal-dual','seal-lost','exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
@@ -217,6 +220,31 @@ try{
               treatment.hidden===treating || document.getElementById('capacity').hidden!==treating ||
               treating && (progress.clientWidth<33 || progress.getAttribute('aria-valuenow')!==expected ||
                 progress.style.getPropertyValue('--progress')!==expected+'%'))issues.push({title,problem:'missing parallel timers'})
+          }
+          if(label.startsWith('relay-')){
+            const cue=document.getElementById('contact')
+            const primary=document.getElementById('liveContact'),extra=document.getElementById('relayContact')
+            const resume=label.endsWith('-resume')
+            const lock=label.includes('-lock') && !resume
+            const seal=label==='relay-seal'
+            const sent=label.endsWith('-sent')
+            const calling=!sent && !/-(stop|other|expired)$/.test(label)
+            const split=(lock || seal) && (calling || sent)
+            const progress=resume?'75%':label.endsWith('-zero')?'0%':'45%'
+            if(cue.classList.contains('relay')!==calling || cue.classList.contains('sniper')!==lock ||
+              cue.style.getPropertyValue('--lock')!==(lock?'83%':calling && !seal?progress:'') ||
+              cue.textContent.includes('通信兵呼援')!==calling ||
+              cue.textContent.includes('增援已出发')!==sent ||
+              primary.textContent.includes('东箱报警')!==seal ||
+              primary.textContent.includes('狙击')!==lock || !primary.textContent.includes('右侧脚步') ||
+              label==='relay-lock-pair' && !primary.textContent.includes('右侧、前方狙击') ||
+              label==='relay-lock-history' && !cue.textContent.includes('瞄准中断 · 前方') ||
+              !!extra.offsetHeight!==split || !!extra.offsetWidth!==split ||
+              (split && calling)!==getComputedStyle(extra).backgroundImage.includes('linear-gradient') ||
+              (lock && split)!==getComputedStyle(primary).backgroundImage.includes('linear-gradient') ||
+              extra.style.getPropertyValue('--call')!==(split && calling?progress:'') ||
+              split && !extra.innerText.includes(calling?'通信兵呼援 · 进掩体打断':'增援已出发 · 转移位置'))
+              issues.push({title,problem:'wrong relay target, meter or warning priority'})
           }
           if(label==='double-lock'){
             const cue=document.getElementById('contact')

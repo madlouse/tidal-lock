@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { takes } from './scenarios.js'
-import { createGame, step } from '../src/sim.js'
+import { createGame, step, visible } from '../src/sim.js'
+import { RELAY_TIME } from '../src/squad.js'
 import { weapon } from '../src/weapons.js'
-import { burstTiming, dispatch, gearCues, spatialCue, sniperReadout, reflections } from '../src/dispatch.js'
+import { burstTiming, dispatch, gearCues, spatialCue, sniperReadout, contactReadout, reflections } from '../src/dispatch.js'
 import { EXITS } from '../src/map.js'
 
 test('TL-05: one delayed frame preserves a burst without delaying unrelated fire',()=>{
@@ -160,6 +161,91 @@ test('only lost lines leave history, including on reacquisition, camera turns or
   assert.equal(back.history,'')
   assert.deepEqual(back.alarm,{text:'左侧狙击 · 找掩体',progress:.02})
   assert.equal(sniperReadout()(p,[],0,1.51).history,'')
+})
+
+test('J19: the sniper owns the first meter without consuming an overlapping call',()=>{
+  // A standard fixed-post sprint is independent of the roaming patrol layout.
+  const game=createGame(1,42,{difficulty:'standard',patrol:false})
+  const sniper=sniperReadout(),p=game.players[0]
+  let shared=0,alone=0,sent=false
+  for(let n=1;n<=540;n++){
+    step(game,[n<=68?{search:true}:{forward:1,sprint:true}])
+    const threats=game.bots.filter(b=>b.hp && b.target===p.id)
+    const {alarm}=sniper(p,game.bots,p.yaw,game.time,game.events)
+    const caller=threats.find(b=>b.callProgress!=null)
+    sent=game.events.some(e=>e.type==='relay' && e.target===p.id)
+    const view=contactReadout(threats,{alarm,sent})
+    if(alarm){
+      assert.equal(view.primary,alarm.text)
+      assert.equal(view.meter,alarm.progress)
+    }
+    if(caller){
+      assert.equal(view.call,caller.callProgress)
+      assert.equal(alarm?view.secondary:view.primary,'通信兵呼援 · 进掩体打断')
+      if(alarm)shared++
+      else{
+        assert.equal(view.meter,caller.callProgress)
+        alone++
+      }
+    }else assert.equal(view.call,null)
+    if(sent){
+      assert.equal(alarm?view.secondary:view.primary,'增援已出发 · 转移位置')
+      break
+    }
+  }
+  assert.ok(sent && shared && alone,'the route must reach both kinds of contact and dispatch')
+})
+
+test('J19: responding to the text can break a call, but the safe route changes with deployment',()=>{
+  // This 300 ms read is a scripted input threshold, not a human reaction
+  // estimate. Only the visible message can trigger a turn. Use the caller
+  // state separately to score sight and dispatch at the original deadline.
+  for(const hz of [30,60])for(const patrol of [false,true]){
+    for(const turn of ['straight','aheadRight','backLeft']){
+      const game=createGame(1,patrol?1909042:42,{difficulty:'standard',patrol})
+      const p=game.players[0],caller=game.bots.find(b=>b.role==='signal')
+      const sniper=sniperReadout()
+      let read=0,respond=false,start,deadline=false,sent=false
+      for(let n=1;n<=10*hz && p.status==='alive';n++){
+        const move=respond && turn!=='straight'?(turn==='aheadRight'?1:-1):0
+        step(game,[n<=68*hz/60?{search:true}:{sprint:true,forward:move||1,right:move}],1/hz)
+        const threats=game.bots.filter(b=>b.hp && b.target===p.id)
+        const {alarm}=sniper(p,game.bots,p.yaw,game.time,game.events)
+        sent=game.events.some(e=>e.type==='relay' && e.target===p.id)
+        const view=contactReadout(threats,{alarm,sent})
+        read=[view.primary,view.secondary].some(line=>line.includes('通信兵呼援'))?read+1:0
+        if(read>=.3*hz)respond=true
+        if(caller.callProgress!=null)start??=n
+        if(start!=null && n-start>=Math.round(RELAY_TIME*hz))deadline=true
+        if(sent || deadline)break
+      }
+      const detail=JSON.stringify({hz,patrol,turn})
+      const cover=turn===(patrol?'backLeft':'aheadRight')
+      assert.ok(respond && deadline && p.status==='alive',detail)
+      assert.equal(sent,!cover,detail)
+      if(cover){
+        assert.equal(caller.callProgress,null,detail)
+        assert.equal(visible(caller,p),false,detail)
+      }
+    }
+  }
+})
+
+test('J19: retain a zero start, clear an interrupted call and never time a seal or a past report',()=>{
+  const alarm={text:'左侧狙击 · 找掩体',progress:.83}
+  const read=(callProgress,extra={})=>contactReadout([{callProgress}],{alarm,...extra})
+  const start=read(0)
+  assert.equal(start.meter,.83)
+  assert.equal(start.call,0)
+  assert.match(start.secondary,/进掩体打断/)
+  assert.equal(read(null).secondary,'')
+  assert.equal(read(null,{sent:true}).secondary,'增援已出发 · 转移位置')
+  const seal=read(.68,{seal:'东箱报警',alarm:null})
+  assert.equal(seal.primary,'东箱报警')
+  assert.equal(seal.meter,null)
+  assert.equal(seal.call,.68)
+  assert.match(seal.secondary,/呼援/)
+  assert.equal(read(null,{alarm:null,sent:true}).meter,null)
 })
 
 test('TL-07: the same contact gives directional audio and a muted text cue',()=>{

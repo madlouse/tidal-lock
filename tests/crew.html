@@ -2,7 +2,7 @@
 <title>Tidal Lock · squad motion study</title><canvas></canvas><output></output>
 <script type="module">
 import { loadWeather } from '/src/weather.js'
-// Compare all three guard silhouettes on the same stage at the same scale.
+// Use ?signal to compare the two AR roles on the same stage and timing.
 // This is an animation study. There are no navigation or damage decisions.
 import * as T from 'three'
 import {createLevel} from '../src/level.js'
@@ -37,7 +37,7 @@ async function record(){
   level.reflectActors(actors.instances)
   level.animateShadows()
   const cache=software?backdrop(renderer,level,scene,camera):null
-  const {game,marker,track,frame}=rehearsal(fps)
+  const {game,marker,track,frame}=rehearsal(fps,params.has('signal'))
   const nearby=gearCues()
   const view=new T.Frustum().setFromProjectionMatrix(
     new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))

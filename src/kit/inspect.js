@@ -5,19 +5,8 @@ import { profile } from '../profile.js'
 import { loadStudio } from '../models.js'
 import { studioLight } from './studio-light.js'
 import { studio } from './studio.js'
+import { models, order } from './catalog.js'
 import './inspect.css'
-
-const names=['回收员','港区守卫','AR-30','突击手','狙击手','SM-36','SR-5']
-const order=[0,1,3,4,2,5,6]
-const details=[
-  '橙色臂带　/　折叠双目镜　/　琥珀风镜',
-  '红色臂带　/　盔前摄像头　/　冷色风镜',
-  '自动步枪　/　30 发弹匣　/　反射式瞄具',
-  '轻型防撞盔　/　近身突入　/　SM-36',
-  '伪装披肩　/　远距警戒　/　SR-5',
-  '冲锋枪　/　36 发弹匣　/　快速连射',
-  '狙击枪　/　5 发弹匣　/　4 倍瞄具',
-]
 
 export async function inspect(onConfigure) {
   const modal=$('modal')
@@ -69,7 +58,7 @@ export async function inspect(onConfigure) {
     show('装备检视',`
       <div id="studio"></div>
       <div class="selection" role="group" aria-label="选择装备">
-        ${order.map(i=>'<button data-model="'+i+'">'+names[i]+'</button>').join('')}
+        ${order.map(i=>'<button data-model="'+i+'">'+models[i].name+'</button>').join('')}
       </div>
       <div class="caption"><strong id="unitLabel"></strong><span id="gearNote"></span></div>
       <div class="inspect-bar">
@@ -122,16 +111,16 @@ export async function inspect(onConfigure) {
     observer.observe(host)
     for(const item of modal.querySelectorAll('.selection,.caption,.inspect-bar'))observer.observe(item)
     const select=i=>{
-      equipment=names[i]
+      equipment=models[i].name
       host.setAttribute('aria-busy','true')
       for(const b of modal.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',Number(b.dataset.model)===i)
-      $('unitLabel').textContent=names[i]
-      $('gearNote').textContent=details[i]
+      $('unitLabel').textContent=models[i].name
+      $('gearNote').textContent=models[i].note
       stage.select(i)
       raise.hidden=!!stage.weaponId
       raise.setAttribute('aria-pressed',false)
       fitGun.hidden=!stage.weaponId || !onConfigure
-      fitGun.setAttribute('aria-label','去配装 · '+names[i])
+      fitGun.setAttribute('aria-label','去配装 · '+models[i].name)
       animate=0
       refresh()
     }

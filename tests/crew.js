@@ -4,14 +4,14 @@ import { weapon } from '../src/weapons.js'
 const smooth=MathUtils.smoothstep
 
 // Drive the real operators and the numerical pose test from one rehearsal.
-export function rehearsal(fps) {
+export function rehearsal(fps,signal=false) {
   const game=createGame(1,23281)
   const p=game.players[0]
   // Leave the aim marker just behind the fixed camera. The observer is
   // farther back so even the fully raised barrel stays out of frame.
   const marker={x:0,z:24.85}
   Object.assign(p,{x:0,z:27})
-  game.bots=[4,2,6].map(id=>game.bots.find(b=>b.id===id))
+  game.bots=[4,signal?3:2,6].map(id=>game.bots.find(b=>b.id===id))
   const sets=[[2.07,2.17,2.27],[2.51,2.67],[3.18]]
   const starts=[2.65,3.03,4.36],strikes=[6.46,6.93,7.54]
   const track=[]

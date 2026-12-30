@@ -12,6 +12,7 @@ function afterAction(game,player){
       raider:'留意侧面脚步，切换冲锋枪应对近身。',
       marksman:'发现镜面反光就横移，借箱角遮断视线。',
       sentry:'趁两轮点射之间转移，提防侧翼增援。',
+      signal:'黄盔通信兵呼援时，用掩体切断视线。增援出发后立刻转移。',
       player:'离开主路，尝试借集装箱绕到侧翼。',
     }
     const advice=by.interruptedHeal?'包扎还没完成。治疗时可以移动，尽量靠近掩体。':hint[by.role]

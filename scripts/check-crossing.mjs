@@ -3,7 +3,7 @@
 // detect a plated knee, raised toe, or an open lid through an ankle.
 import * as T from 'three'
 import assert from 'node:assert/strict'
-import { load, meshes, overlaps, supportGap } from './mesh-contact.mjs'
+import { loadTiers, meshes, overlaps, supportGap } from './mesh-contact.mjs'
 import { operator } from '../src/kit/pose.js'
 import { createActors } from '../src/actors.js'
 import { createGame, step } from '../src/sim.js'
@@ -13,9 +13,7 @@ import { combatCamera } from '../src/camera.js'
 import { aimAmount } from '../src/weapons.js'
 import { takes } from '../tests/scenarios.js'
 
-const medium=Object.assign(await load('field'),await load('armsField'))
-const far=Object.assign(await load('far'),await load('armsFar'))
-const high=Object.assign(await load('rig'),await load('arms'))
+const {near:high,medium,far}=await loadTiers()
 const detail=process.argv.includes('--high')
 const choose=process.argv.includes('--short')?[true]:detail?[false]:[true,false]
 const surface=detail?high:medium

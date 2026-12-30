@@ -368,18 +368,45 @@ test('J10 · 双人各带不同装备，双端服从标准规则和对方换枪'
     await guest.locator('#enter').click()
     await Promise.all([shown(host,'held','sr'),shown(guest,'held','smg')])
     await Promise.all([shown(host,'camera','first'),shown(guest,'camera','shoulder')])
+    // Both banks keep their 17 m opening line, even with moving wings.
+    await host.mouse.move(422,240)
+    await host.mouse.down({button:'right'})
+    await expect(host.locator('#identify')).toHaveText(/通信兵.*AR-30/)
+    await capture(host,'signal-sighted')
+    await host.mouse.up({button:'right'})
     await Promise.all([host.keyboard.press('2'),guest.keyboard.press('3')])
     await Promise.all([shown(host,'held','smg'),shown(guest,'held','sr')])
     await Promise.all([host,guest].map(async(page,i)=>{
       const pair=s=>s.players.map(p=>p.weapon).join('-')
       const list=snapshots.get(page)
       expect(list.every(s=>s.difficulty==='standard')).toBe(true)
+      expect(list[0].bots.slice(0,2).map(b=>b.role)).toEqual(['signal','signal'])
       expect(pair(list[0])).toBe('sr-smg')
       expect(pair(list.at(-1))).toBe('smg-sr')
       await expect(page.locator('#ammo')).toHaveText(i?'5':'36')
       await capture(page,'room-'+i)
       expect((await page.pageErrors()).map(e=>e.message)).toEqual([])
     }))
+    // Move only the host out of protection. Both clients must receive
+    // the same order, but only the target should get the warning.
+    await host.keyboard.down('w')
+    try{
+      await expect(host.locator('#contact.relay')).toContainText('通信兵呼援')
+      // A simultaneous sniper can own the first meter. Check the clock
+      // actually attached to the call and keep it private to the target.
+      await expect.poll(()=>host.locator('#contact').evaluate(cue=>{
+        const extra=cue.querySelector('#relayContact')
+        return extra.textContent?extra.style.getPropertyValue('--call'):cue.style.getPropertyValue('--lock')
+      })).toMatch(/^\d+(\.\d+)?%$/)
+      await expect(guest.locator('#contact')).not.toContainText('通信兵呼援')
+      await capture(host,'signal-call')
+    }finally{await host.keyboard.up('w')}
+    await expect(host.locator('#contact')).toContainText('增援已出发')
+    await capture(host,'signal-sent')
+    const orders=page=>snapshots.get(page).flatMap(s=>s.events).find(e=>e.type==='relay' && e.target===0)
+    await expect.poll(()=>orders(guest)).toBeTruthy()
+    expect(orders(guest)).toEqual(orders(host))
+    await expect(guest.locator('#contact')).not.toContainText('增援已出发')
   }finally{await context.close()}
 })
 

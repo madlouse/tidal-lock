@@ -12,6 +12,7 @@ const EARSHOT=23
 // Acknowledgements have a brief, distinct turn after each report.
 // The answering voice must still have a live, assigned guard to speak for.
 const RESPONSE=[1.12,1.28,1.39,1.64]
+export const RELAY_TIME=1.6
 
 function observe(game, guard, visible) {
   let target=null, limit=guard.role==='marksman'?46:29
@@ -71,7 +72,7 @@ export function alertBanks(game) {
       if(!guard || distance(b,post)<distance(guard,post))guard=b
     }
     if(!guard)continue
-    if(!guard._watch)guard._path=null
+    if(!guard._watch || guard._watch.relay!=null)guard._path=null
     guard._watch={...post,until:game.time+12}
   }
 }
@@ -82,7 +83,9 @@ export function alertBanks(game) {
 export function inspectSeal(game,id) {
   const box=CACHES[id]
   const sign=Math.sign(box.x)
-  const available=game.bots.filter(b=>b.hp && !b._watch && !b._post && b.target==null && b._assignment==null)
+  // A fresh seal alarm takes priority over an unconfirmed radio lead.
+  const available=game.bots.filter(b=>b.hp && (!b._watch || b._watch.relay!=null) &&
+    !b._post && b.target==null && b._assignment==null)
   for(const side of [-1,1]){
     if(!available.length)break
     const post={x:box.x+side*sign*1.98,z:box.z}
@@ -127,16 +130,59 @@ function assign(team, report,radio) {
   }
 }
 
+// The radio operator can send one idle patrol to a fixed last sighting.
+// Keep this separate from live wing orders. Neither a teammate's sight
+// nor a muzzle report can complete the operator's interrupted call.
+function relay(game,team,r,range,emit) {
+  if(r.relayed)return
+  const caller=team.find(b=>b.id===r.link?.caller && b.target===r.id) ||
+    team.find(b=>b.role==='signal' && b.target===r.id)
+  let reserve
+  if(caller && patrolClear(r.x,r.z)){
+    let nearest=range
+    for(const b of team){
+      if(b._post || b._watch || b._sound || b.target!=null || b._assignment!=null)continue
+      const d=distance(b,caller)
+      if(d>nearest)continue
+      nearest=d
+      reserve=b
+    }
+  }
+  if(!reserve){
+    r.link=null
+    return
+  }
+  if(r.link?.caller!==caller.id)r.link={caller:caller.id,ready:game.time+RELAY_TIME}
+  const remaining=r.link.ready-game.time
+  if(remaining>1e-8){
+    caller.callProgress=Math.max(0,1-remaining/RELAY_TIME)
+    return
+  }
+  if(!patrolRoute(reserve,r).length){
+    r.link=null
+    return
+  }
+  reserve._watch={x:r.x,z:r.z,relay:r.id,until:game.time+10}
+  reserve._path=null
+  r.relayed=true
+  emit(game,-1,'relay',{target:r.id})
+}
+
 // Each observer must reacquire sight before firing. Hearing only starts a
 // search, and the short-lived contact disappears even if the target stays alive.
 export function coordinate(game,visible,emit) {
   const now=game.time, team=game.bots.filter(b=>b.hp)
   const reports=game._reports
+  const paired=game.players.length===2
+  const range=LEVELS[game.difficulty].radio+(paired?4:0)
   let dirty=false
   for (const b of team) {
+    if(b.callProgress!=null)b.callProgress=null
     const seen=observe(game,b,visible)
     // A confirmed sighting on either player supersedes the fixed post.
-    if(b._watch && (seen || now>=b._watch.until)){
+    const reportFor=b._watch?.relay
+    if(b._watch && (seen || now>=b._watch.until ||
+        (reportFor!=null && game.players[reportFor].status!=='alive'))){
       b._watch=null
       b._path=null
       dirty=true
@@ -184,11 +230,10 @@ export function coordinate(game,visible,emit) {
   if (dirty || game._planAt<=now) {
     // Two banks can radio in simultaneously. Keep the same limit on
     // responders per sighting; expand coordination, not weapon damage.
-    const paired=game.players.length===2
     game._planAt=now+(paired ? .65 : .8)
     for (const r of reports) {
       if (!r) continue
-      assign(team,r,LEVELS[game.difficulty].radio+(paired?4:0))
+      assign(team,r,range)
       if (r.sent || !r.visual) continue
       const witness=team.find(b=>b.target===r.id)
       if (!witness || !team.some(b=>b!==witness && b._assignment===r.id)) continue
@@ -203,7 +248,9 @@ export function coordinate(game,visible,emit) {
     }
   }
   for (const r of reports) {
-    if (!r || r.answerAt==null || now<r.answerAt) continue
+    if (!r) continue
+    relay(game,team,r,range,emit)
+    if (r.answerAt==null || now<r.answerAt) continue
     r.answerAt=null
     if (team.some(b=>b.id!==r.sender && b._assignment===r.id))
       emit(game,-1,'reply',{target:r.id,call:r.call})

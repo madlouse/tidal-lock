@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { models } from './catalog.js'
 import { createLevel } from '../level.js'
 import { operator, component } from './pose.js'
 import { fabricMap, capturePort, finishMaterial } from './surface.js'
@@ -70,12 +71,11 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
   const watch=finishMaterial(map,{probe})
   const raider=finishMaterial(map,{probe,role:'raider'})
   const marksman=finishMaterial(map,{probe,role:'marksman'})
-  const characters=[operator(parts,human,true),operator(parts,watch,false),null,
-    operator(parts,raider,false),operator(parts,marksman,false)]
+  const cloth={sentry:watch,raider,marksman,signal:watch}
+  const characters=models.map(({role,gun})=>gun?null:operator(parts,role?cloth[role]:human,!role))
   const rifle=new T.Group()
   const [body,mag,slide]=['Carbine','Magazine','Slide'].map(name=>component(parts,human,rifle,name))
-  const roots=characters.map(f=>f?.root??rifle)
-  const ids=['','','ar','','','smg','sr']
+  const roots=[rifle,...characters.filter(Boolean).map(f=>f.root)]
   const ambient=new T.HemisphereLight(0xd4edff,0x9c7e63)
   const key=new T.DirectionalLight(0xd5edff)
   const edge=new T.DirectionalLight(0xffb266,7.1)
@@ -115,18 +115,18 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
   const select=i=>{
     revision++
     selected=i
-    actor.id=i?2:0
-    actor.role=['','sentry','','raider','marksman'][i]
-    actor.weapon=ids[i]||WEAPON_BY_ROLE[actor.role]||initial
-    if(ids[i]){
-      const name=weapon(ids[i]).model
+    const model=models[i],{role,gun}=model
+    actor.id=role?2:0
+    actor.role=role
+    actor.weapon=gun||WEAPON_BY_ROLE[role]||initial
+    if(gun){
+      const name=weapon(gun).model
       body.geometry=parts[name]
-      slide.geometry=parts[i===2?'Slide':name+'Action']
-      mag.geometry=parts[i===2?'Magazine':name+'Mag']
+      slide.geometry=parts[gun==='ar'?'Slide':name+'Action']
+      mag.geometry=parts[gun==='ar'?'Magazine':name+'Mag']
     }
-    const gun=ids[i]
-    yaw=gun?-1.39:[1.005,-.964,0,1.09,-1.118][i]
-    pitch=gun?.165:i===3?-.118:-.104
+    yaw=gun?-1.39:model.yaw
+    pitch=gun?.165:model.pitch??-.104
     lightRig(gun,Math.sign(yaw))
     zoom=1
     aim=false
@@ -153,8 +153,9 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
     shift=(bottom-top)*.5
   }
   function draw(t,dt,aspect,pass='still') {
-    const gun=ids[selected],long=actor.weapon==='sr'
-    roots.forEach((o,i)=>{o.visible=i===(gun?2:selected)})
+    const {gun}=models[selected],long=actor.weapon==='sr'
+    const root=gun?rifle:characters[selected].root
+    for(const o of roots)o.visible=o===root
     const r=reload?1-reload/weapon(actor.weapon).reload:0
     const pull=smooth(r,.18,.4)-smooth(r,.53,.76)
     if(gun){
@@ -174,17 +175,18 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
     // clear of the caption and controls until the user chooses to zoom in.
     const narrow=1-smooth(aspect,.87,1.13)
     const focus=lerp(framing,smooth(zoom,.89,1.58),narrow)
-    const rest=selected===1?1.397:selected||long?1.364:1.411
+    const relay=actor.role==='signal',patrol=actor.role==='sentry'||relay
+    const rest=relay?1.424:patrol?1.397:selected||long?1.364:1.411
     const y=gun?(gun==='smg'?-.133:-.119)-.052*pull:lerp(.871,rest,focus)+.212*Math.max(0,zoom-1)
-    const shoulder=selected===1?.337:actor.weapon==='smg'?.209:long?.454:.315
+    const shoulder=relay?.249:patrol?.337:actor.weapon==='smg'?.209:long?.454:.315
     const centre=lerp(shoulder,.083,smooth(zoom,1,1.6))
     const z=gun?(long?-.25:gun==='smg'?-.042:-.13):-centre*framing-.054*narrow
     key.target.position.y=y
     const size=gun?(long?1.42:gun==='smg'?1.02:1.21):long?2.24:2
-    const spread=long?1.54:selected===1?1.57:actor.weapon==='smg'?1.32:1.41
+    const spread=long?1.54:patrol?1.57:actor.weapon==='smg'?1.32:1.41
     // At low ready the long muzzle swings below the elbow. Reserve that
     // space as well as the extra width of the raised rifle.
-    const halfBody=Math.max(size,(long?1.945:1.64)/room,size*spread/aspect)
+    const halfBody=Math.max(size,(long?1.945:relay?1.995:1.64)/room,size*spread/aspect)
     const fullBody=Math.max(3.34/room+.67,(long?3.04:2.62)/aspect)
     const radius=(gun?size*Math.max(1,1.66/aspect,.58/room):lerp(halfBody,fullBody,narrow))/zoom
     const radiusXZ=radius*cos(pitch)
@@ -193,13 +195,13 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
     camera.lookAt(0,y,z)
     sky.material.uniforms.aspect.value=aspect
     sky.material.uniforms.heading.value=yaw
-    if(painter)return paintFrame(roots[gun?2:selected],pass,revision)
+    if(painter)return paintFrame(root,pass,revision)
     renderer.render(scene,camera)
     return true
   }
   async function paintFrame(root,pass,version){
     try{
-      await painter.paint(renderer,scene,camera,root,selected,map,ambient,key,edge,fill,pass)
+      await painter.paint(renderer,scene,camera,root,models[selected],map,ambient,key,edge,fill,pass)
       root.visible=false
     }catch{
       if(!painter)return false
@@ -226,7 +228,7 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
     scene.clear()
   }
   return {select,rotate,magnify,fit,draw,dispose,
-    get weaponId(){return ids[selected]},
+    get weaponId(){return models[selected].gun},
     get progressive(){return !!painter},
     aim(value){aim=value},reload(){reload=weapon(actor.weapon).reload;return reload},reset(){select(selected)}}
 }

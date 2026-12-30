@@ -4,7 +4,7 @@ import { routeGuide,returnGuide,sealAt,SEALS } from './manifest.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
 import { CAPACITY } from './cargo.js'
-import { dispatch, burstTiming, gearCues, spatialCue, sniperReadout, reflections } from './dispatch.js'
+import { dispatch, burstTiming, gearCues, spatialCue, sniperReadout, contactReadout, reflections } from './dispatch.js'
 import { aidReadout, magazineReadout } from './presentation.js'
 import { sound as playSound } from './audio.js'
 import { weapon, SLOTS, SWAP, SCOPE_RETURN, ROLE_LABEL, reloadProgress } from './weapons.js'
@@ -23,7 +23,7 @@ export function makeHud(index,online,sound=playSound){
       <aside><button type="button" id="routeBtn" title="点地图或按 G 切换紫箱与撤离点" aria-label="切换紫箱导航" aria-keyshortcuts="G" aria-pressed="false"><canvas id="radar" width="360" height="360" aria-label="白箭头代表自己，橙色菱形代表物资，紫色菱形代表密件，红色三角代表正在锁定你的守卫，绿圈是撤离点"></canvas><div class="maplabel"><span id="missionMode"></span><span id="routeKey">G 紫箱</span></div></button></aside>
       <div id="watch">${icon('Timer')}<b id="time"></b></div>
       <div id="heading"><span id="needle" aria-hidden="true"></span> <span id="distance"></span></div>
-      <div id="message"><span id="actionNote"></span><span id="peerNotice" hidden></span></div><div id="contact" hidden><span id="liveContact"></span><span id="pastContact"></span></div>
+      <div id="message"><span id="actionNote"></span><span id="peerNotice" hidden></span></div><div id="contact" hidden><span id="liveContact"></span><span id="relayContact"></span><span id="pastContact"></span></div>
       <div class="topButtons">
         <button id="sideBtn" aria-label="切换肩位" hidden>${icon('ArrowLeftRight')}<kbd>X</kbd></button>
         <button id="cameraBtn" aria-label="切换视角">${icon('View')}<span id="cameraLabel"></span><kbd>V</kbd></button>
@@ -66,7 +66,7 @@ export function makeHud(index,online,sound=playSound){
   const routeButton=$('routeBtn')
   let targets,woundedFrom=0,previousHp=100,engaged=false,wallHintUntil=-1
   let impact,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
-  let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,lastSeal=-10
+  let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,relayUntil=-1,lastSeal=-10
   // The other player can leave in the same snapshot as a hit or pickup.
   // Give that event its own lifetime, in either order. Neither motion nor
   // the transport rate should decide which of the two the player sees.
@@ -229,6 +229,8 @@ export function makeHud(index,online,sound=playSound){
       }else if((e.type==='radio' || e.type==='reply') && e.target===index){
         if(e.type==='radio')radioUntil=t+3.6
         sound(e.type,0,1,e.call)
+      }else if(e.type==='relay' && e.target===index){
+        relayUntil=e.t+2.4
       }else if(e.who===index){
         if(e.type==='loot' && e.caseId!=null)sound('cache')
         else if(e.type!=='end')sound(e.type,0,1,e.weapon)
@@ -298,16 +300,20 @@ export function makeHud(index,online,sound=playSound){
     // The hint names cover only. It must never prolong the live lock.
     if(mainLane && alarm && threats.some(b=>b.lock && b.x===STANDARD_POST.x && b.z===STANDARD_POST.z))
       wallHintUntil=t+1
+    const {primary,meter,secondary,call}=contactReadout(threats,{
+      alarm,seal:t-lastSeal<3.2?warningText:'',sent:t<=relayUntil,radio:t<=radioUntil,
+    })
     contact.classList.toggle('sniper',!!alarm)
-    if(alarm)contact.style.setProperty('--lock',100*alarm.progress+'%')
+    contact.classList.toggle('relay',call!=null)
+    if(meter!=null)contact.style.setProperty('--lock',100*meter+'%')
     else contact.style.removeProperty('--lock')
-    const warning=alarm?alarm.text:
-      t-lastSeal<3.2?warningText:t<=radioUntil?'守卫呼援 · 警戒侧翼':
-      threats.length>1?'多名守卫锁定':threats.length?'守卫锁定':''
-    // Never cover a hit, item value, healing timer or extraction progress.
-    // Footstep direction is available even when the user has muted sound.
-    contact.hidden=(!!trial && !lesson) || (!warning && !footHint && !history)
-    set('liveContact',contact.hidden?'':[warning,footHint].filter(Boolean).join(innerWidth<=540?'\n':'  /  '))
+    // Each line carries its own clock. An interrupted call leaves no trace.
+    const extra=$('relayContact')
+    if(secondary && call!=null)extra.style.setProperty('--call',100*call+'%')
+    else extra.style.removeProperty('--call')
+    contact.hidden=(!!trial && !lesson) || (!primary && !footHint && !history)
+    set('liveContact',contact.hidden?'':[primary,footHint].filter(Boolean).join(innerWidth<=540?'\n':'  /  '))
+    set('relayContact',contact.hidden?'':secondary)
     set('pastContact',history)
     if(history)$('pastContact').style.opacity=opacity
     $('whiz').hidden=t-miss>.35

@@ -1,10 +1,13 @@
 # 潮汐禁区 · 项目记忆
 
-从当前任务出发，按需读一条路径。项目内的 `$tidal-polish` 用于制作、返修和验收。若客户端没发现仓库技能，直接读 [.agents/skills/tidal-polish/SKILL.md](.agents/skills/tidal-polish/SKILL.md)。普通问答、文案或独立脚本改动按实际影响检查即可。
+本仓库的开发 Agent 接到角色、装备、动作、关卡、战斗、联机或体验验收任务时，先读 [`$tidal-polish`](.agents/skills/tidal-polish/SKILL.md)，按需选下面一条路径。用户用自然语言描述或客户端没有列出技能时同样适用。普通问答、文案或独立脚本改动按实际影响检查即可。
+
+例如 `$tidal-polish 增加一种新的守卫角色，复用现有装备和动作系统`，或直接说给巡卫加一个新兵种，都从[在现有装备上增加守卫](docs/12-reuse.md#在现有装备上增加守卫)开始。并行开发先核对所在分支和相关 Issue、PR。交给另一位 Agent 时附上基线提交、技能路径和未验项，避免把其他分支的样本当成当前结果。
 
 | 要做什么 | 第一个入口 |
 |---|---|
 | 判断值不值得做，定义玩家选择 | [三分钟的体验目标](docs/01-prd.md) · [可改变的剧本](docs/06-encounter.md) |
+| 增加守卫、复用配装或动作 | [通信兵接入步骤](docs/12-reuse.md#在现有装备上增加守卫) · [可打断的呼援](tests/guard-relay.test.js) |
 | 改角色、武器、天气、音效 | [源文件与使用方](docs/12-reuse.md#从资产找到使用方) · [画面与体验取舍](docs/11-retrospective.md#怎样判断一处细节值不值得做) |
 | 加场景、路线、遭遇 | [地图与规则](docs/level.md) · [扩展一条路线](docs/12-reuse.md#扩展一条路线) |
 | 修战斗、交互、双人、存档 | [最小回归](docs/12-reuse.md#先按风险选检查) · [容易误判的案例](docs/11-retrospective.md#四张实机反馈改变了什么) |

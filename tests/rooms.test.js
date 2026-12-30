@@ -68,6 +68,27 @@ async function pair(connect) {
   return {a,b,code:waiting.code}
 }
 
+test('J4: both sides receive the same dispatch, without a private route or a second target',async t=>{
+  const {a,b}=await pair(await fixture(t))
+  const walk=()=>a.send({type:'input',forward:1,yaw:0})
+  walk()
+  const timer=setInterval(walk,80)
+  try{
+    const active=g=>g.bots[0].callProgress>0
+    const [host,guest]=await Promise.all([a.state(active),b.state(active)])
+    assert.deepEqual(host,guest)
+    assert.equal(host.bots[0].target,0)
+    assert.equal(host.bots[1].callProgress,undefined)
+    const order=g=>g.events.find(e=>e.type==='relay')
+    const [one,two]=await Promise.all([a.state(order),b.state(order)])
+    assert.deepEqual(order(one),order(two))
+    assert.equal(order(one).target,0)
+    assert.deepEqual(Object.keys(order(one)).sort(),['id','t','target','type','who'])
+    assert.equal(one.bots[0].callProgress,null)
+    assert.ok(!JSON.stringify(one).includes('"_'))
+  }finally{clearInterval(timer)}
+})
+
 test('J5: missing and cancelled rooms reject joins cleanly', async t => {
   const connect = await fixture(t)
   const missing = await connect()
@@ -162,6 +183,10 @@ test('J4: both players see the selected weapon, single shot and swap from the sa
   const [host,guest]=await Promise.all([a.next(),b.next()])
   assert.deepEqual(host.game,guest.game)
   assert.equal(guest.game.difficulty,'standard')
+  assert.equal(guest.game.bots.length,8)
+  assert.deepEqual(guest.game.bots.slice(0,2).map(b=>[b.id,b.role,b.weapon,b.hp]),[
+    [2,'signal','ar',100],[3,'signal','ar',100],
+  ])
   assert.deepEqual(guest.game.players.map(p=>[p.weapon,p.mag,p.hp]),[['sr',5,100],['smg',36,100]])
   // Match held ADS on the client, which keeps sending input while the
   // scope rises. A single packet may legitimately go stale after 600 ms.

@@ -40,7 +40,7 @@ window.layout=(name,touch)=>{
   const start=name.endsWith('entry')
   const duel=name==='duel'
   const paired=name.startsWith('peer-')
-  const online=duel || paired || name.startsWith('pack') || name.startsWith('seal-')
+  const online=duel || paired || name.startsWith('relay-') || name.startsWith('pack') || name.startsWith('seal-')
   const plan={weapon:scoped || name.startsWith('down-')?'sr':'smg',difficulty:'lockdown'}
   const state=createGame(online?2:1,181,plan)
   if(range)setUpRange(state,plan)
@@ -84,6 +84,39 @@ window.layout=(name,touch)=>{
       }else if(name==='peer-loot')events.push(loot,{...end,status:'escaped'})
       else if(name==='peer-reverse')events.push(end,kill)
       else events.push(kill,end)
+    }else if(name.startsWith('relay-')){
+      b.target=null
+      b.lock=0
+      const caller=state.bots[1]
+      const other=name.endsWith('-other')
+      caller.target=other?1:0
+      caller.callProgress=name==='relay-lock-zero'?0:.45
+      const sniper=state.bots[5]
+      if(name.includes('-lock'))Object.assign(sniper,{target:0,lock:.83})
+      if(name==='relay-lock-pair' || name==='relay-lock-history'){
+        const second=Object.assign(state.bots[4],{x:me.x,z:me.z-12,target:0,lock:.28})
+        if(name==='relay-lock-history'){
+          hud(state,[],0,false,[],false,camera)
+          Object.assign(second,{target:null,lock:0})
+          state.time+=.1
+        }
+      }
+      if(name.endsWith('-seal'))events.push({type:'loot',who:0,t:state.time,item:{name:'引航密钥',value:6800},caseId:5})
+      if(other)events.push({type:'relay',who:-1,t:state.time,target:1})
+      if(name.endsWith('-resume')){
+        hud(state,[],0,false,[],false,camera)
+        state.time+=.1
+        Object.assign(sniper,{target:null,lock:0,cycle:1})
+        caller.callProgress=.75
+      }
+      if(name.endsWith('-stop') || name.endsWith('-sent') || name.endsWith('-expired')){
+        hud(state,[],0,false,[],false,camera)
+        state.time+=.1
+        caller.callProgress=null
+        caller.target=null
+        if(!name.endsWith('-stop'))events.push({type:'relay',who:-1,t:state.time,target:0})
+        if(name.endsWith('-expired'))state.time+=2.5
+      }
     }else if(['double-lock','lost-lock','clear-lock'].includes(name)){
       const right=Object.assign(state.bots[5],{target:0,lock:.83,x:me.x+17,z:me.z-6})
       if(name!=='double-lock'){

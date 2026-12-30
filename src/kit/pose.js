@@ -1,3 +1,4 @@
+import { signalKit } from './signal.js'
 import { reader } from './reader.js'
 import { weapon as spec, drawAmount, reloadProgress, boltStroke, boltReach } from '../weapons.js'
 import { dressing } from './dressing.js'
@@ -321,10 +322,20 @@ export function operator(parts,material,human) {
   let carried=0,lowered=0
   const lastBolt={weapon:'sr',cycle:0,reload:0}
 
-  let costume='',issued='ar'
+  let costume='',issued='ar',radio
   function dress(role) {
     costume=role
-    const id=role==='raider'?'Raider':role==='marksman'?'Marksman':''
+    const signaller=role==='signal'
+    if(signaller){
+      signalKit(parts)
+      if(!radio){
+        radio=component(parts,material,pack,'SignalRadio')
+        radio.castShadow=true
+      }
+      radio.geometry=parts.SignalRadio
+    }
+    if(radio)radio.visible=signaller
+    const id=signaller?'Signal':role==='raider'?'Raider':role==='marksman'?'Marksman':''
     head.geometry=parts[id+'Head']||parts.Head
     kit.geometry=human?parts.Optics:parts[id+'Crest']||parts.Watch
     pack.geometry=parts[id+'Pack']||parts.Pack
