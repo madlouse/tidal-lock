@@ -27,7 +27,9 @@ export function effects(world) {
   const flame=ignition(),fog=plume()
   const burstLight=new T.PointLight(0xffa548,0,2.4,2)
   world.add(burstLight)
-  const flares = Array.from({length:8},()=>{
+  // Shot events use absolute actor IDs. Both operators (0–1) and all
+  // eight guards (2–9) can have an active muzzle flash in the same frame.
+  const flares = Array.from({length:2+8},()=>{
     const sprite=new T.Sprite(new T.SpriteMaterial({
       map:flame,color:0xffedcf,blending:T.AdditiveBlending,depthWrite:false,fog:false,
     }))

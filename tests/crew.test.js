@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createGame,abandon,visible} from '../src/sim.js'
 import {patrolClear,patrolRoute} from '../src/routing.js'
+import * as T from 'three'
+import {effects} from '../src/kit/effects.js'
 import {coordinate} from '../src/squad.js'
 
 test('duo adds a mirrored mobile pair, seats and patrols survive a disconnect',()=>{
@@ -36,5 +38,29 @@ test('an unseen wing at 41 m participates in a duo radio call but never receives
     assert.equal(wing._assignment,count===2?0:null)
     assert.equal(wing.target,null)
     assert.equal(wing.lock,0)
+  }
+})
+
+test('all eight guards and both players can fire in one room frame and reuse their own flashes',()=>{
+  const g=createGame(2,123,{patrol:true}),world=new T.Group(),fx=effects(world)
+  const actors=[...g.players,...g.bots],eye=new T.Vector3(0,1,1)
+  const mounts=actors.map(({id})=>{
+    const muzzle=new T.Object3D()
+    world.add(muzzle)
+    muzzle.position.set(id,1,0)
+    return muzzle
+  })
+  const lit=()=>world.children.filter(s=>s.name==='Muzzle flash' && s.visible)
+  for(const t of [0,1]){
+    for(const {id,weapon} of actors){
+      const muzzle=mounts[id]
+      muzzle.position.z=-1-t
+      fx.fire({who:id,weapon,id:1+id+10*t,t,x:0,y:1,z:-12,hit:'air'},muzzle,false,0)
+      fx.follow(id,muzzle)
+    }
+    fx.update(1/30,eye)
+    assert.deepEqual(lit().map(s=>s.position.toArray()),mounts.map(m=>m.position.toArray()))
+    fx.update(.15,eye)
+    assert.equal(lit().length,0)
   }
 })
