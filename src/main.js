@@ -260,6 +260,11 @@ function dial(code){
 }
 function home(){
   direction?.leave()
+  resetField()
+}
+// An immediate replay is still the same fullscreen session. Starting
+// an async exit here would also release the next run's orientation lock.
+function resetField(){
   hide()
   $('home').hidden=false
   $('field').hidden=true
@@ -283,7 +288,7 @@ function drillReport(game,player){
   results(title,'<div class="stats">'+stat('击倒',player.kills+' / '+game.bots.length)+stat('命中率',ratio)+
     stat('首发起计',elapsed.toFixed(2)+' 秒')+'</div><section>'+weapons+'</section><p>'+hints+'试射不计入战绩与仓库。</p>',
     '再试一次',home)
-  $('again').onclick=()=>{home();launch(null,plan)}
+  $('again').onclick=()=>{resetField();launch(null,plan)}
   $('adjust').onclick=()=>{home();configure(plan)}
   $('back').onclick=home
 }
@@ -298,7 +303,11 @@ function complete(game,index,net){
   update()
   debrief(game,index,!!net,saved,home)
   $('back').onclick=home
-  $('again').onclick=()=>{home();go.click()}
+  $('again').onclick=()=>{
+    if(net)home() // Online play goes back to the room picker.
+    else resetField()
+    go.click()
+  }
 }
 async function launch(net=null,trial=null){
   if(busy)return
