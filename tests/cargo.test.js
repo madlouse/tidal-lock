@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createGame, step, abandon } from '../src/sim.js'
 import { packOffer, exchangeSlot } from '../src/cargo.js'
-import { CACHES } from '../src/map.js'
+import { CACHES, EXITS } from '../src/map.js'
 import { record } from '../src/profile.js'
 
 function quiet(count=1){
@@ -147,8 +147,67 @@ test('J14: an abandoned, extracted or timed-out operator and an empty body offer
     if(outcome==='timeout'){b.z=0;step(g,[{}],171)}
     if(outcome==='dead'){b.hp=1;step(g,[{yaw:Math.PI,fire:true}])}
     assert.equal(b.status,outcome)
+    assert.equal(b.extractLeft,undefined)
     assert.ok(!b.unclaimed)
     step(g,[{search:true}],2.2)
     assert.equal(a.bag.length,0)
+  }
+})
+
+test('J18: only the last uninterrupted hold with cargo counts at timeout',()=>{
+  for(const scenario of ['empty','left','abandoned','returned','lastTick']){
+    const g=quiet(),[p]=g.players
+    if(scenario!=='empty')fill(p,[cargo('罗盘',1480)])
+    Object.assign(p,EXITS[0])
+    g.time=177
+    // At 30 Hz the hard deadline wins before the 90th step.
+    for(let i=0;i<90;i++){
+      if(i===60){
+        if(scenario==='abandoned')abandon(g,0)
+        if(scenario==='left'||scenario==='returned')p.x=3.1
+      }
+      if(i===75 && scenario==='returned')p.x=0
+      step(g,[],1/30)
+    }
+    assert.equal(p.status,scenario==='abandoned'?'abandoned':'timeout')
+    assert.equal(p.extract,0)
+    if(scenario==='returned')assert.ok(Math.abs(p.extractLeft-(3-14/30))<1e-6)
+    else if(scenario==='lastTick')assert.ok(Math.abs(p.extractLeft-1/30)<1e-6)
+    else assert.equal(p.extractLeft,undefined)
+  }
+})
+
+test('J18: a fatal shot beats the exit timer without changing cargo or saving progress',()=>{
+  for(const hz of [30,60]){
+    const g=quiet(2),[a,b]=g.players
+    g.time=9
+    fill(a,[cargo('罗盘',1480)])
+    Object.assign(a,EXITS[0])
+    a.hp=1
+    b.z=a.z+3
+    const shot=[{},{yaw:0,fire:true}]
+    const interrupted=structuredClone(g)
+    step(interrupted,[],1)
+    step(interrupted,shot,1/hz)
+    const victim=interrupted.players[0]
+    assert.equal(victim.status,'dead')
+    assert.ok(Math.abs(victim.extractLeft-(2-1/hz))<1e-6)
+    const ledger={stock:[],history:[],wins:0,matches:0,kills:0}
+    record(ledger,victim,true,interrupted.time)
+    assert.deepEqual(ledger.stock,[])
+    assert.equal(ledger.history[0].extractLeft,undefined)
+    for(let i=1;i<3*hz;i++)step(g,[],1/hz)
+    const escape=structuredClone(g)
+    step(escape,[],1/hz)
+    assert.equal(escape.players[0].status,'escaped')
+    assert.equal(escape.players[0].extractLeft,undefined)
+    step(g,shot,1/hz)
+    assert.equal(a.status,'dead')
+    assert.equal(a.extract,0)
+    assert.equal(a.unclaimed,1)
+    assert.equal(b.extractLeft,undefined)
+    step(g,[],1)
+    assert.equal(b.status,'alive')
+    assert.ok(Math.abs(a.extractLeft)<1e-6)
   }
 })

@@ -1,6 +1,6 @@
 import { $,icon } from './ui.js'
-import { EXITS, BOUNDS, STANDARD_POST } from './map.js'
-import { routeGuide,returnGuide,sealAt,SEALS } from './manifest.js'
+import { EXITS, EXIT_SECONDS, BOUNDS, STANDARD_POST } from './map.js'
+import { routeGuide,returnGuide,sealAt,SEALS,SEAL_VALUE } from './manifest.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
 import { CAPACITY } from './cargo.js'
@@ -12,6 +12,22 @@ import { LEVELS } from './challenge.js'
 import { riseAt } from './footing.js'
 import { scopeReading, scopeGlass, silhouette, missedBy, impactPosition, hitResponse } from './sights.js'
 const set=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v}
+const sealPrice=fmt(SEAL_VALUE)
+
+// A seal is the only known drop. Compare the offered slot, never the
+// display order. Even a search that keeps the old item breaks the seal.
+function sealHint(me,seal,touch){
+  const offered=me.exchange==null?null:me.bag[me.exchange]
+  const action=me.releaseSearch?'松开再搜':me.search?'搜索中':touch?'长按搜索':'长按 E'
+  if(!offered){
+    const prompt=me.bag.length<CAPACITY?action+' · ':touch?'包满，点背包选换出\n':'包满，Tab 选换出\n'
+    return prompt+seal.label+' '+sealPrice+' · 会报警'
+  }
+  const gain=SEAL_VALUE-offered.value
+  const outcome=gain>0?'换出'+offered.name+'，净增 '+fmt(gain):'保留'+offered.name+'，货值不变'
+  return outcome+'\n'+action+' · 会报警'
+}
+
 export function makeHud(index,online,sound=playSound){
   $('field').insertAdjacentHTML('beforeend',`
     <div class="hud${online?' duel':''}">
@@ -157,7 +173,7 @@ export function makeHud(index,online,sound=playSound){
       if(!bearing && prior!=null && game.opened.includes(prior))
         note(sealAt(prior).label+'已开 · '+(me.bag.length?'转向撤离点':'另搜物资'),t,2,'#e3c9ff')
       else if(t>noteUntil || routeNote || actionNote.textContent.startsWith('引航台')){
-        note(bearing?'密件 6,800 · 开箱报警':'导航 · 撤离点',t,2.2,bearing?'#e3c9ff':'#a3ffdf')
+        note(bearing?'密件 '+sealPrice+' · 开箱报警':'导航 · 撤离点',t,2.2,bearing?'#e3c9ff':'#a3ffdf')
         routeNote=true
       }
       stamp=-1
@@ -423,11 +439,11 @@ export function makeHud(index,online,sound=playSound){
     const touch=$('field').classList.contains('touch')
     const rival=me.near==='rival'
     const sealed=sealAt(me.seal)
-    const prompt=sealed?sealed.label+' · 会报警':me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
+    const prompt=me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
     let hint='',progress=0
     const pickup=me.near && !treating && !me.reload && !me.swap && !me.cycle && (!focusing || me.search)
     if(me.inExit && (me.bag.length || !pickup)){
-      const left=Math.max(0,Math.ceil(3-me.extract*3))
+      const left=Math.max(0,Math.ceil(EXIT_SECONDS-me.extract*EXIT_SECONDS))
       hint=me.bag.length?'撤离中 · 保持在圈内 '+left+'s':'空背包 · 请先搜索物资'
       if(me.near==='body' && me.bag.length){
         hint='撤离 '+left+'s · 守卫包会报警'
@@ -443,10 +459,12 @@ export function makeHud(index,online,sound=playSound){
     else if(me.cycle>0 && w.id==='sr'){hint='复进';progress=1-me.cycle/w.interval}
     else if(reading.seating && !me.search){hint='更换弹匣 · 已可射击';progress=1}
     else if(me.near && (me.search || (!focusing && t-lastRound>.58))){
-      if(me.bag.length>=CAPACITY && me.exchange==null)hint=touch?'包满 · 点背包选换出':'包满 · Tab 选换出'
-      else if(me.releaseSearch)hint=sealed?'松开再搜 · 紫箱报警':rival?'松开后再搜 · 剩 '+me.rivalItems+' 件':'松开后再搜 · 背包会报警'
+      // The other player can claim this case later in the same tick.
+      if(sealed)hint=game.opened.includes(me.seal)?'':sealHint(me,sealed,touch)
+      else if(me.bag.length>=CAPACITY && me.exchange==null)hint=touch?'包满 · 点背包选换出':'包满 · Tab 选换出'
+      else if(me.releaseSearch)hint=rival?'松开后再搜 · 剩 '+me.rivalItems+' 件':'松开后再搜 · 背包会报警'
       else if(me.exchange!=null){
-        const risk=sealed||me.near==='body'?' · 会报警':rival?' · 对手包':''
+        const risk=me.near==='body'?' · 会报警':rival?' · 对手包':''
         hint=(me.search?'比价中':touch?'长按搜索':'长按 E')+' · 换 '+me.bag[me.exchange].name+risk
       }
       else hint=me.search>0?'正在搜索'+prompt:(touch?'长按搜索键 · ':'长按 E 搜索')+prompt
@@ -467,6 +485,7 @@ export function makeHud(index,online,sound=playSound){
       hint='右侧矮墙可挡住远哨'
     else if(!trial && !focusing && t-lastRound>.58 && !threats.length && t<7 && !me.bag.length)hint='搜索橙色物资箱，前往绿色撤离点'
     $('task').hidden=!hint
+    $('task').classList.toggle('sealed',!!sealed)
     $('task').classList.toggle('collecting',!!(me.near && view.third && !me.inExit && !me.reload && !me.swap && !me.cycle && !treating))
     $('task').classList.toggle('acting',!!(treating || me.search || me.reload || me.swap || me.cycle || me.inExit))
     $('task').classList.toggle('compact',!!(me.swap || me.cycle || me.reload || reading.seating))
