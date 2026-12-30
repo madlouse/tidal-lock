@@ -1,3 +1,4 @@
+import { landscape } from './orientation.js'
 import { $, touchControls, touchGuide, icon, show, hide, decorate, action, stat, toast, chart } from './ui.js'
 import { profile as p, save, record, worth, fmt, inventory, historyEntry, syncLedger } from './profile.js'
 import { sound, unlock } from './audio.js'
@@ -11,6 +12,14 @@ import { silhouette } from './sights.js'
 
 let online=false, busy=false, active
 const solo=$('solo'),multi=$('multi'),go=$('go')
+const direction=touchControls()?landscape(screen,document):null
+if(direction){
+  const portrait=matchMedia('(orientation:portrait)')
+  const guide=()=>{$('rotateTip').hidden=!portrait.matches}
+  guide()
+  portrait.addEventListener('change',guide)
+  addEventListener('pagehide',direction.leave)
+}
 decorate()
 chart()
 function mode(next){
@@ -211,6 +220,7 @@ function offerCopy(button,text,label){
 }
 
 function dial(code){
+  direction?.enter()
   show('连接中','<p id="dialStatus" role="status">正在连接封锁港服务器…</p>',cancel)
   let cancelled=false,countdown
   const connection=connect(code,{
@@ -240,14 +250,21 @@ function dial(code){
     failure(reason){
       clearInterval(countdown)
       if(cancelled)return
+      direction?.leave()
       show('连接失败','<p>'+reason+'</p>'+(code?action('rejoin','重试 '+code):'')+action('retry','返回房间',!!code))
       if(code)$('rejoin').onclick=()=>dial(code)
       $('retry').onclick=room
     }
   },p.weapon)
-  function cancel(){cancelled=true;clearInterval(countdown);connection.close();hide()}
+  function cancel(){direction?.leave();cancelled=true;clearInterval(countdown);connection.close();hide()}
 }
 function home(){
+  direction?.leave()
+  resetField()
+}
+// An immediate replay is still the same fullscreen session. Starting
+// an async exit here would also release the next run's orientation lock.
+function resetField(){
   hide()
   $('home').hidden=false
   $('field').hidden=true
@@ -271,7 +288,7 @@ function drillReport(game,player){
   results(title,'<div class="stats">'+stat('击倒',player.kills+' / '+game.bots.length)+stat('命中率',ratio)+
     stat('首发起计',elapsed.toFixed(2)+' 秒')+'</div><section>'+weapons+'</section><p>'+hints+'试射不计入战绩与仓库。</p>',
     '再试一次',home)
-  $('again').onclick=()=>{home();launch(null,plan)}
+  $('again').onclick=()=>{resetField();launch(null,plan)}
   $('adjust').onclick=()=>{home();configure(plan)}
   $('back').onclick=home
 }
@@ -286,11 +303,16 @@ function complete(game,index,net){
   update()
   debrief(game,index,!!net,saved,home)
   $('back').onclick=home
-  $('again').onclick=()=>{home();go.click()}
+  $('again').onclick=()=>{
+    if(net)home() // Online play goes back to the room picker.
+    else resetField()
+    go.click()
+  }
 }
 async function launch(net=null,trial=null){
   if(busy)return
   busy=true
+  if(!net)direction?.enter()
   const tasks={decode:'解析装备模型与天光',port:'搭建封锁港',actors:'配置角色与光照',frame:'绘制进场画面',present:'等待画面就绪'}
   const total=stages.length+1
   const mouse=!touchControls()
