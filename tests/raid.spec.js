@@ -312,16 +312,23 @@ for(const [width,height] of [[568,320],[844,390],[1180,820]]){
       const steer=(dx,dy)=>({...center,x:center.x+dx,y:center.y-dy})
       await contact('touchMove',steer(0,44))
       await approach(18)
-      await contact('touchMove',steer(14,40))
-      await approach(13)
+      // Cross away from the right-hand marksman, then return to the circle.
       await contact('touchMove',steer(-14,40))
+      await approach(13)
+      await contact('touchMove',steer(14,40))
       await approach(8)
       const walk=steer(0,32)
       await contact('touchMove',walk)
-      // Start treatment with the other thumb on approach. Holding it
-      // also covers arriving unhurt and taking damage near the circle.
-      await approach(4)
+      // Leave enough walking distance for the two-second dressing. Keep
+      // holding if unhurt so a hit on approach can still trigger treatment.
+      await approach(6)
+      const injured=Number(await page.locator('#hp').innerText())<100
       await contact('touchStart',walk,heal)
+      // A hit between reading HP and pressing can turn a full-health
+      // rejection into a real dressing. Either way the second thumb must register.
+      const treating=page.locator('#firstAid:visible')
+      const full=page.locator('#aidHint:visible').filter({hasText:'已满血'})
+      await expect(injured?treating:treating.or(full)).toBeVisible()
       await approach(2)
       await contact('touchEnd')
       await expect(page.locator('#hint')).toContainText('撤离中')
