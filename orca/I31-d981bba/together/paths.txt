@@ -1,0 +1,5 @@
+M	artwork/rig/SHA256SUMS
+M	docs/level.md
+A	scripts/check-shore-routes.mjs
+M	src/patrol.js
+A	tests/shore-patrol.test.js

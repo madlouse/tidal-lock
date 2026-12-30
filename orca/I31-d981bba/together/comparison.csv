@@ -1,0 +1,9 @@
+batch,hz,difficulty,railPR32,railPair,railWinToLoss,railLossToWin,railDamageChanged,railEarlierHit,insidePR32,insidePair,insideWinToLoss,insideLossToWin,insideDamageChanged,insideEarlierHit
+shoreline,60,lockdown,136,137,0,1,10,0,156,156,1,1,19,0
+shoreline,60,standard,177,177,0,0,37,0,183,182,1,0,33,0
+shoreline,30,lockdown,139,137,3,1,19,0,156,156,0,0,18,0
+shoreline,30,standard,174,175,0,1,27,2,177,177,1,1,33,3
+extra,60,lockdown,119,121,0,2,12,1,144,141,3,0,14,0
+extra,60,standard,177,176,1,0,36,1,186,185,1,0,38,1
+extra,30,lockdown,121,121,0,0,11,1,136,137,0,1,12,0
+extra,30,standard,170,171,0,1,35,2,175,176,0,1,30,1
