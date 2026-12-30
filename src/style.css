@@ -606,3 +606,11 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
   .receiptBody{font-size:13px}
   .receiptBody small{font-size:12px}
 }
+
+/* Reuse the wordmark line so the deploy controls never move off screen. */
+#rotateTip:not([hidden]){
+ display:flex;align-items:center;gap:.6em;margin:0 0 .65em .38em;
+ font-size:clamp(11px,3.2vw,16px);font-weight:750;color:#ffd4a2;letter-spacing:.045em
+}
+#rotateTip svg{color:var(--orange)}
+.brand:has(#rotateTip:not([hidden])) .eyebrow{display:none}

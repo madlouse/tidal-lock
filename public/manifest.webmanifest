@@ -1,0 +1,10 @@
+{
+  "name": "潮汐禁区",
+  "short_name": "潮汐禁区",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0a1519",
+  "theme_color": "#0a1519",
+  "icons": [{"src":"mark.svg","sizes":"any","type":"image/svg+xml"}]
+}

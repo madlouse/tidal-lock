@@ -1,3 +1,4 @@
+import { landscape } from './orientation.js'
 import { $, touchControls, touchGuide, icon, show, hide, decorate, action, stat, toast, chart } from './ui.js'
 import { profile as p, save, record, worth, fmt, inventory, historyEntry, syncLedger } from './profile.js'
 import { sound, unlock } from './audio.js'
@@ -11,6 +12,14 @@ import { silhouette } from './sights.js'
 
 let online=false, busy=false, active
 const solo=$('solo'),multi=$('multi'),go=$('go')
+const direction=touchControls()?landscape(screen,document):null
+if(direction){
+  const portrait=matchMedia('(orientation:portrait)')
+  const guide=()=>{$('rotateTip').hidden=!portrait.matches}
+  guide()
+  portrait.addEventListener('change',guide)
+  addEventListener('pagehide',direction.leave)
+}
 decorate()
 chart()
 function mode(next){
@@ -211,6 +220,7 @@ function offerCopy(button,text,label){
 }
 
 function dial(code){
+  direction?.enter()
   show('连接中','<p id="dialStatus" role="status">正在连接封锁港服务器…</p>',cancel)
   let cancelled=false,countdown
   const connection=connect(code,{
@@ -240,14 +250,16 @@ function dial(code){
     failure(reason){
       clearInterval(countdown)
       if(cancelled)return
+      direction?.leave()
       show('连接失败','<p>'+reason+'</p>'+(code?action('rejoin','重试 '+code):'')+action('retry','返回房间',!!code))
       if(code)$('rejoin').onclick=()=>dial(code)
       $('retry').onclick=room
     }
   },p.weapon)
-  function cancel(){cancelled=true;clearInterval(countdown);connection.close();hide()}
+  function cancel(){direction?.leave();cancelled=true;clearInterval(countdown);connection.close();hide()}
 }
 function home(){
+  direction?.leave()
   hide()
   $('home').hidden=false
   $('field').hidden=true
@@ -291,6 +303,7 @@ function complete(game,index,net){
 async function launch(net=null,trial=null){
   if(busy)return
   busy=true
+  if(!net)direction?.enter()
   const tasks={decode:'解析装备模型与天光',port:'搭建封锁港',actors:'配置角色与光照',frame:'绘制进场画面',present:'等待画面就绪'}
   const total=stages.length+1
   const mouse=!touchControls()
