@@ -34,6 +34,10 @@
 
 先跑 `node --test tests/guard-relay.test.js tests/arsenal.test.js tests/rooms.test.js`。涉及挂点再跑 `node scripts/check-kit.mjs`、`node scripts/check-fall.mjs`。头脸或瞄具变化用 `node scripts/check-visor.mjs` 核对各兵种三档模型的瞄点。新增通信兵后，旧样片遗漏近景和换弹，补上固定哨种子 42 直冲 5.5 秒再停下的输入。用 `EVIDENCE_DIR=$(mktemp -d) OPTIONS='crew&signal&low&cpu&width=640&samples=0,60,88,195' node scripts/render-motion.mjs` 取四帧，去掉 `signal` 即为原巡卫对照。检视走 J6，固定哨撤离走 J1，联机辨识与分派走 J10，掩体打断走 [J19](01-prd.md#j19-打断通信兵呼援)。涉及软件绘制时用 `node scripts/check-adapter.mjs` 核对装载和货柜分批。验收时分开记录样片、正式对局和实机。
 
+**先查提示被什么挤掉。** [固定哨实战截图](media/qa/33-overlap.png)里，狙击与呼援都能通过进掩体打断。它们结束的时刻、失败的代价不同。按[两个计时的测试](../tests/dispatch.test.js)重放中断与完成，保留两个时钟，再到窄屏检查右上角和开镜键。多个狙击手仍共用最紧迫的狙击进度。
+
+[同输入对照](media/qa/33-cues.csv)用 `327bb2c` 和 `6addf1f` 的显示条件，按[标准单人巡逻](../scripts/check-routes.mjs)搜首箱后直冲或绕行，不开火。每秒 60 步，逐步检查本人的最后一次呼援。旧版狙击占位时隐藏，新版读 `contactReadout`。这两条路线不触发密件。每行记录一次对局，`sent` 为是否派出，`last_call_ticks` 为该次呼援持续步数，`before_ticks` 与 `after_ticks` 为能提供提示的步数，`max_run` 为最长连续步数。种子为 23,281 的第 1–100 倍与另留的 101–112 倍。`1909042` 直冲由 10 步变成 96 步。`1815918` 直冲在第 50 步后没有派出，不能算成完整呼援。浏览器实际出帧与玩家是否看懂需要单独观察。
+
 ## 先按风险选检查
 
 下列测试名相对 `tests/`。例如 `node --test tests/dispatch.test.js tests/gunplay.test.js`。先查改动涉及的断言，再走能看见结果的旅程。J 编号的含义见[需求](01-prd.md)与[后续旅程](09-shift.md#第一阶段新增验收路径)。J 编号和 GitHub 工单编号各自独立。
