@@ -438,7 +438,9 @@ export function makeHud(index,online,sound=playSound){
       progress=me.search
     }else if(!me.mag)hint=!me.reserve?trial?'弹药耗尽 · 请换枪':'弹药耗尽 · 搜索补给':touch?'请换弹':'按 R 换弹'
     else if(trial && !focusing && trial.started==null)
-      hint=touch?'轻触弹量区换枪':document.pointerLockElement?'左侧近靶将在开火后移动':'按 F 锁定鼠标 · 右键瞄准'
+      hint=document.pointerLockElement?.id==='world'?'左侧近靶将在开火后移动':
+        view.lockFallback?view.lockFallback+' · F 重试锁定':
+        touch?'轻触弹量区换枪':'按 F 锁定鼠标 · 右键瞄准'
     else if(!trial && !focusing && t-lastRound>.58 && !threats.length && t<7 && !me.bag.length)hint='搜索橙色物资箱，前往绿色撤离点'
     $('task').hidden=!hint
     $('task').classList.toggle('collecting',!!(me.near && view.third && !me.inExit && !me.reload && !me.swap && !me.cycle && !treating))

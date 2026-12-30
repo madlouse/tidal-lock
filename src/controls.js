@@ -96,6 +96,7 @@ export function controls(canvas,player,menu,bag,trial,onTrigger,opened=()=>[]){
     nub.style.transform='translate('+right*stick.travel+'px,'+(-forward*stick.travel)+'px)'
   }
   const reset=()=>{
+    pending=null
     down.clear()
     clearButtons()
     canvas.classList.remove('tracking','keyAim')
@@ -140,17 +141,22 @@ export function controls(canvas,player,menu,bag,trial,onTrigger,opened=()=>[]){
   if(!trial)on($('routeBtn'),'click',pin)
   on($('pause'),'click',menu)
   on(canvas,'contextmenu',e=>e.preventDefault())
-  let explained=false
-  function fallback(){
-    if(explained||abort.signal.aborted)return
-    explained=true
-    toast('鼠标未锁定，可按住右键拖动或用方向键转向')
+  // Some browsers dispatch an error event as well as rejecting the promise.
+  // Keep the fallback through camera changes, but never across sessions.
+  let pending,dismissLock
+  function fallback(attempt){
+    if(!attempt || attempt!==pending || abort.signal.aborted || document.pointerLockElement)return
+    pending=null
+    if(view.lockFallback)return
+    view.lockFallback='按住右键拖动或用方向键转向'
+    dismissLock=toast('鼠标未锁定，'+view.lockFallback)
   }
-  on(document,'pointerlockerror',fallback)
+  on(document,'pointerlockerror',()=>fallback(pending))
   function lock(mouse=false){
     if((mouse||!touch) && !document.pointerLockElement){
-      if(!canvas.requestPointerLock)return fallback()
-      try {canvas.requestPointerLock()?.catch(fallback)}catch{fallback()}
+      const attempt=pending={}
+      if(!canvas.requestPointerLock)return fallback(attempt)
+      try {canvas.requestPointerLock()?.catch(()=>fallback(attempt))}catch{fallback(attempt)}
     }
   }
   on(canvas,'mousedown',e=>{
@@ -179,6 +185,12 @@ export function controls(canvas,player,menu,bag,trial,onTrigger,opened=()=>[]){
   on(document,'pointerlockchange',()=>{
     const hadLock=locked
     locked=document.pointerLockElement===canvas
+    pending=null
+    if(locked){
+      view.lockFallback=null
+      dismissLock?.()
+      dismissLock=null
+    }
     if(hadLock&&!locked&&!$('modal').open)menu()
   })
   on(canvas,'pointerdown',e=>{
@@ -259,6 +271,10 @@ export function controls(canvas,player,menu,bag,trial,onTrigger,opened=()=>[]){
       pulse.clear()
       return input
     },
-    dispose(){abort.abort();if(document.pointerLockElement===canvas)document.exitPointerLock()}
+    dispose(){
+      abort.abort()
+      dismissLock?.()
+      if(document.pointerLockElement===canvas)document.exitPointerLock()
+    }
   }
 }
