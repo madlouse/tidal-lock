@@ -1,0 +1,5 @@
+hz,difficulty,n,old,rail,inside,saved,lost,patrol,sight,shot,minLead_s
+60,standard,600,599,533,545,52,40,322,322,322,0.93
+60,lockdown,600,572,397,451,107,53,322,322,322,0.62
+30,standard,600,600,524,527,53,50,322,322,322,0.93
+30,lockdown,600,579,399,452,90,37,322,322,321,0.63

@@ -1,0 +1,68 @@
+60 standard east {
+  wins: 81,
+  alternate: 85,
+  better: 11,
+  worse: 7,
+  contact: 48,
+  exposed: 49
+}
+60 standard west {
+  wins: 96,
+  alternate: 98,
+  better: 3,
+  worse: 1,
+  contact: 48,
+  exposed: 49
+}
+{ hz: 60, difficulty: 'standard', total: 177, saved: 14, lost: 8 }
+60 lockdown east {
+  wins: 72,
+  alternate: 80,
+  better: 12,
+  worse: 4,
+  contact: 48,
+  exposed: 57
+}
+60 lockdown west {
+  wins: 64,
+  alternate: 76,
+  better: 18,
+  worse: 6,
+  contact: 48,
+  exposed: 62
+}
+{ hz: 60, difficulty: 'lockdown', total: 136, saved: 30, lost: 10 }
+30 standard east {
+  wins: 80,
+  alternate: 79,
+  better: 10,
+  worse: 11,
+  contact: 48,
+  exposed: 49
+}
+30 standard west {
+  wins: 94,
+  alternate: 98,
+  better: 5,
+  worse: 1,
+  contact: 48,
+  exposed: 49
+}
+{ hz: 30, difficulty: 'standard', total: 174, saved: 15, lost: 12 }
+30 lockdown east {
+  wins: 71,
+  alternate: 75,
+  better: 12,
+  worse: 8,
+  contact: 47,
+  exposed: 52
+}
+30 lockdown west {
+  wins: 68,
+  alternate: 81,
+  better: 18,
+  worse: 5,
+  contact: 48,
+  exposed: 61
+}
+{ hz: 30, difficulty: 'lockdown', total: 139, saved: 30, lost: 13 }

@@ -1,0 +1,7 @@
+level,route,n,wins,valuePerSec
+scout,rush,100,100,129.82
+scout,flank,100,100,117.36
+standard,rush,100,27,53.48
+standard,flank,100,58,54.62
+lockdown,rush,100,3,2.3
+lockdown,flank,100,1,0.88

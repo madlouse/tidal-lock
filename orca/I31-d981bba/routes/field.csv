@@ -1,0 +1,9 @@
+sample,side,route,elapsed,lastCountdown,firstContact_ms,notice,firstInjury_ms,lastHP,items,shots,ending,killer,stash,stop
+rail-east1,east,rail,00:27,02:35,23317.1,守卫呼援 · 警戒侧翼,24088.8,56,2,0,撤离成功,,2040,
+rail-west1,west,rail,,02:48,2349.9,守卫呼援 · 警戒侧翼,5309.7,0,1,0,HUD 0 HP，结算未采集,,,Expected values to be strictly equal:  1 !== 2 
+inside-east1,east,inside,00:27,02:35,2361.7,守卫呼援 · 警戒侧翼,,100,2,0,撤离成功,,5430,
+inside-west1,west,inside,00:25,02:36,14273.6,守卫呼援 · 警戒侧翼,16397.1,0,2,0,行动阵亡,击倒者　巡卫 · AR-30 · 7 m,0,
+rail-east2,east,rail,00:27,02:35,2365.6,守卫呼援 · 警戒侧翼,13058,31,2,0,撤离成功,,13160,
+rail-west2,west,rail,00:27,02:35,2349.1,守卫呼援 · 警戒侧翼,15005,89,2,0,撤离成功,,2960,
+inside-east2,east,inside,00:14,02:46,2355.7,守卫呼援 · 警戒侧翼,5448.1,0,1,0,行动阵亡,击倒者　狙击手 · SR-5 · 11 m,0,Expected values to be strictly equal:  1 !== 2 
+inside-west2,west,inside,00:26,02:36,2352.5,守卫呼援 · 警戒侧翼,15378.5,0,2,0,行动阵亡,击倒者　巡卫 · AR-30 · 17 m,0,

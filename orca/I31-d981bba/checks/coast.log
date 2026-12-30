@@ -1,0 +1,316 @@
+TAP version 13
+# Subtest: one hundred repeatable, screened deployments with reachable goals and no random loot drift
+ok 1 - one hundred repeatable, screened deployments with reachable goals and no random loot drift
+  ---
+  duration_ms: 92.556833
+  type: 'test'
+  ...
+# Subtest: advancing encounters patrols at varying distances with no teleport or damage before contact
+ok 2 - advancing encounters patrols at varying distances with no teleport or damage before contact
+  ---
+  duration_ms: 129.2425
+  type: 'test'
+  ...
+# Subtest: solo patrols vary between the stacks and the pier without exposing a spawn or changing loot
+ok 3 - solo patrols vary between the stacks and the pier without exposing a spawn or changing loot
+  ---
+  duration_ms: 98.691083
+  type: 'test'
+  ...
+# Subtest: a passing raider has a visible approach and a wind-up on each shore at both simulation rates
+ok 4 - a passing raider has a visible approach and a wind-up on each shore at both simulation rates
+  ---
+  duration_ms: 156.161209
+  type: 'test'
+  ...
+# Subtest: J1: fresh match → search → guard down → run → extract, 30 and 60 Hz
+ok 5 - J1: fresh match → search → guard down → run → extract, 30 and 60 Hz
+  ---
+  duration_ms: 163.231542
+  type: 'test'
+  ...
+# Subtest: J2: releasing, moving away or switching sources cancels the search
+ok 6 - J2: releasing, moving away or switching sources cancels the search
+  ---
+  duration_ms: 1.834667
+  type: 'test'
+  ...
+# Subtest: J2: six items fill the bag without consuming a seventh source
+ok 7 - J2: six items fill the bag without consuming a seventh source
+  ---
+  duration_ms: 1.907
+  type: 'test'
+  ...
+# Subtest: J2: only the assigned exit with loot counts, leaving resets progress
+ok 8 - J2: only the assigned exit with loot counts, leaving resets progress
+  ---
+  duration_ms: 2.360083
+  type: 'test'
+  ...
+# Subtest: J3: aimed shots resolve nearest target, head bonus and searchable remains
+ok 9 - J3: aimed shots resolve nearest target, head bonus and searchable remains
+  ---
+  duration_ms: 10.534875
+  type: 'test'
+  ...
+# Subtest: J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout
+ok 10 - J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout
+  ---
+  duration_ms: 2.197667
+  type: 'test'
+  ...
+# Subtest: J3: keep the rifle down across held treatment without spending a kit early
+ok 11 - J3: keep the rifle down across held treatment without spending a kit early
+  ---
+  duration_ms: 4.766583
+  type: 'test'
+  ...
+# Subtest: J3: a queued switch or the last kit ends the treatment pose without a stray round
+ok 12 - J3: a queued switch or the last kit ends the treatment pose without a stray round
+  ---
+  duration_ms: 1.39725
+  type: 'test'
+  ...
+# Subtest: J3: sight, projectiles and movement respect the same solid cover
+ok 13 - J3: sight, projectiles and movement respect the same solid cover
+  ---
+  duration_ms: 1.910209
+  type: 'test'
+  ...
+# Subtest: J3: stationary player gets a grace period, warning, damage and a single death
+ok 14 - J3: stationary player gets a grace period, warning, damage and a single death
+  ---
+  duration_ms: 14.541875
+  type: 'test'
+  ...
+# Subtest: J3: timeout wins at the hard deadline even with loot in hand
+ok 15 - J3: timeout wins at the hard deadline even with loot in hand
+  ---
+  duration_ms: 17.015875
+  type: 'test'
+  ...
+# Subtest: J4: two players cannot claim the same cache, remaining player can extract
+ok 16 - J4: two players cannot claim the same cache, remaining player can extract
+  ---
+  duration_ms: 1.594583
+  type: 'test'
+  ...
+# Subtest: J3: a fatal hit during treatment interrupts just the active dressing
+ok 17 - J3: a fatal hit during treatment interrupts just the active dressing
+  ---
+  duration_ms: 4.198792
+  type: 'test'
+  ...
+# Subtest: J4: PvP damage and one-time kill accounting, dead player cannot act
+ok 18 - J4: PvP damage and one-time kill accounting, dead player cannot act
+  ---
+  duration_ms: 0.950916
+  type: 'test'
+  ...
+# Subtest: J4: five-second PvP grace protects both clients while AI targets are live
+ok 19 - J4: five-second PvP grace protects both clients while AI targets are live
+  ---
+  duration_ms: 5.497833
+  type: 'test'
+  ...
+# Subtest: J4: moving across the lane evades a stale aim, correcting the aim scores a hit
+ok 20 - J4: moving across the lane evades a stale aim, correcting the aim scores a hit
+  ---
+  duration_ms: 1.23975
+  type: 'test'
+  ...
+# Subtest: Movement is normalized, respects facing, ADS and boundaries
+ok 21 - Movement is normalized, respects facing, ADS and boundaries
+  ---
+  duration_ms: 1.125542
+  type: 'test'
+  ...
+# Subtest: Seeded replays match, events have increasing IDs and expire
+ok 22 - Seeded replays match, events have increasing IDs and expire
+  ---
+  duration_ms: 4.095875
+  type: 'test'
+  ...
+# Subtest: case clears its clasps before pickup, reverses on release and grants no partial reward
+ok 23 - case clears its clasps before pickup, reverses on release and grants no partial reward
+  ---
+  duration_ms: 2.206625
+  type: 'test'
+  ...
+# Subtest: two searches share the physical lid but progress belongs to each hand
+ok 24 - two searches share the physical lid but progress belongs to each hand
+  ---
+  duration_ms: 0.862042
+  type: 'test'
+  ...
+# Subtest: TL-04: route from every post to every cache and exit clears solid cover
+ok 25 - TL-04: route from every post to every cache and exit clears solid cover
+  ---
+  duration_ms: 29.32175
+  type: 'test'
+  ...
+# Subtest: TL-04: a sentry recruits both wings, closes distance and takes two sight lines
+ok 26 - TL-04: a sentry recruits both wings, closes distance and takes two sight lines
+  ---
+  duration_ms: 33.217208
+  type: 'test'
+  ...
+# Subtest: TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking
+ok 27 - TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking
+  ---
+  duration_ms: 6.720042
+  type: 'test'
+  ...
+# Subtest: TL-04: two opponents generate distinct reports and departure cancels the right one
+ok 28 - TL-04: two opponents generate distinct reports and departure cancels the right one
+  ---
+  duration_ms: 8.429042
+  type: 'test'
+  ...
+# Subtest: TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall
+ok 29 - TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall
+  ---
+  duration_ms: 6.233958
+  type: 'test'
+  ...
+# Subtest: TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting
+ok 30 - TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting
+  ---
+  duration_ms: 1.916625
+  type: 'test'
+  ...
+# Subtest: TL-04: two patrols meeting head-on slide around each other and living players
+ok 31 - TL-04: two patrols meeting head-on slide around each other and living players
+  ---
+  duration_ms: 1.086667
+  type: 'test'
+  ...
+# Subtest: TL-04: the lead moves off its previous firing point between volleys
+ok 32 - TL-04: the lead moves off its previous firing point between volleys
+  ---
+  duration_ms: 8.139958
+  type: 'test'
+  ...
+# Subtest: TL-04: a guard near the corner breaks sight during a reload and reappears
+ok 33 - TL-04: a guard near the corner breaks sight during a reload and reappears
+  ---
+  duration_ms: 3.944542
+  type: 'test'
+  ...
+# Subtest: TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again
+ok 34 - TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again
+  ---
+  duration_ms: 13.20775
+  type: 'test'
+  ...
+# Subtest: TL-04: bodies out of play do not suppress the guard or raise a weapon
+ok 35 - TL-04: bodies out of play do not suppress the guard or raise a weapon
+  ---
+  duration_ms: 0.161333
+  type: 'test'
+  ...
+# Subtest: TL-04: sentries route and slide around low cases without changing player sight or search
+ok 36 - TL-04: sentries route and slide around low cases without changing player sight or search
+  ---
+  duration_ms: 14.369083
+  type: 'test'
+  ...
+# Subtest: TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet
+ok 37 - TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet
+  ---
+  duration_ms: 19.816292
+  type: 'test'
+  ...
+# Subtest: TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight
+ok 38 - TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight
+  ---
+  duration_ms: 0.957917
+  type: 'test'
+  ...
+# Subtest: operators slide around both spawn cases while the centre lane stays open
+ok 39 - operators slide around both spawn cases while the centre lane stays open
+  ---
+  duration_ms: 11.926458
+  type: 'test'
+  ...
+# Subtest: radio requires sight and a second guard. A stale report cannot speak for a new recruit
+ok 40 - radio requires sight and a second guard. A stale report cannot speak for a new recruit
+  ---
+  duration_ms: 0.498833
+  type: 'test'
+  ...
+# Subtest: simultaneous radio reports address only their own player. Leaving also cancels pending speech
+ok 41 - simultaneous radio reports address only their own player. Leaving also cancels pending speech
+  ---
+  duration_ms: 12.742834
+  type: 'test'
+  ...
+# Subtest: a pack seal sounds only on a successful search and never reports a player position
+ok 42 - a pack seal sounds only on a successful search and never reports a player position
+  ---
+  duration_ms: 4.602209
+  type: 'test'
+  ...
+# Subtest: the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank
+ok 43 - the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank
+  ---
+  duration_ms: 0.413417
+  type: 'test'
+  ...
+# Subtest: a held crate search cannot open an adjacent guard pack even when the meeting point changes
+ok 44 - a held crate search cannot open an adjacent guard pack even when the meeting point changes
+  ---
+  duration_ms: 1.396583
+  type: 'test'
+  ...
+# Subtest: a second operator picking up a contested crate cannot trigger a pack for the other player
+ok 45 - a second operator picking up a contested crate cannot trigger a pack for the other player
+  ---
+  duration_ms: 2.834667
+  type: 'test'
+  ...
+# Subtest: J16: all three guards lower the weapon, step out of a blocked lane and reacquire
+ok 46 - J16: all three guards lower the weapon, step out of a blocked lane and reacquire
+  ---
+  duration_ms: 2.590458
+  type: 'test'
+  ...
+# Subtest: J16: a frozen bearing or a lost target cannot fire through the squad
+ok 47 - J16: a frozen bearing or a lost target cannot fire through the squad
+  ---
+  duration_ms: 0.540083
+  type: 'test'
+  ...
+# Subtest: J16: no route cancels a burst, dead or more distant teammates do not block
+ok 48 - J16: no route cancels a burst, dead or more distant teammates do not block
+  ---
+  duration_ms: 0.408916
+  type: 'test'
+  ...
+# Subtest: J16: an incoming round from beyond earshot gives a bearing, never an instant lock
+ok 49 - J16: an incoming round from beyond earshot gives a bearing, never an instant lock
+  ---
+  duration_ms: 1.729167
+  type: 'test'
+  ...
+# Subtest: J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing
+ok 50 - J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing
+  ---
+  duration_ms: 1.288083
+  type: 'test'
+  ...
+# Subtest: solo standard opens the post before its first shot and the wall breaks its lock
+ok 51 - solo standard opens the post before its first shot and the wall breaks its lock
+  ---
+  duration_ms: 9.519292
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 333.208416

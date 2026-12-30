@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I31",
+  "issue_number": 31,
+  "head_sha": "d981bba613b43df6c2a0f3f82db0e2e706ac24bd",
+  "branch": "orca/I31",
+  "worktree": "<local worktree omitted>",
+  "passed": true,
+  "terminal_state": "PASSED",
+  "resume_cmd": "orca-kit loop verify --repo madlouse/tidal-lock --issue 31 --issue-id I31 --worktree $WORKTREE --default-branch main --brief-file $WORKTREE/../balance/brief.md",
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T08:50:19.308213+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0,
+      "output_tail": "5 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "src/patrol.js,tests/shore-patrol.test.js,scripts/check-shore-routes.mjs,docs/level.md,artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,api/**,server/**,package*.json,.env*,src/sim.js,src/squad.js,src/weapons.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/patrol.js",
+      "exit_code": 0,
+      "output_tail": "size=2283"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/shore-patrol.test.js",
+      "exit_code": 0,
+      "output_tail": "size=3293"
+    },
+    {
+      "kind": "required_file",
+      "target": "scripts/check-shore-routes.mjs",
+      "exit_code": 0,
+      "output_tail": "size=4918"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/level.md",
+      "exit_code": 0,
+      "output_tail": "size=7790"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=29922"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/shore-patrol.test.js tests/patrol.test.js tests/sim.test.js tests/squad.test.js",
+      "exit_code": 0,
+      "duration_ms": 405,
+      "output_tail": " ...\n# Subtest: J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing\nok 50 - J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing\n  ---\n  duration_ms: 0.499\n  type: 'test'\n  ...\n# Subtest: solo standard opens the post before its first shot and the wall breaks its lock\nok 51 - solo standard opens the post before its first shot and the wall breaks its lock\n  ---\n  duration_ms: 8.752416\n  type: 'test'\n  ...\n1..51\n# tests 51\n# suites 0\n# pass 51\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 362.937834"
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-shore-routes.mjs --verify",
+      "exit_code": 0,
+      "duration_ms": 14855,
+      "output_tail": "lockdown', total: 136, saved: 30, lost: 10 }\n30 standard east {\n  wins: 80,\n  alternate: 79,\n  better: 10,\n  worse: 11,\n  contact: 48,\n  exposed: 49\n}\n30 standard west {\n  wins: 94,\n  alternate: 98,\n  better: 5,\n  worse: 1,\n  contact: 48,\n  exposed: 49\n}\n{ hz: 30, difficulty: 'standard', total: 174, saved: 15, lost: 12 }\n30 lockdown east {\n  wins: 71,\n  alternate: 75,\n  better: 12,\n  worse: 8,\n  contact: 47,\n  exposed: 52\n}\n30 lockdown west {\n  wins: 68,\n  alternate: 81,\n  better: 18,\n  worse: 5,\n  contact: 48,\n  exposed: 61\n}\n{ hz: 30, difficulty: 'lockdown', total: 139, saved: 30, lost: 13 }"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 360,
+      "output_tail": "s/pack-order.spec.js: OK\ntests/pack-order.test.js: OK\ntests/patrol.spec.js: OK\ntests/patrol.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/production-tools.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/shore-patrol.test.js: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 803,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-CMPY_5t-.js             15.72 kB │ gzip:   7.62 kB\ndist/assets/index-DJnd1z5E.js              55.83 kB │ gzip:  25.60 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-CwdeVyw1.js            117.48 kB │ gzip:  50.93 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-DAN29cEg.js              442.20 kB │ gzip: 283.67 kB\ndist/assets/effects-0z1G4Es3.js           503.56 kB │ gzip: 151.96 kB\n\n✓ built in 397ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/level.md",
+    "scripts/check-shore-routes.mjs",
+    "src/patrol.js",
+    "tests/shore-patrol.test.js"
+  ],
+  "scope_expanded": false,
+  "expanded_paths": []
+}

@@ -1,0 +1,4 @@
+PASS live issue matches, 5 allowed paths, HEAD base, tree, contracts
+PASS full 52, release byte check, two clients and 6 local patrols
+d981bba613b43df6c2a0f3f82db0e2e706ac24bd [('git_clean', 0), ('diff_nonempty', 0), ('allowed_paths', 0), ('forbidden_paths', 0), ('required_file', 0), ('required_file', 0), ('required_file', 0), ('required_file', 0), ('required_file', 0), ('command', 0), ('command', 0), ('command', 0), ('command', 0)]
+Status 
