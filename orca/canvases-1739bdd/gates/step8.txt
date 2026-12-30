@@ -1,0 +1,1428 @@
+
+> tidal-lock@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+ok 1 - TL-05: returning to the shoulder after a first-person run forgets both old footprints
+  ---
+  duration_ms: 651.037625
+  type: 'test'
+  ...
+ok 2 - TL-05: a lethal hit takes the muzzle off line before the carrier lands
+  ---
+  duration_ms: 65.135167
+  type: 'test'
+  ...
+ok 3 - TL-05: a guard losing a magazine or a raised weapon has no single-frame snap
+  ---
+  duration_ms: 125.508083
+  type: 'test'
+  ...
+ok 4 - TL-05: a patrol glance settles into aim and returns without snapping on radio state changes
+  ---
+  duration_ms: 75.176667
+  type: 'test'
+  ...
+ok 5 - TL-05: centered ADS, stable combat transforms and clean disposal in both quality modes
+  ---
+  duration_ms: 616.169125
+  type: 'test'
+  ...
+ok 6 - TL-05: leaving one raid releases its warmed sprites without disturbing another scene
+  ---
+  duration_ms: 181.990875
+  type: 'test'
+  ...
+ok 7 - TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals
+  ---
+  duration_ms: 86.068458
+  type: 'test'
+  ...
+ok 8 - TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame
+  ---
+  duration_ms: 47.727875
+  type: 'test'
+  ...
+ok 9 - TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy
+  ---
+  duration_ms: 192.224333
+  type: 'test'
+  ...
+ok 10 - TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill
+  ---
+  duration_ms: 183.658209
+  type: 'test'
+  ...
+ok 11 - TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight
+  ---
+  duration_ms: 13.493041
+  type: 'test'
+  ...
+ok 12 - J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane
+  ---
+  duration_ms: 9.16225
+  type: 'test'
+  ...
+ok 13 - every issued guard and weapon appears once in the inspection order
+  ---
+  duration_ms: 1.515416
+  type: 'test'
+  ...
+ok 14 - changing the rifle guard and detail level reuses the rig and removes the radio
+  ---
+  duration_ms: 405.241125
+  type: 'test'
+  ...
+ok 15 - boot contact follows the loaded end of each sole, lifts, and fades at distance
+  ---
+  duration_ms: 255.26075
+  type: 'test'
+  ...
+ok 16 - the reflection probe excludes active waypoints and restores their visibility on errors
+  ---
+  duration_ms: 8.4485
+  type: 'test'
+  ...
+ok 17 - the support foot stays planted on turns and strides do not double-trigger
+  ---
+  duration_ms: 2077.246417
+  type: 'test'
+  ...
+ok 18 - assembled kit, sight paths, glints, flashes and cleanup · high
+  ---
+  duration_ms: 699.31675
+  type: 'test'
+  ...
+ok 19 - assembled kit, sight paths, glints, flashes and cleanup · low
+  ---
+  duration_ms: 288.028209
+  type: 'test'
+  ...
+ok 20 - interrupting the precision cycle blends the bolt and hand, including a cancelled reload
+  ---
+  duration_ms: 3.148083
+  type: 'test'
+  ...
+ok 21 - hit marks rotate on both real hinges, fixed marks stay still and recycling cannot revive old hits
+  ---
+  duration_ms: 3.35375
+  type: 'test'
+  ...
+ok 22 - a stalled renderer never magnifies a spent case or replays a late collapse over a fresh sight
+  ---
+  duration_ms: 68.938125
+  type: 'test'
+  ...
+ok 23 - each case follows a single tumble in world space including the bolt opening within a frame
+  ---
+  duration_ms: 226.372
+  type: 'test'
+  ...
+ok 24 - a stalled handoff cannot extend a muzzle flash or freeze the bolt in the air
+  ---
+  duration_ms: 45.250625
+  type: 'test'
+  ...
+ok 25 - a queued burst exposes one flash, separates the cases and keeps old impacts on the wall
+  ---
+  duration_ms: 17.482458
+  type: 'test'
+  ...
+ok 26 - slow bursts keep the first cue and alternate peaks with decay at the SMG cadence
+  ---
+  duration_ms: 19.545834
+  type: 'test'
+  ...
+ok 27 - a late bolt opens at shot time plus its delay, even midway through a single long frame
+  ---
+  duration_ms: 38.061834
+  type: 'test'
+  ...
+ok 28 - a near miss crossing the shoulder never turns into a full-width bar in either sight
+  ---
+  duration_ms: 25.014583
+  type: 'test'
+  ...
+ok 29 - a late shot cannot light a replacement weapon on either shoulder or the opponent
+  ---
+  duration_ms: 89.935208
+  type: 'test'
+  ...
+ok 30 - settled boots keep a visible support on fresh snapshots and follow detail changes
+  ---
+  duration_ms: 64.418542
+  type: 'test'
+  ...
+ok 31 - during the last part of a shoulder sweep both rigs agree on the gun, wrists and ejection port
+  ---
+  duration_ms: 97.500417
+  type: 'test'
+  ...
+ok 32 - the low muzzle and the helmet leave the reticle clear over the deck in landscape and portrait
+  ---
+  duration_ms: 548.268
+  type: 'test'
+  ...
+ok 33 - hip fire keeps a compact core without reducing the sighted plume or a guard’s flash
+  ---
+  duration_ms: 138.407791
+  type: 'test'
+  ...
+ok 34 - warming the shot materials leaves the live chamber, camera and particle pools untouched
+  ---
+  duration_ms: 13.2725
+  type: 'test'
+  ...
+ok 35 - the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch
+  ---
+  duration_ms: 179.878125
+  type: 'test'
+  ...
+ok 36 - a single dressing stays in the grip as the camera passes over either shoulder
+  ---
+  duration_ms: 153.144458
+  type: 'test'
+  ...
+ok 37 - one access key tracks the support palm through both camera hand-offs
+  ---
+  duration_ms: 277.81075
+  type: 'test'
+  ...
+ok 38 - TL-07: an interrupted route discards stale cues and respects mute across replacement
+  ---
+  duration_ms: 41.131416
+  type: 'test'
+  ...
+ok 39 - TL-05: project a settled shot at trigger time, then the same impact with recoil
+  ---
+  duration_ms: 116.84225
+  type: 'test'
+  ...
+ok 40 - shoulder sight projects the first physical contact after recoil through the current camera
+  ---
+  duration_ms: 4.055792
+  type: 'test'
+  ...
+ok 41 - changing sides sweeps the shoulder, a wall in front or behind retracts the camera and recovery is stable
+  ---
+  duration_ms: 67.462125
+  type: 'test'
+  ...
+ok 42 - shoulder motion accelerates from rest and follows the same path at 24–144 Hz
+  ---
+  duration_ms: 19.469041
+  type: 'test'
+  ...
+ok 43 - a 60 Hz simulation and a 30 Hz room snapshot keep the same shoulder travel time
+  ---
+  duration_ms: 9.145
+  type: 'test'
+  ...
+ok 44 - a second shoulder tap carries velocity, and reduced motion snaps to the chosen side
+  ---
+  duration_ms: 0.598583
+  type: 'test'
+  ...
+ok 45 - only a settled, unobstructed view identifies a guard, scope is 4x and remembers shoulder across bolt cycle
+  ---
+  duration_ms: 5.622042
+  type: 'test'
+  ...
+ok 46 - same case face, distance and normal as the mesh on both shores throughout opening
+  ---
+  duration_ms: 387.483333
+  type: 'test'
+  ...
+ok 47 - a hit decal retains its local coordinates as a lid opens and obstructs a low camera
+  ---
+  duration_ms: 8.791583
+  type: 'test'
+  ...
+ok 48 - a hit stays on the release plate through both pivots, including a replay reset
+  ---
+  duration_ms: 16.84275
+  type: 'test'
+  ...
+ok 49 - the final view settles on this side of an open case, without changing the round or reduced-motion view
+  ---
+  duration_ms: 2.673125
+  type: 'test'
+  ...
+ok 50 - near head hit stays at its impact when a second guard comes into view and the next shots miss
+  ---
+  duration_ms: 68.91525
+  type: 'test'
+  ...
+ok 51 - releasing the precision optic takes several frames without retaining the precision reticle
+  ---
+  duration_ms: 16.3535
+  type: 'test'
+  ...
+ok 52 - crossing a fallen guard raises the view, shot origin and both target volumes together
+  ---
+  duration_ms: 0.367958
+  type: 'test'
+  ...
+ok 53 - the same lane approach retracts at the muzzle and at the shoulder, then recovers only once
+  ---
+  duration_ms: 278.452291
+  type: 'test'
+  ...
+ok 54 - going to the stock never zooms out, the return never overshoots the previous shoulder
+  ---
+  duration_ms: 46.9755
+  type: 'test'
+  ...
+ok 55 - manual shoulder changes pass through intermediate poses once, unless motion is reduced
+  ---
+  duration_ms: 1.219459
+  type: 'test'
+  ...
+ok 56 - the shoulder follows the deck but the reticle stays on each physical first hit
+  ---
+  duration_ms: 13.344125
+  type: 'test'
+  ...
+ok 57 - a sustained burst rotates the shoulder sight without throwing the camera around the player
+  ---
+  duration_ms: 7.917083
+  type: 'test'
+  ...
+ok 58 - a later miss immediately clears the confirmation cross, including inside the same frame
+  ---
+  duration_ms: 0.20525
+  type: 'test'
+  ...
+ok 59 - scope samples only a visible subject and clears the range on the first unsighted frame
+  ---
+  duration_ms: 0.15775
+  type: 'test'
+  ...
+ok 60 - an occupied worker cannot drop the last confirmed distance before the glass lowers
+  ---
+  duration_ms: 0.063834
+  type: 'test'
+  ...
+ok 61 - raising a barrel over a live clasp keeps the shoulder clear at both banks
+  ---
+  duration_ms: 190.126916
+  type: 'test'
+  ...
+ok 62 - J14: a full bag needs an explicit slot. Offers survive interruption but expire on settlement
+  ---
+  duration_ms: 79.803667
+  type: 'test'
+  ...
+ok 63 - J14: a cheap find cannot reduce cargo value. The spent source still supplies ammo or medicine exactly once
+  ---
+  duration_ms: 1.203834
+  type: 'test'
+  ...
+ok 64 - J14: a fallen opponent leaves the original cargo, dearest first. Fresh hold per item, no seal or infinite rolls
+  ---
+  duration_ms: 5.432375
+  type: 'test'
+  ...
+ok 65 - J14: a full rival recovery never upgrades a new slot without a second choice
+  ---
+  duration_ms: 5.370458
+  type: 'test'
+  ...
+ok 66 - J14: an abandoned, extracted or timed-out operator and an empty body offer no cargo
+  ---
+  duration_ms: 87.354875
+  type: 'test'
+  ...
+ok 67 - TL-07: offscreen receipts only confirm a successfully signalled shot
+  ---
+  duration_ms: 1.215334
+  type: 'test'
+  ...
+ok 68 - TL-07: page shots are fenced individually without waiting on the rendering thread
+  ---
+  duration_ms: 3.643333
+  type: 'test'
+  ...
+ok 69 - TL-07: failed, late, cancelled and lost completion signals never look like fast frames
+  ---
+  duration_ms: 0.623042
+  type: 'test'
+  ...
+ok 70 - TL-09: frame budget history excludes display changes and worker initialization
+  ---
+  duration_ms: 2.569583
+  type: 'test'
+  ...
+ok 71 - a sole crossing two supports rests on the higher one, including across grid boundaries
+  ---
+  duration_ms: 2.006875
+  type: 'test'
+  ...
+ok 72 - measure an inclined plate at its high edge and distinguish a gap from a crossing
+  ---
+  duration_ms: 3.759292
+  type: 'test'
+  ...
+ok 73 - only a continuous sheet hides a whole mesh or its full swept shadow
+  ---
+  duration_ms: 1.486708
+  type: 'test'
+  ...
+ok 74 - the real corrugated sheet, door and seals intercept rays rejected by cargo cover
+  ---
+  duration_ms: 1262.490042
+  type: 'test'
+  ...
+ok 75 - reflections still see equipment, shadows can veto the mask and release restores the scene
+  ---
+  duration_ms: 0.709291
+  type: 'test'
+  ...
+ok 76 - duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+  ---
+  duration_ms: 180.7215
+  type: 'test'
+  ...
+ok 77 - an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+  ---
+  duration_ms: 1.167583
+  type: 'test'
+  ...
+ok 78 - all eight guards and both players can fire in one room frame and reuse their own flashes
+  ---
+  duration_ms: 83.654042
+  type: 'test'
+  ...
+ok 79 - TL-05: one delayed frame preserves a burst without delaying unrelated fire
+  ---
+  duration_ms: 0.70725
+  type: 'test'
+  ...
+ok 80 - TL-05: a low frame rate preserves every round of a sustained burst
+  ---
+  duration_ms: 160.90775
+  type: 'test'
+  ...
+ok 81 - J9: simultaneous overwatch gives both directions, earliest shot first, without exposing the other player
+  ---
+  duration_ms: 2.192375
+  type: 'test'
+  ...
+ok 82 - a one-frame crossing leaves a faded sector, never a delayed lock or an order to switch tactics
+  ---
+  duration_ms: 69.503709
+  type: 'test'
+  ...
+ok 83 - a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing
+  ---
+  duration_ms: 15.93475
+  type: 'test'
+  ...
+ok 84 - a shot clears only its own warning, even across skipped frames or a missing shooter
+  ---
+  duration_ms: 0.233959
+  type: 'test'
+  ...
+ok 85 - only lost lines leave history, including on reacquisition, camera turns or overlapping bearings
+  ---
+  duration_ms: 0.163084
+  type: 'test'
+  ...
+ok 86 - J19: the sniper owns the first meter without consuming an overlapping call
+  ---
+  duration_ms: 39.364667
+  type: 'test'
+  ...
+ok 87 - J19: responding to the text can break a call, but the safe route changes with deployment
+  ---
+  duration_ms: 247.458791
+  type: 'test'
+  ...
+ok 88 - J19: retain a zero start, clear an interrupted call and never time a seal or a past report
+  ---
+  duration_ms: 0.443875
+  type: 'test'
+  ...
+ok 89 - TL-07: the same contact gives directional audio and a muted text cue
+  ---
+  duration_ms: 0.335459
+  type: 'test'
+  ...
+ok 90 - TL-06/07: departure prompts require loot, respect the assigned shore and reset on redeploy
+  ---
+  duration_ms: 0.586084
+  type: 'test'
+  ...
+ok 91 - heel sounds use displacement. A blocked player, stale state and the local step cannot create enemy alerts
+  ---
+  duration_ms: 0.3295
+  type: 'test'
+  ...
+ok 92 - gun reflections come from the nearby stack, swap ears on a turn and vanish on the open quay
+  ---
+  duration_ms: 0.507208
+  type: 'test'
+  ...
+ok 93 - nearby actions follow the listener, stop on cancellation and do not replay after a time jump
+  ---
+  duration_ms: 0.350791
+  type: 'test'
+  ...
+ok 94 - J16: the moving patrol interrupts only its own firing lane in a full six-guard opening
+  ---
+  duration_ms: 8.828459
+  type: 'test'
+  ...
+ok 95 - outer ring has two mirrored searchable caches and reachable shelter outside the old quay
+  ---
+  duration_ms: 21.681958
+  type: 'test'
+  ...
+ok 96 - a fresh packet cannot walk or fire through the steps before it arrived
+  ---
+  duration_ms: 8.410125
+  type: 'test'
+  ...
+ok 97 - late server wake-ups preserve direction changes, release times and a short tap
+  ---
+  duration_ms: 1.331083
+  type: 'test'
+  ...
+ok 98 - a pending tap expires during loading, a different key cannot renew it
+  ---
+  duration_ms: 0.188583
+  type: 'test'
+  ...
+ok 99 - one extra investigation per contact, without a fourth live order or a firing lock
+  ---
+  duration_ms: 1.827
+  type: 'test'
+  ...
+ok 100 - a wing keeping sight cannot finish an interrupted call, even when the operator reacquires
+  ---
+  duration_ms: 0.401458
+  type: 'test'
+  ...
+ok 101 - a second operator has to start over when taking the same report
+  ---
+  duration_ms: 0.141875
+  type: 'test'
+  ...
+ok 102 - an interrupted link cannot spend a dead, busy, distant or posted reserve
+  ---
+  duration_ms: 0.560917
+  type: 'test'
+  ...
+ok 103 - hearing alone, a lone caller or the original patrol do not advertise an extra dispatch
+  ---
+  duration_ms: 0.193459
+  type: 'test'
+  ...
+ok 104 - a seal, direct sight or target exit ends a stale investigation
+  ---
+  duration_ms: 0.193542
+  type: 'test'
+  ...
+ok 105 - a fresh bank alarm replaces the investigation and clears its old path
+  ---
+  duration_ms: 0.094792
+  type: 'test'
+  ...
+ok 106 - the same sprint sends a patrol or breaks line of sight at the container corner
+  ---
+  duration_ms: 134.442167
+  type: 'test'
+  ...
+ok 107 - patrol and fixed duo rooms send mirrored, independent reports
+  ---
+  duration_ms: 27.356375
+  type: 'test'
+  ...
+ok 108 - only three valid selections, stable loadouts, server fixes both players to the same difficulty
+  ---
+  duration_ms: 12.231542
+  type: 'test'
+  ...
+ok 109 - held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+  ---
+  duration_ms: 17.250541
+  type: 'test'
+  ...
+ok 110 - switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+  ---
+  duration_ms: 0.680375
+  type: 'test'
+  ...
+ok 111 - last selection wins and a weapon stays down until treatment completes
+  ---
+  duration_ms: 12.398792
+  type: 'test'
+  ...
+ok 112 - a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+  ---
+  duration_ms: 1.859375
+  type: 'test'
+  ...
+ok 113 - ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+  ---
+  duration_ms: 0.712083
+  type: 'test'
+  ...
+ok 114 - SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+  ---
+  duration_ms: 4.959583
+  type: 'test'
+  ...
+ok 115 - stationary scope hits the first exposed target, cover wins before damage or a kill
+  ---
+  duration_ms: 30.763667
+  type: 'test'
+  ...
+ok 116 - marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+  ---
+  duration_ms: 17.388833
+  type: 'test'
+  ...
+ok 117 - lost sight, a hit and a kill cancel the glint before it fires
+  ---
+  duration_ms: 3.162041
+  type: 'test'
+  ...
+ok 118 - a crate, its raised lid and the ground are different contacts at either spawn
+  ---
+  duration_ms: 1.239
+  type: 'test'
+  ...
+ok 119 - only a shot actually passing the listener can be a near miss
+  ---
+  duration_ms: 0.192042
+  type: 'test'
+  ...
+ok 120 - a fresh trigger edge is never backdated across a slow frame, including a completed tap
+  ---
+  duration_ms: 8.39925
+  type: 'test'
+  ...
+ok 121 - firing and waiting restores the exact idle axis at each simulation rate
+  ---
+  duration_ms: 21.049792
+  type: 'test'
+  ...
+ok 122 - a shot interrupting the search hits the lid as presented on the previous tick
+  ---
+  duration_ms: 3.6445
+  type: 'test'
+  ...
+ok 123 - a threshold rounded within a nanosecond plays the latch only once
+  ---
+  duration_ms: 0.144333
+  type: 'test'
+  ...
+ok 124 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+  ---
+  duration_ms: 4.829875
+  type: 'test'
+  ...
+ok 125 - each pressed container has its own code and a valid check digit
+  ---
+  duration_ms: 1.008167
+  type: 'test'
+  ...
+ok 126 - case hinge accelerates and brakes without clipping the first or final pose
+  ---
+  duration_ms: 0.233917
+  type: 'test'
+  ...
+ok 127 - camera index updates leave off-camera shadow casters available
+  ---
+  duration_ms: 3.6745
+  type: 'test'
+  ...
+ok 128 - static shadow range cannot affect the camera, the sea or another light
+  ---
+  duration_ms: 2.779708
+  type: 'test'
+  ...
+ok 129 - a shadow map with low precision retains the complete geometry
+  ---
+  duration_ms: 0.467625
+  type: 'test'
+  ...
+ok 130 - the main port draw skips only offscreen blocks and preserves the static index
+  ---
+  duration_ms: 19.987583
+  type: 'test'
+  ...
+ok 131 - paired stays keep the same pins in both quality modes and sample the current viewport
+  ---
+  duration_ms: 135.011166
+  type: 'test'
+  ...
+ok 132 - only small, single-sample camera views omit subpixel fittings on shared pilot boats
+  ---
+  duration_ms: 0.954834
+  type: 'test'
+  ...
+ok 133 - the shadow pass keeps offscreen threats that still shade visible ground
+  ---
+  duration_ms: 0.884916
+  type: 'test'
+  ...
+ok 134 - sun frustum never clips an actor with a visible receiver in a moving camera
+  ---
+  duration_ms: 45.908916
+  type: 'test'
+  ...
+ok 135 - the three headlands close the channel horizon within the triangle and random budgets
+  ---
+  duration_ms: 208.815666
+  type: 'test'
+  ...
+ok 136 - diagonal slivers in the single-sample sun map keep all plausible pixel centres
+  ---
+  duration_ms: 498.410791
+  type: 'test'
+  ...
+ok 137 - the two pilot boats keep their shadow when only its far end reaches the camera
+  ---
+  duration_ms: 1.374791
+  type: 'test'
+  ...
+ok 138 - the inlet prepares in its own target and returns to a full mirrored mesh on fallback
+  ---
+  duration_ms: 25.154792
+  type: 'test'
+  ...
+ok 139 - first person sees the south quay shadow ease into open daylight
+  ---
+  duration_ms: 0.461417
+  type: 'test'
+  ...
+ok 140 - shadow volume agrees with a ray toward the sun on both banks
+  ---
+  duration_ms: 20.27175
+  type: 'test'
+  ...
+ok 141 - TL-07: a worker restart does not duplicate completed stages or reset the watchdog
+  ---
+  duration_ms: 0.727958
+  type: 'test'
+  ...
+ok 142 - TL-08: genuine progress renews only this player’s startup window
+  ---
+  duration_ms: 0.118583
+  type: 'test'
+  ...
+ok 143 - TL-08: preserve the complete raid clock after a slow start or a late join
+  ---
+  duration_ms: 0.129792
+  type: 'test'
+  ...
+ok 144 - TL-08: page stalled during first-frame setup may resume within the server grace period
+  ---
+  duration_ms: 30.499333
+  type: 'test'
+  ...
+ok 145 - J15: personal bearings respect both spawns and actual walking clearance, skip claimed targets and return to the exit
+  ---
+  duration_ms: 12.425583
+  type: 'test'
+  ...
+ok 146 - J15: each hinge carries a solid pilot seal, including the opposite bank
+  ---
+  duration_ms: 0.899083
+  type: 'test'
+  ...
+ok 147 - J15: a guard pack or ordinary case cannot silently start the seal. Partial searches, interruptions and racing the same lock
+  ---
+  duration_ms: 6.25575
+  type: 'test'
+  ...
+ok 148 - J15: a new selection is required after each sealed exchange, even if the offer was better
+  ---
+  duration_ms: 4.999458
+  type: 'test'
+  ...
+ok 149 - J15: responders investigate opposite sides for 12 seconds, never pulling a pursuer or revealing the carrier
+  ---
+  duration_ms: 4.811833
+  type: 'test'
+  ...
+ok 150 - J15: both banks are reachable with six pursuers and two reserve guards
+  ---
+  duration_ms: 36.494792
+  type: 'test'
+  ...
+ok 151 - J15: a solo search actually brings free guards to the lock once, only on completion
+  ---
+  duration_ms: 12.457709
+  type: 'test'
+  ...
+ok 152 - J15: following only the live turn arrow from each spawn gets within actual search range on both banks
+  ---
+  duration_ms: 66.437833
+  type: 'test'
+  ...
+ok 153 - J15: holding search in empty space cannot opt into a radio alarm on approach
+  ---
+  duration_ms: 1.181625
+  type: 'test'
+  ...
+ok 154 - J15: pressing forward and search together outside the radius never arms a seal
+  ---
+  duration_ms: 4.781375
+  type: 'test'
+  ...
+ok 155 - J16: the SR-5 bolt cannot conceal a scan or alarm on a seal or a guard pack
+  ---
+  duration_ms: 4.664334
+  type: 'test'
+  ...
+ok 156 - cover leaves the main road clear, and no crate or spawn is embedded
+  ---
+  duration_ms: 0.712583
+  type: 'test'
+  ...
+ok 157 - each player begins next to a cache, looking down the open lane to a guard and their far exit
+  ---
+  duration_ms: 1.928875
+  type: 'test'
+  ...
+ok 158 - players can walk to both exits, all spawns and all twelve caches without crossing obstacles
+  ---
+  duration_ms: 38.903334
+  type: 'test'
+  ...
+ok 159 - J17: delayed room discovery joins once with the original code and loadout
+  ---
+  duration_ms: 18.021125
+  type: 'test'
+  ...
+ok 160 - J17: closing during backoff cancels the next attempt
+  ---
+  duration_ms: 0.536375
+  type: 'test'
+  ...
+ok 161 - J17: an unresponsive retry shares the original deadline and late open is ignored
+  ---
+  duration_ms: 0.559542
+  type: 'test'
+  ...
+ok 162 - J17: a failed host creation is never replayed as an extra room
+  ---
+  duration_ms: 0.309375
+  type: 'test'
+  ...
+ok 163 - offline launcher serves the selected edition at the printed loopback address
+  ---
+  duration_ms: 194.171459
+  type: 'test'
+  ...
+ok 164 - the player pack opens on the handbook and supports seeking in a local clip
+  ---
+  duration_ms: 136.250834
+  type: 'test'
+  ...
+ok 165 - landscape is requested once on touch, releasing only owned fullscreen
+  ---
+  duration_ms: 1.513834
+  type: 'test'
+  ...
+ok 166 - missing, denied and late orientation APIs cannot trap the player
+  ---
+  duration_ms: 0.334917
+  type: 'test'
+  ...
+ok 167 - sorting and manual exchange persist for this raid through a fresh snapshot and new loot
+  ---
+  duration_ms: 1.553292
+  type: 'test'
+  ...
+ok 168 - the displayed item keeps its real slot and offer revision, even after rearrangement
+  ---
+  duration_ms: 0.497958
+  type: 'test'
+  ...
+ok 169 - one hundred repeatable, screened deployments with reachable goals and no random loot drift
+  ---
+  duration_ms: 99.056334
+  type: 'test'
+  ...
+ok 170 - advancing encounters patrols at varying distances with no teleport or damage before contact
+  ---
+  duration_ms: 189.2275
+  type: 'test'
+  ...
+ok 171 - recent scene rate uses receipts, retains a long interval and clears between attempts
+  ---
+  duration_ms: 0.98225
+  type: 'test'
+  ...
+ok 172 - treatment hints require a new local press, clear on changes and never promise HP
+  ---
+  duration_ms: 0.468458
+  type: 'test'
+  ...
+ok 173 - TL-05: slow-frame pose sampling leaves the simulation clock and ammunition untouched
+  ---
+  duration_ms: 1240.122
+  type: 'test'
+  ...
+ok 174 - TL-05: a stall cannot replay an old withdrawal over a full magazine or another shot
+  ---
+  duration_ms: 0.233666
+  type: 'test'
+  ...
+ok 175 - TL-05: presentation never rewinds after a slow frame and resets on a second reload
+  ---
+  duration_ms: 0.107167
+  type: 'test'
+  ...
+ok 176 - TL-05: a marginal withdrawal followed by a long frame proceeds to insertion
+  ---
+  duration_ms: 0.06375
+  type: 'test'
+  ...
+ok 177 - TL-05: the last rendered magazine has a bounded handoff, including a partial refill
+  ---
+  duration_ms: 0.219375
+  type: 'test'
+  ...
+ok 178 - TL-05: firing, sprint, ADS, healing, searching or entering the exit always wins
+  ---
+  duration_ms: 0.191541
+  type: 'test'
+  ...
+ok 179 - TL-07: a late withdrawal keeps both counters together until insertion
+  ---
+  duration_ms: 0.281667
+  type: 'test'
+  ...
+ok 180 - TL-07: a stalled reload frame cannot hold the HUD over a new action or forever
+  ---
+  duration_ms: 0.358542
+  type: 'test'
+  ...
+ok 181 - source checksums update only the named files and leave a failed batch intact
+  ---
+  duration_ms: 1515.673292
+  type: 'test'
+  ...
+ok 182 - frame selection follows the 30 fps capture clock and current simulation events
+  ---
+  duration_ms: 987.527375
+  type: 'test'
+  ...
+ok 183 - design lookup pairs existing gear with motion and reads this checkout from any directory
+  ---
+  duration_ms: 676.198625
+  type: 'test'
+  ...
+ok 184 - published decision notes link to real local evidence and remain discoverable
+  ---
+  duration_ms: 76.665583
+  type: 'test'
+  ...
+ok 185 - J18: a damaged record cannot remove good deposits, recoverable settings or valid outcomes
+  ---
+  duration_ms: 3.108541
+  type: 'test'
+  ...
+ok 186 - J18: previous records remain summaries, match receipts cannot re-credit a warehouse
+  ---
+  duration_ms: 0.751458
+  type: 'test'
+  ...
+ok 187 - J18: a stale invitation tab saving settings merges a newer ledger, including pending local results
+  ---
+  duration_ms: 2.100333
+  type: 'test'
+  ...
+ok 188 - TL-05: auto detects CPU adapters accepted by WebGL and preserves an explicit detail choice
+  ---
+  duration_ms: 2.300208
+  type: 'test'
+  ...
+ok 189 - TL-05: auto retains full detail and MSAA with a hardware adapter
+  ---
+  duration_ms: 0.252458
+  type: 'test'
+  ...
+ok 190 - TL-07: pending work never blocks on a fence and is released on exit
+  ---
+  duration_ms: 0.115125
+  type: 'test'
+  ...
+ok 191 - TL-05: high density rendering must be opt-in, capped per side and by area
+  ---
+  duration_ms: 0.212625
+  type: 'test'
+  ...
+ok 192 - TL-05: the faster warm submission sets the fallback, independent of the adapter name
+  ---
+  duration_ms: 0.058375
+  type: 'test'
+  ...
+ok 193 - TL-05: expensive generic WebGL retains the requested setting and releases probe resources
+  ---
+  duration_ms: 112.329292
+  type: 'test'
+  ...
+ok 194 - TL-07: sustained load affects only full-detail automatic scene pixels
+  ---
+  duration_ms: 1.436
+  type: 'test'
+  ...
+ok 195 - TL-07: pause, rotation, ADS and live shots do not trigger a resize
+  ---
+  duration_ms: 0.651292
+  type: 'test'
+  ...
+ok 196 - range drill gives time to inspect. No loot, return fire, training flag in a room or invisible first shot
+  ---
+  duration_ms: 10.496792
+  type: 'test'
+  ...
+ok 197 - a clean three-shot drill ends on the last contact. A restart restores the same targets
+  ---
+  duration_ms: 1.46425
+  type: 'test'
+  ...
+ok 198 - per-weapon range totals account for every burst, single shot and miss
+  ---
+  duration_ms: 1.145583
+  type: 'test'
+  ...
+ok 199 - cover practice uses the live wall. A broken lock needs real occlusion, not just a hit or a turn
+  ---
+  duration_ms: 4.3485
+  type: 'test'
+  ...
+ok 200 - a direct kill is recorded but never credited with a break in line of sight
+  ---
+  duration_ms: 2.018583
+  type: 'test'
+  ...
+ok 201 - fast room frames share an observed stride, turn locally and finish at the received pose
+  ---
+  duration_ms: 6.82325
+  type: 'test'
+  ...
+ok 202 - a regular 20 Hz lateral stride keeps moving between updates and stops without overshoot
+  ---
+  duration_ms: 14.389375
+  type: 'test'
+  ...
+ok 203 - a backlog after a network stall cannot add the previous stride to the correction
+  ---
+  duration_ms: 0.122417
+  type: 'test'
+  ...
+ok 204 - no old step on a slow frame, reduced motion, death, stall, reset or change of target
+  ---
+  duration_ms: 0.5035
+  type: 'test'
+  ...
+ok 205 - no interpolated pose inside the spawn case or another operator
+  ---
+  duration_ms: 0.12925
+  type: 'test'
+  ...
+ok 206 - both sides of a 30 Hz simulation retain their target, hit zone, cover and bounded sight error
+  ---
+  duration_ms: 136.707291
+  type: 'test'
+  ...
+ok 207 - J4: both sides receive the same dispatch, without a private route or a second target
+  ---
+  duration_ms: 2505.346708
+  type: 'test'
+  ...
+ok 208 - J5: missing and cancelled rooms reject joins cleanly
+  ---
+  duration_ms: 10.214083
+  type: 'test'
+  ...
+ok 209 - J4: a third player cannot join an active room, stale movement stops
+  ---
+  duration_ms: 883.000792
+  type: 'test'
+  ...
+ok 210 - J4: shared loot, host drops, second player fires, crosses the port and extracts
+  ---
+  duration_ms: 12962.072583
+  type: 'test'
+  ...
+ok 211 - J4: both players see the selected weapon, single shot and swap from the same server tick
+  ---
+  duration_ms: 888.81375
+  type: 'test'
+  ...
+ok 212 - a quick tap leaves one pending shot, never a held burst between room packets
+  ---
+  duration_ms: 466.083167
+  type: 'test'
+  ...
+ok 213 - J4: preparation messages never start the raid or queue an early shot
+  ---
+  duration_ms: 1085.249708
+  type: 'test'
+  ...
+ok 214 - J4: opening a guard pack reaches both clients without sending responder orders
+  ---
+  duration_ms: 3869.0345
+  type: 'test'
+  ...
+ok 215 - J15: both sockets receive the same eastern alarm, only its opener receives the chart
+  ---
+  duration_ms: 6327.411459
+  type: 'test'
+  ...
+ok 216 - J17: only an exact local invitation carries a room code, no identity or game parameters
+  ---
+  duration_ms: 0.617
+  type: 'test'
+  ...
+ok 217 - J1: fresh match → search → guard down → run → extract, 30 and 60 Hz
+  ---
+  duration_ms: 249.830292
+  type: 'test'
+  ...
+ok 218 - J2: releasing, moving away or switching sources cancels the search
+  ---
+  duration_ms: 0.862667
+  type: 'test'
+  ...
+ok 219 - J2: six items fill the bag without consuming a seventh source
+  ---
+  duration_ms: 0.724542
+  type: 'test'
+  ...
+ok 220 - J2: only the assigned exit with loot counts, leaving resets progress
+  ---
+  duration_ms: 19.994209
+  type: 'test'
+  ...
+ok 221 - J3: aimed shots resolve nearest target, head bonus and searchable remains
+  ---
+  duration_ms: 26.730208
+  type: 'test'
+  ...
+ok 222 - J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout
+  ---
+  duration_ms: 2.577792
+  type: 'test'
+  ...
+ok 223 - J3: keep the rifle down across held treatment without spending a kit early
+  ---
+  duration_ms: 3.090459
+  type: 'test'
+  ...
+ok 224 - J3: a queued switch or the last kit ends the treatment pose without a stray round
+  ---
+  duration_ms: 0.562708
+  type: 'test'
+  ...
+ok 225 - J3: sight, projectiles and movement respect the same solid cover
+  ---
+  duration_ms: 1.121417
+  type: 'test'
+  ...
+ok 226 - J3: stationary player gets a grace period, warning, damage and a single death
+  ---
+  duration_ms: 16.602666
+  type: 'test'
+  ...
+ok 227 - J3: timeout wins at the hard deadline even with loot in hand
+  ---
+  duration_ms: 19.195458
+  type: 'test'
+  ...
+ok 228 - J4: two players cannot claim the same cache, remaining player can extract
+  ---
+  duration_ms: 1.138917
+  type: 'test'
+  ...
+ok 229 - J3: a fatal hit during treatment interrupts just the active dressing
+  ---
+  duration_ms: 5.756875
+  type: 'test'
+  ...
+ok 230 - J4: PvP damage and one-time kill accounting, dead player cannot act
+  ---
+  duration_ms: 2.925834
+  type: 'test'
+  ...
+ok 231 - J4: five-second PvP grace protects both clients while AI targets are live
+  ---
+  duration_ms: 16.508459
+  type: 'test'
+  ...
+ok 232 - J4: moving across the lane evades a stale aim, correcting the aim scores a hit
+  ---
+  duration_ms: 2.646292
+  type: 'test'
+  ...
+ok 233 - Movement is normalized, respects facing, ADS and boundaries
+  ---
+  duration_ms: 1.171959
+  type: 'test'
+  ...
+ok 234 - Seeded replays match, events have increasing IDs and expire
+  ---
+  duration_ms: 15.680166
+  type: 'test'
+  ...
+ok 235 - case clears its clasps before pickup, reverses on release and grants no partial reward
+  ---
+  duration_ms: 2.758667
+  type: 'test'
+  ...
+ok 236 - two searches share the physical lid but progress belongs to each hand
+  ---
+  duration_ms: 0.405666
+  type: 'test'
+  ...
+ok 237 - conservative static batches preserve an aperture one pixel wide
+  ---
+  duration_ms: 194.071
+  type: 'test'
+  ...
+ok 238 - recoil uses the same ray depth as a new raster, without retaining a moving lid
+  ---
+  duration_ms: 23.872167
+  type: 'test'
+  ...
+ok 239 - a new eye, viewport, magnification or turn beyond the collar requires a new projection
+  ---
+  duration_ms: 12.923209
+  type: 'test'
+  ...
+ok 240 - late dock colour leaves opaque actors intact and precedes the sight blend
+  ---
+  duration_ms: 55.523833
+  type: 'test'
+  ...
+ok 241 - guard coverage resolves once against the pier and survives fresh and cached occlusion
+  ---
+  duration_ms: 6.411375
+  type: 'test'
+  ...
+ok 242 - inspection resolves the nearest kit, respects view offsets and leaves game buffers intact
+  ---
+  duration_ms: 56.288458
+  type: 'test'
+  ...
+ok 243 - stack shade changes only the held key light, preserving depth and local flash
+  ---
+  duration_ms: 21.4385
+  type: 'test'
+  ...
+ok 244 - clipping a lit kit across the eye plane preserves both sides of the diagonal
+  ---
+  duration_ms: 29.438791
+  type: 'test'
+  ...
+ok 245 - opaque equipment with heavy overlap matches drawing each triangle separately
+  ---
+  duration_ms: 28.773
+  type: 'test'
+  ...
+ok 246 - software edge pass softens corners once without smearing linework or modifying depth
+  ---
+  duration_ms: 5.910958
+  type: 'test'
+  ...
+ok 247 - edge blending is bit exact across every tail width and leaves padding untouched
+  ---
+  duration_ms: 19.00675
+  type: 'test'
+  ...
+ok 248 - the mirror clips submerged fragments before depth and preserves the main recoil cache
+  ---
+  duration_ms: 14.915166
+  type: 'test'
+  ...
+ok 249 - a heap growth inside a distant guard draw keeps the full scene bound for presentation
+  ---
+  duration_ms: 5.035875
+  type: 'test'
+  ...
+ok 250 - TL-04: route from every post to every cache and exit clears solid cover
+  ---
+  duration_ms: 33.6195
+  type: 'test'
+  ...
+ok 251 - TL-04: a sentry recruits both wings, closes distance and takes two sight lines
+  ---
+  duration_ms: 34.619958
+  type: 'test'
+  ...
+ok 252 - TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking
+  ---
+  duration_ms: 5.102292
+  type: 'test'
+  ...
+ok 253 - TL-04: two opponents generate distinct reports and departure cancels the right one
+  ---
+  duration_ms: 10.021959
+  type: 'test'
+  ...
+ok 254 - TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall
+  ---
+  duration_ms: 7.149833
+  type: 'test'
+  ...
+ok 255 - TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting
+  ---
+  duration_ms: 1.460542
+  type: 'test'
+  ...
+ok 256 - TL-04: two patrols meeting head-on slide around each other and living players
+  ---
+  duration_ms: 0.939458
+  type: 'test'
+  ...
+ok 257 - TL-04: the lead moves off its previous firing point between volleys
+  ---
+  duration_ms: 6.491458
+  type: 'test'
+  ...
+ok 258 - TL-04: a guard near the corner breaks sight during a reload and reappears
+  ---
+  duration_ms: 9.013667
+  type: 'test'
+  ...
+ok 259 - TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again
+  ---
+  duration_ms: 15.326417
+  type: 'test'
+  ...
+ok 260 - TL-04: bodies out of play do not suppress the guard or raise a weapon
+  ---
+  duration_ms: 0.151666
+  type: 'test'
+  ...
+ok 261 - TL-04: sentries route and slide around low cases without changing player sight or search
+  ---
+  duration_ms: 21.038417
+  type: 'test'
+  ...
+ok 262 - TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet
+  ---
+  duration_ms: 70.80625
+  type: 'test'
+  ...
+ok 263 - TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight
+  ---
+  duration_ms: 0.673959
+  type: 'test'
+  ...
+ok 264 - operators slide around both spawn cases while the centre lane stays open
+  ---
+  duration_ms: 17.170708
+  type: 'test'
+  ...
+ok 265 - radio requires sight and a second guard. A stale report cannot speak for a new recruit
+  ---
+  duration_ms: 0.28325
+  type: 'test'
+  ...
+ok 266 - simultaneous radio reports address only their own player. Leaving also cancels pending speech
+  ---
+  duration_ms: 14.683291
+  type: 'test'
+  ...
+ok 267 - a pack seal sounds only on a successful search and never reports a player position
+  ---
+  duration_ms: 2.374167
+  type: 'test'
+  ...
+ok 268 - the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank
+  ---
+  duration_ms: 0.262459
+  type: 'test'
+  ...
+ok 269 - a held crate search cannot open an adjacent guard pack even when the meeting point changes
+  ---
+  duration_ms: 1.447
+  type: 'test'
+  ...
+ok 270 - a second operator picking up a contested crate cannot trigger a pack for the other player
+  ---
+  duration_ms: 1.947916
+  type: 'test'
+  ...
+ok 271 - J16: all three guards lower the weapon, step out of a blocked lane and reacquire
+  ---
+  duration_ms: 1.654958
+  type: 'test'
+  ...
+ok 272 - J16: a frozen bearing or a lost target cannot fire through the squad
+  ---
+  duration_ms: 0.324875
+  type: 'test'
+  ...
+ok 273 - J16: no route cancels a burst, dead or more distant teammates do not block
+  ---
+  duration_ms: 0.151458
+  type: 'test'
+  ...
+ok 274 - J16: an incoming round from beyond earshot gives a bearing, never an instant lock
+  ---
+  duration_ms: 0.506292
+  type: 'test'
+  ...
+ok 275 - J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing
+  ---
+  duration_ms: 0.517042
+  type: 'test'
+  ...
+ok 276 - solo standard opens the post before its first shot and the wall breaks its lock
+  ---
+  duration_ms: 10.666167
+  type: 'test'
+  ...
+ok 277 - a shot can skim the curved helmet even inside its bounding box
+  ---
+  duration_ms: 3.383
+  type: 'test'
+  ...
+ok 278 - the server eases a guard into the cheek weld and out on reload
+  ---
+  duration_ms: 4.170917
+  type: 'test'
+  ...
+ok 279 - two pairs after searching the first case leave both packs available
+  ---
+  duration_ms: 65.304917
+  type: 'test'
+  ...
+ok 280 - a solo operator sees both posts and needs a deliberate second bearing
+  ---
+  duration_ms: 6.639334
+  type: 'test'
+  ...
+ok 281 - the advancing raider straightens under the raised stock at arm’s reach
+  ---
+  duration_ms: 35.275666
+  type: 'test'
+  ...
+ok 282 - a second player can aim at the lowered visor from either side, but not the space above it
+  ---
+  duration_ms: 2.846167
+  type: 'test'
+  ...
+ok 283 - a shot interrupting a pack search leaves from the displayed eye, including a turn or swap
+  ---
+  duration_ms: 0.415584
+  type: 'test'
+  ...
+1..283
+# tests 283
+# pass 283
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30613.85125

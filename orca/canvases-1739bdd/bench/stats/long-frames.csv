@@ -1,0 +1,4 @@
+﻿profile,trial,file,start_ms,duration_ms,blocking_ms,id
+fixColdA,3,auto-2.json,3813.2,63.80000019073486,7.5,5
+fixColdA,3,auto-2.json,3905.5,65.7999997138977,0,6
+fixColdA,3,auto-2.json,3971.4,67,13.9,7

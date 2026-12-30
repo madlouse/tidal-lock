@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_number": 40,
+  "head_sha": "1739bdda6b652b6bccaa262cc73f46c7764caee5",
+  "branch": "orca/I40",
+  "passed": true,
+  "verified_at": "2026-12-30T14:20:17.186304+00:00",
+  "scope_expanded": false,
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "src/actors.js",
+    "src/kit/effects.js",
+    "tests/actors.test.js"
+  ],
+  "terminal_state": "PASSED",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "src/actors.js,src/kit/effects.js,tests/actors.test.js,artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/sim.js,src/controls.js,src/quality.js,src/render.js,src/display.js,public/**,scripts/**,playwright.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "src/actors.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "src/kit/effects.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/actors.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/actors.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/kit/effects.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/actors.test.js tests/quality.test.js tests/loading.test.js tests/gunplay.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-reticle.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-kit.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm test",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0
+    }
+  ]
+}

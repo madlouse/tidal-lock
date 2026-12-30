@@ -1,0 +1,14 @@
+release-incident eligible 1 at mark 1
+narrow 1 12
+near_in_window 1 12
+right 1 12
+literal 1 6
+literal_in_window 1 6
+peak in similar cases 138.6
+candidate eligible 25 at mark 18
+narrow 3 21
+near_in_window 3 21
+right 2 14
+literal 0 0
+literal_in_window 0 0
+peak in similar cases 9.9

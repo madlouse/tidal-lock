@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: TL-05: returning to the shoulder after a first-person run forgets both old footprints
+ok 1 - TL-05: returning to the shoulder after a first-person run forgets both old footprints
+  ---
+  duration_ms: 177.435958
+  type: 'test'
+  ...
+# Subtest: TL-05: a lethal hit takes the muzzle off line before the carrier lands
+ok 2 - TL-05: a lethal hit takes the muzzle off line before the carrier lands
+  ---
+  duration_ms: 22.947583
+  type: 'test'
+  ...
+# Subtest: TL-05: a guard losing a magazine or a raised weapon has no single-frame snap
+ok 3 - TL-05: a guard losing a magazine or a raised weapon has no single-frame snap
+  ---
+  duration_ms: 11.076417
+  type: 'test'
+  ...
+# Subtest: TL-05: a patrol glance settles into aim and returns without snapping on radio state changes
+ok 4 - TL-05: a patrol glance settles into aim and returns without snapping on radio state changes
+  ---
+  duration_ms: 14.99975
+  type: 'test'
+  ...
+# TL-05 combat scene graph triangles { normal: 687910, low: 188767 }
+# Subtest: TL-05: centered ADS, stable combat transforms and clean disposal in both quality modes
+ok 5 - TL-05: centered ADS, stable combat transforms and clean disposal in both quality modes
+  ---
+  duration_ms: 172.560834
+  type: 'test'
+  ...
+# Subtest: TL-05: leaving one raid releases its warmed sprites without disturbing another scene
+ok 6 - TL-05: leaving one raid releases its warmed sprites without disturbing another scene
+  ---
+  duration_ms: 85.333333
+  type: 'test'
+  ...
+# Subtest: TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals
+ok 7 - TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals
+  ---
+  duration_ms: 73.511958
+  type: 'test'
+  ...
+# Subtest: TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame
+ok 8 - TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame
+  ---
+  duration_ms: 35.482958
+  type: 'test'
+  ...
+# Subtest: TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy
+ok 9 - TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy
+  ---
+  duration_ms: 140.430875
+  type: 'test'
+  ...
+# TL-07 low 4608 reload schedules, 632 withdrawals visible beyond 450 ms
+# TL-07 full 4608 reload schedules, 632 withdrawals visible beyond 450 ms
+# Subtest: TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill
+ok 10 - TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill
+  ---
+  duration_ms: 139.219541
+  type: 'test'
+  ...
+# Subtest: TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight
+ok 11 - TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight
+  ---
+  duration_ms: 11.392625
+  type: 'test'
+  ...
+# Subtest: J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane
+ok 12 - J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane
+  ---
+  duration_ms: 8.081208
+  type: 'test'
+  ...
+# Subtest: only three valid selections, stable loadouts, server fixes both players to the same difficulty
+ok 13 - only three valid selections, stable loadouts, server fixes both players to the same difficulty
+  ---
+  duration_ms: 3.003708
+  type: 'test'
+  ...
+# Subtest: held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+ok 14 - held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+  ---
+  duration_ms: 8.866667
+  type: 'test'
+  ...
+# Subtest: switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+ok 15 - switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+  ---
+  duration_ms: 0.6375
+  type: 'test'
+  ...
+# Subtest: last selection wins and a weapon stays down until treatment completes
+ok 16 - last selection wins and a weapon stays down until treatment completes
+  ---
+  duration_ms: 0.5815
+  type: 'test'
+  ...
+# Subtest: a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+ok 17 - a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+  ---
+  duration_ms: 0.734792
+  type: 'test'
+  ...
+# Subtest: ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+ok 18 - ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+  ---
+  duration_ms: 1.188667
+  type: 'test'
+  ...
+# Subtest: SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+ok 19 - SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+  ---
+  duration_ms: 0.811958
+  type: 'test'
+  ...
+# Subtest: stationary scope hits the first exposed target, cover wins before damage or a kill
+ok 20 - stationary scope hits the first exposed target, cover wins before damage or a kill
+  ---
+  duration_ms: 6.304583
+  type: 'test'
+  ...
+# Subtest: marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+ok 21 - marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+  ---
+  duration_ms: 7.449417
+  type: 'test'
+  ...
+# Subtest: lost sight, a hit and a kill cancel the glint before it fires
+ok 22 - lost sight, a hit and a kill cancel the glint before it fires
+  ---
+  duration_ms: 3.170083
+  type: 'test'
+  ...
+# Subtest: a crate, its raised lid and the ground are different contacts at either spawn
+ok 23 - a crate, its raised lid and the ground are different contacts at either spawn
+  ---
+  duration_ms: 1.956667
+  type: 'test'
+  ...
+# Subtest: only a shot actually passing the listener can be a near miss
+ok 24 - only a shot actually passing the listener can be a near miss
+  ---
+  duration_ms: 0.079583
+  type: 'test'
+  ...
+# Subtest: a fresh trigger edge is never backdated across a slow frame, including a completed tap
+ok 25 - a fresh trigger edge is never backdated across a slow frame, including a completed tap
+  ---
+  duration_ms: 4.313375
+  type: 'test'
+  ...
+# Subtest: firing and waiting restores the exact idle axis at each simulation rate
+ok 26 - firing and waiting restores the exact idle axis at each simulation rate
+  ---
+  duration_ms: 9.083792
+  type: 'test'
+  ...
+# Subtest: a shot interrupting the search hits the lid as presented on the previous tick
+ok 27 - a shot interrupting the search hits the lid as presented on the previous tick
+  ---
+  duration_ms: 4.942958
+  type: 'test'
+  ...
+# Subtest: a threshold rounded within a nanosecond plays the latch only once
+ok 28 - a threshold rounded within a nanosecond plays the latch only once
+  ---
+  duration_ms: 0.168875
+  type: 'test'
+  ...
+# Subtest: J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+ok 29 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+  ---
+  duration_ms: 2.52075
+  type: 'test'
+  ...
+# (node:2246) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: TL-07: a worker restart does not duplicate completed stages or reset the watchdog
+ok 30 - TL-07: a worker restart does not duplicate completed stages or reset the watchdog
+  ---
+  duration_ms: 0.62225
+  type: 'test'
+  ...
+# Subtest: TL-08: genuine progress renews only this player’s startup window
+ok 31 - TL-08: genuine progress renews only this player’s startup window
+  ---
+  duration_ms: 0.11325
+  type: 'test'
+  ...
+# Subtest: TL-08: preserve the complete raid clock after a slow start or a late join
+ok 32 - TL-08: preserve the complete raid clock after a slow start or a late join
+  ---
+  duration_ms: 0.122583
+  type: 'test'
+  ...
+# Subtest: TL-08: page stalled during first-frame setup may resume within the server grace period
+ok 33 - TL-08: page stalled during first-frame setup may resume within the server grace period
+  ---
+  duration_ms: 8.963583
+  type: 'test'
+  ...
+# Subtest: TL-05: auto detects CPU adapters accepted by WebGL and preserves an explicit detail choice
+ok 34 - TL-05: auto detects CPU adapters accepted by WebGL and preserves an explicit detail choice
+  ---
+  duration_ms: 1.770541
+  type: 'test'
+  ...
+# Subtest: TL-05: auto retains full detail and MSAA with a hardware adapter
+ok 35 - TL-05: auto retains full detail and MSAA with a hardware adapter
+  ---
+  duration_ms: 0.174292
+  type: 'test'
+  ...
+# Subtest: TL-07: pending work never blocks on a fence and is released on exit
+ok 36 - TL-07: pending work never blocks on a fence and is released on exit
+  ---
+  duration_ms: 0.096667
+  type: 'test'
+  ...
+# Subtest: TL-05: high density rendering must be opt-in, capped per side and by area
+ok 37 - TL-05: high density rendering must be opt-in, capped per side and by area
+  ---
+  duration_ms: 0.195
+  type: 'test'
+  ...
+# Subtest: TL-05: the faster warm submission sets the fallback, independent of the adapter name
+ok 38 - TL-05: the faster warm submission sets the fallback, independent of the adapter name
+  ---
+  duration_ms: 0.0575
+  type: 'test'
+  ...
+# Subtest: TL-05: expensive generic WebGL retains the requested setting and releases probe resources
+ok 39 - TL-05: expensive generic WebGL retains the requested setting and releases probe resources
+  ---
+  duration_ms: 101.987
+  type: 'test'
+  ...
+# Subtest: TL-07: sustained load affects only full-detail automatic scene pixels
+ok 40 - TL-07: sustained load affects only full-detail automatic scene pixels
+  ---
+  duration_ms: 0.768458
+  type: 'test'
+  ...
+# Subtest: TL-07: pause, rotation, ADS and live shots do not trigger a resize
+ok 41 - TL-07: pause, rotation, ADS and live shots do not trigger a resize
+  ---
+  duration_ms: 0.304875
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 991.375791
+

@@ -1,0 +1,122 @@
+{
+  "base": "c4329b19dffee84de047e5730a7da509bb246fb8",
+  "tree": "cb0d0ff7a7595b88226712f49aa77aeedcf68813",
+  "commands": [
+    {
+      "id": "red",
+      "command": "node --test --test-name-pattern='leaving one raid' tests/actors.test.js",
+      "status": 1,
+      "expected": 1,
+      "seconds": 0.29,
+      "summary": [
+        "# tests 1",
+        "# pass 0",
+        "# fail 1",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ]
+    },
+    {
+      "id": "green",
+      "command": "node --test --test-name-pattern='leaving one raid' tests/actors.test.js",
+      "status": 0,
+      "expected": 0,
+      "seconds": 0.29,
+      "summary": [
+        "# tests 1",
+        "# pass 1",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ]
+    },
+    {
+      "id": "step1",
+      "command": "node --check src/actors.js",
+      "status": 0,
+      "expected": 0,
+      "seconds": 0.02,
+      "summary": []
+    },
+    {
+      "id": "step2",
+      "command": "node --check src/kit/effects.js",
+      "status": 0,
+      "expected": 0,
+      "seconds": 0.02,
+      "summary": []
+    },
+    {
+      "id": "step3",
+      "command": "node --test tests/actors.test.js tests/quality.test.js tests/loading.test.js tests/gunplay.test.js",
+      "status": 0,
+      "expected": 0,
+      "seconds": 1.02,
+      "summary": [
+        "# tests 41",
+        "# pass 41",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ]
+    },
+    {
+      "id": "step4",
+      "command": "node scripts/check-reticle.mjs",
+      "status": 0,
+      "expected": 0,
+      "seconds": 2.24,
+      "summary": []
+    },
+    {
+      "id": "step5",
+      "command": "node scripts/check-kit.mjs",
+      "status": 0,
+      "expected": 0,
+      "seconds": 1.94,
+      "summary": []
+    },
+    {
+      "id": "step6",
+      "command": "node scripts/checksums.mjs",
+      "status": 0,
+      "expected": 0,
+      "seconds": 0.31,
+      "summary": []
+    },
+    {
+      "id": "step7",
+      "command": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "status": 0,
+      "expected": 0,
+      "seconds": 0.24,
+      "summary": []
+    },
+    {
+      "id": "step8",
+      "command": "npm test",
+      "status": 0,
+      "expected": 0,
+      "seconds": 30.79,
+      "summary": [
+        "# tests 283",
+        "# pass 283",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ]
+    },
+    {
+      "id": "step9",
+      "command": "npm run build",
+      "status": 0,
+      "expected": 0,
+      "seconds": 0.86,
+      "summary": []
+    }
+  ]
+}

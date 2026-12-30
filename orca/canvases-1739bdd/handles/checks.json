@@ -1,0 +1,48 @@
+[
+  {
+    "stage": "lobby",
+    "held": 0,
+    "documents": 2,
+    "nodes": 209,
+    "jsEventListeners": 51,
+    "groups": {},
+    "detached": 0
+  },
+  {
+    "stage": "retained",
+    "held": 3,
+    "documents": 2,
+    "nodes": 285,
+    "jsEventListeners": 74,
+    "groups": {
+      "DIV planActions finalActions count=2": {
+        "roots": 3,
+        "retained": 12
+      }
+    },
+    "detached": 3
+  },
+  {
+    "stage": "partial",
+    "held": 2,
+    "documents": 2,
+    "nodes": 278,
+    "jsEventListeners": 72,
+    "groups": {
+      "DIV planActions finalActions count=2": {
+        "roots": 2,
+        "retained": 8
+      }
+    },
+    "detached": 2
+  },
+  {
+    "stage": "released",
+    "held": 0,
+    "documents": 2,
+    "nodes": 264,
+    "jsEventListeners": 68,
+    "groups": {},
+    "detached": 0
+  }
+]

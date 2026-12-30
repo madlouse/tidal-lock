@@ -1,0 +1,13 @@
+direct button events 0 page time origins 1
+observer 349 0.1
+runs 151 active 1811.129 max clock delta 4.1
+all 151 120.06 119.708 10.1 10.3 24.5 0 84 55 151 110.503
+first 78 120.062 119.708 10.1 10.3 24.5 0 46 30 78 111.154
+block1 52 120.047 119.708 10.1 10.3 24.5 0 27 18 52 109.057
+third 73 120.058 119.905 10.1 10.3 21.9 0 38 25 73 109.426
+block2 49 120.068 119.948 10 10.3 21.2 0 28 18 49 111.406
+block3 50 120.065 119.982 10.1 10.3 21.9 0 29 19 50 116.347
+alerts 0 []
+Q peak 16.1 swap 37 left 44
+task overlaps 151 Counter({'entry': 151}) 6.8
+thermal checks 32 32 lock True

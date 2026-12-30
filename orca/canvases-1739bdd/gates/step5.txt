@@ -1,0 +1,63 @@
+arms 836928 bytes fe323a809f2fff081ba4ed67b800ee78badd68b3cabd7fff8f9f07941a9fb938
+rig pinched poses 143 pull mm 82
+rig ar glove mm -1.04 -1.58 -2.20
+rig smg glove mm -1.14 -1.34 -2.20
+rig sr glove mm -1.22 -2.20 -2.66
+rig 962668 bytes 332800 triangles a81db7c5665924cc5f2e61f606d4f1fc0c65f818adad037606953da2219a600d
+operator ar pack at rest 0.004529840891493109 fall ShoeR 395 0.0009999999999999454 boot maximum gap 0.001502025365829468
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+sentry ar pack at rest 0.004539771009172522 fall ShoeR 395 0.0009999999999999315 boot maximum gap 0.001502025365829468
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+signal ar pack at rest 0.004539771009172522 fall ShoeR 395 0.0009999999999999315 boot maximum gap 0.001502025365829468
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+raider smg pack at rest 0.0013271333490217085 fall ShoeL 399 0.0009999999999999037 boot maximum gap 0.001502025365829468
+watch shin scales 1.000 1.000 arm max 1.000 heel minimum 0.0010 fallen bottom 0.0010
+marksman sr pack at rest 0.0022300831430642487 fall ShoeR 400 0.0009999999999998344 boot maximum gap 0.001502025365829468
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+operator smg pack at rest 0.004529840891493109 fall ShoeR 395 0.0009999999999999454 boot maximum gap 0.001502025365829468
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+operator sr pack at rest 0.004529840891493109 fall ShoeR 395 0.0009999999999999454 boot maximum gap 0.001502025365829468
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+Equipment framing 212 frames
+armsField 324120 bytes 5114974ab8d036cc5bdd845ea46d4619a857ab006c03d1e0e3d02810ba812992
+field pinched poses 143 pull mm 82
+field ar glove mm -0.41 -1.88 -1.88
+field smg glove mm -0.11 -1.19 -1.19
+field sr glove mm -1.19 -2.43 -2.78
+field 253432 bytes 94918 triangles d04251888cd070ece6be8b27033d1b7f8911d5f7f8b677a51bc4ad56d0906a2e
+operator ar pack at rest 0.004165898001936452 fall ShoeR 395 0.0009999999999999037 boot maximum gap 0.0015076282024383547
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+sentry ar pack at rest 0.004175777450972862 fall ShoeR 400 0.0009999999999999176 boot maximum gap 0.0015076282024383547
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+signal ar pack at rest 0.004175777450972862 fall ShoeR 400 0.0009999999999999176 boot maximum gap 0.0015076282024383547
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+raider smg pack at rest 0.0013279946732034642 fall ShoeL 401 0.000999999999999876 boot maximum gap 0.0015076282024383547
+watch shin scales 1.000 1.000 arm max 1.000 heel minimum 0.0010 fallen bottom 0.0010
+marksman sr pack at rest 0.002228925103602064 fall ShoeR 400 0.0009999999999998344 boot maximum gap 0.0015076282024383547
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+operator smg pack at rest 0.004165898001936452 fall ShoeR 395 0.0009999999999999037 boot maximum gap 0.0015076282024383547
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+operator sr pack at rest 0.004165898001936452 fall ShoeR 395 0.0009999999999999037 boot maximum gap 0.0015076282024383547
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+All LODs: 2553964 bytes, increase 1247956
+armsFar 83088 bytes 4f798966939b90738b5793af6d8bddb98829654d268bd8bf4ca6955c623bd901
+far pinched poses 143 pull mm 82
+far ar glove mm 6.18 -1.58 -3.96
+far smg glove mm 4.42 1.54 0.00
+far sr glove mm 6.86 -1.91 -2.01
+far 93728 bytes 21876 triangles 06a5e014a08b7bb6b4b87777240b043321be5c2261b09f01c18572baa03cfa5d
+operator ar pack at rest 0.004170463126152213 fall ShoeR 403 0.0009999999999999037 boot maximum gap 0.003994907677173615
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+sentry ar pack at rest 0.004180343154952415 fall ShoeR 400 0.0009999999999999315 boot maximum gap 0.003994907677173615
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+signal ar pack at rest 0.004180343154952415 fall ShoeR 400 0.0009999999999999315 boot maximum gap 0.003994907677173615
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+raider smg pack at rest 0.0002468207517940524 fall Pack 407 0.0002468207517940524 boot maximum gap 0.003994907677173615
+watch shin scales 1.000 1.000 arm max 1.000 heel minimum 0.0010 fallen bottom 0.0002
+marksman sr pack at rest 0.0011497705458365648 fall ShoeR 400 0.0009999999999998344 boot maximum gap 0.003994907677173615
+watch shin scales 1.000 1.000 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+operator smg pack at rest 0.004170463126152213 fall ShoeR 403 0.0009999999999999037 boot maximum gap 0.003994907677173615
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+operator sr pack at rest 0.004170463126152213 fall ShoeR 403 0.0009999999999999037 boot maximum gap 0.003994907677173615
+operator shin scales 1.000 1.009 arm max 1.002 heel minimum 0.0010 fallen bottom 0.0010
+

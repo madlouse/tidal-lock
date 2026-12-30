@@ -1,0 +1,6 @@
+30 field 1.7777777777777777 726 rays, 15 transitions
+30 field 0.5625 726 rays, 16 transitions
+30 near 1.7777777777777777 726 rays, 15 transitions
+30 near 0.5625 726 rays, 16 transitions
+2904 frames with a visible rig, centre clear
+

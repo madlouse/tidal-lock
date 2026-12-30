@@ -1,0 +1,32 @@
+[
+  {
+    "when": "2026-12-30T14:16:31.382Z",
+    "lock": true,
+    "therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+    "when": "2026-12-30T14:16:32.710Z",
+    "lock": true,
+    "therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+    "when": "2026-12-30T14:17:08.080Z",
+    "lock": true,
+    "therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+    "when": "2026-12-30T14:17:52.723Z",
+    "lock": true,
+    "therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+    "when": "2026-12-30T14:18:42.287Z",
+    "lock": true,
+    "therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+    "when": "2026-12-30T14:19:25.132Z",
+    "lock": true,
+    "therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+]

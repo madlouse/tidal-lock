@@ -1,0 +1,653 @@
+[
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 27,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 28,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 29,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 30,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 31,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 32,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 37,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 42,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 49,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 50,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 51,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 52,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 63,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "fine",
+    "n": 70,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 40,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 41,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 42,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 43,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 44,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 45,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 46,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 47,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "fine",
+    "n": 48,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 31,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 32,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 33,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 34,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 35,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 83,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 84,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "fine",
+    "n": 85,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 27,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 28,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 29,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 30,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 31,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 32,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 37,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 42,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 49,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 50,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 51,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 52,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 63,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "pressure",
+    "quality": "default",
+    "n": 70,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 40,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 41,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 42,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 43,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 44,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 45,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 46,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 47,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "boarding",
+    "quality": "default",
+    "n": 48,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 31,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 32,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 33,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 34,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 35,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 83,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 84,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "default",
+    "n": 85,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 27,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 28,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 29,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 30,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 31,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 32,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 37,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 42,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 49,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 50,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 51,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 52,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 63,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "pressure",
+    "quality": "low",
+    "n": 70,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 40,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 41,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 42,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 43,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 44,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 45,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 46,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 47,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "boarding",
+    "quality": "low",
+    "n": 48,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 31,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 32,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 33,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 34,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 35,
+    "canvas": false,
+    "screen": false
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 83,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 84,
+    "canvas": true,
+    "screen": true
+  },
+  {
+    "take": "lookout",
+    "quality": "low",
+    "n": 85,
+    "canvas": true,
+    "screen": true
+  }
+]

@@ -1,0 +1,5 @@
+﻿profile,trial,file,start,stop,gap_ms,prev,since_ms,following,ahead_ms
+fixColdA,3,auto-2.json,3812.9,3846.9,34,fire,983.7,turn,206.6
+fixColdA,3,auto-2.json,3846.9,3970.9,124,fire,1017.7,turn,82.6
+fixColdA,3,auto-2.json,3970.9,4026.2,55.3,fire,1141.7,turn,27.3
+fixColdA,3,auto-2.json,4521.9,4555,33.1,turn,468.4,turn,274.8

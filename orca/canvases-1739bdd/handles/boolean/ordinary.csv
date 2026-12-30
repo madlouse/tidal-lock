@@ -1,0 +1,13 @@
+﻿number,mode,style,q,returned_elements,off_page,entered
+1,standard,clear,False,0,0,2026-12-30T14:20:24.745Z
+2,standard,rush,True,0,0,2026-12-30T14:20:36.368Z
+3,lockdown,clear,True,0,0,2026-12-30T14:20:50.225Z
+4,lockdown,rush,False,0,0,2026-12-30T14:21:07.921Z
+5,scout,clear,True,0,0,2026-12-30T14:21:18.526Z
+6,scout,rush,True,0,0,2026-12-30T14:21:36.001Z
+7,standard,clear,True,0,0,2026-12-30T14:21:50.543Z
+8,standard,rush,True,0,0,2026-12-30T14:22:07.538Z
+9,lockdown,clear,False,0,0,2026-12-30T14:22:21.927Z
+10,lockdown,rush,False,0,0,2026-12-30T14:22:35.246Z
+11,scout,clear,True,0,0,2026-12-30T14:22:43.118Z
+12,scout,rush,True,0,0,2026-12-30T14:23:00.702Z

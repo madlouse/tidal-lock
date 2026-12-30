@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "lobby",
+    "held": 0,
+    "documents": 2,
+    "nodes": 209,
+    "jsEventListeners": 51,
+    "groups": {},
+    "detached": 0
+  },
+  {
+    "stage": "boolean",
+    "held": 0,
+    "documents": 2,
+    "nodes": 264,
+    "jsEventListeners": 68,
+    "groups": {},
+    "detached": 0
+  }
+]

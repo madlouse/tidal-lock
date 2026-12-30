@@ -1,0 +1,25 @@
+﻿group,channel,region,count,p95_ms,peak_ms,gt25,gt100
+base,scene,all,19757,10.5,124.5,4,1
+base,scene,3750-4100,387,10.3,11.9,0,0
+base,macLink,all,19766,10.133,11.947,0,0
+base,macLink,3750-4100,387,10.027,10.37,0,0
+base,drawSwap,all,19742,10.13,109.268,3,1
+base,drawSwap,3750-4100,387,10.022,10.394,0,0
+base,gpuSwap,all,19742,10.125,101.928,3,1
+base,gpuSwap,3750-4100,387,10.05,10.416,0,0
+base,scene,third run 3750-4100,129,10.1,11.4,0,0
+base,macLink,third run 3750-4100,129,9.998,10.313,0,0
+base,drawSwap,third run 3750-4100,129,9.989,10.3,0,0
+base,gpuSwap,third run 3750-4100,129,9.957,10.295,0,0
+fix,scene,all,19778,10.7,33.5,2,0
+fix,scene,3750-4100,388,10.8,14.8,0,0
+fix,macLink,all,19769,10.166,10.383,0,0
+fix,macLink,3750-4100,386,10.246,10.326,0,0
+fix,drawSwap,all,19764,10.165,52.829,1,0
+fix,drawSwap,3750-4100,386,10.226,16.586,0,0
+fix,gpuSwap,all,19765,10.157,53.786,2,0
+fix,gpuSwap,3750-4100,386,10.205,16.539,0,0
+fix,scene,third run 3750-4100,129,11.4,14.8,0,0
+fix,macLink,third run 3750-4100,128,10.229,10.326,0,0
+fix,drawSwap,third run 3750-4100,128,10.226,16.586,0,0
+fix,gpuSwap,third run 3750-4100,128,10.205,16.539,0,0

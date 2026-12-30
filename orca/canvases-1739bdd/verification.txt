@@ -1,0 +1,24 @@
+Verified 27 runs, 162 fire actions, 27 camera transitions. 9 tables match.
+Release files and candidate test status verified
+oldEight cycles 8 nodes 263 267 detached 8
+fixEight cycles 8 nodes 259 259 detached 0
+fixTwelve cycles 12 nodes 259 259 detached 0
+oldLong cycles 72 nodes 266 334 detached 72
+fixLong cycles 72 nodes 262 262 detached 0
+paired 93 pairs, pixels differing 156 out of 85708800
+oldControl 93 pairs, pixels differing 234 out of 85708800
+GPU depth comparisons 28
+traced 6 tables match
+active 9 tables match
+mouse 6 tables match
+Orca Kit 1739bdda6b652b6bccaa262cc73f46c7764caee5 17 checks passed
+Traced samples 18 scene updates >100 ms 1
+Endurance 151 rounds 152 shots triggered 0 scene updates >100 ms. Detached roots {'total': 67, 'groups': {'DIV': {'roots': 67, 'retained': 134, 'firstChildren': 2}}}
+Reference incident and matching HUD states checked
+Repeated mouse first shots 24 warm trials 6
+Aggregate host counters and scene window alignment verified
+Two charts recomputed
+Long action receipts reviewed independently of scene update gaps
+Test harness control handles detached roots [0, 3, 2, 0]
+Test harness control handles/boolean detached roots [0, 0]
+All listed evidence verified

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="474" viewBox="0 0 1080 474" role="img">
+<title>相同 72 局封锁进退，两版回收后节点与旧画布数量</title><rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, PingFang SC, Microsoft Yahei, Noto Sans CJK SC, sans-serif">
+<text x="36.00" y="36.00" font-size="16" font-weight="700" text-anchor="start" fill="#006d67">TIDAL LOCK    /    QA 40     ·     MAC MINI M4</text>
+<text x="36.00" y="78.00" font-size="30" font-weight="700" text-anchor="start" fill="#102d38">连续退出 72 局，旧版逐局多留一个节点</text>
+<path d="M36.00 100.00L1044.00 100.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="36.00" y="135.00" font-size="18" font-weight="600" text-anchor="start" fill="#102d38">两次主动回收后的节点总数</text>
+<text x="776.00" y="135.00" font-size="18" font-weight="600" text-anchor="start" fill="#102d38">末局仍被引用的旧画布</text>
+<path d="M738.00 120.00L738.00 392.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<path d="M88.00 339.00L620.40 339.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="72.00" y="345.00" font-size="16" font-weight="400" text-anchor="end" fill="#486372">260</text>
+<path d="M88.00 297.00L620.40 297.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="72.00" y="303.00" font-size="16" font-weight="400" text-anchor="end" fill="#486372">280</text>
+<path d="M88.00 255.00L620.40 255.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="72.00" y="261.00" font-size="16" font-weight="400" text-anchor="end" fill="#486372">300</text>
+<path d="M88.00 213.00L620.40 213.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="72.00" y="219.00" font-size="16" font-weight="400" text-anchor="end" fill="#486372">320</text>
+<path d="M88.00 171.00L620.40 171.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="72.00" y="177.00" font-size="16" font-weight="400" text-anchor="end" fill="#486372">340</text>
+<text x="90.00" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">4</text>
+<text x="152.40" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">12</text>
+<text x="246.00" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">24</text>
+<text x="339.60" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">36</text>
+<text x="433.20" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">48</text>
+<text x="526.80" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">60</text>
+<text x="620.40" y="388.00" font-size="16" font-weight="400" text-anchor="middle" fill="#486372">72</text>
+<text x="702.00" y="388.00" font-size="16" font-weight="400" text-anchor="end" fill="#486372">局</text>
+<path d="M90.00 326.40L152.40 309.60" fill="none" stroke="#994215" stroke-width="3"/>
+<path d="M152.40 309.60L246.00 284.40" fill="none" stroke="#994215" stroke-width="3"/>
+<path d="M246.00 284.40L339.60 259.20" fill="none" stroke="#994215" stroke-width="3"/>
+<path d="M339.60 259.20L433.20 234.00" fill="none" stroke="#994215" stroke-width="3"/>
+<path d="M433.20 234.00L526.80 208.80" fill="none" stroke="#994215" stroke-width="3"/>
+<path d="M526.80 208.80L620.40 183.60" fill="none" stroke="#994215" stroke-width="3"/>
+<circle cx="90.00" cy="326.40" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<circle cx="152.40" cy="309.60" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<circle cx="246.00" cy="284.40" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<circle cx="339.60" cy="259.20" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<circle cx="433.20" cy="234.00" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<circle cx="526.80" cy="208.80" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<circle cx="620.40" cy="183.60" r="5" fill="white" stroke="#994215" stroke-width="3"/>
+<text x="637.40" y="189.60" font-size="18" font-weight="700" text-anchor="start" fill="#994215">旧版 334</text>
+<rect x="771.00" y="164.00" width="273.00" height="96.00" rx="8" fill="#fcf3ec"/>
+<text x="790.00" y="217.00" font-size="19" font-weight="600" text-anchor="start" fill="#994215">旧版</text>
+<text x="959.00" y="229.00" font-size="46" font-weight="700" text-anchor="end" fill="#994215">72</text>
+<text x="975.00" y="223.00" font-size="17" font-weight="400" text-anchor="start" fill="#994215">张</text>
+<path d="M90.00 334.80L152.40 334.80" fill="none" stroke="#006d67" stroke-width="3"/>
+<path d="M152.40 334.80L246.00 334.80" fill="none" stroke="#006d67" stroke-width="3"/>
+<path d="M246.00 334.80L339.60 334.80" fill="none" stroke="#006d67" stroke-width="3"/>
+<path d="M339.60 334.80L433.20 334.80" fill="none" stroke="#006d67" stroke-width="3"/>
+<path d="M433.20 334.80L526.80 334.80" fill="none" stroke="#006d67" stroke-width="3"/>
+<path d="M526.80 334.80L620.40 334.80" fill="none" stroke="#006d67" stroke-width="3"/>
+<circle cx="90.00" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<circle cx="152.40" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<circle cx="246.00" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<circle cx="339.60" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<circle cx="433.20" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<circle cx="526.80" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<circle cx="620.40" cy="334.80" r="5" fill="white" stroke="#006d67" stroke-width="3"/>
+<text x="637.40" y="340.80" font-size="18" font-weight="700" text-anchor="start" fill="#006d67">候选 262</text>
+<rect x="771.00" y="274.00" width="273.00" height="96.00" rx="8" fill="#eaf6f3"/>
+<text x="790.00" y="327.00" font-size="19" font-weight="600" text-anchor="start" fill="#006d67">候选</text>
+<text x="959.00" y="339.00" font-size="46" font-weight="700" text-anchor="end" fill="#006d67">0</text>
+<text x="975.00" y="333.00" font-size="17" font-weight="400" text-anchor="start" fill="#006d67">张</text>
+<path d="M36.00 413.00L1044.00 413.00" fill="none" stroke="#dae5e8" stroke-width="1"/>
+<text x="36.00" y="448.00" font-size="17" font-weight="400" text-anchor="start" fill="#486372">两组均为本地生产构建。每个检查点都有 153 个连接中的页面元素和 43 个 JS 监听器。</text>
+</g></svg>

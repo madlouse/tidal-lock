@@ -1,0 +1,2178 @@
+[
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 27,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 29,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Muzzle flash",
+        "opacity": 0.7617541019716316,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 30,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 31,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Muzzle flash",
+        "opacity": 0.7610745946723131,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 37,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.10729043657697983,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.16889208869908148,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Muzzle flash",
+        "opacity": 0.7611642098918492,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.14449317258679875,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.08994577170067172,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 42,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.006922477816937591,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.036325532267338076,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.17525412060514017,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.11601395243441741,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 50,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 51,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.045724579171163626,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.013833496695782588,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 52,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 52,
+        "label": "Muzzle flash",
+        "opacity": 0.96,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 41,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Muzzle flash",
+        "opacity": 0.7607302694271739,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 42,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 43,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Muzzle flash",
+        "opacity": 0.7605949528727858,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 44,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2796082893774848,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 45,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.24040720234241886,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Muzzle flash",
+        "opacity": 0.7605462057967503,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 27,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 29,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Muzzle flash",
+        "opacity": 0.7617541019716316,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 30,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 31,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Muzzle flash",
+        "opacity": 0.7610745946723131,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 37,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.10729043657697983,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.16889208869908148,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Muzzle flash",
+        "opacity": 0.7611642098918492,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.14449317258679875,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.08994577170067172,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 42,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.006922477816937591,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.036325532267338076,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.17525412060514017,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.11601395243441741,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 50,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 51,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.045724579171163626,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.013833496695782588,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "pressure",
+    "n": 52,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 52,
+        "label": "Muzzle flash",
+        "opacity": 0.96,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 41,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Muzzle flash",
+        "opacity": 0.7607302694271739,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 42,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 43,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Muzzle flash",
+        "opacity": 0.7605949528727858,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 44,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2796082893774848,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "base",
+    "name": "boarding",
+    "n": 45,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.24040720234241886,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Muzzle flash",
+        "opacity": 0.7605462057967503,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 27,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 29,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Muzzle flash",
+        "opacity": 0.7617541019716316,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 30,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 31,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Muzzle flash",
+        "opacity": 0.7610745946723131,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 37,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.10729043657697983,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.16889208869908148,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Muzzle flash",
+        "opacity": 0.7611642098918492,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.14449317258679875,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.08994577170067172,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 42,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.006922477816937591,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.036325532267338076,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.17525412060514017,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.11601395243441741,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 50,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 51,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.045724579171163626,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.013833496695782588,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 52,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 52,
+        "label": "Muzzle flash",
+        "opacity": 0.96,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 41,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Muzzle flash",
+        "opacity": 0.7607302694271739,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 42,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 43,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Muzzle flash",
+        "opacity": 0.7605949528727858,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 44,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2796082893774848,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 45,
+    "quality": "fine",
+    "signals": [
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.24040720234241886,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Muzzle flash",
+        "opacity": 0.7605462057967503,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 27,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 27,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 29,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Muzzle flash",
+        "opacity": 0.7617541019716316,
+        "passed": true
+      },
+      {
+        "n": 29,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 30,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 30,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 31,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Muzzle flash",
+        "opacity": 0.7610745946723131,
+        "passed": true
+      },
+      {
+        "n": 31,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 37,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.10729043657697983,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.16889208869908148,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Muzzle flash",
+        "opacity": 0.7611642098918492,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.14449317258679875,
+        "passed": true
+      },
+      {
+        "n": 37,
+        "label": "Drift",
+        "opacity": 0.08994577170067172,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 42,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.006922477816937591,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.036325532267338076,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.17525412060514017,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.11601395243441741,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 50,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.06644800436981044,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 50,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 51,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "scope",
+        "opacity": 1,
+        "passed": false
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.045724579171163626,
+        "passed": true
+      },
+      {
+        "n": 51,
+        "label": "Drift",
+        "opacity": 0.013833496695782588,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "pressure",
+    "n": 52,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 52,
+        "label": "Muzzle flash",
+        "opacity": 0.96,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.028051030001172986,
+        "passed": true
+      },
+      {
+        "n": 52,
+        "label": "Drift",
+        "opacity": 0.003779548665670375,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 41,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Muzzle flash",
+        "opacity": 0.7607302694271739,
+        "passed": true
+      },
+      {
+        "n": 41,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 42,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 42,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 43,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.41,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 43,
+        "label": "Muzzle flash",
+        "opacity": 0.7605949528727858,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 44,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2796082893774848,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.3644746684096311,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.2432058243462473,
+        "passed": true
+      },
+      {
+        "n": 44,
+        "label": "Drift",
+        "opacity": 0.31917723926420244,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "k": "fix",
+    "name": "boarding",
+    "n": 45,
+    "quality": "low",
+    "signals": [
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.24040720234241886,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.3209887924543527,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2081889542192586,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.2802251912358426,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Drift",
+        "opacity": 0.35999999999999993,
+        "passed": true
+      },
+      {
+        "n": 45,
+        "label": "Muzzle flash",
+        "opacity": 0.7605462057967503,
+        "passed": true
+      }
+    ]
+  }
+]

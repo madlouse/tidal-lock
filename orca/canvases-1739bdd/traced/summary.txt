@@ -1,0 +1,13 @@
+runs 18 incidents 15 over100 3
+base scene all 19757 10.5 124.5 4 1
+base scene 3750-4100 387 10.3 11.9 0 0
+base gpuSwap all 19742 10.125 101.928 3 1
+base scene third run 3750-4100 129 10.1 11.4 0 0
+fix scene all 19778 10.7 33.5 2 0
+fix scene 3750-4100 388 10.8 14.8 0 0
+fix gpuSwap all 19765 10.157 53.786 2 0
+fix scene third run 3750-4100 129 11.4 14.8 0 0
+review {'browser': 'baseC', 'trial': 3, 'channel': 'scene', 'start': 9308.8, 'stop': 9433.3, 'ms': 124.5, 'scene': 124.5, 'macLink': 9.703, 'drawSwap': 109.268, 'gpuSwap': 101.928, 'raf': 148.8, 'rt': 188.8, 'worker': None, 'loaf': 100.6, 'tasks': 111, 'node': None}
+review {'browser': 'baseC', 'trial': 3, 'channel': 'drawSwap', 'start': 9275.362, 'stop': 9384.63, 'ms': 109.268, 'scene': 124.5, 'macLink': 11.947, 'drawSwap': 109.268, 'gpuSwap': 101.928, 'raf': 148.8, 'rt': 188.8, 'worker': None, 'loaf': 100.6, 'tasks': 111, 'node': None}
+review {'browser': 'baseC', 'trial': 3, 'channel': 'gpuSwap', 'start': 9284.588, 'stop': 9386.516, 'ms': 101.928, 'scene': 124.5, 'macLink': 9.703, 'drawSwap': 109.268, 'gpuSwap': 101.928, 'raf': 148.8, 'rt': 188.8, 'worker': None, 'loaf': 100.6, 'tasks': 111, 'node': None}
+review {'browser': 'baseC', 'trial': 3, 'channel': 'gpuSwap', 'start': 9386.516, 'stop': 9457.853, 'ms': 71.337, 'scene': 124.5, 'macLink': 9.229, 'drawSwap': 67.405, 'gpuSwap': 71.337, 'raf': 148.8, 'rt': 188.8, 'worker': None, 'loaf': 69, 'tasks': None, 'node': None}

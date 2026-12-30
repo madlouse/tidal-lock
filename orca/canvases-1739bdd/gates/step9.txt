@@ -1,0 +1,39 @@
+
+> tidal-lock@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2325 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             3.29 kB │ gzip:   1.49 kB
+dist/devices.html                          56.56 kB │ gzip:  20.40 kB
+dist/assets/armsFar-BoZhes6W.glb           83.08 kB
+dist/assets/far-BfnqKLln.glb               93.72 kB
+dist/check.html                           102.74 kB │ gzip:  35.76 kB
+dist/assets/bank-Cyw1R_yQ.webp            137.25 kB
+dist/assets/lap-Ku8eWW4y.mp3              240.88 kB
+dist/assets/field-VzjH4BKn.glb            253.43 kB
+dist/assets/studio-BVT23xpR.bin           300.34 kB
+dist/assets/armsField-tKJSv4Ur.glb        324.12 kB
+dist/assets/arms-DcFucqWQ.glb             836.92 kB
+dist/assets/render-worker-CkaNlUUH.js     935.72 kB
+dist/assets/rig-DnNT4czJ.glb              962.66 kB
+dist/assets/inspect-59NOoHzc.css            3.70 kB │ gzip:   1.37 kB
+dist/assets/game-Slq-jEwn.css              19.18 kB │ gzip:   5.63 kB
+dist/assets/index-CpUkWW5t.css             32.48 kB │ gzip:   8.32 kB
+dist/assets/rolldown-runtime-P3Pd_6ND.js    0.22 kB │ gzip:   0.19 kB
+dist/assets/signal-ClS97jfI.js              3.22 kB │ gzip:   1.62 kB
+dist/assets/inspect-BY4CU1bR.js            11.63 kB │ gzip:   6.00 kB
+dist/assets/models-B8V9rPHm.js             15.90 kB │ gzip:   7.66 kB
+dist/assets/index-u3pqT8Ch.js              56.09 kB │ gzip:  25.72 kB
+dist/assets/read--OwH-OvC.js               67.35 kB │ gzip:  19.34 kB
+dist/assets/render-jwAKU0hy.js            117.56 kB │ gzip:  50.97 kB
+dist/assets/studio-wey5Ux1u.js            166.27 kB │ gzip:  60.60 kB
+dist/assets/three.core-CWszy6yG.js        227.52 kB │ gzip:  61.46 kB
+dist/assets/game-6tdIHl7S.js              443.54 kB │ gzip: 284.20 kB
+dist/assets/effects-CaJshr70.js           503.39 kB │ gzip: 151.89 kB
+
+✓ built in 387ms
+
