@@ -1,0 +1,42 @@
+{
+  "stream": {
+    "codec_name": "opus",
+    "codec_type": "audio",
+    "sample_rate": "48000",
+    "channels": 2
+  },
+  "full": {
+    "name": "all",
+    "t0_ms": 0,
+    "t1_ms": 6840.0,
+    "rms_dbfs": -24.01,
+    "sample_peak_dbfs": -2.68,
+    "over_unity_samples": 0
+  },
+  "trigger_windows": [
+    {
+      "name": "smg",
+      "t0_ms": 722.4,
+      "t1_ms": 1372.4,
+      "rms_dbfs": -22.94,
+      "sample_peak_dbfs": -5.46,
+      "over_unity_samples": 0
+    },
+    {
+      "name": "ar",
+      "t0_ms": 3012.1,
+      "t1_ms": 3662.1,
+      "rms_dbfs": -18.88,
+      "sample_peak_dbfs": -3.99,
+      "over_unity_samples": 0
+    },
+    {
+      "name": "sr",
+      "t0_ms": 5333.6,
+      "t1_ms": 5983.6,
+      "rms_dbfs": -16.34,
+      "sample_peak_dbfs": -2.68,
+      "over_unity_samples": 0
+    }
+  ]
+}

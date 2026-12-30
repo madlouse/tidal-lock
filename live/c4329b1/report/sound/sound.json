@@ -1,0 +1,112 @@
+[
+  {
+    "name": "smg-aim",
+    "ms": 709.8,
+    "ammo": "36",
+    "targets": "0 / 3",
+    "clock": "00:30",
+    "tag": "突击手  /  SM-36",
+    "angle": "first",
+    "gun": "smg",
+    "summary": "部署中"
+  },
+  {
+    "name": "smg-trigger",
+    "ms": 762.4,
+    "ammo": "36",
+    "targets": "0 / 3",
+    "clock": "00:30",
+    "tag": "突击手  /  SM-36",
+    "angle": "first",
+    "gun": "smg",
+    "summary": "部署中"
+  },
+  {
+    "name": "smg-end",
+    "ms": 1584.1,
+    "ammo": "34",
+    "targets": "1 / 3",
+    "clock": "00:30",
+    "tag": "突击手  /  SM-36",
+    "angle": "first",
+    "gun": "smg",
+    "summary": "部署中"
+  },
+  {
+    "name": "ar-aim",
+    "ms": 3006,
+    "ammo": "30",
+    "targets": "1 / 3",
+    "clock": "00:28",
+    "tag": "巡卫  /  AR-30",
+    "angle": "first",
+    "gun": "ar",
+    "summary": "部署中"
+  },
+  {
+    "name": "ar-trigger",
+    "ms": 3052.1,
+    "ammo": "30",
+    "targets": "1 / 3",
+    "clock": "00:28",
+    "tag": "巡卫  /  AR-30",
+    "angle": "first",
+    "gun": "ar",
+    "summary": "部署中"
+  },
+  {
+    "name": "ar-end",
+    "ms": 3917,
+    "ammo": "28",
+    "targets": "2 / 3",
+    "clock": "00:27",
+    "tag": "巡卫  /  AR-30",
+    "angle": "first",
+    "gun": "ar",
+    "summary": "部署中"
+  },
+  {
+    "name": "sr-aim",
+    "ms": 5332.1,
+    "ammo": "5",
+    "targets": "2 / 3",
+    "clock": "00:26",
+    "tag": "狙击手  /  SR-5",
+    "angle": "scope",
+    "gun": "sr",
+    "summary": "部署中"
+  },
+  {
+    "name": "sr-trigger",
+    "ms": 5373.6,
+    "ammo": "5",
+    "targets": "2 / 3",
+    "clock": "00:26",
+    "tag": "狙击手  /  SR-5",
+    "angle": "scope",
+    "gun": "sr",
+    "summary": "部署中"
+  },
+  {
+    "name": "sr-end",
+    "ms": 6111,
+    "ammo": "4",
+    "targets": "3 / 3",
+    "clock": "00:26",
+    "tag": "狙击手  /  SR-5",
+    "angle": "scope",
+    "gun": "sr",
+    "summary": "部署中"
+  },
+  {
+    "name": "results",
+    "ms": 6292.6,
+    "ammo": "",
+    "targets": "",
+    "clock": "",
+    "tag": "狙击手  /  SR-5",
+    "angle": "scope",
+    "gun": "sr",
+    "summary": "试射达成"
+  }
+]

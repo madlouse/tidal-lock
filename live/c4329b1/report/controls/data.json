@@ -1,0 +1,328 @@
+[
+  {
+    "stage": "before",
+    "time": 2537.5,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 0,
+    "side": 1,
+    "offhand": 0,
+    "camera": "first",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按 F 锁定鼠标 · 右键瞄准"
+    ],
+    "events": []
+  },
+  {
+    "stage": "first-f",
+    "time": 3244.4000000953674,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 0,
+    "side": 1,
+    "offhand": 0,
+    "camera": "first",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "second-f",
+    "time": 3966.300000190735,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 0,
+    "side": 1,
+    "offhand": 0,
+    "camera": "first",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "right",
+    "time": 4573.10000038147,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 0,
+    "side": 1,
+    "offhand": 0,
+    "camera": "shoulder",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "left",
+    "time": 5190.700000286102,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 0,
+    "side": -1,
+    "offhand": 1,
+    "camera": "shoulder",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定",
+      "鼠标未锁定，按住右键拖动或用方向键转向"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "after-toast",
+    "time": 8602.700000286102,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 0,
+    "side": -1,
+    "offhand": 1,
+    "camera": "shoulder",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "keyboard",
+    "time": 9166.5,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 9,
+    "side": -1,
+    "offhand": 1,
+    "camera": "shoulder",
+    "weapon": "ready",
+    "rounds": "30",
+    "notice": [
+      "按住右键拖动或用方向键转向 · F 重试锁定"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "drag",
+    "time": 10134.400000095367,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 21,
+    "side": -1,
+    "offhand": 1,
+    "camera": "first",
+    "weapon": "sighted",
+    "rounds": "30",
+    "notice": [],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "shot",
+    "time": 10731.60000038147,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 21,
+    "side": -1,
+    "offhand": 1,
+    "camera": "first",
+    "weapon": "sighted",
+    "rounds": "28",
+    "notice": [],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "paused",
+    "time": 11503.60000038147,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 21,
+    "side": -1,
+    "offhand": 1,
+    "camera": "first",
+    "weapon": "sighted",
+    "rounds": "",
+    "notice": [
+      "WASD 移动　Shift 冲刺　F 锁定鼠标"
+    ],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  },
+  {
+    "stage": "resume",
+    "time": 11898.10000038147,
+    "focus": true,
+    "visible": "visible",
+    "locked": null,
+    "enabled": true,
+    "turn": 21,
+    "side": -1,
+    "offhand": 1,
+    "camera": "shoulder",
+    "weapon": "ready",
+    "rounds": "28",
+    "notice": [],
+    "events": [
+      [
+        2592.800000190735,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        3301.4000000953674,
+        "pointerlockerror",
+        null,
+        "visible"
+      ],
+      [
+        11551.900000095367,
+        "pointerlockerror",
+        null,
+        "visible"
+      ]
+    ]
+  }
+]
