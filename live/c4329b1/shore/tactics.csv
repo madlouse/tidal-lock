@@ -1,0 +1,13 @@
+mode,route,escaped,gained_over_rush,lost_to_rush,median_seconds,median_hp,loot2,full_hp,avg_banked,no_damage
+scout,rush,99,0,0,13.03,92.5,,35,,
+scout,flank,100,1,0,13.42,93.0,,40,,
+scout,east,100,1,0,26.5,100.0,100,83,3920.2,82
+scout,west,100,1,0,26.5,100.0,100,71,3920.2,70
+standard,rush,27,0,0,10.78,0.0,,1,,
+standard,flank,53,35,9,13.42,20.5,,1,,
+standard,east,100,73,0,26.5,63.0,100,23,3920.2,20
+standard,west,100,73,0,26.5,63.0,100,31,3920.2,27
+lockdown,rush,0,0,0,7.55,0.0,,0,,
+lockdown,flank,1,1,0,7.9,0.0,,0,,
+lockdown,east,97,97,0,26.5,100.0,100,56,3753.5,43
+lockdown,west,95,95,0,26.5,86.0,100,42,3624.5,28
