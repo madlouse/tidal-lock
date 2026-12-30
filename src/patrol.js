@@ -9,14 +9,22 @@ const pairs=[
   [[-28,10,-27,5],[28,14,26,10],[-28,18,-29,5],[28,9,21,8]],
   [[-34,14,-40,8],[38,16,38,8],[-32,16,-36,15],[36,8,39,9]]
 ]
+// The same pair can cross from the stacks or walk the long rail by the
+// supply cases. Choose before the player moves, never from their position.
+const approaches=[
+  ...pairs[1],
+  [38,21,45,9],[-38,21,-45,9],[45,21,43,3],[-45,21,-43,3]
+]
+
 export function setPatrol(game,seed){
   let n=Math.imul(seed^0x72cb034d,0x9e3779b1)>>>0
   const pick=choices=>{
     n=(Math.imul(n,1664525)+1013904223)>>>0
-    return choices[n>>>30]
+    return choices[Math.floor(n/0x100000000*choices.length)]
   }
+  const includeShore=game.players.length===1 && game.difficulty!=='scout'
   for(const [i,choices] of pairs.entries()){
-    const [x,z,tx,tz]=pick(choices)
+    const [x,z,tx,tz]=pick(includeShore && i===1?approaches:choices)
     for(const [j,s] of [1,-1].entries()){
       const b=game.bots[2*i+j]
       // The room's forward sentries protect identical opening lines.
