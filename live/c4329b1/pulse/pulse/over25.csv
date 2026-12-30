@@ -1,0 +1,5 @@
+﻿run,signal,start_ms,end_ms,duration_ms
+low-2,scene,10424.9,10451,26.1
+low-2,drawSwap,10264.591,10293.204,28.613
+low-2,gpuSwap,10268.366,10299.102,30.736
+low-2,waitForPresentation,10268.439,10299.534,31.095
