@@ -169,7 +169,9 @@ npm run preview
 
 ## 验证与文档
 
-在预览服务启动后，运行 `GAME_URL=http://127.0.0.1:4173 node scripts/verify-drill.mjs`。脚本在七种触屏窗口中用真实触控事件走完试射，依次用冲锋枪、狙击枪和步枪击倒三靶。它与固定输入的性能采样分开，检查的是普通大厅、换肩、拖屏、点射和结算。
+准备扩展一个角色、一段交火或一条路线时，先查[制作与验证速查](docs/12-reuse.md)。[打磨复盘](docs/11-retrospective.md)记录每次取舍及反例，[Agent 入口](AGENTS.md)指向仓库技能和对应的最小检查。
+
+在预览服务启动后，运行 `GAME_URL=http://127.0.0.1:3000 node scripts/verify-drill.mjs`。脚本在七种触屏窗口中用真实触控事件走完试射，依次用冲锋枪、狙击枪和步枪击倒三靶。它与固定输入的性能采样分开，检查的是普通大厅、换肩、拖屏、点射和结算。
 
 Playwright 默认使用系统 Chromium 或已安装的 Playwright Chromium。缺少时先执行 `npx playwright install chromium`。本地 E2E 能自动启动开发服务器。仅对获授权的自有服务执行带 GAME_URL 的完整公网测试。它会创建短期房间，改变隔离浏览器的本机存档。
 

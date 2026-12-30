@@ -2,7 +2,7 @@
 
 ## 第二阶段实机验证清单
 
-版本以[生产发布记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)列出的 Git 提交和部署编号为准。[正式大厅](https://tidal-lock.vercel.app/)用于实战。[本机试射](https://tidal-lock.vercel.app/check.html)使用独立存档。下表全部待真机填写。前期云端数据与录像只能作为功能和画面参照。
+版本以[生产发布记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)列出的 Git 提交和部署编号为准。[正式大厅](https://tidal-lock.vercel.app/)用于实战。[本机试射](https://tidal-lock.vercel.app/check.html)使用独立存档。下表供逐设备填写。后续 [Mac mini 候选复测](11-retrospective.md#四张实机反馈改变了什么)已覆盖部分 Chrome 自动化场景，仍需区分本地构建、目标部署与真人操作。前期云端数据与录像只能作为功能和画面参照。
 
 ### 先固定条件
 
@@ -322,7 +322,7 @@ EVIDENCE_DIR=../guest node scripts/verify-away.mjs ROOM_CODE
 
 ## 第一阶段的设备范围
 
-当前工作区只提供 Linux 云电脑。没有可调用的 Mac mini，也没有连接实体手机或 iPad。本次发布只用浏览器触控输入验证基本操作，不把模拟窗口当作移动设备的帧率、温升或触控延迟。未录制新的云端性能样本，前文的数值保留各自测试版本。
+第一阶段发布时的工作区只提供 Linux 云电脑。当时没有可调用的 Mac mini，也没有连接实体手机或 iPad。那次发布只用浏览器触控输入验证基本操作，不把模拟窗口当作移动设备的帧率、温升或触控延迟。未录制新的云端性能样本，前文的数值保留各自测试版本。
 
 ## 真机验收办法
 
