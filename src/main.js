@@ -316,8 +316,8 @@ async function launch(net=null,trial=null){
     trial?'第一枪开始计时，30 秒内击倒三个目标。':
     net?'对手从对岸出发。前 5 秒双方无法互相伤害。':
     p.difficulty==='lockdown'?'远处的橙色反光是狙击预警，及时退回掩体。':
-    p.patrol?'先搜橙箱。推进时留意两侧脚步，巡逻哨会从箱堆转出。':
-    (mouse?'靠近橙箱，按住 E 搜索。':'靠近橙箱，长按搜索键。')+'带物资到对岸绿圈。'
+    (mouse?'靠近橙箱，按住 E 搜索。':'靠近橙箱，长按搜索键。')+
+    (p.patrol?'留意箱堆两侧的巡逻哨，带物资到对岸绿圈。':'带物资到对岸绿圈。')
   const tip=mouse?'入场后按 F 锁定鼠标。'+hint:hint
   show('部署中','<div class="line"><p id="deployTask" role="status"></p>'+
     '<span id="deployCount"></span></div>'+
