@@ -56,7 +56,7 @@ function configure(preset,done=hide){
     const w=weapon(id)
     return option('primary',id,id===preset.weapon,silhouette(id)+'<b>'+w.name+'</b>','<small>'+w.label+'</small>')
   }).join('')
-  const levels=online?'<span class="muted">双人房固定标准难度</span>':
+  const levels=online?'<span class="muted">双人房 · 标准 · 8 名守卫</span>':
     Object.entries(LEVELS).map(([id,l])=>option('level',id,id===preset.difficulty,l.label)).join('')
   const patrol=online?'':'<label class="patrolOption"><input type="checkbox" id="patrol" '+(preset.patrol?'checked':'')+'>巡逻遭遇</label>'
   const camera=option('perspective','first',!preset.third,'第一人称')+option('perspective','third',preset.third,'第三人称 · 越肩')
@@ -73,7 +73,7 @@ function configure(preset,done=hide){
     const w=weapon(form.elements.primary.value)
     const level=LEVELS[online?'standard':form.elements.level.value]
     $('weaponHint').textContent=w.mag+' 发 · '+w.style+'。'+(touch?'轻触弹量区换枪。':'按 1 / 2 / 3 换枪。')
-    const deployment=online?'双岸巡逻':form.elements.patrol.checked?'巡逻哨随机出动':'固定哨位'
+    const deployment=online?'双岸增援更快':form.elements.patrol.checked?'6 人巡逻哨随机出动':'6 人固定哨位'
     $('challengeHint').textContent=deployment+' · '+level.hint+'。'+(touch?'右上角切视角或换肩。':'V 切视角，X 换肩。')
   }
   showHints()
@@ -314,7 +314,7 @@ async function launch(net=null,trial=null){
   const mouse=!touchControls()
   const hint=trial?.cover?'反光表示正在瞄准你。右移躲到矮墙后，再向左探出反击。模拟远哨不会开火。':
     trial?'第一枪开始计时，30 秒内击倒三个目标。':
-    net?'对手从对岸出发。前 5 秒双方无法互相伤害。':
+    net?'对岸有一名对手，外环增派两名突击手。前 5 秒双方无法互相伤害。':
     p.difficulty==='lockdown'?'远处的橙色反光是狙击预警，及时退回掩体。':
     p.patrol?'先搜橙箱。推进时留意两侧脚步，巡逻哨会从箱堆转出。':
     (mouse?'靠近橙箱，按住 E 搜索。':'靠近橙箱，长按搜索键。')+'带物资到对岸绿圈。'

@@ -61,6 +61,7 @@ async function pair(connect) {
   assert.equal(host.index, 0)
   assert.equal(guest.index, 1)
   assert.deepEqual(host.game, guest.game)
+  assert.deepEqual(host.game.bots.map(b=>b.id),[2,3,4,5,6,7,8,9])
   assert.ok(!JSON.stringify(host.game).includes('"_'))
   a.send({type:'input',yaw:0})
   b.send({type:'input',yaw:Math.PI})

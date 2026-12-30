@@ -182,10 +182,13 @@ export function coordinate(game,visible,emit) {
     if (!reports[b._assignment]) b._assignment=null
   }
   if (dirty || game._planAt<=now) {
-    game._planAt=now+.8
+    // Two banks can radio in simultaneously. Keep the same limit on
+    // responders per sighting; expand coordination, not weapon damage.
+    const paired=game.players.length===2
+    game._planAt=now+(paired ? .65 : .8)
     for (const r of reports) {
       if (!r) continue
-      assign(team,r,LEVELS[game.difficulty].radio)
+      assign(team,r,LEVELS[game.difficulty].radio+(paired?4:0))
       if (r.sent || !r.visual) continue
       const witness=team.find(b=>b.target===r.id)
       if (!witness || !team.some(b=>b!==witness && b._assignment===r.id)) continue
