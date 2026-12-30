@@ -4,7 +4,7 @@ import { CAPACITY } from './cargo.js'
 
 const KEY=globalThis.document?.documentElement?.hasAttribute('data-local-test')
   ?'tidal-lock-local-check-1':'tidal-lock-1'
-const defaults=()=>({volume:true,sensitivity:100,quality:'auto',weapon:'ar',difficulty:'standard',third:false,side:1,history:[],stock:[],matches:0,wins:0,kills:0})
+const defaults=()=>({volume:true,sensitivity:100,quality:'auto',weapon:'ar',difficulty:'standard',patrol:true,third:false,side:1,history:[],stock:[],matches:0,wins:0,kills:0})
 export const labels={escaped:'撤离成功',dead:'行动阵亡',abandoned:'放弃行动',timeout:'行动超时',lost:'连接中断'}
 const amount=n=>Number.isSafeInteger(n) && n>=0?n:0
 const validItem=it=>typeof it?.name==='string' && it.name.trim() && it.name.length<=64 &&
@@ -52,7 +52,7 @@ function decode(raw){
   return {...d,matches,wins,kills:Math.max(knownKills,amount(p.kills)),
     volume:p.volume!==false,quality:['low','high'].includes(p.quality)?p.quality:'auto',
     sensitivity:Number.isFinite(p.sensitivity)?Math.max(30,Math.min(200,Math.round(p.sensitivity))):100,
-    difficulty:difficulty(p.difficulty),weapon:weapon(p.weapon).id,third:p.third===true,side:p.side===-1?-1:1}
+    patrol:p.patrol!==false,difficulty:difficulty(p.difficulty),weapon:weapon(p.weapon).id,third:p.third===true,side:p.side===-1?-1:1}
 }
 export function load(storage){
   try{return decode(storage().getItem(KEY))}catch{return defaults()}

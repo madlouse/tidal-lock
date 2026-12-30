@@ -614,3 +614,6 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
 }
 #rotateTip svg{color:var(--orange)}
 .brand:has(#rotateTip:not([hidden])) .eyebrow{display:none}
+#kitForm h3{display:flex;align-items:center;justify-content:space-between}
+.patrolOption{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#ffd199;cursor:pointer}
+.patrolOption input{accent-color:var(--orange);width:19px;height:19px;margin:0}

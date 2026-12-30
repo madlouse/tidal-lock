@@ -41,6 +41,8 @@ async function load(page){
 async function setKit(page,weapon,mode,perspective='third',touch=false){
   const press=selector=>touch?page.locator(selector).tap():page.locator(selector).click()
   await press('#deployPlan')
+  // Fixed sight lines for the weapon/optic calibration journeys.
+  if(mode)await page.locator('#patrol').uncheck()
   for(const id of [weapon,mode,perspective].filter(Boolean)){
     const radio='#kitForm input[value="'+id+'"]'
     await press(radio)

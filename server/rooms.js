@@ -51,7 +51,7 @@ export function attachRooms(server) {
   function start(room) {
     waiting.delete(room.code)
     clearTimeout(room.wait)
-    const game = room.game = createGame(2,randomInt(1,2147483647),{loadout:room.loadout})
+    const game = room.game = createGame(2,randomInt(1,2147483647),{loadout:room.loadout,patrol:true})
     const {clients} = room
     const inputs=room.inputs=clients.map(roomInput)
     clients.forEach((s,i)=>send(s,{type:'start',index:i,game}))
