@@ -290,7 +290,7 @@ export function makeHud(index,online,sound=playSound){
     guide.hidden=engaged || focusing || !!me.swap || !!me.search || !!(view.third && me.near)
     if(!guide.hidden)guide.style.opacity=Math.min(1,(6-t)*2)
     const contact=$('contact')
-    const {alarm,history,opacity}=snipers(me,threats,yaw,t)
+    const {alarm,history,opacity}=snipers(me,game.bots,yaw,t,events)
     const mainLane=!trial && game.difficulty==='standard' && game.players.length===1 && Math.cos(yaw)>.9
     // A brief glint is enough to teach the location of this fixed wall.
     // The hint names cover only. It must never prolong the live lock.

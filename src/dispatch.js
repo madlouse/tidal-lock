@@ -33,12 +33,17 @@ function liveWarning(active,side) {
 export function sniperReadout() {
   let previous=new Map()
   const ended=new Map()
-  return (me,bots,yaw,t)=>{
+  return (me,bots,yaw,t,events=[])=>{
     const active=bots.filter(b=>b.hp && b.target===me.id && b.lock>0).sort((a,b)=>b.lock-a.lock)
     const current=new Map(active.map(b=>[b.id,spatialCue(me,b,yaw,55)?.side]))
     const sides=new Set(current.values())
     for(const [id,side] of previous){
-      if(side && !current.has(id))ended.set(id,{side,until:t+.4})
+      if(!side || current.has(id))continue
+      // Hits and misses both consume the lock. A room snapshot can still
+      // show the bolt cycling after the shot event has left the queue.
+      if(events.some(e=>e.type==='shot' && e.who===id) ||
+         bots.some(b=>b.id===id && b.cycle>0))continue
+      ended.set(id,{side,until:t+.4})
     }
     previous=current
     const past=new Set()
