@@ -244,6 +244,51 @@ test('TL-05: centered ADS, stable combat transforms and clean disposal in both q
   assert.ok(low > 0 && low < normal / 2, 'low quality must halve actor triangles')
 })
 
+test('TL-05: leaving one raid releases its warmed sprites without disturbing another scene',async()=>{
+  async function raid(low){
+    const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,16/9,.025,480)
+    scene.add(camera)
+    const game=createGame(1,23281)
+    const actors=createActors(scene,camera,{kits:await load(low),low})
+    const update=()=>actors.update(0,game,0,0,[],game.players[0],{external:true})
+    update()
+    const live=scene.getObjectsByProperty('isSprite',true)
+    assert.ok(actors.instances[0].weapon.root.getObjectByProperty('isSprite',true),'scope glint')
+    const release=actors.prime()
+    const warmed=camera.getObjectsByProperty('isSprite',true)
+    assert.ok(warmed.some(s=>s.name==='Muzzle flash') && warmed.some(s=>s.name==='Drift'))
+    const geometries=new Set([...live,...warmed].map(s=>s.geometry))
+    assert.equal(geometries.size,1,'flashes, smoke, glints and warm-up copies share the raid quad')
+    const [quad]=geometries
+    let disposals=0
+    quad.addEventListener('dispose',()=>disposals++)
+    release()
+    assert.equal(disposals,0,'the live sprites still need the quad')
+    return {actors,update,get disposals(){return disposals}}
+  }
+  const first=await raid(false),second=await raid(true)
+  const stock=new T.Sprite()
+  let touched=false
+  const released=()=>{touched=true}
+  stock.geometry.addEventListener('dispose',released)
+  try{
+    first.actors.dispose()
+    assert.equal(first.disposals,1,'release all live and warmed sprite buffers once')
+    assert.equal(second.disposals,0,'second raid must keep its buffers')
+    second.update()
+    const release=second.actors.prime()
+    release()
+    assert.equal(second.disposals,0)
+    second.actors.dispose()
+    assert.equal(second.disposals,1)
+    assert.equal(first.disposals,1)
+    assert.equal(touched,false,'leave the engine-wide sprite geometry alone')
+  }finally{
+    stock.geometry.removeEventListener('dispose',released)
+    stock.material.dispose()
+  }
+})
+
 test('TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals',async()=>{
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(70,16/9,.025,480)
