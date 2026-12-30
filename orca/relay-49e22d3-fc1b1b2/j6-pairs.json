@@ -1,0 +1,8218 @@
+[
+ {
+  "seed": 23281,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 49,
+  "entryHp": 19,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.083,
+    19
+   ],
+   [
+    12.2,
+    14
+   ],
+   [
+    12.3,
+    57
+   ],
+   [
+    14.1,
+    49
+   ]
+  ]
+ },
+ {
+  "seed": 46562,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 98,
+  "entryHp": 48,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.5,
+    63
+   ],
+   [
+    10.917,
+    55
+   ],
+   [
+    11.117,
+    48
+   ]
+  ]
+ },
+ {
+  "seed": 69843,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 57,
+  "entryHp": 13,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    11.1,
+    13
+   ],
+   [
+    12.233,
+    7
+   ]
+  ]
+ },
+ {
+  "seed": 93124,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 50,
+  "entryHp": 55,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    10.917,
+    55
+   ],
+   [
+    12.317,
+    95
+   ],
+   [
+    13.883,
+    58
+   ],
+   [
+    14.117,
+    50
+   ]
+  ]
+ },
+ {
+  "seed": 116405,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.483,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.383,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.283,
+    19
+   ],
+   [
+    11.483,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 139686,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 27,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.267,
+    26
+   ],
+   [
+    11.983,
+    20
+   ],
+   [
+    13.867,
+    33
+   ],
+   [
+    14.067,
+    27
+   ]
+  ]
+ },
+ {
+  "seed": 162967,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 36,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    11.667,
+    57
+   ],
+   [
+    11.767,
+    49
+   ],
+   [
+    11.867,
+    44
+   ],
+   [
+    12.917,
+    87
+   ],
+   [
+    13.017,
+    81
+   ],
+   [
+    13.717,
+    44
+   ],
+   [
+    14.067,
+    36
+   ]
+  ]
+ },
+ {
+  "seed": 186248,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 100,
+  "entryHp": 57,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    94
+   ],
+   [
+    5.217,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 209529,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 78,
+  "entryHp": 55,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    92
+   ],
+   [
+    5.15,
+    55
+   ],
+   [
+    11.25,
+    49
+   ],
+   [
+    12.583,
+    92
+   ],
+   [
+    13.117,
+    86
+   ],
+   [
+    13.917,
+    78
+   ]
+  ]
+ },
+ {
+  "seed": 232810,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 74,
+  "entryHp": 56,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    5.3,
+    56
+   ],
+   [
+    12.75,
+    94
+   ],
+   [
+    13.817,
+    88
+   ],
+   [
+    13.967,
+    82
+   ],
+   [
+    14.067,
+    74
+   ]
+  ]
+ },
+ {
+  "seed": 256091,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 64,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.1,
+    63
+   ],
+   [
+    8.35,
+    26
+   ],
+   [
+    11.483,
+    21
+   ],
+   [
+    13.05,
+    64
+   ]
+  ]
+ },
+ {
+  "seed": 279372,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.567,
+  "hp": 0,
+  "entryHp": 20,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 20,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    8.317,
+    20
+   ],
+   [
+    11.267,
+    14
+   ],
+   [
+    11.367,
+    8
+   ],
+   [
+    11.567,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 302653,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 80,
+  "entryHp": 49,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.4,
+    57
+   ],
+   [
+    11.05,
+    49
+   ],
+   [
+    11.25,
+    42
+   ],
+   [
+    12.6,
+    85
+   ],
+   [
+    12.7,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 325934,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 56,
+  "entryHp": 56,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    93
+   ],
+   [
+    5.35,
+    56
+   ],
+   [
+    12.05,
+    50
+   ],
+   [
+    12.15,
+    43
+   ],
+   [
+    13.6,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 349215,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.267,
+    63
+   ],
+   [
+    13.317,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 372496,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 49,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.117,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    11.25,
+    20
+   ],
+   [
+    11.45,
+    12
+   ],
+   [
+    12.983,
+    55
+   ],
+   [
+    13.183,
+    49
+   ]
+  ]
+ },
+ {
+  "seed": 395777,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 86,
+  "entryHp": 49,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    10.75,
+    55
+   ],
+   [
+    10.85,
+    49
+   ],
+   [
+    14.017,
+    94
+   ],
+   [
+    14.117,
+    86
+   ]
+  ]
+ },
+ {
+  "seed": 419058,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 61,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.417,
+    63
+   ],
+   [
+    8.25,
+    26
+   ],
+   [
+    12.3,
+    69
+   ],
+   [
+    13.833,
+    61
+   ]
+  ]
+ },
+ {
+  "seed": 442339,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 87,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.3,
+    58
+   ],
+   [
+    11.4,
+    51
+   ],
+   [
+    12.767,
+    95
+   ],
+   [
+    12.867,
+    87
+   ]
+  ]
+ },
+ {
+  "seed": 465620,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.45,
+    58
+   ],
+   [
+    12.783,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 488901,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 54,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    13.133,
+    68
+   ],
+   [
+    13.233,
+    61
+   ],
+   [
+    13.333,
+    54
+   ]
+  ]
+ },
+ {
+  "seed": 512182,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.55,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 535463,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 51,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.2,
+    63
+   ],
+   [
+    12.55,
+    94
+   ],
+   [
+    13.867,
+    57
+   ],
+   [
+    13.983,
+    51
+   ]
+  ]
+ },
+ {
+  "seed": 558744,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.617,
+  "hp": 95,
+  "entryHp": 100,
+  "enter": 10.633,
+  "healAt": null,
+  "healHp": null,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    11.883,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 582025,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 53,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    11.9,
+    58
+   ],
+   [
+    12,
+    51
+   ],
+   [
+    13.35,
+    95
+   ],
+   [
+    13.55,
+    90
+   ],
+   [
+    13.633,
+    53
+   ]
+  ]
+ },
+ {
+  "seed": 605306,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 81,
+  "entryHp": 48,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 48,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    9.983,
+    56
+   ],
+   [
+    10.083,
+    48
+   ],
+   [
+    11.35,
+    42
+   ],
+   [
+    11.45,
+    36
+   ],
+   [
+    12.85,
+    81
+   ]
+  ]
+ },
+ {
+  "seed": 628587,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 63,
+  "entryHp": 19,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.467,
+    63
+   ],
+   [
+    8.25,
+    26
+   ],
+   [
+    10.683,
+    19
+   ],
+   [
+    14.1,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 651868,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 63,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.133,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    12.55,
+    69
+   ],
+   [
+    12.817,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 675149,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.333,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 698430,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 35,
+  "entryHp": 55,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.45,
+    63
+   ],
+   [
+    10.267,
+    55
+   ],
+   [
+    11.617,
+    49
+   ],
+   [
+    11.717,
+    42
+   ],
+   [
+    13.417,
+    86
+   ],
+   [
+    13.517,
+    80
+   ],
+   [
+    13.617,
+    72
+   ],
+   [
+    13.9,
+    35
+   ]
+  ]
+ },
+ {
+  "seed": 721711,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 76,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.333,
+    63
+   ],
+   [
+    8.383,
+    26
+   ]
+  ]
+ },
+ {
+  "seed": 744992,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 94,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    11.233,
+    55
+   ],
+   [
+    11.433,
+    49
+   ],
+   [
+    13.45,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 768273,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.6,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.4,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.6,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 791554,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 56,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    11.833,
+    58
+   ],
+   [
+    13.333,
+    93
+   ],
+   [
+    13.55,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 814835,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 53,
+  "entryHp": 26,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.217,
+    63
+   ],
+   [
+    8.283,
+    26
+   ],
+   [
+    11.35,
+    18
+   ],
+   [
+    13.667,
+    61
+   ],
+   [
+    13.767,
+    53
+   ]
+  ]
+ },
+ {
+  "seed": 838116,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 55,
+  "entryHp": 63,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.533,
+    55
+   ],
+   [
+    11.633,
+    48
+   ],
+   [
+    11.733,
+    42
+   ],
+   [
+    13.65,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 861397,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 63,
+  "entryHp": 57,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.1,
+    57
+   ],
+   [
+    13.717,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 884678,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 64,
+  "entryHp": 14,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.167,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    10.933,
+    19
+   ],
+   [
+    11.033,
+    14
+   ]
+  ]
+ },
+ {
+  "seed": 907959,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 57,
+  "entryHp": 13,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    8.4,
+    26
+   ],
+   [
+    10.933,
+    20
+   ],
+   [
+    11.033,
+    13
+   ],
+   [
+    12.6,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 931240,
+  "delay": 0,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.117,
+  "hp": 63,
+  "entryHp": 55,
+  "enter": 11.133,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    11.1,
+    55
+   ],
+   [
+    13.667,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 23281,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.467,
+  "hp": 0,
+  "entryHp": 19,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.1,
+    19
+   ],
+   [
+    11.467,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 46562,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 98,
+  "entryHp": 55,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.5,
+    63
+   ],
+   [
+    10.917,
+    55
+   ],
+   [
+    11.117,
+    48
+   ]
+  ]
+ },
+ {
+  "seed": 69843,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 57,
+  "entryHp": 13,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    11.1,
+    13
+   ],
+   [
+    12.233,
+    7
+   ]
+  ]
+ },
+ {
+  "seed": 93124,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 58,
+  "entryHp": 55,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    10.917,
+    55
+   ],
+   [
+    12.317,
+    95
+   ],
+   [
+    13.883,
+    58
+   ]
+  ]
+ },
+ {
+  "seed": 116405,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.483,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.383,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.283,
+    19
+   ],
+   [
+    11.483,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 139686,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 27,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.267,
+    26
+   ],
+   [
+    11.983,
+    20
+   ],
+   [
+    13.867,
+    33
+   ],
+   [
+    14.067,
+    27
+   ]
+  ]
+ },
+ {
+  "seed": 162967,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 36,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    11.667,
+    57
+   ],
+   [
+    11.767,
+    49
+   ],
+   [
+    11.867,
+    44
+   ],
+   [
+    12.917,
+    87
+   ],
+   [
+    13.017,
+    81
+   ],
+   [
+    13.717,
+    44
+   ],
+   [
+    14.067,
+    36
+   ]
+  ]
+ },
+ {
+  "seed": 186248,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 100,
+  "entryHp": 57,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    94
+   ],
+   [
+    5.217,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 209529,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 86,
+  "entryHp": 55,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    92
+   ],
+   [
+    5.15,
+    55
+   ],
+   [
+    11.25,
+    49
+   ],
+   [
+    12.917,
+    92
+   ],
+   [
+    13.117,
+    86
+   ]
+  ]
+ },
+ {
+  "seed": 232810,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 74,
+  "entryHp": 56,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    5.3,
+    56
+   ],
+   [
+    12.75,
+    94
+   ],
+   [
+    13.833,
+    88
+   ],
+   [
+    13.967,
+    82
+   ],
+   [
+    14.067,
+    74
+   ]
+  ]
+ },
+ {
+  "seed": 256091,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.45,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.1,
+    63
+   ],
+   [
+    8.35,
+    26
+   ],
+   [
+    11.45,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 279372,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.567,
+  "hp": 0,
+  "entryHp": 20,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 20,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    8.317,
+    20
+   ],
+   [
+    11.267,
+    14
+   ],
+   [
+    11.367,
+    8
+   ],
+   [
+    11.567,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 302653,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 80,
+  "entryHp": 49,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.4,
+    57
+   ],
+   [
+    11.05,
+    49
+   ],
+   [
+    11.25,
+    42
+   ],
+   [
+    12.6,
+    85
+   ],
+   [
+    12.7,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 325934,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 56,
+  "entryHp": 56,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    93
+   ],
+   [
+    5.35,
+    56
+   ],
+   [
+    12.05,
+    50
+   ],
+   [
+    12.15,
+    43
+   ],
+   [
+    13.6,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 349215,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.267,
+    63
+   ],
+   [
+    13.317,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 372496,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 49,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.117,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    11.25,
+    20
+   ],
+   [
+    11.45,
+    12
+   ],
+   [
+    12.983,
+    55
+   ],
+   [
+    13.183,
+    49
+   ]
+  ]
+ },
+ {
+  "seed": 395777,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 94,
+  "entryHp": 49,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    10.75,
+    55
+   ],
+   [
+    10.85,
+    49
+   ],
+   [
+    14.017,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 419058,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 61,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.417,
+    63
+   ],
+   [
+    8.25,
+    26
+   ],
+   [
+    13.817,
+    61
+   ]
+  ]
+ },
+ {
+  "seed": 442339,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 87,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.3,
+    58
+   ],
+   [
+    11.4,
+    51
+   ],
+   [
+    12.767,
+    95
+   ],
+   [
+    12.867,
+    87
+   ]
+  ]
+ },
+ {
+  "seed": 465620,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.45,
+    58
+   ],
+   [
+    12.783,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 488901,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 54,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    13.133,
+    68
+   ],
+   [
+    13.233,
+    61
+   ],
+   [
+    13.333,
+    54
+   ]
+  ]
+ },
+ {
+  "seed": 512182,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.55,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 535463,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 55,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.2,
+    63
+   ],
+   [
+    12.267,
+    56
+   ],
+   [
+    13.633,
+    92
+   ],
+   [
+    13.867,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 558744,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.6,
+  "hp": 95,
+  "entryHp": 100,
+  "enter": 10.617,
+  "healAt": null,
+  "healHp": null,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    11.883,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 582025,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 53,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    11.933,
+    58
+   ],
+   [
+    12.033,
+    51
+   ],
+   [
+    13.383,
+    95
+   ],
+   [
+    13.583,
+    90
+   ],
+   [
+    13.667,
+    53
+   ]
+  ]
+ },
+ {
+  "seed": 605306,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 81,
+  "entryHp": 48,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 48,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    9.983,
+    56
+   ],
+   [
+    10.083,
+    48
+   ],
+   [
+    11.35,
+    42
+   ],
+   [
+    11.45,
+    36
+   ],
+   [
+    12.85,
+    81
+   ]
+  ]
+ },
+ {
+  "seed": 628587,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 69,
+  "entryHp": 19,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.467,
+    63
+   ],
+   [
+    8.25,
+    26
+   ],
+   [
+    10.683,
+    19
+   ]
+  ]
+ },
+ {
+  "seed": 651868,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 69,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.133,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    12.55,
+    69
+   ]
+  ]
+ },
+ {
+  "seed": 675149,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.333,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 698430,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 35,
+  "entryHp": 55,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.45,
+    63
+   ],
+   [
+    10.267,
+    55
+   ],
+   [
+    11.617,
+    49
+   ],
+   [
+    11.717,
+    42
+   ],
+   [
+    13.417,
+    86
+   ],
+   [
+    13.517,
+    80
+   ],
+   [
+    13.617,
+    72
+   ],
+   [
+    13.9,
+    35
+   ]
+  ]
+ },
+ {
+  "seed": 721711,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 76,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.333,
+    63
+   ],
+   [
+    8.383,
+    26
+   ]
+  ]
+ },
+ {
+  "seed": 744992,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 94,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    11.233,
+    55
+   ],
+   [
+    11.433,
+    49
+   ],
+   [
+    13.45,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 768273,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.6,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.4,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.6,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 791554,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 56,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    11.833,
+    58
+   ],
+   [
+    13.333,
+    93
+   ],
+   [
+    13.55,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 814835,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 61,
+  "entryHp": 26,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.217,
+    63
+   ],
+   [
+    8.283,
+    26
+   ],
+   [
+    11.35,
+    18
+   ],
+   [
+    14,
+    61
+   ]
+  ]
+ },
+ {
+  "seed": 838116,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 55,
+  "entryHp": 63,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.533,
+    55
+   ],
+   [
+    11.633,
+    48
+   ],
+   [
+    11.733,
+    42
+   ],
+   [
+    13.65,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 861397,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 63,
+  "entryHp": 57,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.1,
+    57
+   ],
+   [
+    13.717,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 884678,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 64,
+  "entryHp": 14,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.167,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    10.933,
+    19
+   ],
+   [
+    11.033,
+    14
+   ]
+  ]
+ },
+ {
+  "seed": 907959,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 57,
+  "entryHp": 13,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    8.4,
+    26
+   ],
+   [
+    10.933,
+    20
+   ],
+   [
+    11.033,
+    13
+   ],
+   [
+    12.6,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 931240,
+  "delay": 1,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.083,
+  "hp": 63,
+  "entryHp": 55,
+  "enter": 11.1,
+  "healAt": 10.3,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    11.1,
+    55
+   ],
+   [
+    13.667,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 23281,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.467,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.467,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 46562,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 98,
+  "entryHp": 55,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.5,
+    63
+   ],
+   [
+    10.917,
+    55
+   ],
+   [
+    11.117,
+    48
+   ]
+  ]
+ },
+ {
+  "seed": 69843,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 57,
+  "entryHp": 18,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    11.1,
+    13
+   ],
+   [
+    12.233,
+    7
+   ]
+  ]
+ },
+ {
+  "seed": 93124,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 58,
+  "entryHp": 55,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    10.917,
+    55
+   ],
+   [
+    13.883,
+    58
+   ]
+  ]
+ },
+ {
+  "seed": 116405,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.483,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.383,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.283,
+    19
+   ],
+   [
+    11.483,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 139686,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 33,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.267,
+    26
+   ],
+   [
+    11.983,
+    20
+   ],
+   [
+    13.867,
+    33
+   ]
+  ]
+ },
+ {
+  "seed": 162967,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 44,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    11.667,
+    57
+   ],
+   [
+    11.767,
+    49
+   ],
+   [
+    11.867,
+    44
+   ],
+   [
+    12.917,
+    87
+   ],
+   [
+    13.017,
+    81
+   ],
+   [
+    13.717,
+    44
+   ]
+  ]
+ },
+ {
+  "seed": 186248,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 100,
+  "entryHp": 57,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    94
+   ],
+   [
+    5.217,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 209529,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 86,
+  "entryHp": 55,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    92
+   ],
+   [
+    5.15,
+    55
+   ],
+   [
+    11.25,
+    49
+   ],
+   [
+    12.917,
+    92
+   ],
+   [
+    13.117,
+    86
+   ]
+  ]
+ },
+ {
+  "seed": 232810,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 82,
+  "entryHp": 56,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    5.3,
+    56
+   ],
+   [
+    12.75,
+    94
+   ],
+   [
+    13.833,
+    88
+   ],
+   [
+    13.967,
+    82
+   ]
+  ]
+ },
+ {
+  "seed": 256091,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.45,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.1,
+    63
+   ],
+   [
+    8.35,
+    26
+   ],
+   [
+    11.45,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 279372,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.567,
+  "hp": 0,
+  "entryHp": 20,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 20,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    8.317,
+    20
+   ],
+   [
+    11.267,
+    14
+   ],
+   [
+    11.367,
+    8
+   ],
+   [
+    11.567,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 302653,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 80,
+  "entryHp": 49,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.4,
+    57
+   ],
+   [
+    11.05,
+    49
+   ],
+   [
+    11.25,
+    42
+   ],
+   [
+    12.6,
+    85
+   ],
+   [
+    12.7,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 325934,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 56,
+  "entryHp": 56,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    93
+   ],
+   [
+    5.35,
+    56
+   ],
+   [
+    12.05,
+    50
+   ],
+   [
+    12.15,
+    43
+   ],
+   [
+    13.6,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 349215,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 93,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.267,
+    63
+   ],
+   [
+    13.35,
+    93
+   ]
+  ]
+ },
+ {
+  "seed": 372496,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 49,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.117,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    11.25,
+    20
+   ],
+   [
+    11.45,
+    12
+   ],
+   [
+    12.983,
+    55
+   ],
+   [
+    13.183,
+    49
+   ]
+  ]
+ },
+ {
+  "seed": 395777,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 94,
+  "entryHp": 49,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    10.75,
+    55
+   ],
+   [
+    10.85,
+    49
+   ],
+   [
+    14.017,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 419058,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.417,
+    63
+   ],
+   [
+    12.283,
+    56
+   ],
+   [
+    13.817,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 442339,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 87,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.467,
+    58
+   ],
+   [
+    11.567,
+    51
+   ],
+   [
+    12.933,
+    95
+   ],
+   [
+    13.033,
+    87
+   ]
+  ]
+ },
+ {
+  "seed": 465620,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.45,
+    58
+   ],
+   [
+    12.783,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 488901,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 54,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    13.133,
+    68
+   ],
+   [
+    13.233,
+    61
+   ],
+   [
+    13.333,
+    54
+   ]
+  ]
+ },
+ {
+  "seed": 512182,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.55,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 535463,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 50,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.2,
+    63
+   ],
+   [
+    12.483,
+    93
+   ],
+   [
+    13.867,
+    56
+   ],
+   [
+    13.917,
+    50
+   ]
+  ]
+ },
+ {
+  "seed": 558744,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.6,
+  "hp": 95,
+  "entryHp": 100,
+  "enter": 10.617,
+  "healAt": null,
+  "healHp": null,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    11.9,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 582025,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 53,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    11.85,
+    58
+   ],
+   [
+    11.95,
+    51
+   ],
+   [
+    13.3,
+    95
+   ],
+   [
+    13.5,
+    90
+   ],
+   [
+    13.633,
+    53
+   ]
+  ]
+ },
+ {
+  "seed": 605306,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 84,
+  "entryHp": 52,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 52,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    9.917,
+    58
+   ],
+   [
+    10.017,
+    52
+   ],
+   [
+    11.283,
+    47
+   ],
+   [
+    11.483,
+    41
+   ],
+   [
+    13.283,
+    84
+   ]
+  ]
+ },
+ {
+  "seed": 628587,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 69,
+  "entryHp": 56,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.467,
+    63
+   ],
+   [
+    10.683,
+    56
+   ],
+   [
+    11.433,
+    19
+   ]
+  ]
+ },
+ {
+  "seed": 651868,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 69,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.133,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    12.55,
+    69
+   ]
+  ]
+ },
+ {
+  "seed": 675149,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 80,
+  "entryHp": 55,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    10.35,
+    55
+   ],
+   [
+    13.817,
+    93
+   ],
+   [
+    13.917,
+    85
+   ],
+   [
+    14.017,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 698430,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 35,
+  "entryHp": 55,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.45,
+    63
+   ],
+   [
+    10.267,
+    55
+   ],
+   [
+    11.617,
+    49
+   ],
+   [
+    11.717,
+    42
+   ],
+   [
+    13.417,
+    86
+   ],
+   [
+    13.517,
+    80
+   ],
+   [
+    13.617,
+    72
+   ],
+   [
+    13.9,
+    35
+   ]
+  ]
+ },
+ {
+  "seed": 721711,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 76,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.333,
+    63
+   ],
+   [
+    8.383,
+    26
+   ]
+  ]
+ },
+ {
+  "seed": 744992,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 94,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    11.233,
+    55
+   ],
+   [
+    11.433,
+    49
+   ],
+   [
+    13.617,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 768273,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.6,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.4,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.6,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 791554,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 56,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    11.833,
+    58
+   ],
+   [
+    13.333,
+    93
+   ],
+   [
+    13.55,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 814835,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 53,
+  "entryHp": 26,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.217,
+    63
+   ],
+   [
+    8.283,
+    26
+   ],
+   [
+    11.35,
+    18
+   ],
+   [
+    13.5,
+    61
+   ],
+   [
+    13.6,
+    53
+   ]
+  ]
+ },
+ {
+  "seed": 838116,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 55,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.533,
+    55
+   ],
+   [
+    11.633,
+    48
+   ],
+   [
+    11.733,
+    42
+   ],
+   [
+    13.65,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 861397,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 58,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.1,
+    57
+   ],
+   [
+    12.433,
+    95
+   ],
+   [
+    13.717,
+    58
+   ]
+  ]
+ },
+ {
+  "seed": 884678,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 64,
+  "entryHp": 14,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.167,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    10.933,
+    19
+   ],
+   [
+    11.033,
+    14
+   ]
+  ]
+ },
+ {
+  "seed": 907959,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 57,
+  "entryHp": 13,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    8.4,
+    26
+   ],
+   [
+    10.95,
+    20
+   ],
+   [
+    11.05,
+    13
+   ],
+   [
+    12.617,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 931240,
+  "delay": 2,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.05,
+  "hp": 63,
+  "entryHp": 63,
+  "enter": 11.067,
+  "healAt": 10.333,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    11.1,
+    55
+   ],
+   [
+    13.667,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 23281,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 49,
+  "entryHp": 19,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11,
+    19
+   ],
+   [
+    12.117,
+    14
+   ],
+   [
+    12.217,
+    7
+   ],
+   [
+    14.017,
+    49
+   ]
+  ]
+ },
+ {
+  "seed": 46562,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 68,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.5,
+    63
+   ],
+   [
+    8.417,
+    26
+   ],
+   [
+    11.45,
+    18
+   ]
+  ]
+ },
+ {
+  "seed": 69843,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 57,
+  "entryHp": 13,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    10.983,
+    18
+   ],
+   [
+    11.083,
+    13
+   ],
+   [
+    12.217,
+    7
+   ]
+  ]
+ },
+ {
+  "seed": 93124,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 88,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    12.533,
+    95
+   ],
+   [
+    12.633,
+    88
+   ]
+  ]
+ },
+ {
+  "seed": 116405,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 43,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.383,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.3,
+    19
+   ],
+   [
+    11.5,
+    13
+   ],
+   [
+    12.85,
+    57
+   ],
+   [
+    13.683,
+    50
+   ],
+   [
+    13.783,
+    43
+   ]
+  ]
+ },
+ {
+  "seed": 139686,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    11.983,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 162967,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 81,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    11.667,
+    57
+   ],
+   [
+    11.767,
+    49
+   ],
+   [
+    11.867,
+    44
+   ],
+   [
+    12.917,
+    87
+   ],
+   [
+    13.017,
+    81
+   ]
+  ]
+ },
+ {
+  "seed": 186248,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 100,
+  "entryHp": 57,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    94
+   ],
+   [
+    5.217,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 209529,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 93,
+  "entryHp": 55,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    92
+   ],
+   [
+    5.15,
+    55
+   ],
+   [
+    11.267,
+    49
+   ],
+   [
+    12.633,
+    93
+   ]
+  ]
+ },
+ {
+  "seed": 232810,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 74,
+  "entryHp": 56,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    5.3,
+    56
+   ],
+   [
+    13.633,
+    94
+   ],
+   [
+    13.733,
+    86
+   ],
+   [
+    13.833,
+    81
+   ],
+   [
+    13.85,
+    74
+   ]
+  ]
+ },
+ {
+  "seed": 256091,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 64,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.1,
+    63
+   ],
+   [
+    8.35,
+    26
+   ],
+   [
+    11.483,
+    21
+   ],
+   [
+    13.05,
+    64
+   ]
+  ]
+ },
+ {
+  "seed": 279372,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.567,
+  "hp": 0,
+  "entryHp": 20,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 20,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    8.317,
+    20
+   ],
+   [
+    11.267,
+    14
+   ],
+   [
+    11.367,
+    8
+   ],
+   [
+    11.567,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 302653,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 87,
+  "entryHp": 42,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 49,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.4,
+    57
+   ],
+   [
+    10.383,
+    49
+   ],
+   [
+    10.583,
+    42
+   ],
+   [
+    12.917,
+    87
+   ]
+  ]
+ },
+ {
+  "seed": 325934,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 92,
+  "entryHp": 56,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    93
+   ],
+   [
+    5.35,
+    56
+   ],
+   [
+    12.583,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 349215,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 93,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.267,
+    63
+   ],
+   [
+    12.7,
+    93
+   ]
+  ]
+ },
+ {
+  "seed": 372496,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 48,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.117,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    11.233,
+    20
+   ],
+   [
+    11.433,
+    12
+   ],
+   [
+    12.967,
+    55
+   ],
+   [
+    13.417,
+    48
+   ]
+  ]
+ },
+ {
+  "seed": 395777,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 86,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    12.517,
+    94
+   ],
+   [
+    12.617,
+    86
+   ]
+  ]
+ },
+ {
+  "seed": 419058,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.417,
+    63
+   ],
+   [
+    11.817,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 442339,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 70,
+  "entryHp": 52,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    9.45,
+    57
+   ],
+   [
+    11.083,
+    52
+   ],
+   [
+    11.183,
+    44
+   ],
+   [
+    12.983,
+    86
+   ],
+   [
+    13.083,
+    78
+   ],
+   [
+    13.667,
+    70
+   ]
+  ]
+ },
+ {
+  "seed": 465620,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    13.317,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 488901,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 71,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    8.317,
+    26
+   ],
+   [
+    13.067,
+    71
+   ]
+  ]
+ },
+ {
+  "seed": 512182,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 94,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.567,
+    57
+   ],
+   [
+    11.767,
+    50
+   ],
+   [
+    13.133,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 535463,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.2,
+    63
+   ],
+   [
+    12.267,
+    56
+   ],
+   [
+    13.633,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 558744,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.667,
+  "hp": 95,
+  "entryHp": 100,
+  "enter": 10.683,
+  "healAt": null,
+  "healHp": null,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    11.883,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 582025,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    11.917,
+    57
+   ],
+   [
+    12.017,
+    49
+   ],
+   [
+    13.433,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 605306,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 79,
+  "entryHp": 47,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 52,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    9.417,
+    58
+   ],
+   [
+    9.517,
+    52
+   ],
+   [
+    11,
+    47
+   ],
+   [
+    11.2,
+    41
+   ],
+   [
+    13.733,
+    84
+   ],
+   [
+    13.833,
+    79
+   ]
+  ]
+ },
+ {
+  "seed": 628587,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.467,
+    63
+   ],
+   [
+    12.417,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 651868,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.55,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.133,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.55,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 675149,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 80,
+  "entryHp": 55,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    10.383,
+    55
+   ],
+   [
+    13.85,
+    93
+   ],
+   [
+    13.95,
+    85
+   ],
+   [
+    14.05,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 698430,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 80,
+  "entryHp": 55,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.45,
+    63
+   ],
+   [
+    10.25,
+    55
+   ],
+   [
+    11.6,
+    49
+   ],
+   [
+    11.7,
+    42
+   ],
+   [
+    13.4,
+    86
+   ],
+   [
+    13.5,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 721711,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 76,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.333,
+    63
+   ],
+   [
+    8.383,
+    26
+   ]
+  ]
+ },
+ {
+  "seed": 744992,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 63,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.417,
+    26
+   ],
+   [
+    11.133,
+    18
+   ],
+   [
+    12.917,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 768273,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.6,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.4,
+    63
+   ],
+   [
+    8.333,
+    26
+   ],
+   [
+    11.6,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 791554,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 93,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    11.833,
+    58
+   ],
+   [
+    13.333,
+    93
+   ]
+  ]
+ },
+ {
+  "seed": 814835,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 85,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.217,
+    63
+   ],
+   [
+    11.367,
+    55
+   ],
+   [
+    12.517,
+    93
+   ],
+   [
+    12.617,
+    85
+   ]
+  ]
+ },
+ {
+  "seed": 838116,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.533,
+    55
+   ],
+   [
+    11.633,
+    48
+   ],
+   [
+    11.733,
+    42
+   ]
+  ]
+ },
+ {
+  "seed": 861397,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 80,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.117,
+    55
+   ],
+   [
+    12.717,
+    93
+   ],
+   [
+    12.817,
+    87
+   ],
+   [
+    12.917,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 884678,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 64,
+  "entryHp": 14,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.167,
+    63
+   ],
+   [
+    8.3,
+    26
+   ],
+   [
+    10.933,
+    19
+   ],
+   [
+    11.033,
+    14
+   ]
+  ]
+ },
+ {
+  "seed": 907959,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 65,
+  "entryHp": 26,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    8.4,
+    26
+   ],
+   [
+    11.783,
+    20
+   ],
+   [
+    13.583,
+    65
+   ]
+  ]
+ },
+ {
+  "seed": 931240,
+  "delay": 4,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.067,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.083,
+  "healAt": 10.417,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    11.133,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 23281,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    12.35,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 46562,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 68,
+  "entryHp": 26,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.5,
+    63
+   ],
+   [
+    8.417,
+    26
+   ],
+   [
+    11.467,
+    18
+   ]
+  ]
+ },
+ {
+  "seed": 69843,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 94,
+  "entryHp": 50,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    11,
+    55
+   ],
+   [
+    11.1,
+    50
+   ],
+   [
+    12.233,
+    44
+   ]
+  ]
+ },
+ {
+  "seed": 93124,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 55,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    10.883,
+    55
+   ],
+   [
+    12.283,
+    50
+   ]
+  ]
+ },
+ {
+  "seed": 116405,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 85,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.383,
+    63
+   ],
+   [
+    11.333,
+    56
+   ],
+   [
+    11.533,
+    48
+   ],
+   [
+    13.117,
+    92
+   ],
+   [
+    13.317,
+    85
+   ]
+  ]
+ },
+ {
+  "seed": 139686,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 82,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    11.95,
+    57
+   ],
+   [
+    13.517,
+    93
+   ],
+   [
+    14.117,
+    87
+   ],
+   [
+    14.217,
+    82
+   ]
+  ]
+ },
+ {
+  "seed": 162967,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 81,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    11.667,
+    57
+   ],
+   [
+    11.767,
+    49
+   ],
+   [
+    11.867,
+    44
+   ],
+   [
+    12.917,
+    87
+   ],
+   [
+    13.017,
+    81
+   ]
+  ]
+ },
+ {
+  "seed": 186248,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 57,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    94
+   ],
+   [
+    5.217,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 209529,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 86,
+  "entryHp": 55,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    92
+   ],
+   [
+    5.15,
+    55
+   ],
+   [
+    11.267,
+    49
+   ],
+   [
+    13.1,
+    92
+   ],
+   [
+    13.3,
+    86
+   ]
+  ]
+ },
+ {
+  "seed": 232810,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 82,
+  "entryHp": 56,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    5.3,
+    56
+   ],
+   [
+    12.75,
+    94
+   ],
+   [
+    13.867,
+    88
+   ],
+   [
+    13.967,
+    82
+   ]
+  ]
+ },
+ {
+  "seed": 256091,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 64,
+  "entryHp": 26,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.1,
+    63
+   ],
+   [
+    8.35,
+    26
+   ],
+   [
+    11.483,
+    21
+   ],
+   [
+    13.05,
+    64
+   ]
+  ]
+ },
+ {
+  "seed": 279372,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 95,
+  "entryHp": 57,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    11.283,
+    51
+   ],
+   [
+    11.383,
+    45
+   ]
+  ]
+ },
+ {
+  "seed": 302653,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 79,
+  "entryHp": 41,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 49,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.4,
+    57
+   ],
+   [
+    9.217,
+    49
+   ],
+   [
+    10.9,
+    41
+   ],
+   [
+    12.183,
+    34
+   ],
+   [
+    12.283,
+    29
+   ]
+  ]
+ },
+ {
+  "seed": 325934,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 85,
+  "entryHp": 48,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    93
+   ],
+   [
+    5.35,
+    56
+   ],
+   [
+    10.783,
+    48
+   ],
+   [
+    12.067,
+    42
+   ],
+   [
+    12.167,
+    35
+   ]
+  ]
+ },
+ {
+  "seed": 349215,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 80,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.267,
+    63
+   ],
+   [
+    13.067,
+    93
+   ],
+   [
+    14.133,
+    87
+   ],
+   [
+    14.233,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 372496,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 89,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.117,
+    63
+   ],
+   [
+    11.8,
+    55
+   ],
+   [
+    13.267,
+    94
+   ],
+   [
+    13.367,
+    89
+   ]
+  ]
+ },
+ {
+  "seed": 395777,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 94,
+  "entryHp": 49,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    10.767,
+    55
+   ],
+   [
+    10.867,
+    49
+   ],
+   [
+    14.033,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 419058,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.417,
+    63
+   ],
+   [
+    11.85,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 442339,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 71,
+  "entryHp": 44,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    9.45,
+    57
+   ],
+   [
+    11.083,
+    52
+   ],
+   [
+    11.183,
+    44
+   ],
+   [
+    13.15,
+    86
+   ],
+   [
+    13.25,
+    78
+   ],
+   [
+    13.35,
+    71
+   ]
+  ]
+ },
+ {
+  "seed": 465620,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.45,
+    58
+   ],
+   [
+    12.783,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 488901,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    13.1,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 512182,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 88,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.6,
+    57
+   ],
+   [
+    11.8,
+    50
+   ],
+   [
+    13.167,
+    94
+   ],
+   [
+    13.267,
+    88
+   ]
+  ]
+ },
+ {
+  "seed": 535463,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.2,
+    63
+   ],
+   [
+    12.283,
+    56
+   ],
+   [
+    13.65,
+    92
+   ]
+  ]
+ },
+ {
+  "seed": 558744,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 92,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 92,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    10.65,
+    92
+   ],
+   [
+    11.983,
+    87
+   ]
+  ]
+ },
+ {
+  "seed": 582025,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 90,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    11.817,
+    58
+   ],
+   [
+    11.917,
+    51
+   ],
+   [
+    13.267,
+    95
+   ],
+   [
+    13.467,
+    90
+   ]
+  ]
+ },
+ {
+  "seed": 605306,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 84,
+  "entryHp": 52,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 52,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    9.583,
+    58
+   ],
+   [
+    9.683,
+    52
+   ],
+   [
+    11.333,
+    47
+   ],
+   [
+    11.533,
+    41
+   ],
+   [
+    13.333,
+    84
+   ]
+  ]
+ },
+ {
+  "seed": 628587,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 56,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.467,
+    63
+   ],
+   [
+    10.7,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 651868,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 80,
+  "entryHp": 42,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.133,
+    63
+   ],
+   [
+    10.817,
+    55
+   ],
+   [
+    10.917,
+    48
+   ],
+   [
+    11.017,
+    42
+   ],
+   [
+    13.167,
+    85
+   ],
+   [
+    13.367,
+    80
+   ]
+  ]
+ },
+ {
+  "seed": 675149,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 55,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    10.433,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 698430,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 78,
+  "entryHp": 55,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.45,
+    63
+   ],
+   [
+    10.3,
+    55
+   ],
+   [
+    11.65,
+    49
+   ],
+   [
+    11.75,
+    42
+   ],
+   [
+    13.45,
+    86
+   ],
+   [
+    13.55,
+    78
+   ]
+  ]
+ },
+ {
+  "seed": 721711,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 76,
+  "entryHp": 26,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.333,
+    63
+   ],
+   [
+    8.383,
+    26
+   ]
+  ]
+ },
+ {
+  "seed": 744992,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 57,
+  "entryHp": 18,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.417,
+    26
+   ],
+   [
+    11.15,
+    18
+   ],
+   [
+    11.35,
+    12
+   ],
+   [
+    13.267,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 768273,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 94,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.4,
+    63
+   ],
+   [
+    12.983,
+    94
+   ]
+  ]
+ },
+ {
+  "seed": 791554,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 93,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    11.833,
+    58
+   ],
+   [
+    13.333,
+    93
+   ]
+  ]
+ },
+ {
+  "seed": 814835,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 85,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.217,
+    63
+   ],
+   [
+    11.317,
+    58
+   ],
+   [
+    11.417,
+    50
+   ],
+   [
+    13.233,
+    93
+   ],
+   [
+    13.333,
+    85
+   ]
+  ]
+ },
+ {
+  "seed": 838116,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 92,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    11.533,
+    55
+   ],
+   [
+    11.633,
+    48
+   ],
+   [
+    11.733,
+    42
+   ]
+  ]
+ },
+ {
+  "seed": 861397,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 57,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    11.133,
+    57
+   ]
+  ]
+ },
+ {
+  "seed": 884678,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 51,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.167,
+    63
+   ],
+   [
+    10.933,
+    56
+   ],
+   [
+    11.033,
+    51
+   ]
+  ]
+ },
+ {
+  "seed": 907959,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 65,
+  "entryHp": 26,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    8.4,
+    26
+   ],
+   [
+    11.8,
+    20
+   ],
+   [
+    13.6,
+    65
+   ]
+  ]
+ },
+ {
+  "seed": 931240,
+  "delay": 6,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 14.233,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 11.25,
+  "healAt": 10.683,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    11.3,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 23281,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 70,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    11.467,
+    26
+   ],
+   [
+    12.3,
+    20
+   ]
+  ]
+ },
+ {
+  "seed": 46562,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 68,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 26,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.5,
+    63
+   ],
+   [
+    8.417,
+    26
+   ],
+   [
+    11.433,
+    18
+   ]
+  ]
+ },
+ {
+  "seed": 69843,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 94,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    10.983,
+    55
+   ],
+   [
+    11.083,
+    50
+   ],
+   [
+    12.217,
+    44
+   ]
+  ]
+ },
+ {
+  "seed": 93124,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 71,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    12.25,
+    21
+   ]
+  ]
+ },
+ {
+  "seed": 116405,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 48,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.383,
+    63
+   ],
+   [
+    11.267,
+    56
+   ],
+   [
+    11.467,
+    48
+   ],
+   [
+    11.483,
+    11
+   ],
+   [
+    12.7,
+    55
+   ],
+   [
+    12.9,
+    48
+   ]
+  ]
+ },
+ {
+  "seed": 139686,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 162967,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 44,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    11.667,
+    20
+   ],
+   [
+    11.767,
+    12
+   ],
+   [
+    11.867,
+    7
+   ],
+   [
+    12.917,
+    50
+   ],
+   [
+    13.017,
+    44
+   ]
+  ]
+ },
+ {
+  "seed": 186248,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 70,
+  "entryHp": 57,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    11.35,
+    20
+   ]
+  ]
+ },
+ {
+  "seed": 209529,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 93,
+  "entryHp": 55,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.467,
+    92
+   ],
+   [
+    5.15,
+    55
+   ],
+   [
+    11.25,
+    49
+   ],
+   [
+    12.617,
+    93
+   ]
+  ]
+ },
+ {
+  "seed": 232810,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 100,
+  "entryHp": 56,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    5.3,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 256091,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 60,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.1,
+    63
+   ],
+   [
+    11.383,
+    55
+   ],
+   [
+    11.45,
+    18
+   ],
+   [
+    13.033,
+    60
+   ]
+  ]
+ },
+ {
+  "seed": 279372,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 58,
+  "entryHp": 57,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.217,
+    57
+   ],
+   [
+    11.25,
+    51
+   ],
+   [
+    11.35,
+    45
+   ],
+   [
+    11.567,
+    8
+   ]
+  ]
+ },
+ {
+  "seed": 302653,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 40,
+  "entryHp": 5,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 42,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    94
+   ],
+   [
+    5.4,
+    57
+   ],
+   [
+    9.95,
+    49
+   ],
+   [
+    10.15,
+    42
+   ],
+   [
+    10.7,
+    5
+   ],
+   [
+    12.5,
+    47
+   ],
+   [
+    12.6,
+    40
+   ]
+  ]
+ },
+ {
+  "seed": 325934,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 61,
+  "entryHp": 19,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 56,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    2.35,
+    93
+   ],
+   [
+    5.35,
+    56
+   ],
+   [
+    10.7,
+    19
+   ],
+   [
+    12.533,
+    61
+   ]
+  ]
+ },
+ {
+  "seed": 349215,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 69,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.267,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    12.667,
+    69
+   ]
+  ]
+ },
+ {
+  "seed": 372496,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 85,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.117,
+    63
+   ],
+   [
+    11.233,
+    57
+   ],
+   [
+    11.433,
+    49
+   ],
+   [
+    12.967,
+    92
+   ],
+   [
+    13.833,
+    85
+   ]
+  ]
+ },
+ {
+  "seed": 395777,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 99,
+  "entryHp": 49,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    10.717,
+    55
+   ],
+   [
+    10.817,
+    49
+   ]
+  ]
+ },
+ {
+  "seed": 419058,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.417,
+    63
+   ],
+   [
+    11.8,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 442339,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 34,
+  "entryHp": 20,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 57,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    9.45,
+    57
+   ],
+   [
+    10.7,
+    20
+   ],
+   [
+    11.083,
+    15
+   ],
+   [
+    11.183,
+    7
+   ],
+   [
+    12.983,
+    49
+   ],
+   [
+    13.083,
+    41
+   ],
+   [
+    13.183,
+    34
+   ]
+  ]
+ },
+ {
+  "seed": 465620,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.45,
+    58
+   ],
+   [
+    12.783,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 488901,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 95,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.283,
+    63
+   ],
+   [
+    13.05,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 512182,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 51,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.15,
+    63
+   ],
+   [
+    11.367,
+    26
+   ],
+   [
+    11.55,
+    20
+   ],
+   [
+    11.75,
+    13
+   ],
+   [
+    13.117,
+    57
+   ],
+   [
+    13.217,
+    51
+   ]
+  ]
+ },
+ {
+  "seed": 535463,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.2,
+    63
+   ],
+   [
+    12.267,
+    56
+   ]
+  ]
+ },
+ {
+  "seed": 558744,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.533,
+  "hp": 95,
+  "entryHp": 100,
+  "enter": 10.55,
+  "healAt": null,
+  "healHp": null,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    12,
+    95
+   ]
+  ]
+ },
+ {
+  "seed": 582025,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 55,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    11.917,
+    20
+   ],
+   [
+    12.017,
+    12
+   ],
+   [
+    13.433,
+    55
+   ]
+  ]
+ },
+ {
+  "seed": 605306,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 54,
+  "entryHp": 15,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 52,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.367,
+    63
+   ],
+   [
+    9.417,
+    58
+   ],
+   [
+    9.517,
+    52
+   ],
+   [
+    10.7,
+    15
+   ],
+   [
+    11.167,
+    10
+   ],
+   [
+    11.367,
+    4
+   ]
+  ]
+ },
+ {
+  "seed": 628587,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 68,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.467,
+    63
+   ],
+   [
+    11.433,
+    26
+   ],
+   [
+    12.45,
+    68
+   ]
+  ]
+ },
+ {
+  "seed": 651868,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 65,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.133,
+    63
+   ],
+   [
+    11.55,
+    26
+   ],
+   [
+    12.25,
+    21
+   ],
+   [
+    12.45,
+    65
+   ]
+  ]
+ },
+ {
+  "seed": 675149,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 61,
+  "entryHp": 18,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    10.317,
+    55
+   ],
+   [
+    10.7,
+    18
+   ],
+   [
+    13.783,
+    61
+   ]
+  ]
+ },
+ {
+  "seed": 698430,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 55,
+  "entryHp": 18,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 55,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.45,
+    63
+   ],
+   [
+    10.25,
+    55
+   ],
+   [
+    10.7,
+    18
+   ],
+   [
+    11.6,
+    12
+   ],
+   [
+    11.7,
+    5
+   ]
+  ]
+ },
+ {
+  "seed": 721711,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.333,
+    63
+   ]
+  ]
+ },
+ {
+  "seed": 744992,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "dead",
+  "at": 11.383,
+  "hp": 0,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 26,
+  "by": "marksman",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.433,
+    63
+   ],
+   [
+    8.417,
+    26
+   ],
+   [
+    11.117,
+    18
+   ],
+   [
+    11.383,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 768273,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 71,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.4,
+    63
+   ],
+   [
+    11.6,
+    26
+   ],
+   [
+    13.733,
+    71
+   ]
+  ]
+ },
+ {
+  "seed": 791554,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 64,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.067,
+    63
+   ],
+   [
+    10.733,
+    26
+   ],
+   [
+    11.833,
+    21
+   ],
+   [
+    13.333,
+    64
+   ]
+  ]
+ },
+ {
+  "seed": 814835,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 85,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.217,
+    63
+   ],
+   [
+    11.333,
+    55
+   ],
+   [
+    12.483,
+    93
+   ],
+   [
+    12.583,
+    85
+   ]
+  ]
+ },
+ {
+  "seed": 838116,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 58,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.3,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    11.517,
+    21
+   ],
+   [
+    13.3,
+    63
+   ],
+   [
+    13.4,
+    58
+   ]
+  ]
+ },
+ {
+  "seed": 861397,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 48,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.517,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    11.017,
+    18
+   ],
+   [
+    12.617,
+    61
+   ],
+   [
+    12.717,
+    55
+   ],
+   [
+    12.817,
+    48
+   ]
+  ]
+ },
+ {
+  "seed": 884678,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 100,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.167,
+    63
+   ],
+   [
+    10.917,
+    56
+   ],
+   [
+    11.017,
+    51
+   ]
+  ]
+ },
+ {
+  "seed": 907959,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 65,
+  "entryHp": 63,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.317,
+    63
+   ],
+   [
+    11.4,
+    26
+   ],
+   [
+    11.717,
+    20
+   ],
+   [
+    13.767,
+    65
+   ]
+  ]
+ },
+ {
+  "seed": 931240,
+  "delay": 9,
+  "same": true,
+  "down": 2,
+  "status": "escaped",
+  "at": 13.833,
+  "hp": 70,
+  "entryHp": 26,
+  "enter": 10.85,
+  "healAt": 10.35,
+  "healHp": 63,
+  "by": "",
+  "sent": 0,
+  "callFrames": 0,
+  "hit": [
+   [
+    5.183,
+    63
+   ],
+   [
+    10.7,
+    26
+   ],
+   [
+    11.383,
+    20
+   ]
+  ]
+ }
+]

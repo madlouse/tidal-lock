@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I30",
+  "issue_number": 30,
+  "head_sha": "49e22d3e8e8a63876a89e1e39d0c45fd1372494a",
+  "branch": "feat/signal-guard",
+  "worktree": "<worktree>",
+  "passed": true,
+  "terminal_state": "PASSED",
+  "resume_cmd": "orca-kit loop verify --repo madlouse/tidal-lock --issue 30 --issue-id I30 --worktree <worktree> --default-branch main --brief-file <brief-file>",
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T10:21:18.330351+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0,
+      "output_tail": "57 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": ".agents/skills/tidal-polish/SKILL.md,.github/copilot-instructions.md,AGENTS.md,CLAUDE.md,README.md,artwork/rig/SHA256SUMS,artwork/rig/shift.md,docs/01-prd.md,docs/02-ux.md,docs/03-architecture.md,docs/09-shift.md,docs/11-expedition.md,docs/12-reuse.md,docs/level.md,docs/media/qa/33-cues.csv,docs/media/qa/33-overlap.png,docs/media/signal.webp,scripts/check-adapter.mjs,scripts/check-clearance.mjs,scripts/check-crossing.mjs,scripts/check-fall.mjs,scripts/check-hud.mjs,scripts/check-kit.mjs,scripts/check-response.mjs,scripts/check-reticle.mjs,scripts/check-visor.mjs,scripts/mesh-contact.mjs,src/actors.js,src/dispatch.js,src/hud.css,src/hud.js,src/kit/catalog.js,src/kit/inspect.css,src/kit/inspect.js,src/kit/pose.js,src/kit/signal.js,src/kit/studio.js,src/kit/tiers.js,src/level.js,src/main.js,src/models.js,src/results.js,src/sim.js,src/software/studio.js,src/squad.js,src/weapons.js,tests/adapter.html,tests/arsenal.test.js,tests/crew.html,tests/crew.js,tests/dispatch.test.js,tests/guard-relay.test.js,tests/gunplay.spec.js,tests/gunplay.test.js,tests/hud.html,tests/inspection.spec.js,tests/rooms.test.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/workflows/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/patrol.js,scripts/check-shore-routes.mjs",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/sim.js",
+      "exit_code": 0,
+      "output_tail": "size=34868"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/squad.js",
+      "exit_code": 0,
+      "output_tail": "size=16929"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/dispatch.js",
+      "exit_code": 0,
+      "output_tail": "size=8564"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/kit/signal.js",
+      "exit_code": 0,
+      "output_tail": "size=4284"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/hud.js",
+      "exit_code": 0,
+      "output_tail": "size=27951"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/hud.css",
+      "exit_code": 0,
+      "output_tail": "size=20746"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/level.js",
+      "exit_code": 0,
+      "output_tail": "size=21018"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/guard-relay.test.js",
+      "exit_code": 0,
+      "output_tail": "size=6832"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/dispatch.test.js",
+      "exit_code": 0,
+      "output_tail": "size=15354"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/gunplay.spec.js",
+      "exit_code": 0,
+      "output_tail": "size=30123"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/inspection.spec.js",
+      "exit_code": 0,
+      "output_tail": "size=7449"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=29993"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/media/qa/33-cues.csv",
+      "exit_code": 0,
+      "output_tail": "size=16703"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/media/qa/33-overlap.png",
+      "exit_code": 0,
+      "output_tail": "size=561311"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/dispatch.test.js tests/guard-relay.test.js tests/rooms.test.js tests/arsenal.test.js tests/gunplay.test.js",
+      "exit_code": 0,
+      "duration_ms": 29190,
+      "output_tail": "  ...\n# Subtest: J15: both sockets receive the same eastern alarm, only its opener receives the chart\nok 76 - J15: both sockets receive the same eastern alarm, only its opener receives the chart\n  ---\n  duration_ms: 6287.740042\n  type: 'test'\n  ...\n# Subtest: J17: only an exact local invitation carries a room code, no identity or game parameters\nok 77 - J17: only an exact local invitation carries a room code, no identity or game parameters\n  ---\n  duration_ms: 0.284\n  type: 'test'\n  ...\n1..77\n# tests 77\n# suites 0\n# pass 77\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 29156.001375"
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0,
+      "duration_ms": 175,
+      "output_tail": "Verified 342 files"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 226,
+      "output_tail": "ts/orientation.test.js: OK\ntests/pack-order.spec.js: OK\ntests/pack-order.test.js: OK\ntests/patrol.spec.js: OK\ntests/patrol.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/production-tools.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 811,
+      "output_tail": "3 kB │ gzip:   6.00 kB\ndist/assets/models-DdwK__H5.js             15.90 kB │ gzip:   7.66 kB\ndist/assets/index-D5Whu2ze.js              56.09 kB │ gzip:  25.73 kB\ndist/assets/read--OwH-OvC.js               67.35 kB │ gzip:  19.34 kB\ndist/assets/render-BV7a5zP2.js            117.53 kB │ gzip:  50.96 kB\ndist/assets/studio-wey5Ux1u.js            166.27 kB │ gzip:  60.60 kB\ndist/assets/three.core-CWszy6yG.js        227.52 kB │ gzip:  61.46 kB\ndist/assets/game-BR_GylcN.js              443.54 kB │ gzip: 284.20 kB\ndist/assets/effects-eNKSxDdT.js           503.28 kB │ gzip: 151.85 kB\n\n✓ built in 392ms"
+    }
+  ],
+  "changed_files": [
+    ".agents/skills/tidal-polish/SKILL.md",
+    ".github/copilot-instructions.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "artwork/rig/SHA256SUMS",
+    "artwork/rig/shift.md",
+    "docs/01-prd.md",
+    "docs/02-ux.md",
+    "docs/03-architecture.md",
+    "docs/09-shift.md",
+    "docs/11-expedition.md",
+    "docs/12-reuse.md",
+    "docs/level.md",
+    "docs/media/qa/33-cues.csv",
+    "docs/media/qa/33-overlap.png",
+    "docs/media/signal.webp",
+    "scripts/check-adapter.mjs",
+    "scripts/check-clearance.mjs",
+    "scripts/check-crossing.mjs",
+    "scripts/check-fall.mjs",
+    "scripts/check-hud.mjs",
+    "scripts/check-kit.mjs",
+    "scripts/check-response.mjs",
+    "scripts/check-reticle.mjs",
+    "scripts/check-visor.mjs",
+    "scripts/mesh-contact.mjs",
+    "src/actors.js",
+    "src/dispatch.js",
+    "src/hud.css",
+    "src/hud.js",
+    "src/kit/catalog.js",
+    "src/kit/inspect.css",
+    "src/kit/inspect.js",
+    "src/kit/pose.js",
+    "src/kit/signal.js",
+    "src/kit/studio.js",
+    "src/kit/tiers.js",
+    "src/level.js",
+    "src/main.js",
+    "src/models.js",
+    "src/results.js",
+    "src/sim.js",
+    "src/software/studio.js",
+    "src/squad.js",
+    "src/weapons.js",
+    "tests/adapter.html",
+    "tests/arsenal.test.js",
+    "tests/crew.html",
+    "tests/crew.js",
+    "tests/dispatch.test.js",
+    "tests/guard-relay.test.js",
+    "tests/gunplay.spec.js",
+    "tests/gunplay.test.js",
+    "tests/hud.html",
+    "tests/inspection.spec.js",
+    "tests/rooms.test.js"
+  ],
+  "scope_expanded": false,
+  "expanded_paths": []
+}

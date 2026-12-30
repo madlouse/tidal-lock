@@ -1,0 +1,605 @@
+# decisions
+ok 1 - source checksums update only the named files and leave a failed batch intact
+ok 2 - frame selection follows the 30 fps capture clock and current simulation events
+ok 3 - design lookup pairs existing gear with motion and reads this checkout from any directory
+ok 4 - published decision notes link to real local evidence and remain discoverable
+# tests 4
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 1802.872542
+
+# local33
+ok 1 - every issued guard and weapon appears once in the inspection order
+ok 2 - changing the rifle guard and detail level reuses the rig and removes the radio
+ok 3 - boot contact follows the loaded end of each sole, lifts, and fades at distance
+ok 4 - the reflection probe excludes active waypoints and restores their visibility on errors
+ok 5 - the support foot stays planted on turns and strides do not double-trigger
+ok 6 - assembled kit, sight paths, glints, flashes and cleanup · high
+ok 7 - assembled kit, sight paths, glints, flashes and cleanup · low
+ok 8 - interrupting the precision cycle blends the bolt and hand, including a cancelled reload
+ok 9 - hit marks rotate on both real hinges, fixed marks stay still and recycling cannot revive old hits
+ok 10 - a stalled renderer never magnifies a spent case or replays a late collapse over a fresh sight
+ok 11 - each case follows a single tumble in world space including the bolt opening within a frame
+ok 12 - a stalled handoff cannot extend a muzzle flash or freeze the bolt in the air
+ok 13 - a queued burst exposes one flash, separates the cases and keeps old impacts on the wall
+ok 14 - slow bursts keep the first cue and alternate peaks with decay at the SMG cadence
+ok 15 - a late bolt opens at shot time plus its delay, even midway through a single long frame
+ok 16 - a near miss crossing the shoulder never turns into a full-width bar in either sight
+ok 17 - a late shot cannot light a replacement weapon on either shoulder or the opponent
+ok 18 - settled boots keep a visible support on fresh snapshots and follow detail changes
+ok 19 - during the last part of a shoulder sweep both rigs agree on the gun, wrists and ejection port
+ok 20 - the low muzzle and the helmet leave the reticle clear over the deck in landscape and portrait
+ok 21 - hip fire keeps a compact core without reducing the sighted plume or a guard’s flash
+ok 22 - warming the shot materials leaves the live chamber, camera and particle pools untouched
+ok 23 - the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch
+ok 24 - a single dressing stays in the grip as the camera passes over either shoulder
+ok 25 - one access key tracks the support palm through both camera hand-offs
+ok 26 - TL-05: one delayed frame preserves a burst without delaying unrelated fire
+ok 27 - TL-05: a low frame rate preserves every round of a sustained burst
+ok 28 - J9: simultaneous overwatch gives both directions, earliest shot first, without exposing the other player
+ok 29 - a one-frame crossing leaves a faded sector, never a delayed lock or an order to switch tactics
+ok 30 - a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing
+ok 31 - a shot clears only its own warning, even across skipped frames or a missing shooter
+ok 32 - only lost lines leave history, including on reacquisition, camera turns or overlapping bearings
+ok 33 - J19: the sniper owns the first meter without consuming an overlapping call
+ok 34 - J19: responding to the text can break a call, but the safe route changes with deployment
+ok 35 - J19: retain a zero start, clear an interrupted call and never time a seal or a past report
+ok 36 - TL-07: the same contact gives directional audio and a muted text cue
+ok 37 - TL-06/07: departure prompts require loot, respect the assigned shore and reset on redeploy
+ok 38 - heel sounds use displacement. A blocked player, stale state and the local step cannot create enemy alerts
+ok 39 - gun reflections come from the nearby stack, swap ears on a turn and vanish on the open quay
+ok 40 - nearby actions follow the listener, stop on cancellation and do not replay after a time jump
+ok 41 - J16: the moving patrol interrupts only its own firing lane in a full six-guard opening
+ok 42 - one extra investigation per contact, without a fourth live order or a firing lock
+ok 43 - a wing keeping sight cannot finish an interrupted call, even when the operator reacquires
+ok 44 - a second operator has to start over when taking the same report
+ok 45 - an interrupted link cannot spend a dead, busy, distant or posted reserve
+ok 46 - hearing alone, a lone caller or the original patrol do not advertise an extra dispatch
+ok 47 - a seal, direct sight or target exit ends a stale investigation
+ok 48 - a fresh bank alarm replaces the investigation and clears its old path
+ok 49 - the same sprint sends a patrol or breaks line of sight at the container corner
+ok 50 - patrol and fixed duo rooms send mirrored, independent reports
+ok 51 - only three valid selections, stable loadouts, server fixes both players to the same difficulty
+ok 52 - held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+ok 53 - switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+ok 54 - last selection wins and a weapon stays down until treatment completes
+ok 55 - a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+ok 56 - ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+ok 57 - SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+ok 58 - stationary scope hits the first exposed target, cover wins before damage or a kill
+ok 59 - marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+ok 60 - lost sight, a hit and a kill cancel the glint before it fires
+ok 61 - a crate, its raised lid and the ground are different contacts at either spawn
+ok 62 - only a shot actually passing the listener can be a near miss
+ok 63 - a fresh trigger edge is never backdated across a slow frame, including a completed tap
+ok 64 - firing and waiting restores the exact idle axis at each simulation rate
+ok 65 - a shot interrupting the search hits the lid as presented on the previous tick
+ok 66 - a threshold rounded within a nanosecond plays the latch only once
+ok 67 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+ok 68 - J4: both sides receive the same dispatch, without a private route or a second target
+ok 69 - J5: missing and cancelled rooms reject joins cleanly
+ok 70 - J4: a third player cannot join an active room, stale movement stops
+ok 71 - J4: shared loot, host drops, second player fires, crosses the port and extracts
+ok 72 - J4: both players see the selected weapon, single shot and swap from the same server tick
+ok 73 - a quick tap leaves one pending shot, never a held burst between room packets
+ok 74 - J4: preparation messages never start the raid or queue an early shot
+ok 75 - J4: opening a guard pack reaches both clients without sending responder orders
+ok 76 - J15: both sockets receive the same eastern alarm, only its opener receives the chart
+ok 77 - J17: only an exact local invitation carries a room code, no identity or game parameters
+# tests 77
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 29111.00425
+
+# all
+ok 1 - TL-05: returning to the shoulder after a first-person run forgets both old footprints
+ok 2 - TL-05: a lethal hit takes the muzzle off line before the carrier lands
+ok 3 - TL-05: a guard losing a magazine or a raised weapon has no single-frame snap
+ok 4 - TL-05: a patrol glance settles into aim and returns without snapping on radio state changes
+ok 5 - TL-05: centered ADS, stable combat transforms and clean disposal in both quality modes
+ok 6 - TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals
+ok 7 - TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame
+ok 8 - TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy
+ok 9 - TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill
+ok 10 - TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight
+ok 11 - J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane
+ok 12 - every issued guard and weapon appears once in the inspection order
+ok 13 - changing the rifle guard and detail level reuses the rig and removes the radio
+ok 14 - boot contact follows the loaded end of each sole, lifts, and fades at distance
+ok 15 - the reflection probe excludes active waypoints and restores their visibility on errors
+ok 16 - the support foot stays planted on turns and strides do not double-trigger
+ok 17 - assembled kit, sight paths, glints, flashes and cleanup · high
+ok 18 - assembled kit, sight paths, glints, flashes and cleanup · low
+ok 19 - interrupting the precision cycle blends the bolt and hand, including a cancelled reload
+ok 20 - hit marks rotate on both real hinges, fixed marks stay still and recycling cannot revive old hits
+ok 21 - a stalled renderer never magnifies a spent case or replays a late collapse over a fresh sight
+ok 22 - each case follows a single tumble in world space including the bolt opening within a frame
+ok 23 - a stalled handoff cannot extend a muzzle flash or freeze the bolt in the air
+ok 24 - a queued burst exposes one flash, separates the cases and keeps old impacts on the wall
+ok 25 - slow bursts keep the first cue and alternate peaks with decay at the SMG cadence
+ok 26 - a late bolt opens at shot time plus its delay, even midway through a single long frame
+ok 27 - a near miss crossing the shoulder never turns into a full-width bar in either sight
+ok 28 - a late shot cannot light a replacement weapon on either shoulder or the opponent
+ok 29 - settled boots keep a visible support on fresh snapshots and follow detail changes
+ok 30 - during the last part of a shoulder sweep both rigs agree on the gun, wrists and ejection port
+ok 31 - the low muzzle and the helmet leave the reticle clear over the deck in landscape and portrait
+ok 32 - hip fire keeps a compact core without reducing the sighted plume or a guard’s flash
+ok 33 - warming the shot materials leaves the live chamber, camera and particle pools untouched
+ok 34 - the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch
+ok 35 - a single dressing stays in the grip as the camera passes over either shoulder
+ok 36 - one access key tracks the support palm through both camera hand-offs
+ok 37 - TL-07: an interrupted route discards stale cues and respects mute across replacement
+ok 38 - TL-05: project a settled shot at trigger time, then the same impact with recoil
+ok 39 - shoulder sight projects the first physical contact after recoil through the current camera
+ok 40 - changing sides sweeps the shoulder, a wall in front or behind retracts the camera and recovery is stable
+ok 41 - shoulder motion accelerates from rest and follows the same path at 24–144 Hz
+ok 42 - a 60 Hz simulation and a 30 Hz room snapshot keep the same shoulder travel time
+ok 43 - a second shoulder tap carries velocity, and reduced motion snaps to the chosen side
+ok 44 - only a settled, unobstructed view identifies a guard, scope is 4x and remembers shoulder across bolt cycle
+ok 45 - same case face, distance and normal as the mesh on both shores throughout opening
+ok 46 - a hit decal retains its local coordinates as a lid opens and obstructs a low camera
+ok 47 - a hit stays on the release plate through both pivots, including a replay reset
+ok 48 - the final view settles on this side of an open case, without changing the round or reduced-motion view
+ok 49 - near head hit stays at its impact when a second guard comes into view and the next shots miss
+ok 50 - releasing the precision optic takes several frames without retaining the precision reticle
+ok 51 - crossing a fallen guard raises the view, shot origin and both target volumes together
+ok 52 - the same lane approach retracts at the muzzle and at the shoulder, then recovers only once
+ok 53 - going to the stock never zooms out, the return never overshoots the previous shoulder
+ok 54 - manual shoulder changes pass through intermediate poses once, unless motion is reduced
+ok 55 - the shoulder follows the deck but the reticle stays on each physical first hit
+ok 56 - a sustained burst rotates the shoulder sight without throwing the camera around the player
+ok 57 - a later miss immediately clears the confirmation cross, including inside the same frame
+ok 58 - scope samples only a visible subject and clears the range on the first unsighted frame
+ok 59 - an occupied worker cannot drop the last confirmed distance before the glass lowers
+ok 60 - raising a barrel over a live clasp keeps the shoulder clear at both banks
+ok 61 - J14: a full bag needs an explicit slot. Offers survive interruption but expire on settlement
+ok 62 - J14: a cheap find cannot reduce cargo value. The spent source still supplies ammo or medicine exactly once
+ok 63 - J14: a fallen opponent leaves the original cargo, dearest first. Fresh hold per item, no seal or infinite rolls
+ok 64 - J14: a full rival recovery never upgrades a new slot without a second choice
+ok 65 - J14: an abandoned, extracted or timed-out operator and an empty body offer no cargo
+ok 66 - TL-07: offscreen receipts only confirm a successfully signalled shot
+ok 67 - TL-07: page shots are fenced individually without waiting on the rendering thread
+ok 68 - TL-07: failed, late, cancelled and lost completion signals never look like fast frames
+ok 69 - TL-09: frame budget history excludes display changes and worker initialization
+ok 70 - a sole crossing two supports rests on the higher one, including across grid boundaries
+ok 71 - measure an inclined plate at its high edge and distinguish a gap from a crossing
+ok 72 - only a continuous sheet hides a whole mesh or its full swept shadow
+ok 73 - the real corrugated sheet, door and seals intercept rays rejected by cargo cover
+ok 74 - reflections still see equipment, shadows can veto the mask and release restores the scene
+ok 75 - duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+ok 76 - an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+ok 77 - all eight guards and both players can fire in one room frame and reuse their own flashes
+ok 78 - TL-05: one delayed frame preserves a burst without delaying unrelated fire
+ok 79 - TL-05: a low frame rate preserves every round of a sustained burst
+ok 80 - J9: simultaneous overwatch gives both directions, earliest shot first, without exposing the other player
+ok 81 - a one-frame crossing leaves a faded sector, never a delayed lock or an order to switch tactics
+ok 82 - a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing
+ok 83 - a shot clears only its own warning, even across skipped frames or a missing shooter
+ok 84 - only lost lines leave history, including on reacquisition, camera turns or overlapping bearings
+ok 85 - J19: the sniper owns the first meter without consuming an overlapping call
+ok 86 - J19: responding to the text can break a call, but the safe route changes with deployment
+ok 87 - J19: retain a zero start, clear an interrupted call and never time a seal or a past report
+ok 88 - TL-07: the same contact gives directional audio and a muted text cue
+ok 89 - TL-06/07: departure prompts require loot, respect the assigned shore and reset on redeploy
+ok 90 - heel sounds use displacement. A blocked player, stale state and the local step cannot create enemy alerts
+ok 91 - gun reflections come from the nearby stack, swap ears on a turn and vanish on the open quay
+ok 92 - nearby actions follow the listener, stop on cancellation and do not replay after a time jump
+ok 93 - J16: the moving patrol interrupts only its own firing lane in a full six-guard opening
+ok 94 - outer ring has two mirrored searchable caches and reachable shelter outside the old quay
+ok 95 - a fresh packet cannot walk or fire through the steps before it arrived
+ok 96 - late server wake-ups preserve direction changes, release times and a short tap
+ok 97 - a pending tap expires during loading, a different key cannot renew it
+ok 98 - one extra investigation per contact, without a fourth live order or a firing lock
+ok 99 - a wing keeping sight cannot finish an interrupted call, even when the operator reacquires
+ok 100 - a second operator has to start over when taking the same report
+ok 101 - an interrupted link cannot spend a dead, busy, distant or posted reserve
+ok 102 - hearing alone, a lone caller or the original patrol do not advertise an extra dispatch
+ok 103 - a seal, direct sight or target exit ends a stale investigation
+ok 104 - a fresh bank alarm replaces the investigation and clears its old path
+ok 105 - the same sprint sends a patrol or breaks line of sight at the container corner
+ok 106 - patrol and fixed duo rooms send mirrored, independent reports
+ok 107 - only three valid selections, stable loadouts, server fixes both players to the same difficulty
+ok 108 - held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+ok 109 - switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+ok 110 - last selection wins and a weapon stays down until treatment completes
+ok 111 - a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+ok 112 - ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+ok 113 - SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+ok 114 - stationary scope hits the first exposed target, cover wins before damage or a kill
+ok 115 - marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+ok 116 - lost sight, a hit and a kill cancel the glint before it fires
+ok 117 - a crate, its raised lid and the ground are different contacts at either spawn
+ok 118 - only a shot actually passing the listener can be a near miss
+ok 119 - a fresh trigger edge is never backdated across a slow frame, including a completed tap
+ok 120 - firing and waiting restores the exact idle axis at each simulation rate
+ok 121 - a shot interrupting the search hits the lid as presented on the previous tick
+ok 122 - a threshold rounded within a nanosecond plays the latch only once
+ok 123 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+ok 124 - each pressed container has its own code and a valid check digit
+ok 125 - case hinge accelerates and brakes without clipping the first or final pose
+ok 126 - camera index updates leave off-camera shadow casters available
+ok 127 - static shadow range cannot affect the camera, the sea or another light
+ok 128 - a shadow map with low precision retains the complete geometry
+ok 129 - the main port draw skips only offscreen blocks and preserves the static index
+ok 130 - paired stays keep the same pins in both quality modes and sample the current viewport
+ok 131 - only small, single-sample camera views omit subpixel fittings on shared pilot boats
+ok 132 - the shadow pass keeps offscreen threats that still shade visible ground
+ok 133 - sun frustum never clips an actor with a visible receiver in a moving camera
+ok 134 - the three headlands close the channel horizon within the triangle and random budgets
+ok 135 - diagonal slivers in the single-sample sun map keep all plausible pixel centres
+ok 136 - the two pilot boats keep their shadow when only its far end reaches the camera
+ok 137 - the inlet prepares in its own target and returns to a full mirrored mesh on fallback
+ok 138 - first person sees the south quay shadow ease into open daylight
+ok 139 - shadow volume agrees with a ray toward the sun on both banks
+ok 140 - TL-07: a worker restart does not duplicate completed stages or reset the watchdog
+ok 141 - TL-08: genuine progress renews only this player’s startup window
+ok 142 - TL-08: preserve the complete raid clock after a slow start or a late join
+ok 143 - TL-08: page stalled during first-frame setup may resume within the server grace period
+ok 144 - J15: personal bearings respect both spawns and actual walking clearance, skip claimed targets and return to the exit
+ok 145 - J15: each hinge carries a solid pilot seal, including the opposite bank
+ok 146 - J15: a guard pack or ordinary case cannot silently start the seal. Partial searches, interruptions and racing the same lock
+ok 147 - J15: a new selection is required after each sealed exchange, even if the offer was better
+ok 148 - J15: responders investigate opposite sides for 12 seconds, never pulling a pursuer or revealing the carrier
+ok 149 - J15: both banks are reachable with six pursuers and two reserve guards
+ok 150 - J15: a solo search actually brings free guards to the lock once, only on completion
+ok 151 - J15: following only the live turn arrow from each spawn gets within actual search range on both banks
+ok 152 - J15: holding search in empty space cannot opt into a radio alarm on approach
+ok 153 - J15: pressing forward and search together outside the radius never arms a seal
+ok 154 - J16: the SR-5 bolt cannot conceal a scan or alarm on a seal or a guard pack
+ok 155 - cover leaves the main road clear, and no crate or spawn is embedded
+ok 156 - each player begins next to a cache, looking down the open lane to a guard and their far exit
+ok 157 - players can walk to both exits, all spawns and all twelve caches without crossing obstacles
+ok 158 - J17: delayed room discovery joins once with the original code and loadout
+ok 159 - J17: closing during backoff cancels the next attempt
+ok 160 - J17: an unresponsive retry shares the original deadline and late open is ignored
+ok 161 - J17: a failed host creation is never replayed as an extra room
+ok 162 - offline launcher serves the selected edition at the printed loopback address
+ok 163 - the player pack opens on the handbook and supports seeking in a local clip
+ok 164 - landscape is requested once on touch, releasing only owned fullscreen
+ok 165 - missing, denied and late orientation APIs cannot trap the player
+ok 166 - sorting and manual exchange persist for this raid through a fresh snapshot and new loot
+ok 167 - the displayed item keeps its real slot and offer revision, even after rearrangement
+ok 168 - one hundred repeatable, screened deployments with reachable goals and no random loot drift
+ok 169 - advancing encounters patrols at varying distances with no teleport or damage before contact
+ok 170 - recent scene rate uses receipts, retains a long interval and clears between attempts
+ok 171 - treatment hints require a new local press, clear on changes and never promise HP
+ok 172 - TL-05: slow-frame pose sampling leaves the simulation clock and ammunition untouched
+ok 173 - TL-05: a stall cannot replay an old withdrawal over a full magazine or another shot
+ok 174 - TL-05: presentation never rewinds after a slow frame and resets on a second reload
+ok 175 - TL-05: a marginal withdrawal followed by a long frame proceeds to insertion
+ok 176 - TL-05: the last rendered magazine has a bounded handoff, including a partial refill
+ok 177 - TL-05: firing, sprint, ADS, healing, searching or entering the exit always wins
+ok 178 - TL-07: a late withdrawal keeps both counters together until insertion
+ok 179 - TL-07: a stalled reload frame cannot hold the HUD over a new action or forever
+ok 180 - source checksums update only the named files and leave a failed batch intact
+ok 181 - frame selection follows the 30 fps capture clock and current simulation events
+ok 182 - design lookup pairs existing gear with motion and reads this checkout from any directory
+ok 183 - published decision notes link to real local evidence and remain discoverable
+ok 184 - J18: a damaged record cannot remove good deposits, recoverable settings or valid outcomes
+ok 185 - J18: previous records remain summaries, match receipts cannot re-credit a warehouse
+ok 186 - J18: a stale invitation tab saving settings merges a newer ledger, including pending local results
+ok 187 - TL-05: auto detects CPU adapters accepted by WebGL and preserves an explicit detail choice
+ok 188 - TL-05: auto retains full detail and MSAA with a hardware adapter
+ok 189 - TL-07: pending work never blocks on a fence and is released on exit
+ok 190 - TL-05: high density rendering must be opt-in, capped per side and by area
+ok 191 - TL-05: the faster warm submission sets the fallback, independent of the adapter name
+ok 192 - TL-05: expensive generic WebGL retains the requested setting and releases probe resources
+ok 193 - TL-07: sustained load affects only full-detail automatic scene pixels
+ok 194 - TL-07: pause, rotation, ADS and live shots do not trigger a resize
+ok 195 - range drill gives time to inspect. No loot, return fire, training flag in a room or invisible first shot
+ok 196 - a clean three-shot drill ends on the last contact. A restart restores the same targets
+ok 197 - per-weapon range totals account for every burst, single shot and miss
+ok 198 - cover practice uses the live wall. A broken lock needs real occlusion, not just a hit or a turn
+ok 199 - a direct kill is recorded but never credited with a break in line of sight
+ok 200 - fast room frames share an observed stride, turn locally and finish at the received pose
+ok 201 - a regular 20 Hz lateral stride keeps moving between updates and stops without overshoot
+ok 202 - a backlog after a network stall cannot add the previous stride to the correction
+ok 203 - no old step on a slow frame, reduced motion, death, stall, reset or change of target
+ok 204 - no interpolated pose inside the spawn case or another operator
+ok 205 - both sides of a 30 Hz simulation retain their target, hit zone, cover and bounded sight error
+ok 206 - J4: both sides receive the same dispatch, without a private route or a second target
+ok 207 - J5: missing and cancelled rooms reject joins cleanly
+ok 208 - J4: a third player cannot join an active room, stale movement stops
+ok 209 - J4: shared loot, host drops, second player fires, crosses the port and extracts
+ok 210 - J4: both players see the selected weapon, single shot and swap from the same server tick
+ok 211 - a quick tap leaves one pending shot, never a held burst between room packets
+ok 212 - J4: preparation messages never start the raid or queue an early shot
+ok 213 - J4: opening a guard pack reaches both clients without sending responder orders
+ok 214 - J15: both sockets receive the same eastern alarm, only its opener receives the chart
+ok 215 - J17: only an exact local invitation carries a room code, no identity or game parameters
+ok 216 - J1: fresh match → search → guard down → run → extract, 30 and 60 Hz
+ok 217 - J2: releasing, moving away or switching sources cancels the search
+ok 218 - J2: six items fill the bag without consuming a seventh source
+ok 219 - J2: only the assigned exit with loot counts, leaving resets progress
+ok 220 - J3: aimed shots resolve nearest target, head bonus and searchable remains
+ok 221 - J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout
+ok 222 - J3: keep the rifle down across held treatment without spending a kit early
+ok 223 - J3: a queued switch or the last kit ends the treatment pose without a stray round
+ok 224 - J3: sight, projectiles and movement respect the same solid cover
+ok 225 - J3: stationary player gets a grace period, warning, damage and a single death
+ok 226 - J3: timeout wins at the hard deadline even with loot in hand
+ok 227 - J4: two players cannot claim the same cache, remaining player can extract
+ok 228 - J3: a fatal hit during treatment interrupts just the active dressing
+ok 229 - J4: PvP damage and one-time kill accounting, dead player cannot act
+ok 230 - J4: five-second PvP grace protects both clients while AI targets are live
+ok 231 - J4: moving across the lane evades a stale aim, correcting the aim scores a hit
+ok 232 - Movement is normalized, respects facing, ADS and boundaries
+ok 233 - Seeded replays match, events have increasing IDs and expire
+ok 234 - case clears its clasps before pickup, reverses on release and grants no partial reward
+ok 235 - two searches share the physical lid but progress belongs to each hand
+ok 236 - conservative static batches preserve an aperture one pixel wide
+ok 237 - recoil uses the same ray depth as a new raster, without retaining a moving lid
+ok 238 - a new eye, viewport, magnification or turn beyond the collar requires a new projection
+ok 239 - late dock colour leaves opaque actors intact and precedes the sight blend
+ok 240 - guard coverage resolves once against the pier and survives fresh and cached occlusion
+ok 241 - inspection resolves the nearest kit, respects view offsets and leaves game buffers intact
+ok 242 - stack shade changes only the held key light, preserving depth and local flash
+ok 243 - clipping a lit kit across the eye plane preserves both sides of the diagonal
+ok 244 - opaque equipment with heavy overlap matches drawing each triangle separately
+ok 245 - software edge pass softens corners once without smearing linework or modifying depth
+ok 246 - edge blending is bit exact across every tail width and leaves padding untouched
+ok 247 - the mirror clips submerged fragments before depth and preserves the main recoil cache
+ok 248 - a heap growth inside a distant guard draw keeps the full scene bound for presentation
+ok 249 - TL-04: route from every post to every cache and exit clears solid cover
+ok 250 - TL-04: a sentry recruits both wings, closes distance and takes two sight lines
+ok 251 - TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking
+ok 252 - TL-04: two opponents generate distinct reports and departure cancels the right one
+ok 253 - TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall
+ok 254 - TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting
+ok 255 - TL-04: two patrols meeting head-on slide around each other and living players
+ok 256 - TL-04: the lead moves off its previous firing point between volleys
+ok 257 - TL-04: a guard near the corner breaks sight during a reload and reappears
+ok 258 - TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again
+ok 259 - TL-04: bodies out of play do not suppress the guard or raise a weapon
+ok 260 - TL-04: sentries route and slide around low cases without changing player sight or search
+ok 261 - TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet
+ok 262 - TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight
+ok 263 - operators slide around both spawn cases while the centre lane stays open
+ok 264 - radio requires sight and a second guard. A stale report cannot speak for a new recruit
+ok 265 - simultaneous radio reports address only their own player. Leaving also cancels pending speech
+ok 266 - a pack seal sounds only on a successful search and never reports a player position
+ok 267 - the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank
+ok 268 - a held crate search cannot open an adjacent guard pack even when the meeting point changes
+ok 269 - a second operator picking up a contested crate cannot trigger a pack for the other player
+ok 270 - J16: all three guards lower the weapon, step out of a blocked lane and reacquire
+ok 271 - J16: a frozen bearing or a lost target cannot fire through the squad
+ok 272 - J16: no route cancels a burst, dead or more distant teammates do not block
+ok 273 - J16: an incoming round from beyond earshot gives a bearing, never an instant lock
+ok 274 - J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing
+ok 275 - solo standard opens the post before its first shot and the wall breaks its lock
+ok 276 - a shot can skim the curved helmet even inside its bounding box
+ok 277 - the server eases a guard into the cheek weld and out on reload
+ok 278 - two pairs after searching the first case leave both packs available
+ok 279 - a solo operator sees both posts and needs a deliberate second bearing
+ok 280 - the advancing raider straightens under the raised stock at arm’s reach
+ok 281 - a second player can aim at the lowered visor from either side, but not the space above it
+ok 282 - a shot interrupting a pack search leaves from the displayed eye, including a turn or swap
+# tests 282
+# pass 282
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 30439.518209
+
+# full
+Running 52 tests using 1 worker
+  ✓   1 tests/comparison.spec.js:11:1 › 同帧对照能拖动、切整档、逐帧检查，同步两侧并保留暂停位置 (1.6s)
+  ✓   2 tests/comparison.spec.js:63:1 › 从最短横屏的设置进入同帧对照，两个入口与完成按钮可直接点按 (1.3s)
+  ✓   3 tests/comparison.spec.js:87:3 › 查看手机与平板画质对照 › 在慢放中旋转屏幕，分界线和退出键仍能操作 (1.7s)
+  ✓   4 tests/gunplay.spec.js:61:1 › J7 · 长镜标识、单发复进、肩位记忆、滚轮切换和中断装填 (6.2s)
+  ✓   5 tests/gunplay.spec.js:165:3 › 换防 · 双指操作 › J8 · 手机上切三把枪、越肩换边、狙击、复位和再部署 (8.2s)
+  ✓   6 tests/gunplay.spec.js:317:1 › J9 · 封锁开局，射手预警和最后一击与阵亡报告一致 (19.5s)
+  ✓   7 tests/gunplay.spec.js:342:1 › J10 · 双人各带不同装备，双端服从标准规则和对方换枪 (6.4s)
+  ✓   8 tests/gunplay.spec.js:413:1 › J11 · 锁定鼠标可先观察，开枪前试射不计时 (1.8s)
+  ✓   9 tests/gunplay.spec.js:444:1 › J11 · 主线程积压时，短点射按扳机起止时间结算 (1.6s)
+  ✓  10 tests/gunplay.spec.js:470:1 › J11 · 试射三靶，第一枪计时，重试与退出不写战绩或仓库 (7.7s)
+  ✓  11 tests/gunplay.spec.js:528:1 › J12 · 只用可见镜内信息找到封锁远哨，单发反制后退镜换枪 (4.0s)
+  ✓  12 tests/gunplay.spec.js:568:1 › J7 · 从主路贴近货柜，自动收镜，后撤恢复左肩 (4.9s)
+  ✓  13 tests/gunplay.spec.js:600:1 › J11 · 借墙断开瞄准再探出反击，重练还原目标且不计入行动 (6.1s)
+  ✓  14 tests/inspection.spec.js:18:1 › J6 · 装备检视切换角色、举枪、换弹、旋转和复位 (7.5s)
+  ✓  15 tests/inspection.spec.js:85:3 › 触摸检视 › J6 · 手机旋转屏幕后仍能操作和关闭装备检视 (1.4s)
+  ✓  16 tests/inspection.spec.js:115:1 › J3 · 精细画质实战开镜、击倒与换弹 (4.2s)
+  ✓  17 tests/lobby.spec.js:28:1 › J6 · 大厅默认单人、双人模式和返回键盘焦点 (582ms)
+  ✓  18 tests/lobby.spec.js:57:1 › J6 · 仓库、资产入口、战绩空状态及操作指南 (612ms)
+  ✓  19 tests/lobby.spec.js:86:1 › J6 · 静音与画质、灵敏度可修改，刷新后仍保留 (589ms)
+  ✓  20 tests/lobby.spec.js:116:1 › J6 · 分屏和收起地址栏后，标题避开人物，主操作仍能点中 (338ms)
+  ✓  21 tests/lobby.spec.js:159:3 › 触屏大厅 › J6 · 小屏配装、试射与换肩提示完整显示 (986ms)
+  ✓  22 tests/lobby.spec.js:179:3 › 触屏大厅 › J6 · 竖屏和横屏主操作均可触达，指南可滚动关闭 (1.5s)
+  ✓  23 tests/lobby.spec.js:207:3 › 触屏大厅 › J6 · 屏幕开孔和手势区避让导航、配装及设置 (3.7s)
+  ✓  24 tests/lobby.spec.js:241:1 › J18 · 残缺旧档可以进大厅，保留仓库和历史，在窄屏查看战利品 (654ms)
+  ✓  25 tests/online.spec.js:30:1 › J5 · 输入不完整阻止提交，无效房间有错误提示并可重试 (4.3s)
+  ✓  26 tests/online.spec.js:45:1 › J5 · 等待中可取消，原房号不再接受玩家 (4.4s)
+  ✓  27 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (17.6s)
+  ✓  28 tests/online.spec.js:139:1 › J4 · 两个独立浏览器加入同一局，搜物、实战击倒、双方分别结算 (11.7s)
+  ✓  29 tests/online.spec.js:198:1 › J4 · 双方沿主路接近，观察两种阵营，房主断开后另一端继续 (6.9s)
+  ✓  30 tests/online.spec.js:256:1 › J17 · 复制邀请，横屏触控确认装备，再加入双人实战 (3.0s)
+  ✓  31 tests/online.spec.js:318:1 › J17 · 邀请只用一次，不能用孤立的房号或外站链接误入对战 (538ms)
+  ✓  32 tests/online.spec.js:350:1 › J17 · 无剪贴板权限可手动取链接，迟到的复制结果不影响下一屏 (504ms)
+  ✓  33 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 390 (1.1s)
+  ✓  34 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 820 (1.0s)
+  ✓  35 tests/orientation.spec.js:25:36 › trial retries keep the owned fullscreen and landscape lock (2.0s)
+  ✓  36 tests/orientation.spec.js:25:36 › solo retries keep the owned fullscreen and landscape lock (2.1s)
+  ✓  37 tests/pack-order.spec.js:6:1 › two collected items can be rearranged by tap and keyboard across bag opens (8.3s)
+  ✓  38 tests/patrol.spec.js:3:1 › standard deployment starts quiet and moving brings the patrol into contact (4.7s)
+  ✓  39 tests/pointer-lock.spec.js:41:1 › denied lock keeps usable controls on both shoulders after the toast expires (4.9s)
+  ✓  40 tests/pointer-lock.spec.js:74:1 › retry grants native lock without firing, Escape, resume and a fresh trial have no stale advice (2.3s)
+  ✓  41 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (15.9s)
+  ✓  42 tests/raid.spec.js:91:1 › J2 · 搜索中断、背包、暂停、主动放弃与失败记录 (5.7s)
+  ✓  43 tests/raid.spec.js:128:1 › J2 · 带货冲进绿圈、退出清零并重新守满三秒 (14.6s)
+  ✓  44 tests/raid.spec.js:161:1 › J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵亡 (17.0s)
+  ✓  45 tests/raid.spec.js:212:3 › 触屏 › J15 · 横屏点地图切换两翼与撤离指引，无误射 (1.6s)
+  ✓  46 tests/raid.spec.js:229:3 › 触屏 › J6 · 横屏触控开火、开镜、换弹和暂停 (3.8s)
+  ✓  47 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.4s)
+  ✓  48 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.5s)
+  ✘  49 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (26.5s)
+  ✓  50 tests/raid.spec.js:347:1 › J13 · 守卫背包先提示风险，取消保留物资，取得后才报警 (8.0s)
+  ✓  51 tests/raid.spec.js:383:1 › J15 · 东翼密件，切换导航、打开紫封箱与撤离提示 (9.0s)
+  ✓  52 tests/recovery.spec.js:5:1 › J5 · 模型下载损坏后在同一标签页重试，不留旧画布或失败战绩 (1.0s)
+    Expected: "撤离成功"
+    Received: "行动阵亡"
+    Timeout:  12000ms
+  1 failed
+  51 passed (5.1m)
+
+# j6Replay1
+Running 3 tests using 1 worker
+  ✓  1 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.6s)
+  ✓  2 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.6s)
+  ✓  3 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (17.1s)
+  3 passed (51.1s)
+
+# j6Replay2
+Running 3 tests using 1 worker
+  ✓  1 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.5s)
+  ✓  2 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.2s)
+  ✓  3 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (17.1s)
+  3 passed (50.5s)
+
+# j6Replay3
+Running 3 tests using 1 worker
+  ✓  1 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.5s)
+  ✓  2 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.6s)
+  ✓  3 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (17.1s)
+  3 passed (51.0s)
+
+# wkLocal
+Running 11 tests using 1 worker
+  ✓   1 tests/inspection.spec.js:18:1 › J6 · 装备检视切换角色、举枪、换弹、旋转和复位 (8.1s)
+  ✓   2 tests/inspection.spec.js:85:3 › 触摸检视 › J6 · 手机旋转屏幕后仍能操作和关闭装备检视 (1.2s)
+  ✓   3 tests/inspection.spec.js:115:1 › J3 · 精细画质实战开镜、击倒与换弹 (4.0s)
+  ✓   4 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 390 (1.2s)
+  ✓   5 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 820 (1.1s)
+  ✓   6 tests/orientation.spec.js:25:36 › trial retries keep the owned fullscreen and landscape lock (2.2s)
+  ✓   7 tests/orientation.spec.js:25:36 › solo retries keep the owned fullscreen and landscape lock (2.2s)
+  ✓   8 tests/pack-order.spec.js:6:1 › two collected items can be rearranged by tap and keyboard across bag opens (7.9s)
+  ✓   9 tests/patrol.spec.js:3:1 › standard deployment starts quiet and moving brings the patrol into contact (3.9s)
+  ✓  10 tests/raid.spec.js:212:3 › 触屏 › J15 · 横屏点地图切换两翼与撤离指引，无误射 (1.3s)
+  ✓  11 tests/raid.spec.js:229:3 › 触屏 › J6 · 横屏触控开火、开镜、换弹和暂停 (3.4s)
+  11 passed (37.5s)
+
+# full2
+Running 52 tests using 1 worker
+  ✓   1 tests/comparison.spec.js:11:1 › 同帧对照能拖动、切整档、逐帧检查，同步两侧并保留暂停位置 (1.3s)
+  ✓   2 tests/comparison.spec.js:63:1 › 从最短横屏的设置进入同帧对照，两个入口与完成按钮可直接点按 (1.2s)
+  ✓   3 tests/comparison.spec.js:87:3 › 查看手机与平板画质对照 › 在慢放中旋转屏幕，分界线和退出键仍能操作 (1.8s)
+  ✓   4 tests/gunplay.spec.js:61:1 › J7 · 长镜标识、单发复进、肩位记忆、滚轮切换和中断装填 (6.5s)
+  ✓   5 tests/gunplay.spec.js:165:3 › 换防 · 双指操作 › J8 · 手机上切三把枪、越肩换边、狙击、复位和再部署 (8.3s)
+  ✓   6 tests/gunplay.spec.js:317:1 › J9 · 封锁开局，射手预警和最后一击与阵亡报告一致 (19.4s)
+  ✓   7 tests/gunplay.spec.js:342:1 › J10 · 双人各带不同装备，双端服从标准规则和对方换枪 (6.0s)
+  ✓   8 tests/gunplay.spec.js:413:1 › J11 · 锁定鼠标可先观察，开枪前试射不计时 (1.8s)
+  ✓   9 tests/gunplay.spec.js:444:1 › J11 · 主线程积压时，短点射按扳机起止时间结算 (1.5s)
+  ✓  10 tests/gunplay.spec.js:470:1 › J11 · 试射三靶，第一枪计时，重试与退出不写战绩或仓库 (7.6s)
+  ✓  11 tests/gunplay.spec.js:528:1 › J12 · 只用可见镜内信息找到封锁远哨，单发反制后退镜换枪 (2.5s)
+  ✓  12 tests/gunplay.spec.js:568:1 › J7 · 从主路贴近货柜，自动收镜，后撤恢复左肩 (4.9s)
+  ✓  13 tests/gunplay.spec.js:600:1 › J11 · 借墙断开瞄准再探出反击，重练还原目标且不计入行动 (6.6s)
+  ✓  14 tests/inspection.spec.js:18:1 › J6 · 装备检视切换角色、举枪、换弹、旋转和复位 (7.6s)
+  ✓  15 tests/inspection.spec.js:85:3 › 触摸检视 › J6 · 手机旋转屏幕后仍能操作和关闭装备检视 (1.5s)
+  ✓  16 tests/inspection.spec.js:115:1 › J3 · 精细画质实战开镜、击倒与换弹 (4.3s)
+  ✓  17 tests/lobby.spec.js:28:1 › J6 · 大厅默认单人、双人模式和返回键盘焦点 (585ms)
+  ✓  18 tests/lobby.spec.js:57:1 › J6 · 仓库、资产入口、战绩空状态及操作指南 (610ms)
+  ✓  19 tests/lobby.spec.js:86:1 › J6 · 静音与画质、灵敏度可修改，刷新后仍保留 (558ms)
+  ✓  20 tests/lobby.spec.js:116:1 › J6 · 分屏和收起地址栏后，标题避开人物，主操作仍能点中 (369ms)
+  ✓  21 tests/lobby.spec.js:159:3 › 触屏大厅 › J6 · 小屏配装、试射与换肩提示完整显示 (1.0s)
+  ✓  22 tests/lobby.spec.js:179:3 › 触屏大厅 › J6 · 竖屏和横屏主操作均可触达，指南可滚动关闭 (1.5s)
+  ✓  23 tests/lobby.spec.js:207:3 › 触屏大厅 › J6 · 屏幕开孔和手势区避让导航、配装及设置 (3.6s)
+  ✓  24 tests/lobby.spec.js:241:1 › J18 · 残缺旧档可以进大厅，保留仓库和历史，在窄屏查看战利品 (447ms)
+  ✓  25 tests/online.spec.js:30:1 › J5 · 输入不完整阻止提交，无效房间有错误提示并可重试 (4.3s)
+  ✓  26 tests/online.spec.js:45:1 › J5 · 等待中可取消，原房号不再接受玩家 (4.4s)
+  ✓  27 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (17.5s)
+  ✓  28 tests/online.spec.js:139:1 › J4 · 两个独立浏览器加入同一局，搜物、实战击倒、双方分别结算 (11.8s)
+  ✓  29 tests/online.spec.js:198:1 › J4 · 双方沿主路接近，观察两种阵营，房主断开后另一端继续 (6.9s)
+  ✓  30 tests/online.spec.js:256:1 › J17 · 复制邀请，横屏触控确认装备，再加入双人实战 (2.8s)
+  ✓  31 tests/online.spec.js:318:1 › J17 · 邀请只用一次，不能用孤立的房号或外站链接误入对战 (516ms)
+  ✓  32 tests/online.spec.js:350:1 › J17 · 无剪贴板权限可手动取链接，迟到的复制结果不影响下一屏 (484ms)
+  ✓  33 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 390 (1.1s)
+  ✓  34 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 820 (1.1s)
+  ✓  35 tests/orientation.spec.js:25:36 › trial retries keep the owned fullscreen and landscape lock (2.1s)
+  ✓  36 tests/orientation.spec.js:25:36 › solo retries keep the owned fullscreen and landscape lock (2.2s)
+  ✓  37 tests/pack-order.spec.js:6:1 › two collected items can be rearranged by tap and keyboard across bag opens (8.0s)
+  ✓  38 tests/patrol.spec.js:3:1 › standard deployment starts quiet and moving brings the patrol into contact (4.9s)
+  ✓  39 tests/pointer-lock.spec.js:41:1 › denied lock keeps usable controls on both shoulders after the toast expires (4.9s)
+  ✓  40 tests/pointer-lock.spec.js:74:1 › retry grants native lock without firing, Escape, resume and a fresh trial have no stale advice (2.2s)
+  ✓  41 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (16.0s)
+  ✓  42 tests/raid.spec.js:91:1 › J2 · 搜索中断、背包、暂停、主动放弃与失败记录 (5.7s)
+  ✓  43 tests/raid.spec.js:128:1 › J2 · 带货冲进绿圈、退出清零并重新守满三秒 (14.7s)
+  ✓  44 tests/raid.spec.js:161:1 › J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵亡 (15.9s)
+  ✓  45 tests/raid.spec.js:212:3 › 触屏 › J15 · 横屏点地图切换两翼与撤离指引，无误射 (1.5s)
+  ✓  46 tests/raid.spec.js:229:3 › 触屏 › J6 · 横屏触控开火、开镜、换弹和暂停 (3.6s)
+  ✓  47 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.3s)
+  ✘  48 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (25.6s)
+  ✓  49 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (17.5s)
+  ✓  50 tests/raid.spec.js:347:1 › J13 · 守卫背包先提示风险，取消保留物资，取得后才报警 (7.7s)
+  ✓  51 tests/raid.spec.js:383:1 › J15 · 东翼密件，切换导航、打开紫封箱与撤离提示 (8.8s)
+  ✓  52 tests/recovery.spec.js:5:1 › J5 · 模型下载损坏后在同一标签页重试，不留旧画布或失败战绩 (1.1s)
+    Expected: "撤离成功"
+    Received: "行动阵亡"
+    Timeout:  12000ms
+  1 failed
+  51 passed (5.1m)
+
+# baseJ6
+Running 3 tests using 1 worker
+  ✓  1 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.8s)
+  ✓  2 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.5s)
+  ✓  3 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (17.2s)
+  3 passed (51.4s)
+
+# full3
+Running 52 tests using 1 worker
+  ✓   1 tests/comparison.spec.js:11:1 › 同帧对照能拖动、切整档、逐帧检查，同步两侧并保留暂停位置 (1.3s)
+  ✓   2 tests/comparison.spec.js:63:1 › 从最短横屏的设置进入同帧对照，两个入口与完成按钮可直接点按 (1.3s)
+  ✓   3 tests/comparison.spec.js:87:3 › 查看手机与平板画质对照 › 在慢放中旋转屏幕，分界线和退出键仍能操作 (1.7s)
+  ✓   4 tests/gunplay.spec.js:61:1 › J7 · 长镜标识、单发复进、肩位记忆、滚轮切换和中断装填 (6.8s)
+  ✓   5 tests/gunplay.spec.js:165:3 › 换防 · 双指操作 › J8 · 手机上切三把枪、越肩换边、狙击、复位和再部署 (8.1s)
+  ✓   6 tests/gunplay.spec.js:317:1 › J9 · 封锁开局，射手预警和最后一击与阵亡报告一致 (19.1s)
+  ✓   7 tests/gunplay.spec.js:342:1 › J10 · 双人各带不同装备，双端服从标准规则和对方换枪 (6.1s)
+  ✓   8 tests/gunplay.spec.js:413:1 › J11 · 锁定鼠标可先观察，开枪前试射不计时 (1.7s)
+  ✓   9 tests/gunplay.spec.js:444:1 › J11 · 主线程积压时，短点射按扳机起止时间结算 (1.5s)
+  ✓  10 tests/gunplay.spec.js:470:1 › J11 · 试射三靶，第一枪计时，重试与退出不写战绩或仓库 (8.0s)
+  ✓  11 tests/gunplay.spec.js:528:1 › J12 · 只用可见镜内信息找到封锁远哨，单发反制后退镜换枪 (2.6s)
+  ✓  12 tests/gunplay.spec.js:568:1 › J7 · 从主路贴近货柜，自动收镜，后撤恢复左肩 (4.9s)
+  ✓  13 tests/gunplay.spec.js:600:1 › J11 · 借墙断开瞄准再探出反击，重练还原目标且不计入行动 (6.2s)
+  ✓  14 tests/inspection.spec.js:18:1 › J6 · 装备检视切换角色、举枪、换弹、旋转和复位 (7.4s)
+  ✓  15 tests/inspection.spec.js:85:3 › 触摸检视 › J6 · 手机旋转屏幕后仍能操作和关闭装备检视 (1.4s)
+  ✓  16 tests/inspection.spec.js:115:1 › J3 · 精细画质实战开镜、击倒与换弹 (4.2s)
+  ✓  17 tests/lobby.spec.js:28:1 › J6 · 大厅默认单人、双人模式和返回键盘焦点 (594ms)
+  ✓  18 tests/lobby.spec.js:57:1 › J6 · 仓库、资产入口、战绩空状态及操作指南 (628ms)
+  ✓  19 tests/lobby.spec.js:86:1 › J6 · 静音与画质、灵敏度可修改，刷新后仍保留 (538ms)
+  ✓  20 tests/lobby.spec.js:116:1 › J6 · 分屏和收起地址栏后，标题避开人物，主操作仍能点中 (357ms)
+  ✓  21 tests/lobby.spec.js:159:3 › 触屏大厅 › J6 · 小屏配装、试射与换肩提示完整显示 (1.0s)
+  ✓  22 tests/lobby.spec.js:179:3 › 触屏大厅 › J6 · 竖屏和横屏主操作均可触达，指南可滚动关闭 (1.5s)
+  ✓  23 tests/lobby.spec.js:207:3 › 触屏大厅 › J6 · 屏幕开孔和手势区避让导航、配装及设置 (3.9s)
+  ✓  24 tests/lobby.spec.js:241:1 › J18 · 残缺旧档可以进大厅，保留仓库和历史，在窄屏查看战利品 (440ms)
+  ✓  25 tests/online.spec.js:30:1 › J5 · 输入不完整阻止提交，无效房间有错误提示并可重试 (4.3s)
+  ✓  26 tests/online.spec.js:45:1 › J5 · 等待中可取消，原房号不再接受玩家 (4.5s)
+  ✓  27 tests/online.spec.js:59:1 › J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离 (17.6s)
+  ✓  28 tests/online.spec.js:139:1 › J4 · 两个独立浏览器加入同一局，搜物、实战击倒、双方分别结算 (11.5s)
+  ✓  29 tests/online.spec.js:198:1 › J4 · 双方沿主路接近，观察两种阵营，房主断开后另一端继续 (6.8s)
+  ✓  30 tests/online.spec.js:256:1 › J17 · 复制邀请，横屏触控确认装备，再加入双人实战 (2.8s)
+  ✓  31 tests/online.spec.js:318:1 › J17 · 邀请只用一次，不能用孤立的房号或外站链接误入对战 (519ms)
+  ✓  32 tests/online.spec.js:350:1 › J17 · 无剪贴板权限可手动取链接，迟到的复制结果不影响下一屏 (485ms)
+  ✓  33 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 390 (981ms)
+  ✓  34 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 820 (1.1s)
+  ✓  35 tests/orientation.spec.js:25:36 › trial retries keep the owned fullscreen and landscape lock (2.0s)
+  ✓  36 tests/orientation.spec.js:25:36 › solo retries keep the owned fullscreen and landscape lock (2.2s)
+  ✓  37 tests/pack-order.spec.js:6:1 › two collected items can be rearranged by tap and keyboard across bag opens (8.1s)
+  ✓  38 tests/patrol.spec.js:3:1 › standard deployment starts quiet and moving brings the patrol into contact (4.7s)
+  ✓  39 tests/pointer-lock.spec.js:41:1 › denied lock keeps usable controls on both shoulders after the toast expires (4.9s)
+  ✓  40 tests/pointer-lock.spec.js:74:1 › retry grants native lock without firing, Escape, resume and a fresh trial have no stale advice (2.1s)
+  ✓  41 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (16.1s)
+  ✓  42 tests/raid.spec.js:91:1 › J2 · 搜索中断、背包、暂停、主动放弃与失败记录 (5.7s)
+  ✓  43 tests/raid.spec.js:128:1 › J2 · 带货冲进绿圈、退出清零并重新守满三秒 (14.7s)
+  ✓  44 tests/raid.spec.js:161:1 › J3 · 鼠标同时开镜与开火，松开后换弹、受伤治疗和阵亡 (15.9s)
+  ✓  45 tests/raid.spec.js:212:3 › 触屏 › J15 · 横屏点地图切换两翼与撤离指引，无误射 (1.4s)
+  ✓  46 tests/raid.spec.js:229:3 › 触屏 › J6 · 横屏触控开火、开镜、换弹和暂停 (3.7s)
+  ✓  47 tests/raid.spec.js:253:5 › 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.4s)
+  ✓  48 tests/raid.spec.js:253:5 › 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (16.6s)
+  ✓  49 tests/raid.spec.js:253:5 › 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (17.1s)
+  ✓  50 tests/raid.spec.js:347:1 › J13 · 守卫背包先提示风险，取消保留物资，取得后才报警 (7.9s)
+  ✓  51 tests/raid.spec.js:383:1 › J15 · 东翼密件，切换导航、打开紫封箱与撤离提示 (8.9s)
+  ✓  52 tests/recovery.spec.js:5:1 › J5 · 模型下载损坏后在同一标签页重试，不留旧画布或失败战绩 (1.1s)
+  52 passed (4.9m)

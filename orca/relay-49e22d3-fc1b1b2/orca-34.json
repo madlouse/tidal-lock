@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I35",
+  "issue_number": 35,
+  "head_sha": "fc1b1b21dbe4ea26b778b87d0ef082f55f8c1a41",
+  "branch": "docs/design-decisions",
+  "worktree": "<worktree>",
+  "passed": true,
+  "terminal_state": "PASSED",
+  "resume_cmd": "orca-kit loop verify --repo madlouse/tidal-lock --issue 35 --issue-id I35 --worktree <worktree> --default-branch main --brief-file <brief-file>",
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T10:20:45.343333+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0,
+      "output_tail": "12 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": ".agents/skills/tidal-polish/SKILL.md,.github/copilot-instructions.md,AGENTS.md,CLAUDE.md,README.md,artwork/rig/SHA256SUMS,docs/01-prd.md,docs/06-encounter.md,docs/12-reuse.md,docs/13-decisions.md,scripts/find-decisions.mjs,tests/production-tools.test.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/workflows/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/**,public/**",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": ".agents/skills/tidal-polish/SKILL.md",
+      "exit_code": 0,
+      "output_tail": "size=6499"
+    },
+    {
+      "kind": "required_file",
+      "target": ".github/copilot-instructions.md",
+      "exit_code": 0,
+      "output_tail": "size=216"
+    },
+    {
+      "kind": "required_file",
+      "target": "AGENTS.md",
+      "exit_code": 0,
+      "output_tail": "size=2983"
+    },
+    {
+      "kind": "required_file",
+      "target": "CLAUDE.md",
+      "exit_code": 0,
+      "output_tail": "size=11"
+    },
+    {
+      "kind": "required_file",
+      "target": "README.md",
+      "exit_code": 0,
+      "output_tail": "size=24413"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=29825"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/01-prd.md",
+      "exit_code": 0,
+      "output_tail": "size=18807"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/06-encounter.md",
+      "exit_code": 0,
+      "output_tail": "size=13267"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/12-reuse.md",
+      "exit_code": 0,
+      "output_tail": "size=18551"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/13-decisions.md",
+      "exit_code": 0,
+      "output_tail": "size=20094"
+    },
+    {
+      "kind": "required_file",
+      "target": "scripts/find-decisions.mjs",
+      "exit_code": 0,
+      "output_tail": "size=2794"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/production-tools.test.js",
+      "exit_code": 0,
+      "output_tail": "size=7441"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/production-tools.test.js",
+      "exit_code": 0,
+      "duration_ms": 1827,
+      "output_tail": "34\n  type: 'test'\n  ...\n# Subtest: design lookup pairs existing gear with motion and reads this checkout from any directory\nok 3 - design lookup pairs existing gear with motion and reads this checkout from any directory\n  ---\n  duration_ms: 327.912959\n  type: 'test'\n  ...\n# Subtest: published decision notes link to real local evidence and remain discoverable\nok 4 - published decision notes link to real local evidence and remain discoverable\n  ---\n  duration_ms: 44.84425\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1796.096375"
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0,
+      "duration_ms": 100,
+      "output_tail": "Verified 340 files"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 254,
+      "output_tail": "ts/orientation.test.js: OK\ntests/pack-order.spec.js: OK\ntests/pack-order.test.js: OK\ntests/patrol.spec.js: OK\ntests/patrol.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/production-tools.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 782,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-CfPTyTg0.js             15.72 kB │ gzip:   7.62 kB\ndist/assets/index-psCvUcdw.js              55.83 kB │ gzip:  25.60 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-DTV0k3z-.js            117.48 kB │ gzip:  50.92 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-CCGCUj1v.js              442.05 kB │ gzip: 283.62 kB\ndist/assets/effects-CxEwnPO4.js           503.56 kB │ gzip: 151.95 kB\n\n✓ built in 349ms"
+    }
+  ],
+  "changed_files": [
+    ".agents/skills/tidal-polish/SKILL.md",
+    ".github/copilot-instructions.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "artwork/rig/SHA256SUMS",
+    "docs/01-prd.md",
+    "docs/06-encounter.md",
+    "docs/12-reuse.md",
+    "docs/13-decisions.md",
+    "scripts/find-decisions.mjs",
+    "tests/production-tools.test.js"
+  ],
+  "scope_expanded": false,
+  "expanded_paths": []
+}

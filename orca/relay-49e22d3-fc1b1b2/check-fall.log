@@ -1,0 +1,22 @@
+field sentry 5152 poses checked
+field signal 10304 poses checked
+field raider 15456 poses checked
+field marksman 20976 poses checked
+rig sentry 26128 poses checked
+rig signal 31280 poses checked
+rig raider 36432 poses checked
+rig marksman 41952 poses checked
+far sentry 47104 poses checked
+far signal 52256 poses checked
+far raider 57408 poses checked
+far marksman 62928 poses checked
+{
+  frames: 62928,
+  longest: 1.0072180072236312,
+  fastest: 12.192072874638473,
+  angular: 12.92431479588548,
+  smallestDrop: 0.3881727908508332,
+  landings: 12,
+  minGap: 0.0008784540496089011,
+  maxGap: 0.0020805610659578866
+}
