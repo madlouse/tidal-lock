@@ -1,0 +1,6 @@
+exits 72 rounds, nodes after collection [(4, 266), (12, 274), (24, 286), (36, 298), (48, 310), (60, 322), (72, 334)]
+simple 12 rounds, nodes after collection [(4, 263), (12, 271)]
+simple retained game canvases 12
+before 8 rounds, nodes after collection [(4, 263), (8, 267)]
+before retained game canvases 8
+8 distinct disposal entries with a path to an old WebGL context and canvas
