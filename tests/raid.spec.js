@@ -9,6 +9,11 @@ async function deploy(page){
   await page.locator('#settings').click()
   await page.locator('#low').check()
   await page.locator('#done').click()
+  // This recorded route pre-aims two stationary posts. The default
+  // roving encounter is covered separately in patrol.spec.js.
+  await page.locator('#deployPlan').click()
+  await page.locator('#patrol').uncheck()
+  await page.locator('#ready').click()
   await page.locator('#go').click()
   await expect(page.locator('#hp')).toHaveText('100')
   await expect(page.locator('#world')).toBeVisible()

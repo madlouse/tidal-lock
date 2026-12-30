@@ -58,8 +58,9 @@ function configure(preset,done=hide){
   }).join('')
   const levels=online?'<span class="muted">双人房固定标准难度</span>':
     Object.entries(LEVELS).map(([id,l])=>option('level',id,id===preset.difficulty,l.label)).join('')
+  const patrol=online?'':'<label class="patrolOption"><input type="checkbox" id="patrol" '+(preset.patrol?'checked':'')+'>巡逻遭遇</label>'
   const camera=option('perspective','first',!preset.third,'第一人称')+option('perspective','third',preset.third,'第三人称 · 越肩')
-  show('出战配置','<form id="kitForm"><h3>起始武器</h3><div class="choose guns">'+gun+'</div>'+
+  show('出战配置','<form id="kitForm"><h3>起始武器'+patrol+'</h3><div class="choose guns">'+gun+'</div>'+
     '<p id="weaponHint"></p><div class="line"><strong>视角</strong><div class="choose">'+camera+'</div></div>'+
     '<div class="line"><strong>难度</strong><div class="choose">'+levels+'</div></div>'+
     '<p id="challengeHint"></p><div class="planActions">'+
@@ -72,7 +73,8 @@ function configure(preset,done=hide){
     const w=weapon(form.elements.primary.value)
     const level=LEVELS[online?'standard':form.elements.level.value]
     $('weaponHint').textContent=w.mag+' 发 · '+w.style+'。'+(touch?'轻触弹量区换枪。':'按 1 / 2 / 3 换枪。')
-    $('challengeHint').textContent=level.hint+'。'+(touch?'右上角切视角或换肩。':'V 切视角，X 换肩。')
+    const deployment=online?'双岸巡逻':form.elements.patrol.checked?'巡逻哨随机出动':'固定哨位'
+    $('challengeHint').textContent=deployment+' · '+level.hint+'。'+(touch?'右上角切视角或换肩。':'V 切视角，X 换肩。')
   }
   showHints()
   form.onchange=showHints
@@ -87,7 +89,10 @@ function configure(preset,done=hide){
   form.onsubmit=e=>{
     e.preventDefault()
     p.weapon=form.elements.primary.value
-    if(!online)p.difficulty=form.elements.level.value
+    if(!online){
+      p.difficulty=form.elements.level.value
+      p.patrol=form.elements.patrol.checked
+    }
     p.third=form.elements.perspective.value==='third'
     update()
     store()
@@ -311,6 +316,7 @@ async function launch(net=null,trial=null){
     trial?'第一枪开始计时，30 秒内击倒三个目标。':
     net?'对手从对岸出发。前 5 秒双方无法互相伤害。':
     p.difficulty==='lockdown'?'远处的橙色反光是狙击预警，及时退回掩体。':
+    p.patrol?'先搜橙箱。推进时留意两侧脚步，巡逻哨会从箱堆转出。':
     (mouse?'靠近橙箱，按住 E 搜索。':'靠近橙箱，长按搜索键。')+'带物资到对岸绿圈。'
   const tip=mouse?'入场后按 F 锁定鼠标。'+hint:hint
   show('部署中','<div class="line"><p id="deployTask" role="status"></p>'+

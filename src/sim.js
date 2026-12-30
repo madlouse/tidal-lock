@@ -1,5 +1,6 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
+import { setPatrol, sweep } from './patrol.js'
 import { BOTS, CACHES, EXITS, EXIT_RADIUS, STANDARD_POST } from './map.js'
 import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
 import { coordinate, advance, turn, regroup, alertBanks, inspectSeal, clearLane, noticeRound } from './squad.js'
@@ -73,7 +74,8 @@ export function createGame(count = 1, seed = 1, options = {}) {
     Object.assign(bots[4],{x:(seed&4)?-2.65:2.65,z:(seed&8)?-6:-12,_post:true})
   }
   const game = { difficulty:level, time: 0, left: DURATION, players, bots, opened: [], openedAt:CACHES.map(()=>null), events: [],
-    _seed: seed >>> 0, _seq: 0, _reports:players.map(()=>null), _planAt:0 }
+    _seed: seed >>> 0, _supply:{_seed:Math.imul(seed^0x6c27b31f,0x85ebca6b)>>>0}, _seq: 0, _reports:players.map(()=>null), _planAt:0 }
+  if(options.patrol)setPatrol(game,seed)
   for (const p of players) p.near = nearby(game, p)?.kind ?? null
   return game
 }
@@ -180,7 +182,7 @@ function blockDistance(from, dx, dz, slope, limit, surface, eye=EYE) {
   return nearest
 }
 
-function visible(from, to, distance) {
+export function visible(from, to, distance=dist(from,to)) {
   return distance < EPS || blockDistance(from, (to.x-from.x)/distance,
     (to.z-from.z)/distance, 0, distance) >= distance
 }
@@ -208,6 +210,13 @@ function nearby(game, p) {
   return found
 }
 
+// Preserve the simulation clock of existing replays, but sample cargo
+// independently of how many guards have turned or fired since spawn.
+function supplyRoll(game){
+  random(game)
+  return random(game._supply)
+}
+
 function loot(game, p, source) {
   if(source.kind==='rival'){
     const item=recoverItem(game.players[source.index])
@@ -225,15 +234,15 @@ function loot(game, p, source) {
     game._unlatched?.delete(source.index)
   }
   // The exposed flank crates and defeated guards have a higher rare-item chance.
-  const roll = random(game) * (!body && source.index < 2 ? 1.7 : 1)
+  const roll = supplyRoll(game) * (!body && source.index < 2 ? 1.7 : 1)
   const [rarity, items] = LOOT[roll < .055 ? 3 : roll < .24 ? 2 : roll < .62 ? 1 : 0]
-  const [name, value] = items[Math.floor(random(game) * items.length)]
+  const [name, value] = items[Math.floor(supplyRoll(game) * items.length)]
   // Consume the normal roll to keep subsequent supply rolls independent
   // of the reward type. Only a completed search breaks this radio seal.
   const item = seal?{name:seal.cargo,value:SEAL_VALUE,rarity:'epic'}:{name, value, rarity}
   if(seal)inspectSeal(game,source.index)
   const exchange=receiveItem(p,item)
-  const meds = p.meds < 4 && random(game) < .25 ? 1 : 0
+  const meds = p.meds < 4 && supplyRoll(game) < .25 ? 1 : 0
   const precision=p.weapon==='sr'
   const ammo=meds?0:Math.max(0,Math.min((precision?35:180)-p.reserve,precision?(body?4:2):body?20:12))
   p.reserve += ammo
@@ -652,6 +661,9 @@ function tickBot(game,b,dt) {
     }
   }
   if (b.target==null) {b._follow=false; b._burst=b.lock=0}
+  // Once alerted, the squad owns the route. Never return to a stale waypoint.
+  if(b.target!=null || b._assignment!=null || b._sound || b._watch)b._sweep=null
+  if(sweep(game,b,dt,turn,move))return
   if (!advance(game,b,dt,visible,move)) {
     b.intent='patrol'
     b.pitch=0

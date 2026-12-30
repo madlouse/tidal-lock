@@ -4,8 +4,11 @@ import { createGame,step,traceAim } from '../src/sim.js'
 import { LEVELS } from '../src/challenge.js'
 import { STANDARD_POST } from '../src/map.js'
 
+// Use --patrol to compare moving contacts. Blind shots at the historic
+// two posts aren't a valid patrol tactic, so only compare no-fire routes.
+const patrol=process.argv.includes('--patrol')
 function run(seed,difficulty,tactic){
-  const g=createGame(1,seed,{difficulty,weapon:'ar'}),[p]=g.players
+  const g=createGame(1,seed,{difficulty,weapon:'ar',patrol}),[p]=g.players
   const play=(n,input={})=>{
     for(let i=0;i<n && p.status==='alive';i++)step(g,[input])
   }
@@ -54,7 +57,7 @@ function run(seed,difficulty,tactic){
 
 console.log('seed,difficulty,tactic,status,time,hp,kills,rounds,source')
 for(const difficulty of Object.keys(LEVELS)){
-  for(const tactic of ['rush','near','clear','flank','counter']){
+  for(const tactic of patrol?['rush','flank']:['rush','near','clear','flank','counter']){
     for(let i=1;i<=100;i++)console.log(run(23281*i,difficulty,tactic).join(','))
   }
 }
