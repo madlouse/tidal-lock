@@ -80,7 +80,16 @@ test('J14 · 双端开箱，阵亡留下原货，回收后从对岸撤离',async
     await host.keyboard.down('Space')
     await expect(host.locator('#ammo')).toHaveText(/^(?:2[0-4]|1\d)$/)
     await host.keyboard.up('Space')
+    // Both wings can now respond to the opening burst. Cross the exposed
+    // lane during the truce instead of waiting in the firing position.
+    await host.mouse.up({button:'right'})
+    await host.keyboard.down('Shift')
+    await host.keyboard.down('w')
     await expect(host.locator('#time')).toHaveText(/^02:(?:[0-4]\d|5[0-4])$/,{timeout:10000})
+    await host.keyboard.up('w')
+    await host.keyboard.up('Shift')
+    await host.mouse.down({button:'right'})
+    await expect(host.locator('#crosshair')).toBeHidden()
     await host.keyboard.down('Space')
     try{
       await expect(host.locator('#message')).toContainText('击倒玩家',{timeout:9000})

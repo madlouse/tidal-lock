@@ -53,11 +53,14 @@ export function createGame(count = 1, seed = 1, options = {}) {
     _cooldown: 0, _searchId: null, _advanced: false, _lastShot: -30, _shotPending:false,
   }))
   const roles=['sentry','sentry','raider','raider','marksman','marksman']
-  const bots = BOTS.map(({x,z}, i) => ({
+  // Fix the complement at launch. Disconnects do not despawn the wing.
+  const posts=count===2?[...BOTS,{x:-34,z:14},{x:34,z:-14}]:BOTS
+  if(count===2)roles.push('raider','raider')
+  const bots = posts.map(({x,z}, i) => ({
     id: i+2, x, z, yaw: i % 2 ? 0 : Math.PI, pitch: 0,
     hp: 100, moving: false, target: null, looted: false,
     role:roles[i], weapon:WEAPON_BY_ROLE[roles[i]], cycle:0, lock:0,
-    intent: 'patrol', reload:0, _rounds:i>=4?5:6+2*(i%3), _follow:false, _fireAt:0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
+    intent: 'patrol', reload:0, _rounds:roles[i]==='marksman'?5:6+2*(i%3), _follow:false, _fireAt:0, _spotted: -10, _turnAt: 0, _assignment:null, _side:0,
   }))
   // The second post in a solo game covers the left edge of the main
   // lane. Two stationary guards on one bearing looked like one person
