@@ -689,33 +689,58 @@ test('warming the shot materials leaves the live chamber, camera and particle po
     assert.equal(disposed.length,2)
     assert.deepEqual(snapshot(),original)
   }
+  // Warm native WebGL by drawing only the isolated samples. A linked
+  // shader alone does not cover the geometry or attachment formats.
   const textures=new Set(),disposed=[]
+  const viewport=new T.Vector4(3,2,800,600),rect=new T.Vector4(4,5,60,90)
   const renderer={
-    compile(group,eye,world){
-      assert.equal(world,scene)
-      assert.equal(eye,camera)
-      assert.equal(group.parent,null)
+    shadowMap:{enabled:true,autoUpdate:true,needsUpdate:true},
+    viewport:viewport.clone(),rect:rect.clone(),clip:false,
+    getViewport(v){return v.copy(this.viewport)},
+    getScissor(v){return v.copy(this.rect)},
+    getScissorTest(){return this.clip},
+    setViewport(x,...rest){x.isVector4?this.viewport.copy(x):this.viewport.set(x,...rest)},
+    setScissor(x,...rest){x.isVector4?this.rect.copy(x):this.rect.set(x,...rest)},
+    setScissorTest(value){this.clip=value},
+    render(stage,eye){
+      assert.notEqual(eye,camera)
+      assert.notEqual(stage,scene)
+      assert.equal(stage.fog,scene.fog)
+      assert.equal(stage.children.filter(o=>o.isPointLight).length,1)
+      assert.equal(this.clip,true)
+      assert.deepEqual(this.viewport.toArray(),[0,0,32,32])
+      assert.ok(this.rect.equals(this.viewport))
+      assert.deepEqual(this.shadowMap,{enabled:true,autoUpdate:false,needsUpdate:false})
       assert.deepEqual(snapshot(),original)
-      assert.equal(group.children.length,6)
-      for(const piece of group.children)if(piece.isInstancedMesh){
-        piece.addEventListener('dispose',()=>disposed.push(piece))
-        if(piece.name==='Traces')assert.ok(piece.instanceColor)
+      assert.equal(eye.children.length,1)
+      const pieces=eye.children[0].children
+      assert.equal(pieces.length,8)
+      for(const shape of Object.values(fx.shapes))assert.ok(pieces.some(o=>o.geometry===shape))
+      for(const piece of pieces){
+        if(piece.material.map)textures.add(piece.material.map)
+        if(piece.isInstancedMesh){
+          piece.addEventListener('dispose',()=>disposed.push(piece))
+          if(piece.name==='Traces')assert.ok(piece.instanceColor)
+        }
       }
-    },
-    initTexture(map){
-      assert.ok(scene.children.some(o=>o.material?.map===map))
-      assert.ok(!textures.has(map))
-      textures.add(map)
+      if(this.fail)throw Error('draw unavailable')
     }
+  }
+  const restored=()=>{
+    assert.ok(renderer.viewport.equals(viewport))
+    assert.ok(renderer.rect.equals(rect))
+    assert.equal(renderer.clip,false)
+    assert.deepEqual(renderer.shadowMap,{enabled:true,autoUpdate:true,needsUpdate:true})
+    assert.deepEqual(snapshot(),original)
   }
   fx.prepare(renderer,camera,scene)
   assert.equal(textures.size,4)
   assert.equal(disposed.length,2)
-  assert.deepEqual(snapshot(),original)
-  renderer.initTexture=()=>{throw Error('texture unavailable')}
-  assert.throws(()=>fx.prepare(renderer,camera,scene),/texture unavailable/)
+  restored()
+  renderer.fail=true
+  assert.throws(()=>fx.prepare(renderer,camera,scene),/draw unavailable/)
   assert.equal(disposed.length,4)
-  assert.deepEqual(snapshot(),original)
+  restored()
 })
 
 test('the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch',async()=>{

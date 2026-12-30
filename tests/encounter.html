@@ -40,8 +40,13 @@ async function* frames() {
   renderer.info.autoReset=false
   const submit=renderer.renderBufferDirect.bind(renderer)
   let passes
+  const prepared=new WeakSet()
   renderer.renderBufferDirect=(cam,world,geometry,material,object,group)=>{
-    if(!passes)return submit(cam,world,geometry,material,object,group)
+    if(!passes){
+      submit(cam,world,geometry,material,object,group)
+      prepared.add(geometry)
+      return
+    }
     let root=object
     while(root.parent && root.parent!==scene)root=root.parent
     const area=environment.has(root)?'port':root===eye?'gun':'actors'
@@ -202,11 +207,15 @@ async function* frames() {
   const muzzle=guard.getObjectByName('Muzzle')
   check(guard.getObjectByName('Body').geometry===(low?kit.far:kit.medium).Body,'initial tier')
   yield render(eye,'start')
+  const warmed=Object.values(kit.near).filter(g=>/^(Compact|Precision)(Action|Mag)?$/.test(g.name))
+  check(warmed.length===6 && warmed.every(g=>prepared.has(g)),'missing weapon buffer before entry')
+  const initialPrograms=renderer.info.programs.length
   step(game,[{ads:true}],.4)
   animate(.4,1)
   check(guard.getObjectByName('Body').geometry===kit.near.Body,'no ADS promotion')
   check(guard.getObjectByName('Muzzle')===muzzle,'muzzle identity changed')
   const aimed=render(eye,'promoted')
+  check(renderer.info.programs.length===initialPrograms,'linked a new program on first aim')
   const ray=new T.Raycaster()
   ray.setFromCamera({x:0,y:0},eye)
   check(ray.intersectObject(guard).length>0,'reticle misses promoted guard')
@@ -221,6 +230,7 @@ async function* frames() {
   yield aimed
   const readyPrograms=renderer.info.programs.length
   const readyMaps=renderer.info.memory.textures
+  const readyShapes=renderer.info.memory.geometries
   step(game,[{ads:true,fire:true}],1/30)
   const shot=animate(1/30,1).find(e=>e.type==='shot' && e.who===0)
   check(shot?.target===2 && shot.damage===68 && shot.head,'mismatch between sight and shot')
@@ -232,7 +242,38 @@ async function* frames() {
   const fire=render(eye,'hit',{target:shot.target,damage:shot.damage,cone:before.cone,errorNDC:error,point,recoil})
   check(renderer.info.programs.length===readyPrograms,'linked a new program on the first shot')
   check(renderer.info.memory.textures===readyMaps,'uploaded a texture on the first shot')
+  check(renderer.info.memory.geometries===readyShapes,'uploaded new geometry on the first shot')
   yield fire
+  // Follow a real switch through the first SM-36 casing and a shoulder
+  // change. Use the same browser renderer as the live AR shot above.
+  step(game,[{weapon:'smg'}],.5)
+  animate(.5,0)
+  render(eye,'switch')
+  const switched=renderer.info.memory.geometries
+  step(game,[{fire:true}])
+  check(animate(1/60,0).some(e=>e.type==='shot' && e.who===0 && e.weapon==='smg'),'missing SM-36 shot')
+  render(eye,'second')
+  check(renderer.info.memory.geometries===switched,'uploaded new geometry on first SM-36 shot')
+  check(!actors.instances[id] && !scene.getObjectByName('Operator'),'first-person rig has a second body')
+  const beforeShoulder={...renderer.info.memory}
+  const shoulder=compose(game,id,{...p,third:true,side:1},0,.5)
+  actors.update(.5,game,id,0,[],p,shoulder)
+  check(shoulder.external,'missing shoulder view')
+  render(eye,'shoulder')
+  const local=actors.instances[id]
+  check(local.root.visible && local.root.userData.id===id,'wrong shoulder rig')
+  check(prepared.has(local.shadowSample.geometry) && prepared.has(local.lens.geometry),
+    'first use of shoulder or lens geometry after entry')
+  check(renderer.info.memory.textures===beforeShoulder.textures,'new shoulder texture after entry')
+  check(renderer.info.programs.length===readyPrograms,'linked another program on first shoulder swap')
+  const otherSide=compose(game,id,{...p,third:true,side:-1},0,.5)
+  actors.update(.5,game,id,0,[],p,otherSide)
+  render(eye,'other shoulder')
+  check(actors.instances[id]===local && otherSide.side<0,'changed rig on second shoulder')
+  // The second hit can also finish dropping the first sentry's pack.
+  const pack=actors.instances[2].pickup
+  check(pack.geometry===local.pickup.geometry && prepared.has(pack.geometry),'unprepared loot marker')
+  check(renderer.info.programs.length===readyPrograms,'linked a program at the shoulder change or first drop')
   let memory=clear()
 
   // Both players sprint past their first sentry. Follow the north encounter

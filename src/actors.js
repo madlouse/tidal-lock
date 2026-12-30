@@ -8,10 +8,10 @@ import { radialMap, effects, shotLag } from './kit/effects.js'
 import { sightline } from './weapons.js'
 import { footfall } from './kit/shadow.js'
 
-function fighter(kits,material,human,soft,pickupMaterial,low,software) {
+function fighter(kits,material,human,soft,marker,low,software) {
   const person=operator(kits.far,material,human)
   const shadow=footfall(person,soft,low||software)
-  const pickup=new T.Mesh(new T.OctahedronGeometry(.088),pickupMaterial)
+  const pickup=marker.clone(false)
   pickup.name='Salvage'
   let tier=kits.far
   const lifted=[false,false]
@@ -52,7 +52,7 @@ function fighter(kits,material,human,soft,pickupMaterial,low,software) {
     pickup.position.set(a.x,.79+.06*Math.sin(time*4),a.z)
     pickup.rotation.y=time*3
   }
-  return {...person,shadow:shadow.group,pickup,update}
+  return {...person,shadow:shadow.group,shadowSample:shadow.sample,pickup,update}
 }
 
 export function createActors(scene,camera,{low=false,renderer,kits,software=false,port=null}) {
@@ -75,9 +75,34 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   const world=new T.Group()
   scene.add(world)
   const fx=effects(world)
-  if(renderer && !software)fx.prepare(renderer,camera,scene)
-  const pickup=new T.MeshBasicMaterial({color:0xffc347,wireframe:true})
-  const recovered=new T.MeshBasicMaterial({color:0x84ddff,wireframe:true})
+  // A first kill can finish settling while the player changes shoulders.
+  // Share one marker geometry, with a different tint for a rival's pack.
+  const marker=new T.OctahedronGeometry(.088)
+  const pickup=new T.Mesh(marker,new T.MeshBasicMaterial({color:0xffc347,wireframe:true}))
+  const recovered=new T.Mesh(marker,new T.MeshBasicMaterial({color:0x84ddff,wireframe:true}))
+  let standby
+  if(renderer && !software){
+    // The first shoulder swap introduces a separate player shader, while
+    // the collimator is normally invisible until the first settled aim.
+    // Hold this rig outside the scene until the first shoulder change.
+    // No visible double, stale animation, or assumption about the local ID.
+    standby=fighter(kits,materials[1],true,soft,recovered,low,false)
+    standby.glass=glass(standby)
+    const optics=new T.Mesh(kits.near.Optics,materials[1])
+    optics.receiveShadow=true
+    optics.position.z=-1
+    // Geometry can be shared by a guard and the player's weapon, but
+    // they use different materials. Include the receiver, action and
+    // magazine of the alternate weapons even when a guard is out of view.
+    const samples=[gun.dot,optics,standby.shadowSample,standby.lens,pickup]
+    for(const name of ['Carbine','Slide','Magazine','Compact','CompactAction','CompactMag',
+      'Precision','PrecisionAction','PrecisionMag']){
+      const part=new T.Mesh(kits.near[name],view)
+      part.position.z=-1
+      samples.push(part)
+    }
+    fx.prepare(renderer,camera,scene,samples)
+  }
   const instances=[]
   let external=false,scoped=false
   function glass(unit){
@@ -86,6 +111,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
     const lens=new T.Mesh(new T.CircleGeometry(.034,24),new T.MeshStandardMaterial({
       color:0x28596b,metalness:.42,roughness:.18,transparent:true,opacity:.82,side:T.DoubleSide
     }))
+    unit.lens=lens
     lens.position.z=-.19
     unit.weapon.root.add(lens)
     const glint=new T.Sprite(new T.SpriteMaterial({map:soft,color:0xffba70,
@@ -124,9 +150,16 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
     for(const a of characters) {
       if((a.id===playerIndex && !external && !link) || instances[a.id])continue
       const human=a.id<2
-      const unit=instances[a.id]=fighter(kits,human?materials[1]:guards[a.role]||guards.sentry,human,soft,human?recovered:pickup,low,software)
+      let unit
+      if(a.id===playerIndex && standby){
+        unit=standby
+        standby=null
+      }else{
+        unit=fighter(kits,human?materials[1]:guards[a.role]||guards.sentry,human,soft,human?recovered:pickup,low,software)
+        if(human || a.role==='marksman')unit.glass=glass(unit)
+      }
+      instances[a.id]=unit
       unit.root.userData.id=a.id
-      if(human || a.role==='marksman')unit.glass=glass(unit)
       world.add(unit.root,unit.shadow,unit.pickup)
     }
     // A queued event can cross the midpoint of a weapon switch while
@@ -204,10 +237,12 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   }
 
   function dispose() {
-    const resources=new Set([fabric,soft,...materials,view,pickup,recovered,...Object.values(fx.shapes)])
+    const resources=new Set([fabric,soft,...materials,view,marker,pickup.material,recovered.material,...Object.values(fx.shapes)])
     // Far and near meshes may no longer be attached to the scene at exit.
     for(const tier of Object.values(kits))for(const g of Object.values(tier))resources.add(g)
-    for(const node of [world,gun.mount,gun.dot]) {
+    const roots=[world,gun.mount,gun.dot]
+    if(standby)roots.push(standby.root,standby.shadow,standby.pickup)
+    for(const node of roots) {
       node.removeFromParent()
       node.traverse(object=>{
         if(object.geometry && !object.isSprite)resources.add(object.geometry)
