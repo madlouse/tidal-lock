@@ -2,7 +2,7 @@
 // the playthrough. Only the controller inputs change. No pose overrides.
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {load,meshes,overlaps} from './mesh-contact.mjs'
+import {loadTiers,meshes,overlaps} from './mesh-contact.mjs'
 import {createActors} from '../src/actors.js'
 import {createGame,eyeAt,step} from '../src/sim.js'
 import {aimAmount,SLOTS,WEAPONS,reloadProgress} from '../src/weapons.js'
@@ -11,9 +11,7 @@ import {takes} from '../tests/scenarios.js'
 import {viewWeapon} from '../src/kit/view.js'
 import {operator} from '../src/kit/pose.js'
 
-const high=Object.assign(await load('rig'),await load('arms'))
-const medium=Object.assign(await load('field'),await load('armsField'))
-const far=Object.assign(await load('far'),await load('armsFar'))
+const {near:high,medium,far}=await loadTiers()
 const vector=()=>new T.Vector3()
 const rates=process.argv.includes('--full')?[24,30,60,120]:[30]
 const arms=['ForeL','ForeR','UpperL','UpperR']

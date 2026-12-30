@@ -64,7 +64,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   const fabric=fabricMap(), soft=radialMap()
   const pixelAngle={value:0}
   const materials=[false,true].map(human=>finishMaterial(fabric,{cpu,flash,human,probe,pixelAngle:human?null:pixelAngle}))
-  const guards={sentry:materials[0]}
+  const guards={sentry:materials[0],signal:materials[0]}
   for(const role of ['raider','marksman']){
     guards[role]=finishMaterial(fabric,{cpu,flash,probe,role,pixelAngle})
     materials.push(guards[role])

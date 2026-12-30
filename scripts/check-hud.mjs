@@ -89,6 +89,7 @@ try{
       for(const touch of [true,false]){
         let priorX
         for(const label of ['entry','duel','peer-late','peer-scope','peer-reverse','peer-loot','peer-expired','peer-wait','peer-clear','peer-other','reload','crossfire','double-lock','lost-lock','clear-lock','scope','raider-scope','empty-scope','extract','aid-full','aid-reload','aid-empty','aid-swap','lost-heal','moving-heal','treat','bridge','dressed','range-entry','range-scope','down-left','down-right','down-glass',
+          'relay-call','relay-other','relay-stop','relay-sent','relay-lock','relay-seal',
           'seal','seal-search','seal-open','seal-dual','seal-lost','exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
@@ -217,6 +218,17 @@ try{
               treatment.hidden===treating || document.getElementById('capacity').hidden!==treating ||
               treating && (progress.clientWidth<33 || progress.getAttribute('aria-valuenow')!==expected ||
                 progress.style.getPropertyValue('--progress')!==expected+'%'))issues.push({title,problem:'missing parallel timers'})
+          }
+          if(label.startsWith('relay-')){
+            const cue=document.getElementById('contact')
+            const call=label==='relay-call',lock=label==='relay-lock'
+            if(cue.classList.contains('relay')!==call || cue.classList.contains('sniper')!==lock ||
+              cue.style.getPropertyValue('--lock')!==(call?'45%':lock?'83%':'') ||
+              cue.textContent.includes('通信兵呼援')!==call ||
+              cue.textContent.includes('增援已出发')!==(label==='relay-sent') ||
+              cue.textContent.includes('东箱报警')!==(label==='relay-seal') ||
+              cue.textContent.includes('狙击')!==lock)
+              issues.push({title,problem:'wrong relay target, meter or warning priority'})
           }
           if(label==='double-lock'){
             const cue=document.getElementById('contact')

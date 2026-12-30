@@ -37,7 +37,7 @@ test('only three valid selections, stable loadouts, server fixes both players to
     const g=createGame(1,5,{difficulty:level})
     assert.equal(g.difficulty,level)
     assert.deepEqual(g.bots.map(b=>[b.role,b.weapon,b.hp]),[
-      ['sentry','ar',100],['sentry','ar',100],['raider','smg',100],
+      ['sentry','ar',100],['signal','ar',100],['raider','smg',100],
       ['raider','smg',100],['marksman','sr',100],['marksman','sr',100],
     ])
   }

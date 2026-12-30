@@ -10,8 +10,9 @@ import { foothold } from '../src/kit/support.js'
 import { combatCamera } from '../src/camera.js'
 import { capturePort } from '../src/kit/surface.js'
 import { rehearsal } from './crew.js'
+import { models, order } from '../src/kit/catalog.js'
 import { createActors } from '../src/actors.js'
-import { weapon, SLOTS, SWAP, boltReach, boltStroke } from '../src/weapons.js'
+import { weapon, WEAPON_BY_ROLE, SLOTS, SWAP, boltReach, boltStroke } from '../src/weapons.js'
 import { effects } from '../src/kit/effects.js'
 import { scars } from '../src/kit/particles.js'
 import { CACHES } from '../src/map.js'
@@ -42,6 +43,39 @@ async function create(low){
   }
   return {g,kits,scene,actors,eye,draw,p,visible}
 }
+
+test('every issued guard and weapon appears once in the inspection order',()=>{
+  assert.deepEqual([...order].sort((a,b)=>a-b),models.map((_,i)=>i))
+  const issued=field=>models.map(m=>m[field]).filter(Boolean).sort()
+  assert.deepEqual(issued('role'),Object.keys(WEAPON_BY_ROLE).sort())
+  assert.deepEqual(issued('gun'),[...SLOTS].sort())
+})
+
+test('changing the rifle guard and detail level reuses the rig and removes the radio',async()=>{
+  const {g,kits,actors}=await create(false)
+  const guard=operator(kits.near,new T.MeshBasicMaterial(),false)
+  const part=name=>guard.root.getObjectByName(name)
+  const a=g.bots[0]
+  for(const tier of [kits.near,kits.medium,kits.far,kits.near]){
+    guard.quality(tier)
+    for(const role of ['signal','sentry']){
+      a.role=role
+      guard.update(1/30,1,a)
+      guard.root.updateMatrixWorld()
+      const radio=part('SignalRadio')
+      assert.equal(radio.visible,role==='signal')
+      assert.equal(part('Watch').geometry,role==='signal'?tier.SignalCrest:tier.Watch)
+      assert.equal(part('Carbine').geometry,tier.Carbine)
+      assert.ok(part('Watch').matrixWorld.equals(part('Head').matrixWorld))
+      if(radio.visible){
+        assert.equal(radio.geometry,tier.SignalRadio)
+        assert.ok(radio.matrixWorld.equals(part('Pack').matrixWorld))
+      }
+    }
+  }
+  part('Head').material.dispose()
+  actors.dispose()
+})
 
 test('boot contact follows the loaded end of each sole, lifts, and fades at distance',async()=>{
   const {actors,g,draw}=await create(true)
@@ -104,10 +138,10 @@ test('the reflection probe excludes active waypoints and restores their visibili
 // produce two audible strikes without any actual stride, or leave two
 // toes clear of the deck when the last moving frame lands on a stop.
 test('the support foot stays planted on turns and strides do not double-trigger',async()=>{
-  for(const [low,fps] of [[true,24],[false,30],[true,60],[false,120]]){
+  for(const signal of [false,true])for(const [low,fps] of [[true,24],[false,30],[true,60],[false,120]]){
     const {actors,scene,eye}=await create(low)
     eye.position.set(0,1.34,24.1)
-    const {game,marker,frame}=rehearsal(fps)
+    const {game,marker,frame}=rehearsal(fps,signal)
     const lastStrike=new Map(),counts=new Map(),bounds=new T.Box3()
     for(let n=0;n<fps*6.42;n++){
       const {dt,shots}=frame(n)
@@ -143,7 +177,16 @@ for(const low of [false,true])test('assembled kit, sight paths, glints, flashes 
   const model=(id,name)=>unit(id).getObjectByName(name).geometry.name
   assert.equal(model(0,'Carbine'),'Precision')
   assert.equal(model(1,'Carbine'),'Compact')
-  assert.equal(model(2,'Watch'),'Watch')
+  for(const id of [2,3]){
+    assert.equal(model(id,'Watch'),'SignalCrest')
+    assert.equal(model(id,'Head'),'Head')
+    assert.equal(model(id,'Carbine'),'Carbine')
+    const radio=unit(id).getObjectByName('SignalRadio')
+    assert.equal(radio.parent.name,'Pack')
+    const tier=id===2 && !low?kits.medium:kits.far
+    assert.equal(radio.geometry,tier.SignalRadio)
+    assert.equal(unit(id).getObjectByName('Watch').geometry,tier.SignalCrest)
+  }
   assert.equal(model(4,'Head'),'RaiderHead')
   assert.equal(model(4,'UpperL'),'RaiderUpperL')
   assert.equal(model(6,'Watch'),'MarksmanCrest')

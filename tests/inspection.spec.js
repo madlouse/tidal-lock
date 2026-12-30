@@ -47,11 +47,12 @@ test('J6 · 装备检视切换角色、举枪、换弹、旋转和复位',async(
   await page.locator('#swap').click()
   await page.waitForTimeout(770)
   await capture(page,'inspect-rifle')
-  for(const [i,name,detail] of [[3,'突击手','轻型防撞盔'],[4,'狙击手','伪装披肩'],[5,'SM-36','冲锋枪'],[6,'SR-5','4 倍瞄具']]){
+  for(const [i,name,detail] of [[7,'通信兵','黄盔双天线'],[3,'突击手','轻型防撞盔'],[4,'狙击手','伪装披肩'],[5,'SM-36','冲锋枪'],[6,'SR-5','4 倍瞄具']]){
     await page.getByRole('button',{name,exact:true}).click()
     await expect(page.locator('#unitLabel')).toHaveText(name)
     await expect(page.locator('#gearNote')).toContainText(detail)
-    if(i<5){
+    if(i<5 || i===7){
+      await expect(page.locator('#fitGun')).toBeHidden()
       await expect(page.locator('#raise')).toBeVisible()
       await page.locator('#raise').click()
     }else await expect(page.locator('#raise')).toBeHidden()
@@ -88,10 +89,12 @@ test.describe('触摸检视',()=>{
     await page.locator('#inspect').tap()
     await expect(page.locator('#studio canvas')).toBeVisible({timeout:35000})
     await page.locator('[data-model="1"]').tap()
+    await page.locator('[data-model="7"]').tap()
+    await expect(page.locator('#unitLabel')).toHaveText('通信兵')
     await page.locator('#zoomOut').tap()
     for(const name of ['portrait','landscape']){
       if(name==='landscape')await page.setViewportSize({width:844,height:390})
-      for(const selector of ['#studio','#raise','#swap','#zoomOut','#zoomIn','#close','[data-model="2"]','[data-model="4"]','[data-model="6"]']){
+      for(const selector of ['#studio','#raise','#swap','#zoomOut','#zoomIn','#close','[data-model="2"]','[data-model="4"]','[data-model="6"]','[data-model="7"]']){
         await expect(page.locator(selector)).toBeInViewport({ratio:.96})
       }
       await page.locator('#raise').tap()

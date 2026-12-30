@@ -2,16 +2,14 @@
 // A camera can be clear of a wall while the helmet still hides the target.
 import * as T from 'three'
 import assert from 'node:assert/strict'
-import { load } from './mesh-contact.mjs'
+import { loadTiers } from './mesh-contact.mjs'
 import { createActors } from '../src/actors.js'
 import { createGame, step } from '../src/sim.js'
 import { combatCamera } from '../src/camera.js'
 import { aimAmount } from '../src/weapons.js'
 import { takes } from '../tests/scenarios.js'
 
-const medium=Object.assign(await load('field'),await load('armsField'))
-const far=Object.assign(await load('far'),await load('armsFar'))
-const high=Object.assign(await load('rig'),await load('arms'))
+const {near:high,medium,far}=await loadTiers()
 const seen=new Set()
 const hz=process.argv.includes('--full')?[24,30,60,120]:[30]
 const routes=['wall','corner','handover','boarding','pressure']

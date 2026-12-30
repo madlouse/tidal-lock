@@ -4,14 +4,16 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {load,overlaps,meshes,supportGap} from './mesh-contact.mjs'
+import {signalKit} from '../src/kit/signal.js'
 import {operator} from '../src/kit/pose.js'
 import {weapon} from '../src/weapons.js'
 
 const material=new T.MeshStandardMaterial()
 const armor=['Head','Watch','Body','Belt','Pack','ThighL','ThighR']
+const protectedPart=m=>armor.includes(m.name)||m.name==='SignalRadio'
 const moving=['Carbine','Magazine','Slide','Trigger','Cradle','TriggerIndex','TriggerThumb','ForeL','ForeR']
 const tiers=[['field','armsField'],['rig','arms'],['far','armsFar']]
-const equipment=[['sentry','ar'],['raider','smg'],['marksman','sr']]
+const equipment=[['sentry','ar'],['signal','ar'],['raider','smg'],['marksman','sr']]
 const rates=process.argv.includes('--full')?[24,30,60,120]:[30]
 const trials=[
   {key:'head',aim:true,head:true},
@@ -40,7 +42,7 @@ function verifyRest(parts,role,name,tier){
   unit.update(0,4,{role,id:2,weapon:name,hp:0,x:0,z:0,yaw:0,pitch:0,fellAt:0})
   unit.root.updateMatrixWorld(true)
   const all=meshes(unit.root)
-  const surface=all.filter(m=>armor.includes(m.name)||/^(Upper|Fore)[LR]$/.test(m.name))
+  const surface=all.filter(m=>protectedPart(m)||/^(Upper|Fore)[LR]$/.test(m.name))
   const contact=supportGap(surface)
   const receiver=all.filter(m=>['Carbine','Slide','Magazine'].includes(m.name))
   assert.equal(receiver.length,3)
@@ -75,9 +77,9 @@ function sample(parts,tier,role,name,hz,id,trial){
     unit.update(dt,n*dt,actor,tuck)
   }
   const all=meshes(unit.root)
-  const body=all.filter(m=>armor.includes(m.name))
+  const body=all.filter(protectedPart)
   const gear=all.filter(m=>moving.includes(m.name))
-  assert.equal(body.length,armor.length)
+  assert.equal(body.length,armor.length+(role==='signal'?1:0))
   assert.equal(gear.length,moving.length)
   const tag=[tier,role,id,key,hz].join('/')
   unit.root.updateMatrixWorld(true)
@@ -120,7 +122,7 @@ function sample(parts,tier,role,name,hz,id,trial){
 }
 
 for(const [tier,addon] of tiers){
-  const parts=Object.assign(await load(tier),await load(addon))
+  const parts=signalKit(Object.assign(await load(tier),await load(addon)),tier)
   for(const [role,name]of equipment){
     verifyRest(parts,role,name,tier)
     for(const hz of rates)for(const id of [2,3])for(const trial of trials){

@@ -69,10 +69,9 @@ export function prepareStudio(parts,probe){
     direction.sub(target).normalize().toArray(u,i)
     rgb(i+3,l.color,l.intensity)
   }
-  async function paint(renderer,scene,camera,root,selected,map,ambient,key,edge,fill,pass){
+  async function paint(renderer,scene,camera,root,{role,gun},map,ambient,key,edge,fill,pass){
     if(failed)throw Error('Studio worker unavailable')
     const {width,height}=renderer.domElement
-    const gun=selected===2 || selected>=5
     // Portrait and landscape can have a long edge but few visible pixels.
     // Cap work by area while turning. Refine up to twice the canvas size.
     const budget=pass==='motion'?(gun?492000:247000):590000
@@ -94,7 +93,8 @@ export function prepareStudio(parts,probe){
     root.traverseVisible(o=>{
       if(o.isMesh)pose.push([keys.get(o.geometry),o.matrixWorld.elements])
     })
-    const frame={width:w,height:h,uniforms:u,kind:[6,7,6,8,9,6,6][selected],pose}
+    const kind=role==='raider'?8:role==='marksman'?9:role?7:6
+    const frame={width:w,height:h,uniforms:u,kind,pose}
     if(init){
       Object.assign(frame,{parts:sources,probe:port,fabric:map.image.data})
       init=false

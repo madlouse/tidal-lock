@@ -3,7 +3,7 @@
 // or the supporting forearm intersecting the other operator's pack.
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import { load, meshes, overlaps } from './mesh-contact.mjs'
+import { loadTiers, meshes, overlaps } from './mesh-contact.mjs'
 import { operator } from '../src/kit/pose.js'
 import { createActors } from '../src/actors.js'
 import { createGame, step } from '../src/sim.js'
@@ -14,16 +14,14 @@ import { weapon } from '../src/weapons.js'
 // alone cannot guarantee that the rest of the sleeve clears the armor.
 function equipment(parts) {
   const gear=parts.filter(o=>/^(ForeL|ForeR|Carbine|Slide|Magazine|Trigger|TriggerIndex|TriggerThumb|Cradle)$/.test(o.name))
-  const body=parts.filter(o=>/^(Head|Watch|Optics|Body|Belt|Pack|ThighL|ThighR)$/.test(o.name))
+  const body=parts.filter(o=>/^(Head|Watch|Optics|Body|Belt|Pack|SignalRadio|ThighL|ThighR)$/.test(o.name))
   return (frame,failures)=>{
     for(const a of gear)for(const b of body)
       if(overlaps(a,b))failures.push([frame,b.parent.name,a.name,b.name])
   }
 }
 
-const medium=Object.assign(await load('field'),await load('armsField'))
-const far=Object.assign(await load('far'),await load('armsFar'))
-const high=Object.assign(await load('rig'),await load('arms'))
+const {near:high,medium,far}=await loadTiers()
 const errors=[]
 const observer=process.argv.includes('--near')?{x:-3.89,z:15.5}:undefined
 for(const low of [true,false])
@@ -132,12 +130,13 @@ for(const low of [true,false]) {
 // Isolated posture sweep. Unlike the route above, no opponent can make
 // the operator change course midway through this reload or fall.
 for(const low of [true,false])for(const [role,id] of [
-  [null,'ar'],['sentry','ar'],[null,'smg'],['raider','smg'],[null,'sr'],['marksman','sr']
+  [null,'ar'],['sentry','ar'],['signal','ar'],[null,'smg'],['raider','smg'],[null,'sr'],['marksman','sr']
 ]){
   const human=!role
   const material=new T.MeshStandardMaterial()
   const unit=operator(low?medium:high,material,human)
   const a={role,weapon:id,id:human?0:2,hp:100,x:0,z:0,yaw:0,pitch:0,heading:0,target:null,intent:'patrol'}
+  if(role==='signal')unit.update(0,0,a)
   const check=equipment(meshes(unit.root)),collisions=[]
   let stretch=0
   for(let n=0;n<236;n++){

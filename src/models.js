@@ -44,9 +44,10 @@ export async function loadModels(low) {
 
 export async function loadStudio(){
   const {readKit}=await import('./kit/read.js')
+  const {signalKit}=await import('./kit/signal.js')
   try{
     const [base,addon]=await Promise.all([rigUrl,armsUrl].map(async url=>readKit(await read(url))))
-    return Object.assign(base,addon)
+    return signalKit(Object.assign(base,addon))
   } catch(error){
     forgetModels()
     throw error

@@ -40,7 +40,7 @@ window.layout=(name,touch)=>{
   const start=name.endsWith('entry')
   const duel=name==='duel'
   const paired=name.startsWith('peer-')
-  const online=duel || paired || name.startsWith('pack') || name.startsWith('seal-')
+  const online=duel || paired || name.startsWith('relay-') || name.startsWith('pack') || name.startsWith('seal-')
   const plan={weapon:scoped || name.startsWith('down-')?'sr':'smg',difficulty:'lockdown'}
   const state=createGame(online?2:1,181,plan)
   if(range)setUpRange(state,plan)
@@ -84,6 +84,22 @@ window.layout=(name,touch)=>{
       }else if(name==='peer-loot')events.push(loot,{...end,status:'escaped'})
       else if(name==='peer-reverse')events.push(end,kill)
       else events.push(kill,end)
+    }else if(name.startsWith('relay-')){
+      b.target=null
+      b.lock=0
+      const caller=state.bots[1]
+      caller.target=name==='relay-other'?1:0
+      caller.callProgress=.45
+      if(name==='relay-lock')Object.assign(state.bots[5],{target:0,lock:.83})
+      if(name==='relay-seal')events.push({type:'loot',who:0,t:state.time,item:{name:'引航密钥',value:6800},caseId:5})
+      if(name==='relay-other')events.push({type:'relay',who:-1,t:state.time,target:1})
+      if(name==='relay-stop' || name==='relay-sent'){
+        hud(state,[],0,false,[],false,camera)
+        state.time+=.1
+        caller.callProgress=null
+        caller.target=null
+        if(name==='relay-sent')events.push({type:'relay',who:-1,t:state.time,target:0})
+      }
     }else if(['double-lock','lost-lock','clear-lock'].includes(name)){
       const right=Object.assign(state.bots[5],{target:0,lock:.83,x:me.x+17,z:me.z-6})
       if(name!=='double-lock'){

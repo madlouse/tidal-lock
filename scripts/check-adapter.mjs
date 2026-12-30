@@ -80,9 +80,9 @@ try{
       const frames=await page.evaluate(()=>window.inspectStudio())
       console.log('Studio',frames)
       assert.deepEqual(errors,[])
-      assert.equal(frames.length,3)
+      assert.equal(frames.length,4)
       assert.ok(frames[0][0]<960)
-      assert.deepEqual(frames.slice(1).map(row=>row.slice(0,2)),[[1920,1080],[680,1440]])
+      assert.deepEqual(frames.slice(1).map(row=>row.slice(0,2)),[[1920,1080],[1920,1080],[680,1440]])
       for(const [,,fraction] of frames)assert.ok(fraction>.005 && fraction<.75)
       assert.ok(Math.abs(frames[0][2]-frames[1][2])<.002)
     }

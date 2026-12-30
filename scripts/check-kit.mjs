@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import * as T from 'three'
 import { ConvexHull } from 'three/addons/math/ConvexHull.js'
 import { overlaps } from './mesh-contact.mjs'
+import { signalKit } from '../src/kit/signal.js'
 import { readKit } from '../src/kit/read.js'
 import { weapon, boltReach } from '../src/weapons.js'
 import { operator, handWeapon } from '../src/kit/pose.js'
@@ -177,7 +178,7 @@ for(const name of ['rig','field','far']) {
     assert.ok(allBytes-baselineBytes<=1.2*1024*1024,'Total model download grew by more than 1.2 MiB')
   }
   console.log(tier,addon.length,'bytes',createHash('sha256').update(addon).digest('hex'))
-  Object.assign(kit,gear)
+  signalKit(Object.assign(kit,gear),name)
   checkPinch(kit,name)
   checkSeat(kit,name)
   let tris=0
@@ -203,7 +204,7 @@ for(const name of ['rig','field','far']) {
     const hits=ray.intersectObject(camera,true)
     assert.ok(hits.every(h=>h.object.material.transparent),'optic blocked '+name+' '+i+','+j)
   }
-  for(const [role,id] of [[null,'ar'],['sentry','ar'],['raider','smg'],['marksman','sr'],[null,'smg'],[null,'sr']]) {
+  for(const [role,id] of [[null,'ar'],['sentry','ar'],['signal','ar'],['raider','smg'],['marksman','sr'],[null,'smg'],[null,'sr']]) {
     const human=!role
     const unit=operator(kit,material,human)
     const a={role,weapon:id,id:human?0:2,hp:100,x:0,z:0,yaw:0,pitch:0,heading:0,target:null,intent:'patrol'}
@@ -278,7 +279,7 @@ function checkStudio(parts){
     let checked=0
     scene.traverseVisible(mesh=>{
       if(!mesh.isMesh || !mesh.name)return
-      if(!body && !/^(Head|Watch|Optics|Carbine|Magazine|Slide)$/.test(mesh.name))return
+      if(!body && !/^(Head|Watch|SignalRadio|Optics|Carbine|Magazine|Slide)$/.test(mesh.name))return
       clip.multiplyMatrices(screen,mesh.matrixWorld)
       const points=mesh.geometry.attributes.position
       for(let i=0;i<points.count;i++){
@@ -294,13 +295,21 @@ function checkStudio(parts){
   for(const weapon of ['ar','smg','sr']){
     const light={probe:{width:192,texture:null,dispose(){}}}
     const stage=studio(renderer,parts,false,weapon,light)
-    for(const slot of weapon==='ar'?[0,1,3,4,2,5,6]:[0]){
+    for(const slot of weapon==='ar'?[0,1,7,3,4,2,5,6]:[0]){
       for(const [w,h,start,end] of size){
         top=start/h;bottom=end/h;body=w<h
         stage.fit(top,1-bottom)
         stage.select(slot)
         where=weapon+' '+slot+' '+w+'×'+h
         stage.draw(0,0,w/h)
+        if(slot===7){
+          // A tall radio on the pack comes closer as the user turns.
+          for(let i=0;i<15;i++){
+            stage.rotate(Math.PI/8,0)
+            stage.draw(0,0,w/h)
+          }
+          stage.reset()
+        }
         if(stage.weaponId)continue
         stage.aim(true)
         for(const dt of [.04,.08,.2,.2])stage.draw(dt,dt,w/h)
