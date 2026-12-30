@@ -617,3 +617,13 @@ dialog:has(.packList){max-height:min(94dvh,var(--dialog-h))}
 #kitForm h3{display:flex;align-items:center;justify-content:space-between}
 .patrolOption{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#ffd199;cursor:pointer}
 .patrolOption input{accent-color:var(--orange);width:19px;height:19px;margin:0}
+
+.packActions{display:grid;grid-template-columns:1fr 1.15fr 1.85fr;gap:8px}
+.packActions button{min-width:0;min-height:44px;font-weight:700;white-space:nowrap}
+.packActions button:not(.cta){border:1px solid #66818b;background:#13292f;color:#eaf5f6}
+.packActions #arrange[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.packActions button:focus-visible{outline-offset:-3px}
+@media(max-width:400px){
+  .packActions{gap:4px}
+  #sheet .packActions button{font-size:14px;letter-spacing:0;padding-inline:2px}
+}

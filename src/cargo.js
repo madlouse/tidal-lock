@@ -39,3 +39,26 @@ export function recoverItem(owner){
   owner.unclaimed=owner._salvage.length
   return item
 }
+
+// Keep presentation order local to one raid. The room can replace the entire
+// snapshot, so address items by server slot, never object identity or name.
+export function packLayout(){
+  let slots=[]
+  function order(bag){
+    slots=slots.filter(slot=>slot<bag.length)
+    for(let i=0;i<bag.length;i++)if(!slots.includes(i))slots.push(i)
+    return slots.slice()
+  }
+  function swap(a,b){
+    const first=slots.indexOf(a),second=slots.indexOf(b)
+    if(first<0 || second<0 || first===second)return false
+    slots[first]=b
+    slots[second]=a
+    return true
+  }
+  function byValue(bag){
+    order(bag)
+    slots.sort((a,b)=>bag[b].value-bag[a].value)
+  }
+  return {order,swap,byValue}
+}

@@ -4,7 +4,7 @@ import { setUpRange } from './range.js'
 import { step, createGame } from './sim.js'
 import { profile, save, clock } from './profile.js'
 import { backpackContents, bindCargo } from './backpack.js'
-import { exchangeSlot } from './cargo.js'
+import { exchangeSlot, packLayout } from './cargo.js'
 import { controls } from './controls.js'
 import { aimAmount } from './weapons.js'
 import { silence, unlock, equipAudio } from './audio.js'
@@ -54,6 +54,7 @@ export async function run(net,finish,trial,progress){
   }
   // Send the intent with each held input until a search is settled.
   // The authority advances the bag revision even if the original item wins.
+  const layout=packLayout()
   let offer=null
   function sample(dt){
     const next=input.sample(dt)
@@ -123,8 +124,8 @@ export async function run(net,finish,trial,progress){
     if(ended || fallAt!=null || trial)return
     freeze()
     const p=state.players[index]
-    show('行动背包'+onlineBar(),backpackContents(p,!!net,offer),resume)
-    bindCargo($('sheet'),p,value=>{offer=value})
+    show('行动背包'+onlineBar(),backpackContents(p,!!net,offer,layout),resume)
+    bindCargo($('sheet'),p,value=>{offer=value},layout,offer)
     if(net)syncStatus()
     $('resume').onclick=resume
   }
