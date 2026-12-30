@@ -100,6 +100,46 @@ test('a one-frame crossing leaves a faded sector, never a delayed lock or an ord
   assert.equal(dual,1)
 })
 
+test('a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing',()=>{
+  for(const action of ['hit','miss','cover']){
+    const g=createGame(1,9,{difficulty:'lockdown'}),p=g.players[0],b=g.bots[4]
+    g.bots=[b]
+    Object.assign(b,{x:0,z:-6,yaw:Math.PI,_post:true})
+    p._advanced=true
+    const read=sniperReadout()
+    for(let i=0;i<150 && b.lock<.81;i++)step(g)
+    assert.ok(b.lock>=.81)
+    assert.equal(read(p,g.bots,0,g.time).alarm.progress,b.lock)
+    if(action==='cover')Object.assign(p,{x:-6,z:29})
+    for(let i=0;i<30 && b.lock;i++)step(g,[{right:action==='miss'?1:0}])
+    const shots=g.events.filter(e=>e.type==='shot' && e.who===b.id)
+    assert.equal(shots.length,action==='cover'?0:1)
+    assert.equal(p.hp,action==='hit'?63:100)
+    const result=read(p,g.bots,0,g.time,shots)
+    assert.equal(result.alarm,undefined)
+    assert.equal(result.history,action==='cover'?'瞄准中断 · 前方':'',action)
+    assert.equal(read(p,g.bots,0,g.time+.4).history,'')
+  }
+})
+
+test('a shot clears only its own warning, even across skipped frames or a missing shooter',()=>{
+  for(const eventAvailable of [true,false]){
+    const g=createGame(),p=g.players[0],read=sniperReadout()
+    const [a,b]=g.bots.slice(4)
+    Object.assign(a,{x:0,z:20,target:0,lock:.97})
+    Object.assign(b,{x:12,z:p.z,target:0,lock:.42})
+    read(p,[a,b],0,1)
+    Object.assign(a,{lock:0,cycle:1})
+    const bots=eventAvailable?[b]:[a,b]
+    const events=eventAvailable?[{type:'shot',who:a.id}]:[]
+    const next=read(p,bots,0,1.1,events)
+    assert.deepEqual(next.alarm,{text:'右侧狙击 · 找掩体',progress:.42})
+    assert.equal(next.history,'')
+    b.lock=0
+    assert.equal(read(p,bots,0,1.2,[{type:'shot',who:a.id}]).history,'瞄准中断 · 右侧')
+  }
+})
+
 test('only lost lines leave history, including on reacquisition, camera turns or overlapping bearings',()=>{
   const g=createGame(),p=g.players[0],read=sniperReadout()
   const [a,b]=g.bots.slice(4)
