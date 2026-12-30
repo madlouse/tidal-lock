@@ -1,0 +1,107 @@
+[
+  {
+    "sample": "fixed",
+    "route": [
+      18,
+      13,
+      8,
+      4,
+      14
+    ],
+    "total": 600,
+    "escaped": 549,
+    "dead": 51,
+    "unfinished": 0,
+    "treatments": 590
+  },
+  {
+    "sample": "fixed",
+    "route": [
+      18,
+      13,
+      8,
+      6,
+      14
+    ],
+    "total": 600,
+    "escaped": 595,
+    "dead": 5,
+    "unfinished": 0,
+    "treatments": 590
+  },
+  {
+    "sample": "fixed",
+    "route": [
+      18,
+      13,
+      8,
+      6,
+      -14
+    ],
+    "total": 600,
+    "escaped": 600,
+    "dead": 0,
+    "unfinished": 0,
+    "treatments": 582
+  },
+  {
+    "sample": "jitter",
+    "route": [
+      18,
+      13,
+      8,
+      4,
+      14
+    ],
+    "total": 600,
+    "escaped": 488,
+    "dead": 110,
+    "unfinished": 2,
+    "treatments": 555
+  },
+  {
+    "sample": "jitter",
+    "route": [
+      18,
+      13,
+      8,
+      6,
+      -14
+    ],
+    "total": 600,
+    "escaped": 600,
+    "dead": 0,
+    "unfinished": 0,
+    "treatments": 600
+  },
+  {
+    "sample": "independent",
+    "route": [
+      18,
+      13,
+      8,
+      4,
+      14
+    ],
+    "total": 1500,
+    "escaped": 1211,
+    "dead": 289,
+    "unfinished": 0,
+    "treatments": 1355
+  },
+  {
+    "sample": "independent",
+    "route": [
+      18,
+      13,
+      8,
+      6,
+      -14
+    ],
+    "total": 1500,
+    "escaped": 1500,
+    "dead": 0,
+    "unfinished": 0,
+    "treatments": 1484
+  }
+]

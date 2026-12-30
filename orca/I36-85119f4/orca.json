@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I36",
+  "issue_number": 36,
+  "head_sha": "85119f4daec62668ca5996edf9ea7591a93f3c3b",
+  "branch": "orca/I36",
+  "worktree": "<worktree>",
+  "passed": true,
+  "terminal_state": "PASSED",
+  "resume_cmd": "orca-kit loop verify --repo madlouse/tidal-lock --issue 36 --issue-id I36 --worktree <worktree> --default-branch main --brief-file <brief-file>",
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T11:06:35.836024+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0,
+      "output_tail": "2 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "tests/raid.spec.js,artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/**,public/**,scripts/**,playwright.config.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/raid.spec.js",
+      "exit_code": 0,
+      "output_tail": "size=20850"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=30086"
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/raid.spec.js",
+      "exit_code": 0,
+      "duration_ms": 29,
+      "output_tail": ""
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0,
+      "duration_ms": 212,
+      "output_tail": "Verified 343 files"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 299,
+      "output_tail": "ts/orientation.test.js: OK\ntests/pack-order.spec.js: OK\ntests/pack-order.test.js: OK\ntests/patrol.spec.js: OK\ntests/patrol.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/production-tools.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm test",
+      "exit_code": 0,
+      "duration_ms": 31289,
+      "output_tail": "second player can aim at the lowered visor from either side, but not the space above it\nok 281 - a second player can aim at the lowered visor from either side, but not the space above it\n  ---\n  duration_ms: 1.036791\n  type: 'test'\n  ...\n# Subtest: a shot interrupting a pack search leaves from the displayed eye, including a turn or swap\nok 282 - a shot interrupting a pack search leaves from the displayed eye, including a turn or swap\n  ---\n  duration_ms: 0.767042\n  type: 'test'\n  ...\n1..282\n# tests 282\n# suites 0\n# pass 282\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 31032.249459"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 842,
+      "output_tail": "3 kB │ gzip:   6.00 kB\ndist/assets/models-DdwK__H5.js             15.90 kB │ gzip:   7.66 kB\ndist/assets/index-D5Whu2ze.js              56.09 kB │ gzip:  25.73 kB\ndist/assets/read--OwH-OvC.js               67.35 kB │ gzip:  19.34 kB\ndist/assets/render-BV7a5zP2.js            117.53 kB │ gzip:  50.96 kB\ndist/assets/studio-wey5Ux1u.js            166.27 kB │ gzip:  60.60 kB\ndist/assets/three.core-CWszy6yG.js        227.52 kB │ gzip:  61.46 kB\ndist/assets/game-BR_GylcN.js              443.54 kB │ gzip: 284.20 kB\ndist/assets/effects-eNKSxDdT.js           503.28 kB │ gzip: 151.85 kB\n\n✓ built in 403ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "tests/raid.spec.js"
+  ],
+  "scope_expanded": false,
+  "expanded_paths": []
+}

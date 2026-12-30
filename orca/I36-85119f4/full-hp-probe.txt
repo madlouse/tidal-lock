@@ -1,0 +1,37 @@
+
+  test.describe('完整触屏行动 '+width+'×'+height,()=>{
+    test.use({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2})
+    test('J6 外部对照 · 刚入局满血，摇杆和第二指治疗',async({page})=>{
+      // Playwright's tap() cannot express a held finger. Route contacts through
+      // Chromium's touch input interface with positions from the visible controls.
+      const session=await page.context().newCDPSession(page)
+      const contact=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
+      async function point(selector,id) {
+        const box=await page.locator(selector).boundingBox()
+        return {x:box.x+box.width/2,y:box.y+box.height/2,id}
+      }
+      async function hold(selector) {
+        const center=await point(selector,7)
+        await contact('touchStart',center)
+        return center
+      }
+      await deploy(page)
+      const heal=await point('[data-input=heal]',8)
+      const center=await hold('#pad')
+      const steer=(dx,dy)=>({...center,x:center.x+dx,y:center.y-dy})
+      const walk=steer(0,32)
+      await contact('touchMove',walk)
+      await expect(page.locator('#hp')).toHaveText('100')
+      const injured=Number(await page.locator('#hp').innerText())<100
+      await contact('touchStart',walk,heal)
+      // A hit between reading HP and pressing can turn a full-health
+      // rejection into a real dressing. Either way the second thumb must register.
+      const treating=page.locator('#firstAid:visible')
+      const full=page.locator('#aidHint:visible').filter({hasText:'已满血'})
+      await expect(injured?treating:treating.or(full)).toBeVisible()
+      await expect(page.locator('#aidHint')).toHaveText('已满血')
+      await expect(page.locator('#meds')).toHaveText('2')
+      await capture(page,'full-'+width)
+      await contact('touchEnd')
+    })
+  })

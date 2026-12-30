@@ -1,0 +1,6 @@
+{"route":[18,13,8,4,14],"delay":2,"n":500,"down":500,"missed":55,"worstHP":0,"example":[1352920174,2366824400,1740197091,1888123616],"alive":0}
+{"route":[18,13,8,4,14],"delay":6,"n":500,"down":500,"missed":103,"worstHP":0,"example":[1352920174,4007355935,2366824400,486942473],"alive":0}
+{"route":[18,13,8,4,14],"delay":9,"n":500,"down":500,"missed":131,"worstHP":0,"example":[965643257,1979547483,339015948,1352920174],"alive":0}
+{"route":[18,13,8,6,-14],"delay":2,"n":500,"down":500,"missed":0,"worstHP":17,"example":[],"alive":0}
+{"route":[18,13,8,6,-14],"delay":6,"n":500,"down":500,"missed":0,"worstHP":28,"example":[],"alive":0}
+{"route":[18,13,8,6,-14],"delay":9,"n":500,"down":500,"missed":0,"worstHP":23,"example":[],"alive":0}
