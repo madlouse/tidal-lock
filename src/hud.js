@@ -1,5 +1,5 @@
 import { $,icon } from './ui.js'
-import { EXITS, BOUNDS } from './map.js'
+import { EXITS, BOUNDS, STANDARD_POST } from './map.js'
 import { routeGuide,returnGuide,sealAt,SEALS } from './manifest.js'
 import { chart } from './radar.js'
 import { fmt,clock } from './profile.js'
@@ -62,7 +62,7 @@ export function makeHud(index,online,sound=playSound){
   const scope=scopeGlass($('scope'),prepareGlass),sampleGlass=scopeReading(index)
   const map=chart($('radar'),index),guideTo=routeGuide(),home=returnGuide()
   const routeButton=$('routeBtn')
-  let targets,woundedFrom=0,previousHp=100,engaged=false
+  let targets,woundedFrom=0,previousHp=100,engaged=false,wallHintUntil=-1
   let impact,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
   let seaAt=-1,lastRound=-10,noteUntil=-1,injury=-1,impactAt=-1,missed=false,stamp=-1,radioUntil=-1,lastSeal=-10
   // The other player can leave in the same snapshot as a hit or pickup.
@@ -90,7 +90,7 @@ export function makeHud(index,online,sound=playSound){
   }
   return (game,events,yaw,sighted,footfalls=[],reloadPhase=false,frame,view={})=>{
     const me=game.players[index],t=game.time,w=weapon(me.weapon)
-    const trial=game.range
+    const trial=game.range,lesson=trial?.cover
     if(t>=seaAt){
       // Pan towards the nearer water, blending the two sides at corners.
       const edge=x=>Math.sign(x)*Math.max(0,1-(BOUNDS-Math.abs(x))/19)**2
@@ -102,7 +102,7 @@ export function makeHud(index,online,sound=playSound){
       $('field').classList.add('trial')
       targets=document.createElement('div')
       targets.id='targets'
-      targets.innerHTML='<strong>试射　<span id="totalTargets"></span></strong>'+game.bots.map(b=>
+      targets.innerHTML='<strong>'+(lesson?'避狙':'试射')+'　<span id="totalTargets"></span></strong>'+game.bots.map(b=>
         '<div id="trial-'+b.id+'"><span>'+ROLE_LABEL[b.role]+'</span><span id="trial-distance-'+b.id+'"></span><b id="trial-hp-'+b.id+'"></b></div>').join('')
       routeButton.hidden=true
       routeButton.parentElement.append(targets)
@@ -291,6 +291,11 @@ export function makeHud(index,online,sound=playSound){
     if(!guide.hidden)guide.style.opacity=Math.min(1,(6-t)*2)
     const contact=$('contact')
     const {alarm,history,opacity}=snipers(me,game.bots,yaw,t,events)
+    const mainLane=!trial && game.difficulty==='standard' && game.players.length===1 && Math.cos(yaw)>.9
+    // A brief glint is enough to teach the location of this fixed wall.
+    // The hint names cover only. It must never prolong the live lock.
+    if(mainLane && alarm && threats.some(b=>b.lock && b.x===STANDARD_POST.x && b.z===STANDARD_POST.z))
+      wallHintUntil=t+1
     contact.classList.toggle('sniper',!!alarm)
     if(alarm)contact.style.setProperty('--lock',100*alarm.progress+'%')
     else contact.style.removeProperty('--lock')
@@ -299,7 +304,7 @@ export function makeHud(index,online,sound=playSound){
       threats.length>1?'多名守卫锁定':threats.length?'守卫锁定':''
     // Never cover a hit, item value, healing timer or extraction progress.
     // Footstep direction is available even when the user has muted sound.
-    contact.hidden=!!trial || (!warning && !footHint && !history)
+    contact.hidden=(!!trial && !lesson) || (!warning && !footHint && !history)
     set('liveContact',contact.hidden?'':[warning,footHint].filter(Boolean).join(innerWidth<=540?'\n':'  /  '))
     set('pastContact',history)
     if(history)$('pastContact').style.opacity=opacity
@@ -391,7 +396,9 @@ export function makeHud(index,online,sound=playSound){
     set('bagCount',me.bag.length);set('value',fmt(me.value))
     if(trial){
       set('totalTargets',me.kills+' / '+game.bots.length)
-      set('trialGoal',trial.cleared!=null?'已完成　'+trial.elapsed.toFixed(2)+' 秒':
+      set('trialGoal',lesson?
+        (trial.cleared!=null?(lesson.broken?'避狙达成':'正面击倒'):lesson.broken?'2/2　探出反击':'1/2　切断枪线'):
+        trial.cleared!=null?'已完成　'+trial.elapsed.toFixed(2)+' 秒':
         trial.started==null?'首发计时 · 3 个模拟目标':'命中　'+me.hits+' / '+me.rounds)
       for(const b of game.bots){
         const id=b.id
@@ -437,10 +444,19 @@ export function makeHud(index,online,sound=playSound){
       else hint=me.search>0?'正在搜索'+prompt:(touch?'长按搜索键 · ':'长按 E 搜索')+prompt
       progress=me.search
     }else if(!me.mag)hint=!me.reserve?trial?'弹药耗尽 · 请换枪':'弹药耗尽 · 搜索补给':touch?'请换弹':'按 R 换弹'
-    else if(trial && !focusing && trial.started==null)
+    else if(lesson && !focusing && trial.cleared==null){
+      hint=view.lockFallback?view.lockFallback+' · F 重试锁定':
+        Math.cos(yaw)<.7?'转向中路 · 寻找矮墙':
+        lesson.hidden?'已断视线 · 向左探出':
+        lesson.broken?'瞄准反光 · 击倒远哨':'向右横移 · 躲到矮墙后'
+    }else if(trial && !lesson && !focusing && trial.started==null)
       hint=document.pointerLockElement?.id==='world'?'左侧近靶将在开火后移动':
         view.lockFallback?view.lockFallback+' · F 重试锁定':
         touch?'轻触弹量区换枪':'按 F 锁定鼠标 · 右键瞄准'
+    else if(mainLane && !focusing && me.z>=-9.45 && me.z<-4 && me.x>=2.65 && me.x<5)
+      hint='向左绕出墙角 · 继续前进'
+    else if(mainLane && !focusing && t<wallHintUntil && me.z>-4 && me.x>-3 && me.x<2)
+      hint='右侧矮墙可挡住远哨'
     else if(!trial && !focusing && t-lastRound>.58 && !threats.length && t<7 && !me.bag.length)hint='搜索橙色物资箱，前往绿色撤离点'
     $('task').hidden=!hint
     $('task').classList.toggle('collecting',!!(me.near && view.third && !me.inExit && !me.reload && !me.swap && !me.cycle && !treating))

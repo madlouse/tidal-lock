@@ -81,7 +81,8 @@ export async function run(net,finish,trial,progress){
   function pause(){
     if(ended || fallAt!=null)return
     freeze()
-    const goal=trial?'从第一枪开始计时，30 秒内击倒三个模拟目标。可在射击区移动，试射不计入战绩。':
+    const goal=trial?.cover?'向右移动，用矮墙挡住远哨反光。向左探出后击倒远哨。模拟目标不会开火，首发起计 30 秒。':
+      trial?'从第一枪开始计时，30 秒内击倒三个模拟目标。可在射击区移动，试射不计入战绩。':
       (net?'对局继续计时，仍会受伤。':'已暂停计时。')+'携货在绿圈内停留 3 秒。点地图或按 G 找紫箱，开箱会报警。'
     const controlsHelp=field.classList.contains('touch')?touchGuide(trial):
       '<p>WASD 移动　Shift 冲刺　F 锁定鼠标<br>左键开火　右键瞄准　1 / 2 / 3 换枪<br>V 切换视角　X 换肩　R 换弹'+

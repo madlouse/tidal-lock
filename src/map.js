@@ -11,6 +11,8 @@ export const CACHES = [
   { x: -32, z: -27 }, { x: 32, z: 27 },
   { x: -33, z: 12 }, { x: 33, z: -12 }
 ]
+// The right-hand wall screens this solo post until the player advances.
+export const STANDARD_POST = { x: 3.88, z: -18 }
 export const BOTS = [
   { x: 0, z: 15 }, { x: 0, z: -15 },
   { x: -15, z: 24 }, { x: 15, z: -24 },
