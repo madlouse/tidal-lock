@@ -1,0 +1,10 @@
+﻿run,quality,width,height,elapsed_ms,entry_ms,anchorSpread_ms,initial,focused,changes,lost,pageEventsAtLeast25ms
+auto-1,high,1600,900,18312.2,967,1.47,visible,True,0,False,0
+auto-2,high,1600,900,18314.4,647.1,0.142,visible,True,0,False,0
+auto-3,high,1600,900,18309.5,721.3,0.145,visible,True,0,False,0
+high-1,high,1920,1080,18309.6,638.9,0.12,visible,True,0,False,0
+high-2,high,1920,1080,18309.6,705.2,0.116,visible,True,0,False,0
+high-3,high,1920,1080,18305.6,619.7,0.129,visible,True,0,False,0
+low-1,low,640,360,18307.9,592.7,1.729,visible,True,0,False,4
+low-2,low,640,360,18310.7,701.8,0.135,visible,True,0,False,0
+low-3,low,640,360,18305.7,515.4,0.16,visible,True,0,False,0

@@ -1,0 +1,16 @@
+﻿run,signal,start_ms,end_ms,duration_ms
+low-1,scene,2353.7,2428.5,74.8
+low-1,scene,2428.5,2472.5,44
+low-1,scene,2530.1,2560.8,30.7
+low-1,scene,2822.2,2855,32.8
+low-1,drawSwap,2379.724,2467.749,88.025
+low-1,drawSwap,2529.092,2555.876,26.784
+low-1,drawSwap,2821.101,2857.616,36.515
+low-1,gpuSwap,2366.796,2426.333,59.537
+low-1,gpuSwap,2426.333,2470.424,44.091
+low-1,gpuSwap,2529.173,2556.934,27.761
+low-1,gpuSwap,2821.185,2862.581,41.396
+low-1,waitForPresentation,2369.482,2427.059,57.577
+low-1,waitForPresentation,2427.059,2470.527,43.468
+low-1,waitForPresentation,2529.234,2557.042,27.808
+low-1,waitForPresentation,2821.263,2863.288,42.025
