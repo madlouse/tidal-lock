@@ -1,0 +1,7 @@
+﻿mode,method,runs,escaped,seconds
+scout,rush,8,8,104.5
+scout,clear,8,8,129.7
+standard,rush,8,4,97.6
+standard,clear,9,2,129.9
+lockdown,rush,8,0,59.8
+lockdown,clear,8,0,91.7

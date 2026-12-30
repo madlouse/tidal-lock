@@ -1,0 +1,405 @@
+{
+  "url": "https://tidal-lock.vercel.app/",
+  "deployment": "dpl_DxNBEbksqdS6DTNiP8zfD5fk7Wsj",
+  "revision": "5a001e9558325f91237f9537ce74bec7a8d70a05",
+  "tree": "31aa395d4934cde097ec65d837161abf69d39a95",
+  "merges": [
+    {
+      "pr": 25,
+      "issue": 19,
+      "merged": "1c5c873d086047e2fdc00f3d333f7479b4dc6487",
+      "parent": "21b30ca9f445a5fd11dba4e3b66a122cfb9703e9",
+      "head": "7dd944795a30b878430d0827b0a2c2471a5ed593",
+      "expected_tree": "506306c60a5e8d91a8f8a850ab20bf958d9ee95d",
+      "actual_tree": "506306c60a5e8d91a8f8a850ab20bf958d9ee95d",
+      "paths": [
+        "artwork/rig/SHA256SUMS",
+        "docs/11-expedition.md",
+        "index.html",
+        "public/manifest.webmanifest",
+        "src/main.js",
+        "src/orientation.js",
+        "src/style.css",
+        "tests/orientation.spec.js",
+        "tests/orientation.test.js"
+      ],
+      "orca_passed": true,
+      "verified_at": "2026-12-30T06:44:04.887009+00:00",
+      "checks": [
+        {
+          "kind": "git_clean",
+          "target": "git status --porcelain",
+          "exit_code": 0
+        },
+        {
+          "kind": "diff_nonempty",
+          "target": "main..HEAD",
+          "exit_code": 0
+        },
+        {
+          "kind": "allowed_paths",
+          "target": "index.html,public/manifest.webmanifest,src/main.js,src/orientation.js,src/style.css,src/hud.css,src/controls.js,tests/orientation.spec.js,tests/orientation.test.js,artwork/rig/SHA256SUMS,docs/11-expedition.md",
+          "exit_code": 0
+        },
+        {
+          "kind": "forbidden_paths",
+          "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/orientation.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "node --test tests/orientation.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "npm run build",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "issue": 20,
+      "merged": "f4ae47d87d763c22fcab85ff7b4d6b88feb9bbd6",
+      "parent": "1c5c873d086047e2fdc00f3d333f7479b4dc6487",
+      "head": "2acabb0d5ec2e211ef6ca85dfb0b686f7ff9891d",
+      "expected_tree": "047f5efaed5adfcdfc72fcf4861d9d21313bffa1",
+      "actual_tree": "047f5efaed5adfcdfc72fcf4861d9d21313bffa1",
+      "paths": [
+        "artwork/rig/SHA256SUMS",
+        "docs/11-expedition.md",
+        "src/freight.js",
+        "src/level.js",
+        "src/map.js",
+        "src/ocean.js",
+        "src/paving.js",
+        "src/quayside.js",
+        "src/radar.js",
+        "src/squad.js",
+        "tests/expansion.test.js",
+        "tests/harbor.test.js",
+        "tests/map.test.js"
+      ],
+      "orca_passed": true,
+      "verified_at": "2026-12-30T06:44:06.272824+00:00",
+      "checks": [
+        {
+          "kind": "git_clean",
+          "target": "git status --porcelain",
+          "exit_code": 0
+        },
+        {
+          "kind": "diff_nonempty",
+          "target": "orca/I19..HEAD",
+          "exit_code": 0
+        },
+        {
+          "kind": "allowed_paths",
+          "target": "src/map.js,src/level.js,src/quayside.js,src/launch.js,src/paving.js,src/apron.js,src/shore.js,src/radar.js,src/cover.js,src/software/*.js,src/ocean.js,src/routing.js,src/game.js,src/main.js,src/sim.js,src/ui.js,tests/map.test.js,tests/camera.test.js,tests/harbor.test.js,tests/cover.test.js,tests/software.test.js,tests/expansion.test.js,artwork/rig/SHA256SUMS,docs/11-expedition.md,src/freight.js,src/squad.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "forbidden_paths",
+          "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/map.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/expansion.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/camera.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/harbor.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "node --test tests/map.test.js tests/expansion.test.js tests/camera.test.js tests/harbor.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "npm run build",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "pr": 27,
+      "issue": 21,
+      "merged": "18d8c8d58cc71ea1dfb0ef00183789f0ce7969e4",
+      "parent": "f4ae47d87d763c22fcab85ff7b4d6b88feb9bbd6",
+      "head": "9530db7535ac323857ca8ed31465fbbd2210798c",
+      "expected_tree": "c99fed4eafe000c590c29957d498fddfe40dfab9",
+      "actual_tree": "c99fed4eafe000c590c29957d498fddfe40dfab9",
+      "paths": [
+        "artwork/rig/SHA256SUMS",
+        "docs/11-expedition.md",
+        "scripts/check-routes.mjs",
+        "server/rooms.js",
+        "src/main.js",
+        "src/patrol.js",
+        "src/profile.js",
+        "src/sim.js",
+        "src/style.css",
+        "tests/gunplay.spec.js",
+        "tests/inspection.spec.js",
+        "tests/patrol.spec.js",
+        "tests/patrol.test.js",
+        "tests/raid.spec.js"
+      ],
+      "orca_passed": true,
+      "verified_at": "2026-12-30T06:44:05.394153+00:00",
+      "checks": [
+        {
+          "kind": "git_clean",
+          "target": "git status --porcelain",
+          "exit_code": 0
+        },
+        {
+          "kind": "diff_nonempty",
+          "target": "orca/I20..HEAD",
+          "exit_code": 0
+        },
+        {
+          "kind": "allowed_paths",
+          "target": "src/sim.js,src/squad.js,src/patrol.js,src/map.js,src/hud.js,src/dispatch.js,src/challenge.js,src/routing.js,src/game.js,src/main.js,server/rooms.js,tests/patrol.test.js,tests/sim.test.js,tests/squad.test.js,tests/gunplay.spec.js,tests/raid.spec.js,scripts/check-routes.mjs,artwork/rig/SHA256SUMS,docs/11-expedition.md,src/profile.js,src/style.css,tests/patrol.spec.js,tests/inspection.spec.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "forbidden_paths",
+          "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/patrol.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/sim.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/squad.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "node --test tests/patrol.test.js tests/sim.test.js tests/squad.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "npm run build",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "pr": 28,
+      "issue": 22,
+      "merged": "8d886cb0f3f76627b7e4888d469c14964771de11",
+      "parent": "18d8c8d58cc71ea1dfb0ef00183789f0ce7969e4",
+      "head": "3ce6610e35c4e2dbe3b0896751f68a72a155e0e5",
+      "expected_tree": "5d886b60a8f091b11f3017511ad22dcd5afc0de8",
+      "actual_tree": "5d886b60a8f091b11f3017511ad22dcd5afc0de8",
+      "paths": [
+        "artwork/rig/SHA256SUMS",
+        "docs/11-expedition.md",
+        "src/kit/effects.js",
+        "src/main.js",
+        "src/patrol.js",
+        "src/sim.js",
+        "src/squad.js",
+        "tests/crew.test.js",
+        "tests/manifest.test.js",
+        "tests/online.spec.js",
+        "tests/rooms.test.js"
+      ],
+      "orca_passed": true,
+      "verified_at": "2026-12-30T06:44:33.272554+00:00",
+      "checks": [
+        {
+          "kind": "git_clean",
+          "target": "git status --porcelain",
+          "exit_code": 0
+        },
+        {
+          "kind": "diff_nonempty",
+          "target": "orca/I21..HEAD",
+          "exit_code": 0
+        },
+        {
+          "kind": "allowed_paths",
+          "target": "src/sim.js,src/squad.js,src/challenge.js,src/patrol.js,src/main.js,src/hud.js,src/actors.js,src/room-motion.js,src/radar.js,src/kit/*.js,src/game.js,server/rooms.js,tests/crew.test.js,tests/squad.test.js,tests/sim.test.js,tests/rooms.test.js,tests/online.spec.js,artwork/rig/SHA256SUMS,docs/11-expedition.md,tests/manifest.test.js,tests/online.spec.js,src/kit/effects.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "forbidden_paths",
+          "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/crew.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/rooms.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/squad.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "node --test tests/crew.test.js tests/rooms.test.js tests/squad.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "npm run build",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "pr": 29,
+      "issue": 23,
+      "merged": "5a001e9558325f91237f9537ce74bec7a8d70a05",
+      "parent": "8d886cb0f3f76627b7e4888d469c14964771de11",
+      "head": "4eb4cefd0010578da2ff37c8da871b0f3c96a239",
+      "expected_tree": "31aa395d4934cde097ec65d837161abf69d39a95",
+      "actual_tree": "31aa395d4934cde097ec65d837161abf69d39a95",
+      "paths": [
+        "artwork/rig/SHA256SUMS",
+        "docs/11-expedition.md",
+        "src/backpack.js",
+        "src/cargo.js",
+        "src/game.js",
+        "src/style.css",
+        "tests/pack-order.spec.js",
+        "tests/pack-order.test.js"
+      ],
+      "orca_passed": true,
+      "verified_at": "2026-12-30T06:44:05.733959+00:00",
+      "checks": [
+        {
+          "kind": "git_clean",
+          "target": "git status --porcelain",
+          "exit_code": 0
+        },
+        {
+          "kind": "diff_nonempty",
+          "target": "orca/I22..HEAD",
+          "exit_code": 0
+        },
+        {
+          "kind": "allowed_paths",
+          "target": "src/backpack.js,src/cargo.js,src/game.js,src/style.css,src/ui.js,tests/cargo.test.js,tests/pack-order.test.js,tests/pack-order.spec.js,artwork/rig/SHA256SUMS,docs/11-expedition.md",
+          "exit_code": 0
+        },
+        {
+          "kind": "forbidden_paths",
+          "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/cargo.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "tests/pack-order.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "required_file",
+          "target": "artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "node --test tests/cargo.test.js tests/pack-order.test.js",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+          "exit_code": 0
+        },
+        {
+          "kind": "command",
+          "target": "npm run build",
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "root_sha256": "4b3b4c1d114950370d02d26bb4f7dd3895d409565e169ae933d4bc0236c78bd4",
+  "check_sha256": "a3390b599a3f2113b51fdf614a4482dbc7c675ce3a812b42b8d5a16e7a3b6921"
+}

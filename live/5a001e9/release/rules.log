@@ -1,0 +1,1613 @@
+
+> tidal-lock@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: TL-05: returning to the shoulder after a first-person run forgets both old footprints
+ok 1 - TL-05: returning to the shoulder after a first-person run forgets both old footprints
+  ---
+  duration_ms: 644.948875
+  type: 'test'
+  ...
+# Subtest: TL-05: a lethal hit takes the muzzle off line before the carrier lands
+ok 2 - TL-05: a lethal hit takes the muzzle off line before the carrier lands
+  ---
+  duration_ms: 64.810208
+  type: 'test'
+  ...
+# Subtest: TL-05: a guard losing a magazine or a raised weapon has no single-frame snap
+ok 3 - TL-05: a guard losing a magazine or a raised weapon has no single-frame snap
+  ---
+  duration_ms: 47.774875
+  type: 'test'
+  ...
+# Subtest: TL-05: a patrol glance settles into aim and returns without snapping on radio state changes
+ok 4 - TL-05: a patrol glance settles into aim and returns without snapping on radio state changes
+  ---
+  duration_ms: 55.183333
+  type: 'test'
+  ...
+# TL-05 combat scene graph triangles { normal: 684730, low: 184649 }
+# Subtest: TL-05: centered ADS, stable combat transforms and clean disposal in both quality modes
+ok 5 - TL-05: centered ADS, stable combat transforms and clean disposal in both quality modes
+  ---
+  duration_ms: 837.04975
+  type: 'test'
+  ...
+# Subtest: TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals
+ok 6 - TL-05: approach keeps pivots and the muzzle, produces footsteps and excludes departed rivals
+  ---
+  duration_ms: 129.773959
+  type: 'test'
+  ...
+# Subtest: TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame
+ok 7 - TL-05: short muzzle light follows the weapon and is gone on the next 30 Hz frame
+  ---
+  duration_ms: 40.197667
+  type: 'test'
+  ...
+# Subtest: TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy
+ok 8 - TL-05: pocket the first magazine below the frame, seat a spare and restore on redeploy
+  ---
+  duration_ms: 210.495833
+  type: 'test'
+  ...
+# TL-07 low 4608 reload schedules, 632 withdrawals visible beyond 450 ms
+# TL-07 full 4608 reload schedules, 632 withdrawals visible beyond 450 ms
+# Subtest: TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill
+ok 9 - TL-07: an irregular renderer shows withdrawal, then insertion, without displaying a premature refill
+  ---
+  duration_ms: 221.591041
+  type: 'test'
+  ...
+# Subtest: TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight
+ok 10 - TL-05: a slow automatic burst samples the newest glow, with dark intervals and no delayed relight
+  ---
+  duration_ms: 13.58525
+  type: 'test'
+  ...
+# Subtest: J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane
+ok 11 - J16: a blocked guard lowers the actual muzzle and shoulders it after yielding the lane
+  ---
+  duration_ms: 10.366667
+  type: 'test'
+  ...
+# Subtest: boot contact follows the loaded end of each sole, lifts, and fades at distance
+ok 12 - boot contact follows the loaded end of each sole, lifts, and fades at distance
+  ---
+  duration_ms: 365.230083
+  type: 'test'
+  ...
+# Subtest: the reflection probe excludes active waypoints and restores their visibility on errors
+ok 13 - the reflection probe excludes active waypoints and restores their visibility on errors
+  ---
+  duration_ms: 2.1725
+  type: 'test'
+  ...
+# Subtest: the support foot stays planted on turns and strides do not double-trigger
+ok 14 - the support foot stays planted on turns and strides do not double-trigger
+  ---
+  duration_ms: 1876.370625
+  type: 'test'
+  ...
+# Subtest: assembled kit, sight paths, glints, flashes and cleanup · high
+ok 15 - assembled kit, sight paths, glints, flashes and cleanup · high
+  ---
+  duration_ms: 424.623125
+  type: 'test'
+  ...
+# Subtest: assembled kit, sight paths, glints, flashes and cleanup · low
+ok 16 - assembled kit, sight paths, glints, flashes and cleanup · low
+  ---
+  duration_ms: 131.606
+  type: 'test'
+  ...
+# Subtest: interrupting the precision cycle blends the bolt and hand, including a cancelled reload
+ok 17 - interrupting the precision cycle blends the bolt and hand, including a cancelled reload
+  ---
+  duration_ms: 2.87125
+  type: 'test'
+  ...
+# Subtest: hit marks rotate on both real hinges, fixed marks stay still and recycling cannot revive old hits
+ok 18 - hit marks rotate on both real hinges, fixed marks stay still and recycling cannot revive old hits
+  ---
+  duration_ms: 2.04725
+  type: 'test'
+  ...
+# Subtest: a stalled renderer never magnifies a spent case or replays a late collapse over a fresh sight
+ok 19 - a stalled renderer never magnifies a spent case or replays a late collapse over a fresh sight
+  ---
+  duration_ms: 46.471875
+  type: 'test'
+  ...
+# Subtest: each case follows a single tumble in world space including the bolt opening within a frame
+ok 20 - each case follows a single tumble in world space including the bolt opening within a frame
+  ---
+  duration_ms: 170.567625
+  type: 'test'
+  ...
+# Subtest: a stalled handoff cannot extend a muzzle flash or freeze the bolt in the air
+ok 21 - a stalled handoff cannot extend a muzzle flash or freeze the bolt in the air
+  ---
+  duration_ms: 36.52475
+  type: 'test'
+  ...
+# Subtest: a queued burst exposes one flash, separates the cases and keeps old impacts on the wall
+ok 22 - a queued burst exposes one flash, separates the cases and keeps old impacts on the wall
+  ---
+  duration_ms: 11.800208
+  type: 'test'
+  ...
+# Subtest: slow bursts keep the first cue and alternate peaks with decay at the SMG cadence
+ok 23 - slow bursts keep the first cue and alternate peaks with decay at the SMG cadence
+  ---
+  duration_ms: 12.665958
+  type: 'test'
+  ...
+# Subtest: a late bolt opens at shot time plus its delay, even midway through a single long frame
+ok 24 - a late bolt opens at shot time plus its delay, even midway through a single long frame
+  ---
+  duration_ms: 23.398
+  type: 'test'
+  ...
+# Subtest: a near miss crossing the shoulder never turns into a full-width bar in either sight
+ok 25 - a near miss crossing the shoulder never turns into a full-width bar in either sight
+  ---
+  duration_ms: 22.288584
+  type: 'test'
+  ...
+# Subtest: a late shot cannot light a replacement weapon on either shoulder or the opponent
+ok 26 - a late shot cannot light a replacement weapon on either shoulder or the opponent
+  ---
+  duration_ms: 102.150667
+  type: 'test'
+  ...
+# Subtest: settled boots keep a visible support on fresh snapshots and follow detail changes
+ok 27 - settled boots keep a visible support on fresh snapshots and follow detail changes
+  ---
+  duration_ms: 54.600333
+  type: 'test'
+  ...
+# Subtest: during the last part of a shoulder sweep both rigs agree on the gun, wrists and ejection port
+ok 28 - during the last part of a shoulder sweep both rigs agree on the gun, wrists and ejection port
+  ---
+  duration_ms: 86.472708
+  type: 'test'
+  ...
+# Subtest: the low muzzle and the helmet leave the reticle clear over the deck in landscape and portrait
+ok 29 - the low muzzle and the helmet leave the reticle clear over the deck in landscape and portrait
+  ---
+  duration_ms: 536.68925
+  type: 'test'
+  ...
+# Subtest: hip fire keeps a compact core without reducing the sighted plume or a guard’s flash
+ok 30 - hip fire keeps a compact core without reducing the sighted plume or a guard’s flash
+  ---
+  duration_ms: 143.6795
+  type: 'test'
+  ...
+# Subtest: warming the shot materials leaves the live chamber, camera and particle pools untouched
+ok 31 - warming the shot materials leaves the live chamber, camera and particle pools untouched
+  ---
+  duration_ms: 12.591708
+  type: 'test'
+  ...
+# Subtest: the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch
+ok 32 - the roll and both hands stay registered across two kits, a shoulder change and a forced weapon switch
+  ---
+  duration_ms: 154.662208
+  type: 'test'
+  ...
+# Subtest: a single dressing stays in the grip as the camera passes over either shoulder
+ok 33 - a single dressing stays in the grip as the camera passes over either shoulder
+  ---
+  duration_ms: 152.484666
+  type: 'test'
+  ...
+# Subtest: one access key tracks the support palm through both camera hand-offs
+ok 34 - one access key tracks the support palm through both camera hand-offs
+  ---
+  duration_ms: 300.9325
+  type: 'test'
+  ...
+# Subtest: TL-07: an interrupted route discards stale cues and respects mute across replacement
+ok 35 - TL-07: an interrupted route discards stale cues and respects mute across replacement
+  ---
+  duration_ms: 51.956958
+  type: 'test'
+  ...
+# Subtest: TL-05: project a settled shot at trigger time, then the same impact with recoil
+ok 36 - TL-05: project a settled shot at trigger time, then the same impact with recoil
+  ---
+  duration_ms: 104.62075
+  type: 'test'
+  ...
+# Subtest: shoulder sight projects the first physical contact after recoil through the current camera
+ok 37 - shoulder sight projects the first physical contact after recoil through the current camera
+  ---
+  duration_ms: 7.012833
+  type: 'test'
+  ...
+# Subtest: changing sides sweeps the shoulder, a wall in front or behind retracts the camera and recovery is stable
+ok 38 - changing sides sweeps the shoulder, a wall in front or behind retracts the camera and recovery is stable
+  ---
+  duration_ms: 8.865291
+  type: 'test'
+  ...
+# Subtest: shoulder motion accelerates from rest and follows the same path at 24–144 Hz
+ok 39 - shoulder motion accelerates from rest and follows the same path at 24–144 Hz
+  ---
+  duration_ms: 26.136584
+  type: 'test'
+  ...
+# Subtest: a 60 Hz simulation and a 30 Hz room snapshot keep the same shoulder travel time
+ok 40 - a 60 Hz simulation and a 30 Hz room snapshot keep the same shoulder travel time
+  ---
+  duration_ms: 18.193
+  type: 'test'
+  ...
+# Subtest: a second shoulder tap carries velocity, and reduced motion snaps to the chosen side
+ok 41 - a second shoulder tap carries velocity, and reduced motion snaps to the chosen side
+  ---
+  duration_ms: 4.310917
+  type: 'test'
+  ...
+# Subtest: only a settled, unobstructed view identifies a guard, scope is 4x and remembers shoulder across bolt cycle
+ok 42 - only a settled, unobstructed view identifies a guard, scope is 4x and remembers shoulder across bolt cycle
+  ---
+  duration_ms: 5.978167
+  type: 'test'
+  ...
+# Subtest: same case face, distance and normal as the mesh on both shores throughout opening
+ok 43 - same case face, distance and normal as the mesh on both shores throughout opening
+  ---
+  duration_ms: 454.9
+  type: 'test'
+  ...
+# Subtest: a hit decal retains its local coordinates as a lid opens and obstructs a low camera
+ok 44 - a hit decal retains its local coordinates as a lid opens and obstructs a low camera
+  ---
+  duration_ms: 54.788292
+  type: 'test'
+  ...
+# Subtest: a hit stays on the release plate through both pivots, including a replay reset
+ok 45 - a hit stays on the release plate through both pivots, including a replay reset
+  ---
+  duration_ms: 8.111333
+  type: 'test'
+  ...
+# Subtest: the final view settles on this side of an open case, without changing the round or reduced-motion view
+ok 46 - the final view settles on this side of an open case, without changing the round or reduced-motion view
+  ---
+  duration_ms: 3.705584
+  type: 'test'
+  ...
+# Subtest: near head hit stays at its impact when a second guard comes into view and the next shots miss
+ok 47 - near head hit stays at its impact when a second guard comes into view and the next shots miss
+  ---
+  duration_ms: 45.20625
+  type: 'test'
+  ...
+# Subtest: releasing the precision optic takes several frames without retaining the precision reticle
+ok 48 - releasing the precision optic takes several frames without retaining the precision reticle
+  ---
+  duration_ms: 10.649958
+  type: 'test'
+  ...
+# Subtest: crossing a fallen guard raises the view, shot origin and both target volumes together
+ok 49 - crossing a fallen guard raises the view, shot origin and both target volumes together
+  ---
+  duration_ms: 5.286708
+  type: 'test'
+  ...
+# Subtest: the same lane approach retracts at the muzzle and at the shoulder, then recovers only once
+ok 50 - the same lane approach retracts at the muzzle and at the shoulder, then recovers only once
+  ---
+  duration_ms: 164.867666
+  type: 'test'
+  ...
+# Subtest: going to the stock never zooms out, the return never overshoots the previous shoulder
+ok 51 - going to the stock never zooms out, the return never overshoots the previous shoulder
+  ---
+  duration_ms: 54.199708
+  type: 'test'
+  ...
+# Subtest: manual shoulder changes pass through intermediate poses once, unless motion is reduced
+ok 52 - manual shoulder changes pass through intermediate poses once, unless motion is reduced
+  ---
+  duration_ms: 2.555875
+  type: 'test'
+  ...
+# Subtest: the shoulder follows the deck but the reticle stays on each physical first hit
+ok 53 - the shoulder follows the deck but the reticle stays on each physical first hit
+  ---
+  duration_ms: 15.226583
+  type: 'test'
+  ...
+# Subtest: a sustained burst rotates the shoulder sight without throwing the camera around the player
+ok 54 - a sustained burst rotates the shoulder sight without throwing the camera around the player
+  ---
+  duration_ms: 16.436166
+  type: 'test'
+  ...
+# Subtest: a later miss immediately clears the confirmation cross, including inside the same frame
+ok 55 - a later miss immediately clears the confirmation cross, including inside the same frame
+  ---
+  duration_ms: 0.401292
+  type: 'test'
+  ...
+# Subtest: scope samples only a visible subject and clears the range on the first unsighted frame
+ok 56 - scope samples only a visible subject and clears the range on the first unsighted frame
+  ---
+  duration_ms: 0.324333
+  type: 'test'
+  ...
+# Subtest: an occupied worker cannot drop the last confirmed distance before the glass lowers
+ok 57 - an occupied worker cannot drop the last confirmed distance before the glass lowers
+  ---
+  duration_ms: 0.139125
+  type: 'test'
+  ...
+# Subtest: raising a barrel over a live clasp keeps the shoulder clear at both banks
+ok 58 - raising a barrel over a live clasp keeps the shoulder clear at both banks
+  ---
+  duration_ms: 277.811916
+  type: 'test'
+  ...
+# Subtest: J14: a full bag needs an explicit slot. Offers survive interruption but expire on settlement
+ok 59 - J14: a full bag needs an explicit slot. Offers survive interruption but expire on settlement
+  ---
+  duration_ms: 31.949209
+  type: 'test'
+  ...
+# Subtest: J14: a cheap find cannot reduce cargo value. The spent source still supplies ammo or medicine exactly once
+ok 60 - J14: a cheap find cannot reduce cargo value. The spent source still supplies ammo or medicine exactly once
+  ---
+  duration_ms: 2.876292
+  type: 'test'
+  ...
+# Subtest: J14: a fallen opponent leaves the original cargo, dearest first. Fresh hold per item, no seal or infinite rolls
+ok 61 - J14: a fallen opponent leaves the original cargo, dearest first. Fresh hold per item, no seal or infinite rolls
+  ---
+  duration_ms: 5.753958
+  type: 'test'
+  ...
+# Subtest: J14: a full rival recovery never upgrades a new slot without a second choice
+ok 62 - J14: a full rival recovery never upgrades a new slot without a second choice
+  ---
+  duration_ms: 7.068
+  type: 'test'
+  ...
+# Subtest: J14: an abandoned, extracted or timed-out operator and an empty body offer no cargo
+ok 63 - J14: an abandoned, extracted or timed-out operator and an empty body offer no cargo
+  ---
+  duration_ms: 102.06625
+  type: 'test'
+  ...
+# (node:79133) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: TL-07: offscreen receipts only confirm a successfully signalled shot
+ok 64 - TL-07: offscreen receipts only confirm a successfully signalled shot
+  ---
+  duration_ms: 0.502291
+  type: 'test'
+  ...
+# Subtest: TL-07: page shots are fenced individually without waiting on the rendering thread
+ok 65 - TL-07: page shots are fenced individually without waiting on the rendering thread
+  ---
+  duration_ms: 3.855084
+  type: 'test'
+  ...
+# Subtest: TL-07: failed, late, cancelled and lost completion signals never look like fast frames
+ok 66 - TL-07: failed, late, cancelled and lost completion signals never look like fast frames
+  ---
+  duration_ms: 0.61425
+  type: 'test'
+  ...
+# Subtest: TL-09: frame budget history excludes display changes and worker initialization
+ok 67 - TL-09: frame budget history excludes display changes and worker initialization
+  ---
+  duration_ms: 0.565959
+  type: 'test'
+  ...
+# Subtest: a sole crossing two supports rests on the higher one, including across grid boundaries
+ok 68 - a sole crossing two supports rests on the higher one, including across grid boundaries
+  ---
+  duration_ms: 2.091375
+  type: 'test'
+  ...
+# Subtest: measure an inclined plate at its high edge and distinguish a gap from a crossing
+ok 69 - measure an inclined plate at its high edge and distinguish a gap from a crossing
+  ---
+  duration_ms: 2.091708
+  type: 'test'
+  ...
+# Subtest: only a continuous sheet hides a whole mesh or its full swept shadow
+ok 70 - only a continuous sheet hides a whole mesh or its full swept shadow
+  ---
+  duration_ms: 2.825541
+  type: 'test'
+  ...
+# Subtest: the real corrugated sheet, door and seals intercept rays rejected by cargo cover
+ok 71 - the real corrugated sheet, door and seals intercept rays rejected by cargo cover
+  ---
+  duration_ms: 1157.53275
+  type: 'test'
+  ...
+# Subtest: reflections still see equipment, shadows can veto the mask and release restores the scene
+ok 72 - reflections still see equipment, shadows can veto the mask and release restores the scene
+  ---
+  duration_ms: 7.782084
+  type: 'test'
+  ...
+# Subtest: duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+ok 73 - duo adds a mirrored mobile pair, seats and patrols survive a disconnect
+  ---
+  duration_ms: 23.598333
+  type: 'test'
+  ...
+# Subtest: an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+ok 74 - an unseen wing at 41 m participates in a duo radio call but never receives a free firing lock
+  ---
+  duration_ms: 0.604542
+  type: 'test'
+  ...
+# Subtest: all eight guards and both players can fire in one room frame and reuse their own flashes
+ok 75 - all eight guards and both players can fire in one room frame and reuse their own flashes
+  ---
+  duration_ms: 128.08225
+  type: 'test'
+  ...
+# Subtest: TL-05: one delayed frame preserves a burst without delaying unrelated fire
+ok 76 - TL-05: one delayed frame preserves a burst without delaying unrelated fire
+  ---
+  duration_ms: 11.57625
+  type: 'test'
+  ...
+# Subtest: TL-05: a low frame rate preserves every round of a sustained burst
+ok 77 - TL-05: a low frame rate preserves every round of a sustained burst
+  ---
+  duration_ms: 64.612083
+  type: 'test'
+  ...
+# Subtest: J9: simultaneous overwatch gives both directions, earliest shot first, without exposing the other player
+ok 78 - J9: simultaneous overwatch gives both directions, earliest shot first, without exposing the other player
+  ---
+  duration_ms: 7.577708
+  type: 'test'
+  ...
+# Subtest: a one-frame crossing leaves a faded sector, never a delayed lock or an order to switch tactics
+ok 79 - a one-frame crossing leaves a faded sector, never a delayed lock or an order to switch tactics
+  ---
+  duration_ms: 30.252834
+  type: 'test'
+  ...
+# Subtest: a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing
+ok 80 - a hit or a miss completes the warning, only breaking sight leaves an interrupted bearing
+  ---
+  duration_ms: 6.86375
+  type: 'test'
+  ...
+# Subtest: a shot clears only its own warning, even across skipped frames or a missing shooter
+ok 81 - a shot clears only its own warning, even across skipped frames or a missing shooter
+  ---
+  duration_ms: 0.472625
+  type: 'test'
+  ...
+# Subtest: only lost lines leave history, including on reacquisition, camera turns or overlapping bearings
+ok 82 - only lost lines leave history, including on reacquisition, camera turns or overlapping bearings
+  ---
+  duration_ms: 0.348792
+  type: 'test'
+  ...
+# Subtest: TL-07: the same contact gives directional audio and a muted text cue
+ok 83 - TL-07: the same contact gives directional audio and a muted text cue
+  ---
+  duration_ms: 0.776208
+  type: 'test'
+  ...
+# Subtest: TL-06/07: departure prompts require loot, respect the assigned shore and reset on redeploy
+ok 84 - TL-06/07: departure prompts require loot, respect the assigned shore and reset on redeploy
+  ---
+  duration_ms: 1.111208
+  type: 'test'
+  ...
+# Subtest: heel sounds use displacement. A blocked player, stale state and the local step cannot create enemy alerts
+ok 85 - heel sounds use displacement. A blocked player, stale state and the local step cannot create enemy alerts
+  ---
+  duration_ms: 0.375
+  type: 'test'
+  ...
+# Subtest: gun reflections come from the nearby stack, swap ears on a turn and vanish on the open quay
+ok 86 - gun reflections come from the nearby stack, swap ears on a turn and vanish on the open quay
+  ---
+  duration_ms: 0.239167
+  type: 'test'
+  ...
+# Subtest: nearby actions follow the listener, stop on cancellation and do not replay after a time jump
+ok 87 - nearby actions follow the listener, stop on cancellation and do not replay after a time jump
+  ---
+  duration_ms: 0.388375
+  type: 'test'
+  ...
+# Subtest: J16: the moving patrol interrupts only its own firing lane in a full six-guard opening
+ok 88 - J16: the moving patrol interrupts only its own firing lane in a full six-guard opening
+  ---
+  duration_ms: 21.765542
+  type: 'test'
+  ...
+# Subtest: outer ring has two mirrored searchable caches and reachable shelter outside the old quay
+ok 89 - outer ring has two mirrored searchable caches and reachable shelter outside the old quay
+  ---
+  duration_ms: 15.723916
+  type: 'test'
+  ...
+# Subtest: a fresh packet cannot walk or fire through the steps before it arrived
+ok 90 - a fresh packet cannot walk or fire through the steps before it arrived
+  ---
+  duration_ms: 5.869291
+  type: 'test'
+  ...
+# Subtest: late server wake-ups preserve direction changes, release times and a short tap
+ok 91 - late server wake-ups preserve direction changes, release times and a short tap
+  ---
+  duration_ms: 24.835417
+  type: 'test'
+  ...
+# Subtest: a pending tap expires during loading, a different key cannot renew it
+ok 92 - a pending tap expires during loading, a different key cannot renew it
+  ---
+  duration_ms: 0.15075
+  type: 'test'
+  ...
+# Subtest: only three valid selections, stable loadouts, server fixes both players to the same difficulty
+ok 93 - only three valid selections, stable loadouts, server fixes both players to the same difficulty
+  ---
+  duration_ms: 6.003375
+  type: 'test'
+  ...
+# Subtest: held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+ok 94 - held trigger has three distinct cadences. Bursts survive uneven sampling without free rounds
+  ---
+  duration_ms: 46.25675
+  type: 'test'
+  ...
+# Subtest: switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+ok 95 - switch cancels a reload, preserves every magazine and cannot skip a precision cycle
+  ---
+  duration_ms: 3.384791
+  type: 'test'
+  ...
+# Subtest: last selection wins and a weapon stays down until treatment completes
+ok 96 - last selection wins and a weapon stays down until treatment completes
+  ---
+  duration_ms: 1.453417
+  type: 'test'
+  ...
+# Subtest: a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+ok 97 - a short sight leaves the shoulder smoothly, without extending accuracy or drifting between frame rates
+  ---
+  duration_ms: 1.191458
+  type: 'test'
+  ...
+# Subtest: ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+ok 98 - ADS uses the recovering bore. Scope is clear only when steady and the hip shot is not a substitute
+  ---
+  duration_ms: 1.233208
+  type: 'test'
+  ...
+# Subtest: SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+ok 99 - SMG is more forgiving on the move but loses damage down the lane. Sustained fire drifts then settles
+  ---
+  duration_ms: 2.2655
+  type: 'test'
+  ...
+# Subtest: stationary scope hits the first exposed target, cover wins before damage or a kill
+ok 100 - stationary scope hits the first exposed target, cover wins before damage or a kill
+  ---
+  duration_ms: 18.191583
+  type: 'test'
+  ...
+# Subtest: marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+ok 101 - marksman telegraphs longer on scout, commits a bearing and rewards a late dodge
+  ---
+  duration_ms: 34.891167
+  type: 'test'
+  ...
+# Subtest: lost sight, a hit and a kill cancel the glint before it fires
+ok 102 - lost sight, a hit and a kill cancel the glint before it fires
+  ---
+  duration_ms: 5.795625
+  type: 'test'
+  ...
+# Subtest: a crate, its raised lid and the ground are different contacts at either spawn
+ok 103 - a crate, its raised lid and the ground are different contacts at either spawn
+  ---
+  duration_ms: 2.931167
+  type: 'test'
+  ...
+# Subtest: only a shot actually passing the listener can be a near miss
+ok 104 - only a shot actually passing the listener can be a near miss
+  ---
+  duration_ms: 0.17225
+  type: 'test'
+  ...
+# Subtest: a fresh trigger edge is never backdated across a slow frame, including a completed tap
+ok 105 - a fresh trigger edge is never backdated across a slow frame, including a completed tap
+  ---
+  duration_ms: 9.857166
+  type: 'test'
+  ...
+# Subtest: firing and waiting restores the exact idle axis at each simulation rate
+ok 106 - firing and waiting restores the exact idle axis at each simulation rate
+  ---
+  duration_ms: 17.993416
+  type: 'test'
+  ...
+# Subtest: a shot interrupting the search hits the lid as presented on the previous tick
+ok 107 - a shot interrupting the search hits the lid as presented on the previous tick
+  ---
+  duration_ms: 5.05925
+  type: 'test'
+  ...
+# Subtest: a threshold rounded within a nanosecond plays the latch only once
+ok 108 - a threshold rounded within a nanosecond plays the latch only once
+  ---
+  duration_ms: 0.169
+  type: 'test'
+  ...
+# Subtest: J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+ok 109 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps
+  ---
+  duration_ms: 2.423167
+  type: 'test'
+  ...
+# Subtest: each pressed container has its own code and a valid check digit
+ok 110 - each pressed container has its own code and a valid check digit
+  ---
+  duration_ms: 1.988584
+  type: 'test'
+  ...
+# Subtest: case hinge accelerates and brakes without clipping the first or final pose
+ok 111 - case hinge accelerates and brakes without clipping the first or final pose
+  ---
+  duration_ms: 17.84425
+  type: 'test'
+  ...
+# Subtest: camera index updates leave off-camera shadow casters available
+ok 112 - camera index updates leave off-camera shadow casters available
+  ---
+  duration_ms: 7.993333
+  type: 'test'
+  ...
+# Subtest: static shadow range cannot affect the camera, the sea or another light
+ok 113 - static shadow range cannot affect the camera, the sea or another light
+  ---
+  duration_ms: 3.447583
+  type: 'test'
+  ...
+# Subtest: a shadow map with low precision retains the complete geometry
+ok 114 - a shadow map with low precision retains the complete geometry
+  ---
+  duration_ms: 0.48275
+  type: 'test'
+  ...
+# Subtest: the main port draw skips only offscreen blocks and preserves the static index
+ok 115 - the main port draw skips only offscreen blocks and preserves the static index
+  ---
+  duration_ms: 97.214709
+  type: 'test'
+  ...
+# Subtest: paired stays keep the same pins in both quality modes and sample the current viewport
+ok 116 - paired stays keep the same pins in both quality modes and sample the current viewport
+  ---
+  duration_ms: 13.903834
+  type: 'test'
+  ...
+# Subtest: only small, single-sample camera views omit subpixel fittings on shared pilot boats
+ok 117 - only small, single-sample camera views omit subpixel fittings on shared pilot boats
+  ---
+  duration_ms: 0.93775
+  type: 'test'
+  ...
+# Subtest: the shadow pass keeps offscreen threats that still shade visible ground
+ok 118 - the shadow pass keeps offscreen threats that still shade visible ground
+  ---
+  duration_ms: 2.792083
+  type: 'test'
+  ...
+# Subtest: sun frustum never clips an actor with a visible receiver in a moving camera
+ok 119 - sun frustum never clips an actor with a visible receiver in a moving camera
+  ---
+  duration_ms: 68.868875
+  type: 'test'
+  ...
+# Subtest: the three headlands close the channel horizon within the triangle and random budgets
+ok 120 - the three headlands close the channel horizon within the triangle and random budgets
+  ---
+  duration_ms: 205.768084
+  type: 'test'
+  ...
+# Subtest: diagonal slivers in the single-sample sun map keep all plausible pixel centres
+ok 121 - diagonal slivers in the single-sample sun map keep all plausible pixel centres
+  ---
+  duration_ms: 523.448541
+  type: 'test'
+  ...
+# Subtest: the two pilot boats keep their shadow when only its far end reaches the camera
+ok 122 - the two pilot boats keep their shadow when only its far end reaches the camera
+  ---
+  duration_ms: 4.164958
+  type: 'test'
+  ...
+# Subtest: the inlet prepares in its own target and returns to a full mirrored mesh on fallback
+ok 123 - the inlet prepares in its own target and returns to a full mirrored mesh on fallback
+  ---
+  duration_ms: 134.262541
+  type: 'test'
+  ...
+# Subtest: first person sees the south quay shadow ease into open daylight
+ok 124 - first person sees the south quay shadow ease into open daylight
+  ---
+  duration_ms: 0.533583
+  type: 'test'
+  ...
+# Subtest: shadow volume agrees with a ray toward the sun on both banks
+ok 125 - shadow volume agrees with a ray toward the sun on both banks
+  ---
+  duration_ms: 20.883375
+  type: 'test'
+  ...
+# (node:79143) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: TL-07: a worker restart does not duplicate completed stages or reset the watchdog
+ok 126 - TL-07: a worker restart does not duplicate completed stages or reset the watchdog
+  ---
+  duration_ms: 1.445041
+  type: 'test'
+  ...
+# Subtest: TL-08: genuine progress renews only this player’s startup window
+ok 127 - TL-08: genuine progress renews only this player’s startup window
+  ---
+  duration_ms: 0.3025
+  type: 'test'
+  ...
+# Subtest: TL-08: preserve the complete raid clock after a slow start or a late join
+ok 128 - TL-08: preserve the complete raid clock after a slow start or a late join
+  ---
+  duration_ms: 0.292584
+  type: 'test'
+  ...
+# Subtest: TL-08: page stalled during first-frame setup may resume within the server grace period
+ok 129 - TL-08: page stalled during first-frame setup may resume within the server grace period
+  ---
+  duration_ms: 48.115417
+  type: 'test'
+  ...
+# Subtest: J15: personal bearings respect both spawns and actual walking clearance, skip claimed targets and return to the exit
+ok 130 - J15: personal bearings respect both spawns and actual walking clearance, skip claimed targets and return to the exit
+  ---
+  duration_ms: 18.0895
+  type: 'test'
+  ...
+# Subtest: J15: each hinge carries a solid pilot seal, including the opposite bank
+ok 131 - J15: each hinge carries a solid pilot seal, including the opposite bank
+  ---
+  duration_ms: 1.294917
+  type: 'test'
+  ...
+# Subtest: J15: a guard pack or ordinary case cannot silently start the seal. Partial searches, interruptions and racing the same lock
+ok 132 - J15: a guard pack or ordinary case cannot silently start the seal. Partial searches, interruptions and racing the same lock
+  ---
+  duration_ms: 15.078541
+  type: 'test'
+  ...
+# Subtest: J15: a new selection is required after each sealed exchange, even if the offer was better
+ok 133 - J15: a new selection is required after each sealed exchange, even if the offer was better
+  ---
+  duration_ms: 5.727584
+  type: 'test'
+  ...
+# Subtest: J15: responders investigate opposite sides for 12 seconds, never pulling a pursuer or revealing the carrier
+ok 134 - J15: responders investigate opposite sides for 12 seconds, never pulling a pursuer or revealing the carrier
+  ---
+  duration_ms: 9.554292
+  type: 'test'
+  ...
+# Subtest: J15: both banks are reachable with six pursuers and two reserve guards
+ok 135 - J15: both banks are reachable with six pursuers and two reserve guards
+  ---
+  duration_ms: 39.700542
+  type: 'test'
+  ...
+# Subtest: J15: a solo search actually brings free guards to the lock once, only on completion
+ok 136 - J15: a solo search actually brings free guards to the lock once, only on completion
+  ---
+  duration_ms: 14.74225
+  type: 'test'
+  ...
+# Subtest: J15: following only the live turn arrow from each spawn gets within actual search range on both banks
+ok 137 - J15: following only the live turn arrow from each spawn gets within actual search range on both banks
+  ---
+  duration_ms: 81.848083
+  type: 'test'
+  ...
+# Subtest: J15: holding search in empty space cannot opt into a radio alarm on approach
+ok 138 - J15: holding search in empty space cannot opt into a radio alarm on approach
+  ---
+  duration_ms: 2.282041
+  type: 'test'
+  ...
+# Subtest: J15: pressing forward and search together outside the radius never arms a seal
+ok 139 - J15: pressing forward and search together outside the radius never arms a seal
+  ---
+  duration_ms: 3.023958
+  type: 'test'
+  ...
+# Subtest: J16: the SR-5 bolt cannot conceal a scan or alarm on a seal or a guard pack
+ok 140 - J16: the SR-5 bolt cannot conceal a scan or alarm on a seal or a guard pack
+  ---
+  duration_ms: 3.708084
+  type: 'test'
+  ...
+# Subtest: cover leaves the main road clear, and no crate or spawn is embedded
+ok 141 - cover leaves the main road clear, and no crate or spawn is embedded
+  ---
+  duration_ms: 1.000583
+  type: 'test'
+  ...
+# Subtest: each player begins next to a cache, looking down the open lane to a guard and their far exit
+ok 142 - each player begins next to a cache, looking down the open lane to a guard and their far exit
+  ---
+  duration_ms: 0.675209
+  type: 'test'
+  ...
+# Subtest: players can walk to both exits, all spawns and all twelve caches without crossing obstacles
+ok 143 - players can walk to both exits, all spawns and all twelve caches without crossing obstacles
+  ---
+  duration_ms: 33.563583
+  type: 'test'
+  ...
+# (node:79147) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: J17: delayed room discovery joins once with the original code and loadout
+ok 144 - J17: delayed room discovery joins once with the original code and loadout
+  ---
+  duration_ms: 15.70425
+  type: 'test'
+  ...
+# Subtest: J17: closing during backoff cancels the next attempt
+ok 145 - J17: closing during backoff cancels the next attempt
+  ---
+  duration_ms: 0.446583
+  type: 'test'
+  ...
+# Subtest: J17: an unresponsive retry shares the original deadline and late open is ignored
+ok 146 - J17: an unresponsive retry shares the original deadline and late open is ignored
+  ---
+  duration_ms: 0.581917
+  type: 'test'
+  ...
+# Subtest: J17: a failed host creation is never replayed as an extra room
+ok 147 - J17: a failed host creation is never replayed as an extra room
+  ---
+  duration_ms: 0.565666
+  type: 'test'
+  ...
+# Subtest: offline launcher serves the selected edition at the printed loopback address
+ok 148 - offline launcher serves the selected edition at the printed loopback address
+  ---
+  duration_ms: 182.215167
+  type: 'test'
+  ...
+# Subtest: the player pack opens on the handbook and supports seeking in a local clip
+ok 149 - the player pack opens on the handbook and supports seeking in a local clip
+  ---
+  duration_ms: 214.032
+  type: 'test'
+  ...
+# Subtest: landscape is requested once on touch, releasing only owned fullscreen
+ok 150 - landscape is requested once on touch, releasing only owned fullscreen
+  ---
+  duration_ms: 1.443209
+  type: 'test'
+  ...
+# Subtest: missing, denied and late orientation APIs cannot trap the player
+ok 151 - missing, denied and late orientation APIs cannot trap the player
+  ---
+  duration_ms: 0.314459
+  type: 'test'
+  ...
+# Subtest: sorting and manual exchange persist for this raid through a fresh snapshot and new loot
+ok 152 - sorting and manual exchange persist for this raid through a fresh snapshot and new loot
+  ---
+  duration_ms: 1.084209
+  type: 'test'
+  ...
+# Subtest: the displayed item keeps its real slot and offer revision, even after rearrangement
+ok 153 - the displayed item keeps its real slot and offer revision, even after rearrangement
+  ---
+  duration_ms: 0.402125
+  type: 'test'
+  ...
+# Subtest: one hundred repeatable, screened deployments with reachable goals and no random loot drift
+ok 154 - one hundred repeatable, screened deployments with reachable goals and no random loot drift
+  ---
+  duration_ms: 117.176166
+  type: 'test'
+  ...
+# Subtest: advancing encounters patrols at varying distances with no teleport or damage before contact
+ok 155 - advancing encounters patrols at varying distances with no teleport or damage before contact
+  ---
+  duration_ms: 235.686083
+  type: 'test'
+  ...
+# Subtest: recent scene rate uses receipts, retains a long interval and clears between attempts
+ok 156 - recent scene rate uses receipts, retains a long interval and clears between attempts
+  ---
+  duration_ms: 2.699917
+  type: 'test'
+  ...
+# Subtest: treatment hints require a new local press, clear on changes and never promise HP
+ok 157 - treatment hints require a new local press, clear on changes and never promise HP
+  ---
+  duration_ms: 0.512834
+  type: 'test'
+  ...
+# Subtest: TL-05: slow-frame pose sampling leaves the simulation clock and ammunition untouched
+ok 158 - TL-05: slow-frame pose sampling leaves the simulation clock and ammunition untouched
+  ---
+  duration_ms: 1602.735875
+  type: 'test'
+  ...
+# Subtest: TL-05: a stall cannot replay an old withdrawal over a full magazine or another shot
+ok 159 - TL-05: a stall cannot replay an old withdrawal over a full magazine or another shot
+  ---
+  duration_ms: 0.311208
+  type: 'test'
+  ...
+# Subtest: TL-05: presentation never rewinds after a slow frame and resets on a second reload
+ok 160 - TL-05: presentation never rewinds after a slow frame and resets on a second reload
+  ---
+  duration_ms: 0.106625
+  type: 'test'
+  ...
+# Subtest: TL-05: a marginal withdrawal followed by a long frame proceeds to insertion
+ok 161 - TL-05: a marginal withdrawal followed by a long frame proceeds to insertion
+  ---
+  duration_ms: 0.064833
+  type: 'test'
+  ...
+# Subtest: TL-05: the last rendered magazine has a bounded handoff, including a partial refill
+ok 162 - TL-05: the last rendered magazine has a bounded handoff, including a partial refill
+  ---
+  duration_ms: 0.250834
+  type: 'test'
+  ...
+# Subtest: TL-05: firing, sprint, ADS, healing, searching or entering the exit always wins
+ok 163 - TL-05: firing, sprint, ADS, healing, searching or entering the exit always wins
+  ---
+  duration_ms: 0.32
+  type: 'test'
+  ...
+# Subtest: TL-07: a late withdrawal keeps both counters together until insertion
+ok 164 - TL-07: a late withdrawal keeps both counters together until insertion
+  ---
+  duration_ms: 0.348041
+  type: 'test'
+  ...
+# Subtest: TL-07: a stalled reload frame cannot hold the HUD over a new action or forever
+ok 165 - TL-07: a stalled reload frame cannot hold the HUD over a new action or forever
+  ---
+  duration_ms: 0.459667
+  type: 'test'
+  ...
+# Subtest: source checksums update only the named files and leave a failed batch intact
+ok 166 - source checksums update only the named files and leave a failed batch intact
+  ---
+  duration_ms: 1534.761375
+  type: 'test'
+  ...
+# Subtest: frame selection follows the 30 fps capture clock and current simulation events
+ok 167 - frame selection follows the 30 fps capture clock and current simulation events
+  ---
+  duration_ms: 716.650375
+  type: 'test'
+  ...
+# Subtest: J18: a damaged record cannot remove good deposits, recoverable settings or valid outcomes
+ok 168 - J18: a damaged record cannot remove good deposits, recoverable settings or valid outcomes
+  ---
+  duration_ms: 2.485375
+  type: 'test'
+  ...
+# Subtest: J18: previous records remain summaries, match receipts cannot re-credit a warehouse
+ok 169 - J18: previous records remain summaries, match receipts cannot re-credit a warehouse
+  ---
+  duration_ms: 1.692834
+  type: 'test'
+  ...
+# Subtest: J18: a stale invitation tab saving settings merges a newer ledger, including pending local results
+ok 170 - J18: a stale invitation tab saving settings merges a newer ledger, including pending local results
+  ---
+  duration_ms: 0.482709
+  type: 'test'
+  ...
+# Subtest: TL-05: auto detects CPU adapters accepted by WebGL and preserves an explicit detail choice
+ok 171 - TL-05: auto detects CPU adapters accepted by WebGL and preserves an explicit detail choice
+  ---
+  duration_ms: 1.891625
+  type: 'test'
+  ...
+# Subtest: TL-05: auto retains full detail and MSAA with a hardware adapter
+ok 172 - TL-05: auto retains full detail and MSAA with a hardware adapter
+  ---
+  duration_ms: 0.465
+  type: 'test'
+  ...
+# Subtest: TL-07: pending work never blocks on a fence and is released on exit
+ok 173 - TL-07: pending work never blocks on a fence and is released on exit
+  ---
+  duration_ms: 0.237042
+  type: 'test'
+  ...
+# Subtest: TL-05: high density rendering must be opt-in, capped per side and by area
+ok 174 - TL-05: high density rendering must be opt-in, capped per side and by area
+  ---
+  duration_ms: 0.439125
+  type: 'test'
+  ...
+# Subtest: TL-05: the faster warm submission sets the fallback, independent of the adapter name
+ok 175 - TL-05: the faster warm submission sets the fallback, independent of the adapter name
+  ---
+  duration_ms: 0.133209
+  type: 'test'
+  ...
+# Subtest: TL-05: expensive generic WebGL retains the requested setting and releases probe resources
+ok 176 - TL-05: expensive generic WebGL retains the requested setting and releases probe resources
+  ---
+  duration_ms: 94.690833
+  type: 'test'
+  ...
+# Subtest: TL-07: sustained load affects only full-detail automatic scene pixels
+ok 177 - TL-07: sustained load affects only full-detail automatic scene pixels
+  ---
+  duration_ms: 1.423833
+  type: 'test'
+  ...
+# Subtest: TL-07: pause, rotation, ADS and live shots do not trigger a resize
+ok 178 - TL-07: pause, rotation, ADS and live shots do not trigger a resize
+  ---
+  duration_ms: 0.756209
+  type: 'test'
+  ...
+# Subtest: range drill gives time to inspect. No loot, return fire, training flag in a room or invisible first shot
+ok 179 - range drill gives time to inspect. No loot, return fire, training flag in a room or invisible first shot
+  ---
+  duration_ms: 13.207167
+  type: 'test'
+  ...
+# Subtest: a clean three-shot drill ends on the last contact. A restart restores the same targets
+ok 180 - a clean three-shot drill ends on the last contact. A restart restores the same targets
+  ---
+  duration_ms: 1.737542
+  type: 'test'
+  ...
+# Subtest: per-weapon range totals account for every burst, single shot and miss
+ok 181 - per-weapon range totals account for every burst, single shot and miss
+  ---
+  duration_ms: 1.754291
+  type: 'test'
+  ...
+# Subtest: cover practice uses the live wall. A broken lock needs real occlusion, not just a hit or a turn
+ok 182 - cover practice uses the live wall. A broken lock needs real occlusion, not just a hit or a turn
+  ---
+  duration_ms: 4.449708
+  type: 'test'
+  ...
+# Subtest: a direct kill is recorded but never credited with a break in line of sight
+ok 183 - a direct kill is recorded but never credited with a break in line of sight
+  ---
+  duration_ms: 0.568666
+  type: 'test'
+  ...
+# Subtest: fast room frames share an observed stride, turn locally and finish at the received pose
+ok 184 - fast room frames share an observed stride, turn locally and finish at the received pose
+  ---
+  duration_ms: 6.656208
+  type: 'test'
+  ...
+# Subtest: a regular 20 Hz lateral stride keeps moving between updates and stops without overshoot
+ok 185 - a regular 20 Hz lateral stride keeps moving between updates and stops without overshoot
+  ---
+  duration_ms: 11.070542
+  type: 'test'
+  ...
+# Subtest: a backlog after a network stall cannot add the previous stride to the correction
+ok 186 - a backlog after a network stall cannot add the previous stride to the correction
+  ---
+  duration_ms: 0.281875
+  type: 'test'
+  ...
+# Subtest: no old step on a slow frame, reduced motion, death, stall, reset or change of target
+ok 187 - no old step on a slow frame, reduced motion, death, stall, reset or change of target
+  ---
+  duration_ms: 1.03375
+  type: 'test'
+  ...
+# Subtest: no interpolated pose inside the spawn case or another operator
+ok 188 - no interpolated pose inside the spawn case or another operator
+  ---
+  duration_ms: 0.250875
+  type: 'test'
+  ...
+# Subtest: both sides of a 30 Hz simulation retain their target, hit zone, cover and bounded sight error
+ok 189 - both sides of a 30 Hz simulation retain their target, hit zone, cover and bounded sight error
+  ---
+  duration_ms: 126.831292
+  type: 'test'
+  ...
+# Subtest: J5: missing and cancelled rooms reject joins cleanly
+ok 190 - J5: missing and cancelled rooms reject joins cleanly
+  ---
+  duration_ms: 82.573709
+  type: 'test'
+  ...
+# Subtest: J4: a third player cannot join an active room, stale movement stops
+ok 191 - J4: a third player cannot join an active room, stale movement stops
+  ---
+  duration_ms: 884.19
+  type: 'test'
+  ...
+# Subtest: J4: shared loot, host drops, second player fires, crosses the port and extracts
+ok 192 - J4: shared loot, host drops, second player fires, crosses the port and extracts
+  ---
+  duration_ms: 12968.334459
+  type: 'test'
+  ...
+# Subtest: J4: both players see the selected weapon, single shot and swap from the same server tick
+ok 193 - J4: both players see the selected weapon, single shot and swap from the same server tick
+  ---
+  duration_ms: 881.7875
+  type: 'test'
+  ...
+# Subtest: a quick tap leaves one pending shot, never a held burst between room packets
+ok 194 - a quick tap leaves one pending shot, never a held burst between room packets
+  ---
+  duration_ms: 473.911875
+  type: 'test'
+  ...
+# Subtest: J4: preparation messages never start the raid or queue an early shot
+ok 195 - J4: preparation messages never start the raid or queue an early shot
+  ---
+  duration_ms: 1088.516375
+  type: 'test'
+  ...
+# Subtest: J4: opening a guard pack reaches both clients without sending responder orders
+ok 196 - J4: opening a guard pack reaches both clients without sending responder orders
+  ---
+  duration_ms: 3913.808833
+  type: 'test'
+  ...
+# Subtest: J15: both sockets receive the same eastern alarm, only its opener receives the chart
+ok 197 - J15: both sockets receive the same eastern alarm, only its opener receives the chart
+  ---
+  duration_ms: 6319.611166
+  type: 'test'
+  ...
+# Subtest: J17: only an exact local invitation carries a room code, no identity or game parameters
+ok 198 - J17: only an exact local invitation carries a room code, no identity or game parameters
+  ---
+  duration_ms: 0.679917
+  type: 'test'
+  ...
+# Subtest: J1: fresh match → search → guard down → run → extract, 30 and 60 Hz
+ok 199 - J1: fresh match → search → guard down → run → extract, 30 and 60 Hz
+  ---
+  duration_ms: 325.894042
+  type: 'test'
+  ...
+# Subtest: J2: releasing, moving away or switching sources cancels the search
+ok 200 - J2: releasing, moving away or switching sources cancels the search
+  ---
+  duration_ms: 1.5615
+  type: 'test'
+  ...
+# Subtest: J2: six items fill the bag without consuming a seventh source
+ok 201 - J2: six items fill the bag without consuming a seventh source
+  ---
+  duration_ms: 1.457
+  type: 'test'
+  ...
+# Subtest: J2: only the assigned exit with loot counts, leaving resets progress
+ok 202 - J2: only the assigned exit with loot counts, leaving resets progress
+  ---
+  duration_ms: 3.573958
+  type: 'test'
+  ...
+# Subtest: J3: aimed shots resolve nearest target, head bonus and searchable remains
+ok 203 - J3: aimed shots resolve nearest target, head bonus and searchable remains
+  ---
+  duration_ms: 16.675
+  type: 'test'
+  ...
+# Subtest: J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout
+ok 204 - J3: 10 Hz, finite ammo, manual reload, partial reserve, healing lockout
+  ---
+  duration_ms: 2.712833
+  type: 'test'
+  ...
+# Subtest: J3: keep the rifle down across held treatment without spending a kit early
+ok 205 - J3: keep the rifle down across held treatment without spending a kit early
+  ---
+  duration_ms: 6.857958
+  type: 'test'
+  ...
+# Subtest: J3: a queued switch or the last kit ends the treatment pose without a stray round
+ok 206 - J3: a queued switch or the last kit ends the treatment pose without a stray round
+  ---
+  duration_ms: 1.027125
+  type: 'test'
+  ...
+# Subtest: J3: sight, projectiles and movement respect the same solid cover
+ok 207 - J3: sight, projectiles and movement respect the same solid cover
+  ---
+  duration_ms: 2.034542
+  type: 'test'
+  ...
+# Subtest: J3: stationary player gets a grace period, warning, damage and a single death
+ok 208 - J3: stationary player gets a grace period, warning, damage and a single death
+  ---
+  duration_ms: 19.175916
+  type: 'test'
+  ...
+# Subtest: J3: timeout wins at the hard deadline even with loot in hand
+ok 209 - J3: timeout wins at the hard deadline even with loot in hand
+  ---
+  duration_ms: 18.473209
+  type: 'test'
+  ...
+# Subtest: J4: two players cannot claim the same cache, remaining player can extract
+ok 210 - J4: two players cannot claim the same cache, remaining player can extract
+  ---
+  duration_ms: 3.073625
+  type: 'test'
+  ...
+# Subtest: J3: a fatal hit during treatment interrupts just the active dressing
+ok 211 - J3: a fatal hit during treatment interrupts just the active dressing
+  ---
+  duration_ms: 7.116292
+  type: 'test'
+  ...
+# Subtest: J4: PvP damage and one-time kill accounting, dead player cannot act
+ok 212 - J4: PvP damage and one-time kill accounting, dead player cannot act
+  ---
+  duration_ms: 2.417042
+  type: 'test'
+  ...
+# Subtest: J4: five-second PvP grace protects both clients while AI targets are live
+ok 213 - J4: five-second PvP grace protects both clients while AI targets are live
+  ---
+  duration_ms: 56.214667
+  type: 'test'
+  ...
+# Subtest: J4: moving across the lane evades a stale aim, correcting the aim scores a hit
+ok 214 - J4: moving across the lane evades a stale aim, correcting the aim scores a hit
+  ---
+  duration_ms: 3.770542
+  type: 'test'
+  ...
+# Subtest: Movement is normalized, respects facing, ADS and boundaries
+ok 215 - Movement is normalized, respects facing, ADS and boundaries
+  ---
+  duration_ms: 1.1365
+  type: 'test'
+  ...
+# Subtest: Seeded replays match, events have increasing IDs and expire
+ok 216 - Seeded replays match, events have increasing IDs and expire
+  ---
+  duration_ms: 14.211875
+  type: 'test'
+  ...
+# Subtest: case clears its clasps before pickup, reverses on release and grants no partial reward
+ok 217 - case clears its clasps before pickup, reverses on release and grants no partial reward
+  ---
+  duration_ms: 5.901792
+  type: 'test'
+  ...
+# Subtest: two searches share the physical lid but progress belongs to each hand
+ok 218 - two searches share the physical lid but progress belongs to each hand
+  ---
+  duration_ms: 1.247709
+  type: 'test'
+  ...
+# Subtest: conservative static batches preserve an aperture one pixel wide
+ok 219 - conservative static batches preserve an aperture one pixel wide
+  ---
+  duration_ms: 185.918084
+  type: 'test'
+  ...
+# Subtest: recoil uses the same ray depth as a new raster, without retaining a moving lid
+ok 220 - recoil uses the same ray depth as a new raster, without retaining a moving lid
+  ---
+  duration_ms: 19.368375
+  type: 'test'
+  ...
+# Subtest: a new eye, viewport, magnification or turn beyond the collar requires a new projection
+ok 221 - a new eye, viewport, magnification or turn beyond the collar requires a new projection
+  ---
+  duration_ms: 16.14525
+  type: 'test'
+  ...
+# Subtest: late dock colour leaves opaque actors intact and precedes the sight blend
+ok 222 - late dock colour leaves opaque actors intact and precedes the sight blend
+  ---
+  duration_ms: 74.417041
+  type: 'test'
+  ...
+# Subtest: guard coverage resolves once against the pier and survives fresh and cached occlusion
+ok 223 - guard coverage resolves once against the pier and survives fresh and cached occlusion
+  ---
+  duration_ms: 32.877584
+  type: 'test'
+  ...
+# Subtest: inspection resolves the nearest kit, respects view offsets and leaves game buffers intact
+ok 224 - inspection resolves the nearest kit, respects view offsets and leaves game buffers intact
+  ---
+  duration_ms: 12.951208
+  type: 'test'
+  ...
+# Subtest: stack shade changes only the held key light, preserving depth and local flash
+ok 225 - stack shade changes only the held key light, preserving depth and local flash
+  ---
+  duration_ms: 4.220791
+  type: 'test'
+  ...
+# Subtest: clipping a lit kit across the eye plane preserves both sides of the diagonal
+ok 226 - clipping a lit kit across the eye plane preserves both sides of the diagonal
+  ---
+  duration_ms: 23.632625
+  type: 'test'
+  ...
+# Subtest: opaque equipment with heavy overlap matches drawing each triangle separately
+ok 227 - opaque equipment with heavy overlap matches drawing each triangle separately
+  ---
+  duration_ms: 20.80975
+  type: 'test'
+  ...
+# Subtest: software edge pass softens corners once without smearing linework or modifying depth
+ok 228 - software edge pass softens corners once without smearing linework or modifying depth
+  ---
+  duration_ms: 8.690084
+  type: 'test'
+  ...
+# Subtest: edge blending is bit exact across every tail width and leaves padding untouched
+ok 229 - edge blending is bit exact across every tail width and leaves padding untouched
+  ---
+  duration_ms: 27.845625
+  type: 'test'
+  ...
+# Subtest: the mirror clips submerged fragments before depth and preserves the main recoil cache
+ok 230 - the mirror clips submerged fragments before depth and preserves the main recoil cache
+  ---
+  duration_ms: 16.992458
+  type: 'test'
+  ...
+# Subtest: a heap growth inside a distant guard draw keeps the full scene bound for presentation
+ok 231 - a heap growth inside a distant guard draw keeps the full scene bound for presentation
+  ---
+  duration_ms: 5.129958
+  type: 'test'
+  ...
+# Subtest: TL-04: route from every post to every cache and exit clears solid cover
+ok 232 - TL-04: route from every post to every cache and exit clears solid cover
+  ---
+  duration_ms: 32.648
+  type: 'test'
+  ...
+# Subtest: TL-04: a sentry recruits both wings, closes distance and takes two sight lines
+ok 233 - TL-04: a sentry recruits both wings, closes distance and takes two sight lines
+  ---
+  duration_ms: 30.155083
+  type: 'test'
+  ...
+# Subtest: TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking
+ok 234 - TL-04: behind cover a gunshot starts an investigation, never blind fire or live tracking
+  ---
+  duration_ms: 7.476
+  type: 'test'
+  ...
+# Subtest: TL-04: two opponents generate distinct reports and departure cancels the right one
+ok 235 - TL-04: two opponents generate distinct reports and departure cancels the right one
+  ---
+  duration_ms: 15.970875
+  type: 'test'
+  ...
+# Subtest: TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall
+ok 236 - TL-04: sight breaks behind a wall, a fresh sighting changes the order, the lead can fall
+  ---
+  duration_ms: 9.175667
+  type: 'test'
+  ...
+# Subtest: TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting
+ok 237 - TL-04: a pair stops when sight is broken, reloading is visible and prevents shooting
+  ---
+  duration_ms: 3.618292
+  type: 'test'
+  ...
+# Subtest: TL-04: two patrols meeting head-on slide around each other and living players
+ok 238 - TL-04: two patrols meeting head-on slide around each other and living players
+  ---
+  duration_ms: 1.921416
+  type: 'test'
+  ...
+# Subtest: TL-04: the lead moves off its previous firing point between volleys
+ok 239 - TL-04: the lead moves off its previous firing point between volleys
+  ---
+  duration_ms: 9.646083
+  type: 'test'
+  ...
+# Subtest: TL-04: a guard near the corner breaks sight during a reload and reappears
+ok 240 - TL-04: a guard near the corner breaks sight during a reload and reappears
+  ---
+  duration_ms: 3.986958
+  type: 'test'
+  ...
+# Subtest: TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again
+ok 241 - TL-04: a passing operator interrupts a pair and the guard turns, pursues and fires again
+  ---
+  duration_ms: 11.935417
+  type: 'test'
+  ...
+# Subtest: TL-04: bodies out of play do not suppress the guard or raise a weapon
+ok 242 - TL-04: bodies out of play do not suppress the guard or raise a weapon
+  ---
+  duration_ms: 0.399625
+  type: 'test'
+  ...
+# Subtest: TL-04: sentries route and slide around low cases without changing player sight or search
+ok 243 - TL-04: sentries route and slide around low cases without changing player sight or search
+  ---
+  duration_ms: 16.797458
+  type: 'test'
+  ...
+# Subtest: TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet
+ok 244 - TL-04: a stationary shooter remains visible to late arrivals after the report goes quiet
+  ---
+  duration_ms: 18.716792
+  type: 'test'
+  ...
+# Subtest: TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight
+ok 245 - TL-04: a shot behind a guard requires a turn. A distant sound cannot supply sight
+  ---
+  duration_ms: 9.271167
+  type: 'test'
+  ...
+# Subtest: operators slide around both spawn cases while the centre lane stays open
+ok 246 - operators slide around both spawn cases while the centre lane stays open
+  ---
+  duration_ms: 86.665292
+  type: 'test'
+  ...
+# Subtest: radio requires sight and a second guard. A stale report cannot speak for a new recruit
+ok 247 - radio requires sight and a second guard. A stale report cannot speak for a new recruit
+  ---
+  duration_ms: 0.518167
+  type: 'test'
+  ...
+# Subtest: simultaneous radio reports address only their own player. Leaving also cancels pending speech
+ok 248 - simultaneous radio reports address only their own player. Leaving also cancels pending speech
+  ---
+  duration_ms: 16.921209
+  type: 'test'
+  ...
+# Subtest: a pack seal sounds only on a successful search and never reports a player position
+ok 249 - a pack seal sounds only on a successful search and never reports a player position
+  ---
+  duration_ms: 3.65675
+  type: 'test'
+  ...
+# Subtest: the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank
+ok 250 - the alarm leaves ongoing pursuits alone, expires and yields to real sight on either bank
+  ---
+  duration_ms: 2.246666
+  type: 'test'
+  ...
+# Subtest: a held crate search cannot open an adjacent guard pack even when the meeting point changes
+ok 251 - a held crate search cannot open an adjacent guard pack even when the meeting point changes
+  ---
+  duration_ms: 3.3955
+  type: 'test'
+  ...
+# Subtest: a second operator picking up a contested crate cannot trigger a pack for the other player
+ok 252 - a second operator picking up a contested crate cannot trigger a pack for the other player
+  ---
+  duration_ms: 6.347916
+  type: 'test'
+  ...
+# Subtest: J16: all three guards lower the weapon, step out of a blocked lane and reacquire
+ok 253 - J16: all three guards lower the weapon, step out of a blocked lane and reacquire
+  ---
+  duration_ms: 4.787291
+  type: 'test'
+  ...
+# Subtest: J16: a frozen bearing or a lost target cannot fire through the squad
+ok 254 - J16: a frozen bearing or a lost target cannot fire through the squad
+  ---
+  duration_ms: 0.804667
+  type: 'test'
+  ...
+# Subtest: J16: no route cancels a burst, dead or more distant teammates do not block
+ok 255 - J16: no route cancels a burst, dead or more distant teammates do not block
+  ---
+  duration_ms: 0.425292
+  type: 'test'
+  ...
+# Subtest: J16: an incoming round from beyond earshot gives a bearing, never an instant lock
+ok 256 - J16: an incoming round from beyond earshot gives a bearing, never an instant lock
+  ---
+  duration_ms: 2.041125
+  type: 'test'
+  ...
+# Subtest: J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing
+ok 257 - J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing
+  ---
+  duration_ms: 1.070167
+  type: 'test'
+  ...
+# Subtest: solo standard opens the post before its first shot and the wall breaks its lock
+ok 258 - solo standard opens the post before its first shot and the wall breaks its lock
+  ---
+  duration_ms: 13.631042
+  type: 'test'
+  ...
+# Subtest: a shot can skim the curved helmet even inside its bounding box
+ok 259 - a shot can skim the curved helmet even inside its bounding box
+  ---
+  duration_ms: 3.653834
+  type: 'test'
+  ...
+# Subtest: the server eases a guard into the cheek weld and out on reload
+ok 260 - the server eases a guard into the cheek weld and out on reload
+  ---
+  duration_ms: 7.806375
+  type: 'test'
+  ...
+# Subtest: two pairs after searching the first case leave both packs available
+ok 261 - two pairs after searching the first case leave both packs available
+  ---
+  duration_ms: 72.235542
+  type: 'test'
+  ...
+# Subtest: a solo operator sees both posts and needs a deliberate second bearing
+ok 262 - a solo operator sees both posts and needs a deliberate second bearing
+  ---
+  duration_ms: 8.367333
+  type: 'test'
+  ...
+# Subtest: the advancing raider straightens under the raised stock at arm’s reach
+ok 263 - the advancing raider straightens under the raised stock at arm’s reach
+  ---
+  duration_ms: 57.815042
+  type: 'test'
+  ...
+# Subtest: a second player can aim at the lowered visor from either side, but not the space above it
+ok 264 - a second player can aim at the lowered visor from either side, but not the space above it
+  ---
+  duration_ms: 14.316791
+  type: 'test'
+  ...
+# Subtest: a shot interrupting a pack search leaves from the displayed eye, including a turn or swap
+ok 265 - a shot interrupting a pack search leaves from the displayed eye, including a turn or swap
+  ---
+  duration_ms: 0.877458
+  type: 'test'
+  ...
+1..265
+# tests 265
+# suites 0
+# pass 265
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28078.054667
