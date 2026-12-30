@@ -1,0 +1,15 @@
+
+Running 8 tests using 1 worker
+
+(node:62904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 390 (2.3s)
+  ✓  2 tests/orientation.spec.js:3:43 › portrait rotates safely with denied lock 820 (1.6s)
+  ✓  3 tests/orientation.spec.js:25:36 › trial retries keep the owned fullscreen and landscape lock (3.3s)
+  ✓  4 tests/orientation.spec.js:25:36 › solo retries keep the owned fullscreen and landscape lock (3.0s)
+  ✓  5 tests/pack-order.spec.js:6:1 › two collected items can be rearranged by tap and keyboard across bag opens (8.8s)
+  ✓  6 tests/patrol.spec.js:3:1 › standard deployment starts quiet and moving brings the patrol into contact (4.7s)
+  ✓  7 tests/raid.spec.js:212:3 › 触屏 › J15 · 横屏点地图切换两翼与撤离指引，无误射 (2.7s)
+  ✓  8 tests/raid.spec.js:229:3 › 触屏 › J6 · 横屏触控开火、开镜、换弹和暂停 (4.0s)
+
+  8 passed (32.0s)

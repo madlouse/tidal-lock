@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I19",
+  "issue_number": 19,
+  "head_sha": "7dd944795a30b878430d0827b0a2c2471a5ed593",
+  "branch": "orca/I19",
+  "worktree": "<local worktree omitted>",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T06:44:04.887009+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0,
+      "output_tail": "9 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "index.html,public/manifest.webmanifest,src/main.js,src/orientation.js,src/style.css,src/hud.css,src/controls.js,tests/orientation.spec.js,tests/orientation.test.js,artwork/rig/SHA256SUMS,docs/11-expedition.md",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/orientation.test.js",
+      "exit_code": 0,
+      "output_tail": "size=1415"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=28846"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/orientation.test.js",
+      "exit_code": 0,
+      "duration_ms": 106,
+      "output_tail": "TAP version 13\n# Subtest: landscape is requested once on touch, releasing only owned fullscreen\nok 1 - landscape is requested once on touch, releasing only owned fullscreen\n  ---\n  duration_ms: 1.34275\n  type: 'test'\n  ...\n# Subtest: missing, denied and late orientation APIs cannot trap the player\nok 2 - missing, denied and late orientation APIs cannot trap the player\n  ---\n  duration_ms: 0.181125\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.530584"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 539,
+      "output_tail": "mix.js: OK\ntests/motion.html: OK\ntests/network.test.js: OK\ntests/offline.test.js: OK\ntests/online.spec.js: OK\ntests/orientation.spec.js: OK\ntests/orientation.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 1358,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-D5D2OwMo.js             15.64 kB │ gzip:   7.59 kB\ndist/assets/index-ChnuNiaA.js              55.10 kB │ gzip:  25.28 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-CsnwOtJT.js            117.48 kB │ gzip:  50.94 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-DC4C1sPL.js              439.19 kB │ gzip: 282.40 kB\ndist/assets/effects-v7xU0Az4.js           503.48 kB │ gzip: 151.91 kB\n\n✓ built in 576ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/11-expedition.md",
+    "index.html",
+    "public/manifest.webmanifest",
+    "src/main.js",
+    "src/orientation.js",
+    "src/style.css",
+    "tests/orientation.spec.js",
+    "tests/orientation.test.js"
+  ]
+}

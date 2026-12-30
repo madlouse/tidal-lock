@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I23",
+  "issue_number": 23,
+  "head_sha": "4eb4cefd0010578da2ff37c8da871b0f3c96a239",
+  "branch": "orca/I23",
+  "worktree": "<local worktree omitted>",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T06:44:05.733959+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "orca/I22..HEAD",
+      "exit_code": 0,
+      "output_tail": "8 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "src/backpack.js,src/cargo.js,src/game.js,src/style.css,src/ui.js,tests/cargo.test.js,tests/pack-order.test.js,tests/pack-order.spec.js,artwork/rig/SHA256SUMS,docs/11-expedition.md",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/cargo.test.js",
+      "exit_code": 0,
+      "output_tail": "size=5104"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/pack-order.test.js",
+      "exit_code": 0,
+      "output_tail": "size=1546"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=29457"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/cargo.test.js tests/pack-order.test.js",
+      "exit_code": 0,
+      "duration_ms": 224,
+      "output_tail": ": 'test'\n  ...\n# Subtest: sorting and manual exchange persist for this raid through a fresh snapshot and new loot\nok 6 - sorting and manual exchange persist for this raid through a fresh snapshot and new loot\n  ---\n  duration_ms: 2.235792\n  type: 'test'\n  ...\n# Subtest: the displayed item keeps its real slot and offer revision, even after rearrangement\nok 7 - the displayed item keeps its real slot and offer revision, even after rearrangement\n  ---\n  duration_ms: 0.218791\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 170.542209"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 508,
+      "output_tail": "K\ntests/orientation.spec.js: OK\ntests/orientation.test.js: OK\ntests/pack-order.spec.js: OK\ntests/pack-order.test.js: OK\ntests/patrol.spec.js: OK\ntests/patrol.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 984,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-CfPTyTg0.js             15.72 kB │ gzip:   7.62 kB\ndist/assets/index-psCvUcdw.js              55.83 kB │ gzip:  25.60 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-DTV0k3z-.js            117.48 kB │ gzip:  50.92 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-CCGCUj1v.js              442.05 kB │ gzip: 283.62 kB\ndist/assets/effects-CxEwnPO4.js           503.56 kB │ gzip: 151.95 kB\n\n✓ built in 476ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/11-expedition.md",
+    "src/backpack.js",
+    "src/cargo.js",
+    "src/game.js",
+    "src/style.css",
+    "tests/pack-order.spec.js",
+    "tests/pack-order.test.js"
+  ]
+}

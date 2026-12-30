@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I22",
+  "issue_number": 22,
+  "head_sha": "3ce6610e35c4e2dbe3b0896751f68a72a155e0e5",
+  "branch": "orca/I22",
+  "worktree": "<local worktree omitted>",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T06:44:33.272554+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "orca/I21..HEAD",
+      "exit_code": 0,
+      "output_tail": "11 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "src/sim.js,src/squad.js,src/challenge.js,src/patrol.js,src/main.js,src/hud.js,src/actors.js,src/room-motion.js,src/radar.js,src/kit/*.js,src/game.js,server/rooms.js,tests/crew.test.js,tests/squad.test.js,tests/sim.test.js,tests/rooms.test.js,tests/online.spec.js,artwork/rig/SHA256SUMS,docs/11-expedition.md,tests/manifest.test.js,tests/online.spec.js,src/kit/effects.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,api/**,package*.json,.env*",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/crew.test.js",
+      "exit_code": 0,
+      "output_tail": "size=2486"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/rooms.test.js",
+      "exit_code": 0,
+      "output_tail": "size=11866"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/squad.test.js",
+      "exit_code": 0,
+      "output_tail": "size=21796"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=29275"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/crew.test.js tests/rooms.test.js tests/squad.test.js",
+      "exit_code": 0,
+      "duration_ms": 26744,
+      "output_tail": "\n# Subtest: J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing\nok 38 - J16: an interrupted or high shot stays quiet and a blind search expires at its original bearing\n  ---\n  duration_ms: 1.231666\n  type: 'test'\n  ...\n# Subtest: solo standard opens the post before its first shot and the wall breaks its lock\nok 39 - solo standard opens the post before its first shot and the wall breaks its lock\n  ---\n  duration_ms: 16.147041\n  type: 'test'\n  ...\n1..39\n# tests 39\n# suites 0\n# pass 39\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 26686.4405"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 848,
+      "output_tail": "t.js: OK\ntests/offline.test.js: OK\ntests/online.spec.js: OK\ntests/orientation.spec.js: OK\ntests/orientation.test.js: OK\ntests/patrol.spec.js: OK\ntests/patrol.test.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 1733,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-Bc0e9Kvk.js             15.72 kB │ gzip:   7.62 kB\ndist/assets/index-Bs5AHaqk.js              55.52 kB │ gzip:  25.45 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-qTjC_BuW.js            117.48 kB │ gzip:  50.94 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-C3I-n9_C.js              440.70 kB │ gzip: 283.11 kB\ndist/assets/effects-Bz7XPuKD.js           503.56 kB │ gzip: 151.95 kB\n\n✓ built in 1.07s"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/11-expedition.md",
+    "src/kit/effects.js",
+    "src/main.js",
+    "src/patrol.js",
+    "src/sim.js",
+    "src/squad.js",
+    "tests/crew.test.js",
+    "tests/manifest.test.js",
+    "tests/online.spec.js",
+    "tests/rooms.test.js"
+  ]
+}

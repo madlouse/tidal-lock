@@ -1,0 +1,170 @@
+[
+  {
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 390,
+    "step": "lobby",
+    "size": [
+      390,
+      844
+    ],
+    "type": "portrait-primary",
+    "api": "function",
+    "fullscreen": false,
+    "tip": true
+  },
+  {
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 390,
+    "step": "after tap",
+    "size": [
+      390,
+      844
+    ],
+    "type": "portrait-primary",
+    "api": "function",
+    "fullscreen": true,
+    "tip": false
+  },
+  {
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 390,
+    "step": "landscape shot and pause",
+    "size": [
+      844,
+      390
+    ],
+    "type": "landscape-primary",
+    "api": "function",
+    "fullscreen": true,
+    "tip": false
+  },
+  {
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 820,
+    "step": "lobby",
+    "size": [
+      820,
+      1180
+    ],
+    "type": "portrait-primary",
+    "api": "function",
+    "fullscreen": false,
+    "tip": true
+  },
+  {
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 820,
+    "step": "after tap",
+    "size": [
+      820,
+      1180
+    ],
+    "type": "portrait-primary",
+    "api": "function",
+    "fullscreen": true,
+    "tip": false
+  },
+  {
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 820,
+    "step": "landscape shot and pause",
+    "size": [
+      1180,
+      820
+    ],
+    "type": "landscape-primary",
+    "api": "function",
+    "fullscreen": true,
+    "tip": false
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 390,
+    "step": "lobby",
+    "size": [
+      390,
+      844
+    ],
+    "type": "portrait-primary",
+    "api": "undefined",
+    "fullscreen": false,
+    "tip": true
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 390,
+    "step": "after tap",
+    "size": [
+      390,
+      844
+    ],
+    "type": "portrait-primary",
+    "api": "undefined",
+    "fullscreen": false,
+    "tip": false
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 390,
+    "step": "landscape shot and pause",
+    "size": [
+      844,
+      390
+    ],
+    "type": "landscape-primary",
+    "api": "undefined",
+    "fullscreen": false,
+    "tip": false
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 820,
+    "step": "lobby",
+    "size": [
+      820,
+      1180
+    ],
+    "type": "portrait-primary",
+    "api": "undefined",
+    "fullscreen": false,
+    "tip": true
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 820,
+    "step": "after tap",
+    "size": [
+      820,
+      1180
+    ],
+    "type": "portrait-primary",
+    "api": "undefined",
+    "fullscreen": false,
+    "tip": false
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 820,
+    "step": "landscape shot and pause",
+    "size": [
+      1180,
+      820
+    ],
+    "type": "landscape-primary",
+    "api": "undefined",
+    "fullscreen": false,
+    "tip": false
+  }
+]
