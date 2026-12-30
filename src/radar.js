@@ -30,7 +30,7 @@ export function chart(canvas,index){
   function survey(opened){
     old=opened.join('.')
     base.fillStyle='#091921'
-    base.fillRect(-48,-48,96,96)
+    base.fillRect(-limit-3,-limit-3,2*limit+6,2*limit+6)
     base.fillStyle='#20373e'
     base.fillRect(-limit,-limit,2*limit,2*limit)
     // The centre lane, wet apron and fixed quayside edge marks.
@@ -38,11 +38,11 @@ export function chart(canvas,index){
     base.fillRect(-4,-limit,8,2*limit)
     for(const s of [-1,1]){
       base.fillStyle='#9aa89170'
-      for(let i=-38;i<40;i+=7)base.fillRect(40.7*s,i,.7*s,3)
+      for(let i=4-limit;i<limit-2;i+=7)base.fillRect((limit-1.3)*s,i,.7*s,3)
       base.fillStyle='#718681a0'
       base.fillRect(s*3.6,-limit,.38,2*limit)
     }
-    for(let i=-limit;i<=limit;i+=14){
+    for(let i=-limit;i<=limit;i+=limit/3){
       base.fillStyle=i?'#b3d8e62b':'#d0edfe44'
       base.fillRect(i,-limit,.46,2*limit)
       base.fillRect(-limit,i,2*limit,.46)

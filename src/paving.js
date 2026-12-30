@@ -1,3 +1,4 @@
+import { BOUNDS } from './map.js'
 import * as T from 'three'
 
 // Two metres of brushed concrete. Colour variation and relief share
@@ -108,7 +109,7 @@ export function fractures(c,rand){
   }
   for(let j=0;j<261;j++){
     const x=6*Math.round(rand()*13-6.5)
-    split(x,rand()*84-42,(rand()<.5?-1:1)*(rand()+.8),5+rand()*19,true)
+    split(x,(2*rand()-1)*BOUNDS,(rand()<.5?-1:1)*(rand()+.8),5+rand()*19,true)
   }
   c.restore()
 }

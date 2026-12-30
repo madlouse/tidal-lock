@@ -7,15 +7,17 @@ import { headlands } from '../src/shore.js'
 import { gantry } from '../src/gantry.js'
 import { rigging } from '../src/rigging.js'
 import { angleAt, releaseAt } from '../src/cases.js'
-import { markings } from '../src/freight.js'
+import { markings, serial } from '../src/freight.js'
 import { visibleTriangles, launchFaces, sunFaces, sunView, portView } from '../src/static-faces.js'
 
 test('each pressed container has its own code and a valid check digit',()=>{
   const rows=BLOCKS.filter(b=>b.type==='container').reduce((n,b)=>n+Math.round(b.h/3.05),0)
   const ids=new Set(),codes=new Set()
   const values=[10,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,30,31,32,34,35,36,37,38]
-  assert.equal(rows,36,'review the slot count in the stencil atlas if the map grows')
+  assert.equal(rows,40,'review the slot count in the stencil atlas if the map grows')
   for(let i=0;i<rows;i++){
+    const [x,y,w,h]=serial(i)
+    assert.ok(x>=1320 && x+w<=2048 && y>=0 && y+h<=1152)
     const {owner,id,check}=markings(i)
     const label=owner+id
     assert.match(label,/^[A-Z]{3}U[0-9]{6}$/)

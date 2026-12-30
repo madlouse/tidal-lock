@@ -7,8 +7,8 @@ const overlaps = (a,b) => Math.abs(a.x-b.x) < (a.w+b.w)/2 &&
   Math.abs(a.z-b.z) < (a.d+b.d)/2
 
 test('cover leaves the main road clear, and no crate or spawn is embedded', () => {
-  assert.equal(BOUNDS,42)
-  assert.equal(CACHES.length,10)
+  assert.equal(BOUNDS,48)
+  assert.equal(CACHES.length,12)
   assert.equal(BOTS.length,6)
   assert.equal(EXITS.length,2)
   for (const [i,b] of BLOCKS.entries()) {
@@ -40,7 +40,7 @@ test('each player begins next to a cache, looking down the open lane to a guard 
   }
 })
 
-test('players can walk to both exits, all spawns and all ten caches without crossing obstacles', () => {
+test('players can walk to both exits, all spawns and all twelve caches without crossing obstacles', () => {
   // Use a quarter-metre grid inflated by the player radius. Occupied border
   // cells prevent a flood across the seam between neighboring rows.
   const radius=.36, step=.25, n=2*BOUNDS/step+1

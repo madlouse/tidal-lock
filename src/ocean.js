@@ -1,3 +1,4 @@
+import { BOUNDS } from './map.js'
 import * as T from 'three'
 import { reflection } from './reflection.js'
 import { skySample } from './weather.js'
@@ -49,7 +50,7 @@ function rim(){
   const g=new T.BufferGeometry()
   const p=[],ids=[]
   for(const s of [1,-1]){
-    for(const [a,b,c,d] of [[-187,-42,187,-187],[-187,42,-42,-42]]){
+    for(const [a,b,c,d] of [[-187,-BOUNDS,187,-187],[-187,BOUNDS,-BOUNDS,-BOUNDS]]){
       const i=p.length/3
       p.push(a*s,0,b*s,c*s,0,b*s,a*s,0,d*s,c*s,0,d*s)
       ids.push(i,i+1,i+2,i+2,i+1,i+3)
@@ -118,7 +119,7 @@ const fragment=`
 
     // Object-space contact darkening and a broken foam line at the
     // launch. The surrounding chop continues independently of the hull.
-    vec2 local=v*sign(-v.y)+vec2(4.03,49.6);
+    vec2 local=v*sign(-v.y)+vec2(4.03,${(BOUNDS+7.6).toFixed(1)});
     vec2 boat=mat2(.951,-.31,.31,.951)*local;
     float keel=length(boat/vec2(5.43,1.84));
     float hull=smoothstep(.75,1.51,keel+a.z*.19);

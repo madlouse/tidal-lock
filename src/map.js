@@ -1,6 +1,6 @@
 // Coordinates in metres. Obstacles are centered on (x,z) and sit on y=0.
 // Keep this module free of browser dependencies: it is also the server map.
-export const BOUNDS = 42
+export const BOUNDS = 48
 export const EXIT_RADIUS = 3
 export const EXITS = [{ x: 0, z: -36 }, { x: 0, z: 36 }]
 
@@ -9,7 +9,8 @@ export const CACHES = [
   { x: -12, z: 14 }, { x: 12, z: -14 },
   { x: -18, z: -6 }, { x: 18, z: 6 },
   { x: -32, z: -27 }, { x: 32, z: 27 },
-  { x: -33, z: 12 }, { x: 33, z: -12 }
+  { x: -33, z: 12 }, { x: 33, z: -12 },
+  { x: 43, z: -7 }, { x: -43, z: 7 }
 ]
 // The right-hand wall screens this solo post until the player advances.
 export const STANDARD_POST = { x: 3.88, z: -18 }
@@ -49,4 +50,9 @@ for (const sign of [1, -1]) {
   stack(-35, 23, 3, 12, 1, blue)
   stack(35, 18, 3, 12, 1, yellow)
   wall(-37, 6, 1.1, 5)
+  // Leave two approaches to each outer cache, with a covered return
+  // along the old boundary and a faster exposed lane by the rail.
+  stack(40, -17, 3, 12, 1, teal)
+  wall(41, 1, 7, 1.1)
+  stack(22, 41, 12, 3, 1, sign===1 ? blue : rust)
 }

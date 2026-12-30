@@ -1,3 +1,4 @@
+import { BOUNDS } from './map.js'
 import * as T from 'three'
 
 const {PI,sin,cos}=Math
@@ -5,7 +6,7 @@ const up=new T.Vector3(0,1,0)
 const steel=0x273b42, dark=0x19292e,rubber=0x121c21,zinc=0x87928d
 const faded=0xa49469, amber=0xe5a02f,oxide=0xb43b21,ivory=0xd9d5b9
 const angles=[0,PI,-PI*.5,PI*.5]
-const radius=42.36, stop=radius*2/30
+const radius=BOUNDS+.36, stop=radius*2/30
 const bollards=[-11.54,3.55]
 
 // Pillars, ladders and booms are batched with the rest of the shore.
@@ -39,7 +40,7 @@ export function structure(batch,x,z,yaw,low){
   return {point,place,box,beam,pipe,post,tube,rod,square}
 }
 
-// Keep the entire extension outside the traversable 84 m footprint.
+// Keep the entire extension outside the traversable footprint.
 // A dark reveal under the coping separates it from the tidal wall.
 export function quay(batch,low){
   const ring=new T.TorusGeometry(.32,.079,low?5:9,low?20:32)
@@ -48,7 +49,7 @@ export function quay(batch,low){
   for(const [side,yaw] of angles.entries()){
     batch.nextSection()
     const {box,post,pipe,place}=structure(batch,-sin(yaw)*radius,-cos(yaw)*radius,yaw,low)
-    const half=side<2?42.72:42
+    const half=side<2?BOUNDS+.72:BOUNDS
     box(0,-1.1,0,2*half,2,.687,0x505651,9)
     box(0,-.176,-.327,2*half,.107,.063,steel)
     for(let j=0;j<30;j++){
