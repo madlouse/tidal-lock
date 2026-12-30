@@ -1,0 +1,8 @@
+[ 'browser', 'renderer', 'renderer', 'renderer', 'GPU' ]
+role valid native-ms cdp-ms [
+  [ 'browser', '1', 19.38, 19.93 ],
+  [ 'renderer', '1', 0.33, 0.33 ],
+  [ 'renderer', '1', 12.44, 13.67 ],
+  [ 'renderer', '1', 0.44, 0.44 ],
+  [ 'GPU', '1', 25.68, 33 ]
+]

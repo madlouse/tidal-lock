@@ -1,0 +1,1 @@
+{"pre":{"stamp":1798659885251,"epoch":1798659885251.5999,"focus":true},"post":{"stamp":1798659903845,"epoch":1798659903846.0999,"focus":true},"roles":[{"slot":0,"role":"browser","exists":true,"cdpMs":35.498},{"slot":1,"role":"page","exists":true,"cdpMs":2409.393},{"slot":2,"role":"GPU","exists":true,"cdpMs":4063.813}],"epoch":1798659885504.9}
