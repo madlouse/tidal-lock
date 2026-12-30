@@ -11,6 +11,7 @@
 | 大厅人物、构图、结算 | [无字原画](../artwork/port.png)与[构图说明](../artwork/source.txt) → `public/port.webp`。结算另从[港区镜头](../artwork/weather/README.md#结算时的港区)取 `public/mooring.webp` | [大厅](../src/main.js)、[样式](../src/style.css)、[结算](../src/results.js)。窄屏要保住点击区和脸的轮廓。原画只给识别特征，无法恢复角色网格 |
 | 回收员、巡卫、AR-30 | [基础制作](../artwork/rig/README.md)的 `forms.py`、`operator_rig.py`、`cinder.py`、`sight.sculta` 与 `build.sh` → `rig.glb`、`field.glb`、`far.glb` | [加载](../src/models.js) → [解码](../src/kit/read.js) → [层级](../src/kit/tiers.js)。保留节点名、枢轴、索引、颜色、UV、法线与通孔。节能档会以中景代近景 |
 | 突击手、狙击手、SM-36、SR-5 | [换防重建](../artwork/rig/shift.md#重建和复核)的 `armory.py`、`forge.py` 与 `forge.sh` → `arms.glb`、`armsField.glb`、`armsFar.glb` | [持握](../src/kit/pose.js)、[第一人称](../src/kit/view.js)、[检视](../src/kit/studio.js)、[实战](../src/actors.js)。同一枪的左右手、机件和弹匣随姿势走。规则在 [weapons.js](../src/weapons.js) |
+| 通信兵、已有配装的派生兵种 | [制作示例](../src/kit/signal.js)用 [shape](../src/kit/prop.js) 生成两件刚性附件。沿用巡卫基础模型与 AR-30 | [挂点和动作](../src/kit/pose.js) → [检视表](../src/kit/catalog.js)与[实际布防](../src/sim.js)。先核对近景和远景，再试持枪与倒地。见下方做法 |
 | 动作、接触、对时 | [步态](../src/kit/stride.js)、[支撑](../src/kit/support.js)、[动作求解](../src/kit/pose.js) → [关键帧取样](../artwork/rig/animation.mjs)与 [editor.py](../artwork/rig/editor.py) | 可打开 `Tidal-Lock.blend` 和 `Shift.blend` 修姿势或检查时间轴。导出脚本不会读回手修。另存手修，决定是否回写求解器。改了可编辑工程再用 `bash scripts/check-keyframes.sh` 核对 |
 | 枪焰、命中、准镜 | [射击事件](../src/sim.js) → [特效](../src/kit/effects.js)、[粒子](../src/kit/particles.js)、[瞄具](../src/sights.js)、[显示时序](../src/presentation.js) | 枪焰跟可见枪口，弹着保留射击时的世界位置，HUD 按当前相机投影。检查连发、慢帧、切枪和中断。首用路径还要检查准备失败时的渲染状态 |
 | 货柜、地面、起重机、船、水与光 | [关卡](level.md)与 [level.js](../src/level.js) 组合 `freight.js`、`paving.js`、`gantry.js`、`shore.js` 等。仅天空源改变时考虑[重烘焙](../artwork/weather/README.md#还原环境) `bank.cpp → bank.webp` | [天气](../src/weather.js)、[海面](../src/ocean.js)、[反射](../src/reflection.js)共享方向与尺度。移箱先改地图。检查背面、反向岸线、低角度和转头接缝 |
@@ -19,6 +20,19 @@
 **先做一把，再换一把。** 旧步枪瞄具先用 Sculta 验证孔真正通视。新短枪沿用连接方式，但需要直匣和不同手位。再用长枪的短匣、拉柄和退镜检验哪些部位不能共用。三个可复用层次分别是坐标与材质、动作接口、按枪型变化的结构。单独调整某一把枪时，无需重做另两把。
 
 **重建前认清版本。** 基础链用过 Sculta 0.5.1、Blender 4.3.2、gltfpack 1.3.0，换防增量不需要重新制作瞄具。Blender 为 Z 向上、+Y 向前，游戏为 Y 向上、−Z 向前，每单位一米。先导出到空目录，按作者文档核对。校验和能确认文件相同，不能证明能握住、看得清或放得下。
+
+## 在现有装备上增加守卫
+
+调用示例 `$tidal-polish 增加一种新的守卫角色，复用现有装备和动作系统`。也可以直接描述任务。以[通信兵 #30](https://github.com/madlouse/tidal-lock/issues/30)为例，玩家看见黄盔举枪时，能选择打断呼援或撤离已暴露的位置。其他守卫仍可继续搜查。新增外观如果不改变玩家选择，可以只复用原行为。
+
+| 顺序 | 修改点 | 可推翻结果的检查 |
+|---|---|---|
+| 1　复用母型 | 在 [weapons.js](../src/weapons.js) 登记 `ROLE_LABEL`、`WEAPON_BY_ROLE`。通信兵沿用巡卫材质、红臂带、AR-30 和握点。[sim.js](../src/sim.js) 按开局人数换岗，[patrol.js](../src/patrol.js) 按原序号选路 | 对照 [试射](../src/range.js)、单人两种布防、双人两岸。角色编号、掉落、伤害、等级、人数不随换装改变。留一名原巡卫对照 |
+| 2　只做识别件 | [signal.js](../src/kit/signal.js) 按 rig、field、far 各建一套。由 [tiers.js](../src/kit/tiers.js) 和 [models.js](../src/models.js) 在传给绘制线程前登记。头盔复用 `Watch` 的变换，电台挂 `Pack`，切档与换装由 [dress](../src/kit/pose.js) 处理 | 近看连接，17 米看头肩，30 米看主色。换弹与倒地看相邻帧。切回巡卫不能带着电台，背包落地时附件不能悬空。窄屏转到背面也要装得下 |
+| 3　接入两个入口 | [catalog.js](../src/kit/catalog.js) 追加检视项，单独调显示顺序，保留旧编号。核对 [studio.js](../src/kit/studio.js)、[软件检视](../src/software/studio.js)、[实战材质](../src/actors.js) 与镜内兵种名 | 在大厅与普通对局各看一次。检视正确但房间仍是旧兵种、射击后切档丢件，都要回到上游查 |
+| 4　需要新行为时 | [squad.js](../src/squad.js) 负责接令，私有状态用下划线前缀。只把必要事件和进度交给 [hud.js](../src/hud.js) 与[结算](../src/results.js)。普通呼援与增派调查分开 | 同一场景改变一个输入。直冲触发增援，转入掩体中断。有人继续目击也不能替通信兵计时。双人各看自己的警告，搜查者不能隔墙接收射击锁定 |
+
+先跑 `node --test tests/signal.test.js tests/arsenal.test.js tests/rooms.test.js`。涉及挂点再跑 `node scripts/check-kit.mjs`、`node scripts/check-fall.mjs`。头脸或瞄具变化用 `node scripts/check-visor.mjs` 核对各兵种三档模型的瞄点。新增通信兵后，旧样片遗漏近景和换弹，补上固定哨种子 42 直冲 5.5 秒再停下的输入。用 `EVIDENCE_DIR=$(mktemp -d) OPTIONS='crew&signal&low&cpu&width=640&samples=0,60,88,195' node scripts/render-motion.mjs` 取四帧，去掉 `signal` 即为原巡卫对照。检视走 J6，固定哨撤离走 J1，联机辨识与分派走 J10，掩体打断走 [J19](01-prd.md#j19-打断通信兵呼援)。涉及软件绘制时用 `node scripts/check-adapter.mjs` 核对装载和货柜分批。验收时分开记录样片、正式对局和实机。
 
 ## 先按风险选检查
 
