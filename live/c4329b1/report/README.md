@@ -4,7 +4,7 @@
 
 **[PR #34](https://github.com/madlouse/tidal-lock/pull/34) 和 [PR #33](https://github.com/madlouse/tidal-lock/pull/33) 验收通过，已按此顺序合并并统一发布。** 通信兵让玩家多了一个看得见、来得及干预的选择。看见呼援，可以立刻找掩体断开视线，也可以继续推进并准备迎击增援。上一版 8.8 分，本轮给敌我识别与行动增加 0.10 分。
 
-**暂未达到 9 分。** 封锁难度沿外围护栏取两箱仍能在 200 局中零开火撤离 192 次。真实手指操作和首次遇敌时玩家能否读懂两条预警，也还缺独立试玩记录。
+**暂未达到 9 分。** 另跑 148 局，单局帧率与 P95 均达标，第 69 局出现一次 [138.6 ms 的停顿](https://github.com/madlouse/tidal-lock/blob/cebb0de2743cc5e9705b6e88e8b823d11e63ed05/live/c4329b1/sustained/README.md)。另发现 [退出后旧画布仍被引用的缺陷](https://github.com/madlouse/tidal-lock/issues/40)，已单独立项。封锁难度沿外围护栏取两箱仍能在 200 局中零开火撤离 192 次。真实手指操作和首次遇敌时玩家能否读懂两条预警，也还缺独立试玩记录。
 
 | [项目评分量表](https://github.com/madlouse/tidal-lock/blob/c4329b19dffee84de047e5730a7da509bb246fb8/docs/08-combat.md) | 得分 | 实测判断 |
 |---|---:|---|
@@ -47,7 +47,7 @@
 
 ## Mac mini 的表现
 
-Apple M4 十核 GPU、16 GB，macOS 27.0.1（26A434），Chrome 159.0.8154.113，ANGLE Metal M4，1920 × 1080，DPR 1，120 Hz。系统锁屏，Chrome 有界面、静音，83 个正式站样本的页面均可见且保持焦点。输入由 Playwright 驱动。表中更新率按活动时间加权，P95 为组内所有帧间隔的第 95 百分位。
+Apple M4 十核 GPU、16 GB，macOS 27.0.1（26A434），Chrome 159.0.8154.113，ANGLE Metal M4，1920 × 1080，DPR 1，120 Hz。系统锁屏，Chrome 有界面、静音，首批 83 个正式站样本的页面均可见且保持焦点。输入由 Playwright 驱动。表中更新率按活动时间加权，P95 为组内所有帧间隔的第 95 百分位。
 
 | [正式站样本](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/README.md) | 场景更新及 P95 | 最慢记录 |
 |---|---|---|
@@ -57,10 +57,33 @@ Apple M4 十核 GPU、16 GB，macOS 27.0.1（26A434），Chrome 159.0.8154.113�
 
 - **开火**　固定试射 180 发，回执 P95 为 10.5 ms，绘制确认 P95 为 20.9 ms。[最慢一次绘制](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/cold1/high-4.json)发生在精细档首发。按下后 0.9 ms 扣弹、8.2 ms 有射击回执、60.6 ms 确认绘制。三项都从按下计时。普通局三次鼠标首发回执为 9.8、8.4、10.2 ms。没有测量物理按下到显示器出光的耗时。
 - **镜头**　[9 轮本地复核](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/camera/camera.csv)使用与正式版逐字节相同的构建。按 X 后 13.7–16.7 ms 首次切到另一侧，203.9–208.1 ms 完成 99% 的换肩动作，过程中最大单帧间隔 10.4 ms。正式站 [150 条超过 100 ms 的动作回执](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/summary/over100.csv)均为举镜和换枪，动作期间画面仍在更新。
-- **稳定性**　50 局共 72,849 个场景间隔，只有一个超过 25 ms。发生在通信兵呼援提示期间，距按 Q 还有 5.58 秒。[30 次按 Q](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/summary/heal.csv) 中 21 次完成包扎，另 9 次在两秒包扎结束前阵亡。每局从按下 Q 到最后一帧的最大间隔为 12.2 ms。首次实战入局 2.91 秒，随后 49 局中位 655 ms。[8 次退出](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/recovery.json) 均释放画布及 WebGL 上下文。
+- **稳定性**　50 局共 72,849 个场景间隔，只有一个超过 25 ms。发生在通信兵呼援提示期间，距按 Q 还有 5.58 秒。[30 次按 Q](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/summary/heal.csv) 中 21 次完成包扎，另 9 次在两秒包扎结束前阵亡。每局从按下 Q 到最后一帧的最大间隔为 12.2 ms。首次实战入局 2.91 秒，随后 49 局中位 655 ms。[8 次退出](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/recovery.json) 均观察到画布移除和 WebGL 上下文丢失。
 - **难度**　默认巡逻下交替执行主路预瞄和直冲，侦察撤离 16/16、标准 5/18、封锁 0/16。[这些操作](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/summary/results.csv)没有根据本局站位择路，说明主路惩罚明显。外环专项则采用不同操作，两组分开看。
 
-[旧版 #12](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8214397117) 在撤离圈有过 123.9 和 120.4 ms 两次长帧。这一批符合项目每秒至少更新 60 次、P95 不高于 25 ms 的要求，也没重现这两次长帧。本次上线未专门改动帧调度，仍保留历史异常与后续跟踪。
+[旧版 #12](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8214397117) 在撤离圈有过 123.9 和 120.4 ms 两次长帧。首批 83 个样本符合项目每秒至少更新 60 次、P95 不高于 25 ms 的要求，也没重现这两次长帧。本次上线未专门改动帧调度，仍保留历史异常与后续跟踪。
+
+## 延长到半小时后发生了什么
+
+[同一标签页再跑 148 局](https://github.com/madlouse/tidal-lock/blob/cebb0de2743cc5e9705b6e88e8b823d11e63ed05/live/c4329b1/sustained/README.md)，去除大厅和载入后共 1,806.635 秒。平均每秒更新 120.044 次，P95 10.1 ms。最慢一局每秒 117.87 次，所有单局 P95 均不高于 10.3 ms。每次退出，都确认原画布已从页面移除并触发 WebGL 上下文丢失事件。
+
+**216,875 个场景间隔中有两次超过 50 ms。** 第 7 局第一次以越肩开局，首个间隔 51.4 ms，当时还没按 X。第 69 局在封锁难度右肩直冲，弹匣已空、生命值 11，距离出口 37 米。此时显示多名守卫锁定和身后脚步，[场景更新停了 138.6 ms](https://github.com/madlouse/tidal-lock/blob/cebb0de2743cc5e9705b6e88e8b823d11e63ed05/live/c4329b1/sustained/stats/round-069-window.csv)，之后还出现两次 39.2 和 30.5 ms 的间隔。该局没有按 Q 或 X。另有 90 局按过 Q，按下之后至该局结束最长 18.4 ms。
+
+同期[浏览器长任务](https://github.com/madlouse/tidal-lock/blob/cebb0de2743cc5e9705b6e88e8b823d11e63ed05/live/c4329b1/sustained/data/round-069-observer.json)持续 121 ms。约在停顿结束 118 ms 后，脚本才首次采到呼援文字。HUD 采样有间隔，不能由此确定呼援的实际起点。没有录到事发时的完整进程追踪或截图。**[#12](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8220147790) 保持开放。**
+
+## 同路线换视角，能复现吗
+
+[另开 Chrome 跑 72 局封锁巡逻](https://github.com/madlouse/tidal-lock/blob/a734d0b33f4437acb8344c8cbce7efdbde57512a/live/c4329b1/lockdown/README.md)，每四局按右肩、第一人称、第一人称、右肩的顺序重复。这组开启了浏览器追踪，单独统计。两种视角的 36 局场景间隔 P95 都是 10.1 ms，右肩最长 21.2 ms，第一人称最长 23.9 ms。144 次按下开火都收到了页面回执，P95 9.1 ms。
+
+- **战况**　52 局持续到按 W 后约 4 秒。11 局曾在出口 30–42 米处同时出现空弹匣、1–20 HP、多人锁定和身后脚步。[这 336 个间隔](https://github.com/madlouse/tidal-lock/blob/a734d0b33f4437acb8344c8cbce7efdbde57512a/live/c4329b1/lockdown/stats/matches.csv)最长 10.8 ms。没有完全匹配右肩、11 HP、37 米和上述提示的样本。
+- **呼援**　52 局采到呼援文字，首次采样前 300 ms 内的完整场景间隔最长 10.7 ms，提示出现时最长 14.1 ms。这批追踪未复现 138.6 ms 的停顿。
+- **缓冲交换**　[第 36 局](https://github.com/madlouse/tidal-lock/blob/a734d0b33f4437acb8344c8cbce7efdbde57512a/live/c4329b1/lockdown/stats/nearby.csv)有一次 GPU 交换调用相隔 25.183 ms，同期场景间隔最长 10.3 ms。系统显示回调和浏览器合成都在继续。缺少第 69 局的进程记录，无法认定这两次现象同源。
+
+## 为什么还要跟进旧画布
+
+退出后画布从页面消失，也收到了 WebGL 上下文丢失事件。之后用三个独立的 Chrome 进程做了[专门的回收检查](https://github.com/madlouse/tidal-lock/blob/62c9a4fc93179cb63e9db7b596cc01c1ff108603/live/c4329b1/canvases/README.md)。这批只检查对象引用，不计入帧率样本。
+
+- 72 次进退后，在页面上的元素和事件监听器数保持稳定。做两次垃圾回收后，浏览器记录的 DOM 节点从第 4 局 266 个增加到第 72 局 334 个。
+- 另外 12 局和 8 局的两组，分别保留了 12 和 8 张脱离文档的战场画布。8 局组有[八条独立引用路径](https://github.com/madlouse/tidal-lock/blob/62c9a4fc93179cb63e9db7b596cc01c1ff108603/live/c4329b1/canvases/data/before/paths.json)，均经过共享精灵几何体和旧 WebGL 上下文。已在 [#40](https://github.com/madlouse/tidal-lock/issues/40) 单独跟进。不能据此推断显存占用量或第 69 局停顿的成因。
 
 ## 呼援会让画面变慢吗
 
@@ -83,7 +106,7 @@ Apple M4 十核 GPU、16 GB，macOS 27.0.1（26A434），Chrome 159.0.8154.113�
 
 ## 证据索引
 
-[设计检索](https://github.com/madlouse/tidal-lock/blob/f3c60a5efaee0b5ebb038cf3ff186cf7b55e2fa0/orca/decisions-fc1b1b2/README.md) · [通信兵规则及动作](https://github.com/madlouse/tidal-lock/blob/9510cfce659a789e66a978c8ee4981f531e7c541/orca/relay-49e22d3-fc1b1b2/README.md) · [正式发布](https://github.com/madlouse/tidal-lock/blob/c1f72db680bf9cb9dfc26b2262d9610aff765892/live/c4329b1/release/README.md) · [帧时间和操作回执](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/README.md) · [呼援与缓冲交换](https://github.com/madlouse/tidal-lock/blob/669c82d4851b920ffe98285b81be0fc9d1286c57/live/c4329b1/pulse/README.md) · [外环配对验证](https://github.com/madlouse/tidal-lock/blob/64bda4ab62dcf91e247f43e5adb13e2b70d10bdf/live/c4329b1/shore/README.md) · [触屏回归](https://github.com/madlouse/tidal-lock/blob/0123875261dc292f044a4f9279071a9b551de3ec/orca/I36-85119f4/README.md) · [键鼠回归](https://github.com/madlouse/tidal-lock/blob/0ed52f2e727d2cf67cf43b212b8e067bb4077ffd/orca/I37-cb75f62/README.md) · [设备测试清单](https://github.com/madlouse/tidal-lock/blob/c4329b19dffee84de047e5730a7da509bb246fb8/docs/10-devices.md)
+[设计检索](https://github.com/madlouse/tidal-lock/blob/f3c60a5efaee0b5ebb038cf3ff186cf7b55e2fa0/orca/decisions-fc1b1b2/README.md) · [通信兵规则及动作](https://github.com/madlouse/tidal-lock/blob/9510cfce659a789e66a978c8ee4981f531e7c541/orca/relay-49e22d3-fc1b1b2/README.md) · [正式发布](https://github.com/madlouse/tidal-lock/blob/c1f72db680bf9cb9dfc26b2262d9610aff765892/live/c4329b1/release/README.md) · [帧时间和操作回执](https://github.com/madlouse/tidal-lock/blob/6617ceb6e53d832518c3eea673c18cfc4e19d839/live/c4329b1/12/README.md) · [呼援与缓冲交换](https://github.com/madlouse/tidal-lock/blob/669c82d4851b920ffe98285b81be0fc9d1286c57/live/c4329b1/pulse/README.md) · [外环配对验证](https://github.com/madlouse/tidal-lock/blob/64bda4ab62dcf91e247f43e5adb13e2b70d10bdf/live/c4329b1/shore/README.md) · [触屏回归](https://github.com/madlouse/tidal-lock/blob/0123875261dc292f044a4f9279071a9b551de3ec/orca/I36-85119f4/README.md) · [键鼠回归](https://github.com/madlouse/tidal-lock/blob/0ed52f2e727d2cf67cf43b212b8e067bb4077ffd/orca/I37-cb75f62/README.md) · [设备测试清单](https://github.com/madlouse/tidal-lock/blob/c4329b19dffee84de047e5730a7da509bb246fb8/docs/10-devices.md) · [30 分钟连续实战](https://github.com/madlouse/tidal-lock/blob/cebb0de2743cc5e9705b6e88e8b823d11e63ed05/live/c4329b1/sustained/README.md) · [封锁视角对照](https://github.com/madlouse/tidal-lock/blob/a734d0b33f4437acb8344c8cbce7efdbde57512a/live/c4329b1/lockdown/README.md) · [退出后的画布引用](https://github.com/madlouse/tidal-lock/blob/62c9a4fc93179cb63e9db7b596cc01c1ff108603/live/c4329b1/canvases/README.md)
 
 ### 本批证据怎么读
 
