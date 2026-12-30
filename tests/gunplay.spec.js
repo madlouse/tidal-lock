@@ -392,15 +392,21 @@ test('J10 · 双人各带不同装备，双端服从标准规则和对方换枪'
     await host.keyboard.down('w')
     try{
       await expect(host.locator('#contact.relay')).toContainText('通信兵呼援')
-      await expect(host.locator('#contact.relay')).toHaveAttribute('style',/--lock:/)
+      // A simultaneous sniper can own the first meter. Check the clock
+      // actually attached to the call and keep it private to the target.
+      await expect.poll(()=>host.locator('#contact').evaluate(cue=>{
+        const extra=cue.querySelector('#relayContact')
+        return extra.textContent?extra.style.getPropertyValue('--call'):cue.style.getPropertyValue('--lock')
+      })).toMatch(/^\d+(\.\d+)?%$/)
+      await expect(guest.locator('#contact')).not.toContainText('通信兵呼援')
       await capture(host,'signal-call')
     }finally{await host.keyboard.up('w')}
-    await expect(host.locator('#liveContact')).toContainText('增援已出发')
+    await expect(host.locator('#contact')).toContainText('增援已出发')
     await capture(host,'signal-sent')
     const orders=page=>snapshots.get(page).flatMap(s=>s.events).find(e=>e.type==='relay' && e.target===0)
     await expect.poll(()=>orders(guest)).toBeTruthy()
     expect(orders(guest)).toEqual(orders(host))
-    await expect(guest.locator('#liveContact')).not.toContainText('增援已出发')
+    await expect(guest.locator('#contact')).not.toContainText('增援已出发')
   }finally{await context.close()}
 })
 
