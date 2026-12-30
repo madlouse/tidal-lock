@@ -1,0 +1,48 @@
+Mac mini M4, 10 GPU cores, 16 GB. macOS 27.0.1 (26A434). 1920 x 1080 at 120 Hz, DPR 1. AC power. Low power off. Chrome headed, muted, Playwright input.
+Wed Dec 30 11:18:36 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+cold1 pass
+Wed Dec 30 11:21:34 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+cold2 pass
+Wed Dec 30 11:24:35 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+cold3 pass
+Wed Dec 30 11:27:33 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+first1 pass
+Wed Dec 30 11:27:45 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+first2 pass
+Wed Dec 30 11:27:56 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+first3 pass
+Wed Dec 30 11:28:11 UTC 2026
+"CGSSessionScreenIsLocked"=Yes
+soak pass
+
+pmset -g therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded

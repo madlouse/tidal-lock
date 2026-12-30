@@ -1,0 +1,4 @@
+﻿file,buffer,entryMs,activeMs,hz,p95,p99,maxGap,over50,over100,hidden,firstHUD,firstReceipt,key
+first1/run.json,1600x900,,8237.4,120.06,10,10.3,10.5,0,0,0,3.3,9.8,mouse0
+first2/run.json,1600x900,,8227.9,120.08,10,10.3,10.5,0,0,0,2.6,8.4,mouse0
+first3/run.json,1600x900,,8230.7,120.16,9.4,10.3,10.5,0,0,0,2.1,10.2,mouse0

@@ -1,0 +1,17 @@
+{"type":"pageshow","origin":1798630077135.6,"t":1124.1999998092651,"visible":"visible","focus":true}
+{"type":"long-animation-frame","origin":1798630077135.6,"t":1176.9000000953674,"visible":"visible","focus":true,"start":326.69999980926514,"duration":789.4000000953674,"blocking":0,"render":1100.4000000953674,"style":1100.6999998092651,"scripts":[]}
+{"type":"longtask","origin":1798630077135.6,"t":1341.4000000953674,"visible":"visible","focus":true,"start":1185.5999999046326,"duration":131}
+{"type":"long-animation-frame","origin":1798630077135.6,"t":1368.0999999046326,"visible":"visible","focus":true,"start":1183.7999997138977,"duration":156.10000038146973,"blocking":104.2,"render":1317.6999998092651,"style":1339.9000000953674,"scripts":[[1186.0999999046326,124.90000009536743,0,"event-listener"]]}
+{"type":"long-animation-frame","origin":1798630077135.6,"t":4869.400000095367,"visible":"visible","focus":true,"start":4808.199999809265,"duration":58.5,"blocking":0,"render":4866.5,"style":4866.599999904633,"scripts":[]}
+{"type":"longtask","origin":1798630077135.6,"t":5937.400000095367,"visible":"visible","focus":true,"start":5260.900000095367,"duration":647}
+{"type":"long-animation-frame","origin":1798630077135.6,"t":5968.699999809265,"visible":"visible","focus":true,"start":5255,"duration":680.7999997138977,"blocking":624.7,"render":5908.199999809265,"style":5935.599999904633,"scripts":[[5263.199999809265,644.8000001907349,0.6,"resolve-promise"]]}
+{"type":"input","origin":1798630077135.6,"t":7382.599999904633,"visible":"visible","focus":true,"at":7107.599999904633,"code":"mouse0","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":8169.5,"visible":"visible","focus":true,"at":7903.699999809265,"code":"ADS","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":8732.199999809265,"visible":"visible","focus":true,"at":8466.199999809265,"code":"mouse0","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":9493,"visible":"visible","focus":true,"at":9219,"code":"KeyV","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":10229,"visible":"visible","focus":true,"at":9963.299999713898,"code":"KeyX","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":10950.099999904633,"visible":"visible","focus":true,"at":10677.400000095367,"code":"Digit2","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":11461.299999713898,"visible":"visible","focus":true,"at":11192.599999904633,"code":"mouse0","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":11766.900000095367,"visible":"visible","focus":true,"at":11501.699999809265,"code":"Digit3","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":12277.199999809265,"visible":"visible","focus":true,"at":12005.400000095367,"code":"ADS","start":5932.299999713898}
+{"type":"input","origin":1798630077135.6,"t":13013.599999904633,"visible":"visible","focus":true,"at":12741,"code":"mouse0","start":5932.299999713898}

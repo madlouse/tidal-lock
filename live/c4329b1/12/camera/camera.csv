@@ -1,0 +1,10 @@
+﻿profile,round,quality,entry_ms,in_game_Hz,in_game_max_ms,in_game_p95_ms,external_max_ms,first_50ms_relative_X,x_to_firstSide_ms,x_to_offhand99_ms,max_X_active_ms,LoAF_in_round,visibility_changes
+phase1,1,auto,687.4,120,12.3,10.6,10.5,,13.7,206.2,9.8,0,0
+phase1,2,auto,606.7,120.1,13.6,10.4,13.9,,14.2,203.9,10.4,0,0
+phase1,3,auto,601.3,120.1,12.2,10.8,10.6,,14.0,206.1,10.3,0,0
+phase1,4,high,559.1,120.1,12.4,10.3,12.7,,16.7,208.1,10.4,0,0
+phase1,5,high,635.7,120.1,14.9,10.1,16.9,,15.8,207.6,8.4,0,0
+phase1,6,high,676.9,120.1,15,10,14.7,,15.8,207.7,10.1,0,0
+phase1,7,low,488,120.1,12.9,10.5,13.7,,15,206.4,10.4,0,0
+phase1,8,low,393.9,120.1,11.8,10.4,10.6,,16.2,207.3,10.0,0,0
+phase1,9,low,409.6,120.1,17.3,10.8,16.7,,14.2,206.3,10.2,0,0

@@ -1,0 +1,7 @@
+[('fixed', 30), ('raids', 50), ('mouse', 3), ('inputs', 390), ('over100', 150), ('transitions', 420), ('contact-runs', 298), ('contact-intervals', 7), ('contact-over25', 1), ('task-edges', 87)]
+receipt_ms P95 10.5 peak 11.7
+drawn_ms P95 20.9 peak 60.6
+raids 50 time 606.734 hz 120.07 p95 10 max 25.5
+fixed 30 time 549.19 hz 120.06 p95 10.4 max 43.8
+mouse 3 time 24.696 hz 120.1 p95 9.9 max 10.5
+OK
