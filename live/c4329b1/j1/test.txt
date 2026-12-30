@@ -1,0 +1,29 @@
+strict36-full
+  ✘  41 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (24.4s)
+live
+  ✓  41 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (17.7s)
+liveAgain
+  ✓  41 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (17.7s)
+oldJ1-1
+  ✓  1 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (16.5s)
+oldJ1-2
+  ✓  1 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (16.6s)
+oldJ1-3
+  ✓  1 tests/raid.spec.js:36:1 › J1 · 搜箱、击倒、带出、持久化和下一局重置 (16.9s)
+
+
+Error: expect(locator).toHaveText(expected) failed
+
+Locator:  locator('#modalTitle')
+Expected: "撤离成功"
+Received: "行动阵亡"
+Timeout:  12000ms
+
+Call log:
+  - Expect "toHaveText" locator('#modalTitle') with timeout 12000ms
+  - waiting for locator('#modalTitle')
+    7 × locator resolved to <h2 id="modalTitle">部署中</h2>
+      - unexpected value "部署中"
+    21 × locator resolved to <h2 id="modalTitle">…</h2>
+       - unexpected value "行动阵亡"
+

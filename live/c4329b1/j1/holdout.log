@@ -1,0 +1,4 @@
+{"sprint":15,"heal":0,"all":2000,"fail":303,"alive":0,"raider":160,"bydelay":[78,78,83,64],"minHP":0}
+{"sprint":15,"heal":15,"all":2000,"fail":14,"alive":0,"raider":7,"bydelay":[5,5,3,1],"minHP":0}
+{"sprint":10,"heal":10,"all":2000,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":13}
+{"sprint":12,"heal":12,"all":2000,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":15}

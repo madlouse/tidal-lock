@@ -1,0 +1,11 @@
+{"sprint":15,"heal":15,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":6}
+{"sprint":15,"heal":12,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":8}
+{"sprint":15,"heal":10,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":23}
+{"sprint":15,"heal":9,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":21}
+{"sprint":15,"heal":8,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":20}
+{"sprint":12,"heal":12,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":26}
+{"sprint":10,"heal":10,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":24}
+{"sprint":9,"heal":9,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":33}
+{"sprint":8,"heal":8,"all":400,"fail":0,"alive":0,"raider":0,"bydelay":[0,0,0,0],"minHP":20}
+{"sprint":7,"heal":7,"all":400,"fail":2,"alive":0,"raider":1,"bydelay":[0,0,0,2],"minHP":0}
+{"sprint":6,"heal":6,"all":400,"fail":6,"alive":0,"raider":3,"bydelay":[0,1,2,3],"minHP":0}

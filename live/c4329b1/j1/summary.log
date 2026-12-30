@@ -1,0 +1,96 @@
+{
+  early: false,
+  delay: 2,
+  same: 100,
+  down: 100,
+  escaped: 83,
+  dead: 17,
+  incomplete: 0,
+  raider: 9,
+  marksman: 8,
+  sent: 0
+}
+{
+  early: false,
+  delay: 6,
+  same: 100,
+  down: 100,
+  escaped: 84,
+  dead: 16,
+  incomplete: 0,
+  raider: 9,
+  marksman: 7,
+  sent: 0
+}
+{
+  early: false,
+  delay: 15,
+  same: 100,
+  down: 100,
+  escaped: 84,
+  dead: 16,
+  incomplete: 0,
+  raider: 9,
+  marksman: 7,
+  sent: 0
+}
+{
+  early: false,
+  delay: 25,
+  same: 100,
+  down: 100,
+  escaped: 84,
+  dead: 16,
+  incomplete: 0,
+  raider: 10,
+  marksman: 6,
+  sent: 0
+}
+{
+  early: true,
+  delay: 2,
+  same: 100,
+  down: 100,
+  escaped: 100,
+  dead: 0,
+  incomplete: 0,
+  raider: 0,
+  marksman: 0,
+  sent: 0
+}
+{
+  early: true,
+  delay: 6,
+  same: 100,
+  down: 100,
+  escaped: 97,
+  dead: 3,
+  incomplete: 0,
+  raider: 0,
+  marksman: 3,
+  sent: 0
+}
+{
+  early: true,
+  delay: 15,
+  same: 100,
+  down: 100,
+  escaped: 96,
+  dead: 4,
+  incomplete: 0,
+  raider: 0,
+  marksman: 4,
+  sent: 0
+}
+{
+  early: true,
+  delay: 25,
+  same: 100,
+  down: 100,
+  escaped: 96,
+  dead: 4,
+  incomplete: 0,
+  raider: 1,
+  marksman: 2,
+  sent: 0
+}
