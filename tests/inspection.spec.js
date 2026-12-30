@@ -119,6 +119,10 @@ test('J3 · 精细画质实战开镜、击倒与换弹',async({page})=>{
   await page.locator('#done').click()
   await page.reload()
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true')
+  // This shot checks the scope and magazine against a fixed post.
+  await page.locator('#deployPlan').click()
+  await page.locator('#patrol').uncheck()
+  await page.locator('#ready').click()
   await page.locator('#go').click()
   await expect(page.locator('#world')).toHaveAttribute('data-quality','high',{timeout:45000})
   await capture(page,'full-spawn')
