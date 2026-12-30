@@ -3,6 +3,25 @@ import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {chromium} from '@playwright/test'
 import {createServer} from 'vite'
+import {BoxGeometry} from 'three'
+import {BLOCKS} from '../src/map.js'
+import {freight,barricade} from '../src/freight.js'
+
+// Door decals vary by serial number, so the two halves need not have
+// identical vertex counts. Count the unbatched source once in map order.
+const box=new BoxGeometry(), total=[0,0]
+const count={
+  box(){this.add(box)},
+  add(g){
+    total[0]+=g.attributes.position.count
+    total[1]+=g.index.count
+  },
+}
+let serial=0
+for(const block of BLOCKS){
+  if(block.type==='wall')barricade(count,block,true)
+  else for(let i=0;i<Math.round(block.h/3.05);i++)freight(count,block,i,serial++,true)
+}
 
 const server=await createServer({configFile:false,server:{host:'127.0.0.1',port:0,hmr:false}})
 let browser
@@ -19,7 +38,10 @@ try{
     console.log(r)
     assert.deepEqual(errors,[])
     assert.ok(r.parts>=(low?70:105))
-    assert.equal(r.batches.length,4)
+    assert.equal(r.batches.length,5)
+    const [,yard,mirror]=r.batches
+    assert.ok(yard[0]>0 && mirror[0]>0)
+    assert.deepEqual(yard.map((x,i)=>x+mirror[i]),total,'missing or duplicated freight geometry')
     for(const [vertices,indices] of r.batches){
       assert.ok(vertices<=184000)
       assert.ok(indices<=4800*72)

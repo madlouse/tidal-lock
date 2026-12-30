@@ -20,7 +20,7 @@ const up = new T.Vector3(0, 1, 0)
 export const SUN = new T.Vector3(-37,21,-53)
 const unitBox = new T.BoxGeometry()
 
-// Bake fixed transforms into one indexed mesh per material. The two largest
+// Bake fixed transforms into indexed meshes grouped by material. Large
 // meshes can skip long runs of indices that fall outside the player view.
 class Batch {
   shapes = new Map()
@@ -391,9 +391,13 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const water=ocean(bank,low),sea=water.mesh
   root.add(floor,sea)
 
-  const cargo = new Batch(), horizon = new Batch(), cases = new Batch()
+  // The mirrored yard exceeds the software renderer's 184k vertices per
+  // mesh. Keep each block intact and share the atlas across both halves.
+  const yard = software && low ? [new Batch(), new Batch()] : [new Batch()]
+  const horizon = new Batch(), cases = new Batch()
   let serial=0
-  BLOCKS.forEach(block=>{
+  BLOCKS.forEach((block,index)=>{
+    const cargo=yard[Math.floor(index*yard.length/BLOCKS.length)]
     cargo.nextSection()
     if (block.type==='wall') barricade(cargo,block,low)
     else for (let i=0; i<Math.round(block.h/3.05); i++) freight(cargo,block,i,serial++,low)
@@ -401,17 +405,19 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const stays=coast(horizon,low)
   wet.connect(floor,dome,horizon,new Batch(),SUN)
   const plain = shoreMaterial(noise,bank)
-  const holds = cargo.mesh(dock('enamel',{map:painted(sheet,freightAtlas,low)}),!software)
-  holds.name='Freight'
-  holds.castShadow = holds.receiveShadow = true
+  const enamel = dock('enamel',{map:painted(sheet,freightAtlas,low)})
+  const holds = yard.map((batch,index)=>{
+    const mesh=batch.mesh(enamel,!software)
+    mesh.name=index?'Freight mirror':'Freight'
+    mesh.castShadow=mesh.receiveShadow=true
+    if(software && low)mesh.renderOrder=-3
+    return mesh
+  })
   const far=horizon.mesh(plain,!software)
   far.name='Shore'
   far.castShadow=far.receiveShadow=!low
-  root.add(holds,far,stays)
-  if(software && low){
-    holds.renderOrder=-3
-    far.renderOrder=3
-  }
+  root.add(...holds,far,stays)
+  if(software && low)far.renderOrder=3
   const ferry=launch(new Batch(),noise,bank,low)
   const boats=[ferry,ferry.clone()]
   for(const [i,boat] of boats.entries()) {
@@ -451,15 +457,15 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   })
   if(software && low){
     dome.material.userData.skyNoise=noise
-    for(const o of [holds,far,boxes,floor])o.userData.fixed=true
+    for(const o of [...holds,far,boxes,floor])o.userData.fixed=true
   }
   if(!software && !low){
     sun.updateWorldMatrix(true,false)
     sun.shadow.updateMatrices(sun)
-    for(const mesh of [holds,far,boxes])sunFaces(mesh,sun)
+    for(const mesh of [...holds,far,boxes])sunFaces(mesh,sun)
   }
   if(!software){
-    portView(holds)
+    for(const mesh of holds)portView(mesh)
     portView(far)
   }
   let cull
@@ -475,11 +481,11 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
     reflectActors(list){wet.actors(list);screen?.actors(list)},
     prepare(camera){
       if(!software)return
-      cull??=[holds,far,boxes].map(visibleTriangles)
+      cull??=[...holds,far,boxes].map(visibleTriangles)
       for(const submit of cull)submit(camera)
     },
     separateBackdrop(layer) {
-      if(software)cull??=[holds,far,boxes].map(visibleTriangles)
+      if(software)cull??=[...holds,far,boxes].map(visibleTriangles)
       // Lids and exit beacons still animate even when the camera is steady.
       for (const child of root.children) {
         if (child.isLight) child.layers.enable(layer)
