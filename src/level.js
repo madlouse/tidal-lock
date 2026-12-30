@@ -145,7 +145,7 @@ function pavement(c, size, rand, low) {
   const m = size / (BOUNDS*2)
   c.translate(size/2, size/2)
   c.scale(m,m)
-  for (let x=-42; x<42; x+=6) for (let z=-42; z<42; z+=6) {
+  for (let x=-BOUNDS; x<BOUNDS; x+=6) for (let z=-BOUNDS; z<BOUNDS; z+=6) {
     c.fillStyle = 'rgba(50,52,48,' + rand()*.13 + ')'
     c.fillRect(x,z,6,6)
     c.strokeStyle = low?'#27272562':'#27272536'
@@ -156,12 +156,12 @@ function pavement(c, size, rand, low) {
   }
   for (let i=0; i<9500; i++) {
     c.fillStyle = i%2 ? '#3b37321b' : '#f9eace1b'
-    c.fillRect(rand()*84-42,rand()*84-42,rand()*.65,rand()*.11)
+    c.fillRect((2*rand()-1)*BOUNDS,(2*rand()-1)*BOUNDS,rand()*.65,rand()*.11)
   }
   for (const x of [-39,-31,-17,0,17,31,39]) {
     c.fillStyle = '#2927230e'
     for (let i=0; i<23; i++) {
-      const offset=rand()*1.45-.75, z=rand()*80-42, length=rand()*38
+      const offset=rand()*1.45-.75, z=rand()*(2*BOUNDS-4)-BOUNDS, length=rand()*38
       for (const side of [-1,1]) c.fillRect(x+offset+side*1.25,z,.19,length)
     }
   }
@@ -194,8 +194,11 @@ function pavement(c, size, rand, low) {
       }
     }
     c.fillStyle = gold
-    c.fillRect(-41,-41,.24,82)
-    c.fillRect(-41,-41,82,.24)
+    const edge=BOUNDS-1
+    c.fillRect(-edge,-edge,.24,edge*2)
+    c.fillRect(-edge,-edge,edge*2,.24)
+    // Broken stripes mark the outer return lane.
+    for(let z=-edge;z<edge-2;z+=5)c.fillRect(edge-1.3,z,.12,2)
     c.restore()
   }
   traffic(c,rand)
@@ -293,9 +296,9 @@ function coast(batch,low) {
   quay(batch,low)
   for(const sign of [1,-1]){
     batch.nextSection()
-    gantry(batch,-24*sign,-54*sign,sign===1?-.15:PI-.15,sign===1?0xb94729:0xb45532,low,false,lines)
+    gantry(batch,-24*sign,-(BOUNDS+12)*sign,sign===1?-.15:PI-.15,sign===1?0xb94729:0xb45532,low,false,lines)
     batch.nextSection()
-    gantry(batch,55*sign,2*sign,-sign*PI*.5,sign===1?0xc7862f:0x416870,low,true,lines)
+    gantry(batch,(BOUNDS+13)*sign,2*sign,-sign*PI*.5,sign===1?0xc7862f:0x416870,low,true,lines)
   }
   return lines.build()
 }
@@ -381,7 +384,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const wet=puddles(bank,low,software)
   const dock=(surface,config)=>dockMaterial(surface,noise,config,low?[hemi,sun,bounce]:null,wet.uniforms,software)
   const sheet=low?(crisp?1536:1024):2048
-  const floor = new T.Mesh(new T.PlaneGeometry(84,84),
+  const floor = new T.Mesh(new T.PlaneGeometry(2*BOUNDS,2*BOUNDS),
     dock('road',{map:painted(sheet,pavement,low)}))
   floor.rotation.x = -PI/2
   floor.receiveShadow = true
@@ -413,7 +416,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   const boats=[ferry,ferry.clone()]
   for(const [i,boat] of boats.entries()) {
     const sign=i===0?1:-1
-    boat.position.set(-sign*4.03,-1.05,-sign*49.6)
+    boat.position.set(-sign*4.03,-1.05,-sign*(BOUNDS+7.6))
     boat.rotation.y=(i===0?0:PI)-.315
     boat.receiveShadow=boat.castShadow=!low
     boat.name='Pilot boat'

@@ -6,7 +6,9 @@ import * as T from 'three'
 const lines=['TQYU','KXVU','VJCU'], paper='#f6f1d9', ink='#192329'
 const size=2048
 const brand=i=>[12,12+i*384,1296,364]
-const serial=i=>[1330+Math.floor(i/18)*350,9+(i%18)*64,338,49]
+// Two columns above the rating plates. Leave an eight-pixel gutter.
+const rows=20
+export const serial=i=>[1330+Math.floor(i/rows)*350,9+(i%rows)*57,338,49]
 const weight=[10,1160,484,432],plate=[535,1160,332,510],warning=[894,1160,264,129]
 const volts=[1176,1160,168,158],rating=[1375,1160,190,69],short=[1375,1253,190,69]
 const height=[1582,1160,132,170],smallWeight=[10,1602,484,432]
@@ -35,7 +37,7 @@ export function freightAtlas(c,n,rng) {
     c.fillStyle=col;c.font=style+' '+h+'px '+family
     c.fillText(s,x,y,len)
   }
-  for(let i=0;i<36;i++){
+  for(let i=0;i<2*rows;i++){
     const [x,y]=serial(i),{owner,id,check}=markings(i)
     text(owner,x+4,y+39,46,100)
     text(id,x+125,y+39,46,154)

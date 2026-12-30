@@ -1,9 +1,9 @@
 // A guard knows what it can see plus the latest radio report. Assignment
 // and travel use snapshots, never a hidden player's live transform.
-import { CACHES } from './map.js'
+import { CACHES, BOUNDS } from './map.js'
 import { riseAt } from './footing.js'
 import { missedBy } from './trajectory.js'
-import { patrolClear, patrolRoute } from './routing.js'
+import { patrolClear, patrolRoute, radius as bodyRadius } from './routing.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 import { LEVELS } from './challenge.js'
@@ -221,6 +221,10 @@ function station(b, r, search, visible) {
   // A short weapon takes a shallow diagonal even in the lead. Leave the
   // central lane to the supporting rifles and keep a side-step available.
   const bias=!search && !s && close ? (b.id%2?-.26:.26) : 0
+  // Cover the inner dock from its own perimeter. The new outer lane
+  // must not become a firing position behind a central extraction ring.
+  // Pursuits that shift out onto the apron can use its full width.
+  const perimeter=Math.max(BOUNDS-6,Math.abs(r.x)+bodyRadius,Math.abs(r.z)+bodyRadius)
   let best=r, cost=Infinity
   for (const arc of [0,.48,-.48,.95,-.95]) {
     const angle=(s?s*1.32:bias)+arc+(search?0:b._offset||0)
@@ -228,7 +232,7 @@ function station(b, r, search, visible) {
     const dz=f.z*Math.cos(angle)-f.x*Math.sin(angle)
     for (const range of [reach,reach*.72,reach*1.25]) {
       const point={x:r.x+dx*range,z:r.z+dz*range}
-      if (!patrolClear(point.x,point.z)) continue
+      if (Math.max(Math.abs(point.x),Math.abs(point.z))+bodyRadius>perimeter || !patrolClear(point.x,point.z)) continue
       const score=6*Math.abs(arc)+Math.abs(range-reach)+(overwatch?.45:.17)*distance(b,point)
         +(visible(point,r,range)?0:12)
       if (score<cost) {cost=score;best=point}
