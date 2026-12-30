@@ -32,7 +32,7 @@
 | 3　接入两个入口 | [catalog.js](../src/kit/catalog.js) 追加检视项，单独调显示顺序，保留旧编号。核对 [studio.js](../src/kit/studio.js)、[软件检视](../src/software/studio.js)、[实战材质](../src/actors.js) 与镜内兵种名 | 在大厅与普通对局各看一次。检视正确但房间仍是旧兵种、射击后切档丢件，都要回到上游查 |
 | 4　需要新行为时 | [squad.js](../src/squad.js) 负责接令，私有状态用下划线前缀。只把必要事件和进度交给 [hud.js](../src/hud.js) 与[结算](../src/results.js)。普通呼援与增派调查分开 | 同一场景改变一个输入。直冲触发增援，转入掩体中断。有人继续目击也不能替通信兵计时。双人各看自己的警告，搜查者不能隔墙接收射击锁定 |
 
-先跑 `node --test tests/signal.test.js tests/arsenal.test.js tests/rooms.test.js`。涉及挂点再跑 `node scripts/check-kit.mjs`、`node scripts/check-fall.mjs`。头脸或瞄具变化用 `node scripts/check-visor.mjs` 核对各兵种三档模型的瞄点。新增通信兵后，旧样片遗漏近景和换弹，补上固定哨种子 42 直冲 5.5 秒再停下的输入。用 `EVIDENCE_DIR=$(mktemp -d) OPTIONS='crew&signal&low&cpu&width=640&samples=0,60,88,195' node scripts/render-motion.mjs` 取四帧，去掉 `signal` 即为原巡卫对照。检视走 J6，固定哨撤离走 J1，联机辨识与分派走 J10，掩体打断走 [J19](01-prd.md#j19-打断通信兵呼援)。涉及软件绘制时用 `node scripts/check-adapter.mjs` 核对装载和货柜分批。验收时分开记录样片、正式对局和实机。
+先跑 `node --test tests/guard-relay.test.js tests/arsenal.test.js tests/rooms.test.js`。涉及挂点再跑 `node scripts/check-kit.mjs`、`node scripts/check-fall.mjs`。头脸或瞄具变化用 `node scripts/check-visor.mjs` 核对各兵种三档模型的瞄点。新增通信兵后，旧样片遗漏近景和换弹，补上固定哨种子 42 直冲 5.5 秒再停下的输入。用 `EVIDENCE_DIR=$(mktemp -d) OPTIONS='crew&signal&low&cpu&width=640&samples=0,60,88,195' node scripts/render-motion.mjs` 取四帧，去掉 `signal` 即为原巡卫对照。检视走 J6，固定哨撤离走 J1，联机辨识与分派走 J10，掩体打断走 [J19](01-prd.md#j19-打断通信兵呼援)。涉及软件绘制时用 `node scripts/check-adapter.mjs` 核对装载和货柜分批。验收时分开记录样片、正式对局和实机。
 
 ## 先按风险选检查
 

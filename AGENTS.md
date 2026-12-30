@@ -7,7 +7,7 @@
 | 要做什么 | 第一个入口 |
 |---|---|
 | 判断值不值得做，定义玩家选择 | [三分钟的体验目标](docs/01-prd.md) · [可改变的剧本](docs/06-encounter.md) |
-| 增加守卫、复用配装或动作 | [通信兵接入步骤](docs/12-reuse.md#在现有装备上增加守卫) · [可打断的呼援](tests/signal.test.js) |
+| 增加守卫、复用配装或动作 | [通信兵接入步骤](docs/12-reuse.md#在现有装备上增加守卫) · [可打断的呼援](tests/guard-relay.test.js) |
 | 改角色、武器、天气、音效 | [源文件与使用方](docs/12-reuse.md#从资产找到使用方) · [画面与体验取舍](docs/11-retrospective.md#怎样判断一处细节值不值得做) |
 | 加场景、路线、遭遇 | [地图与规则](docs/level.md) · [扩展一条路线](docs/12-reuse.md#扩展一条路线) |
 | 修战斗、交互、双人、存档 | [最小回归](docs/12-reuse.md#先按风险选检查) · [容易误判的案例](docs/11-retrospective.md#四张实机反馈改变了什么) |
