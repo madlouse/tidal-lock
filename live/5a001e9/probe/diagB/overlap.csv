@@ -1,0 +1,2 @@
+﻿run,start_ms,end_ms,scene_ms,startFromExit_ms,startFromFirstShot_ms,pageStart_ms,pageWall_ms,pageCPU_ms,rAFStart_ms,rAFWall_ms,rAFCPU_ms,gpuProcessStart_ms,gpuProcessWall_ms,gpuProcessCPU_ms,webglStart_ms,webglWall_ms,webglCPU_ms,compositorStart_ms,compositorWall_ms,compositorCPU_ms
+trial04,238.2,308,69.8,-13206.6,-972.9,234.07,58.65,10.68,242.15,24.04,4.68,257.85,9.95,1.98,258.02,9.61,1.89,233.89,7.21,1.11

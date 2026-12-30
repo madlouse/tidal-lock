@@ -1,0 +1,122 @@
+[
+  {
+    "i": 0,
+    "quality": "auto",
+    "entry": 1261,
+    "actual": "high",
+    "dims": [
+      1600,
+      900
+    ],
+    "spent_ms": 2033,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 1,
+    "quality": "auto",
+    "entry": 734,
+    "actual": "high",
+    "dims": [
+      1600,
+      900
+    ],
+    "spent_ms": 2022,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 2,
+    "quality": "high",
+    "entry": 675,
+    "actual": "high",
+    "dims": [
+      1920,
+      1080
+    ],
+    "spent_ms": 2026,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 3,
+    "quality": "high",
+    "entry": 659,
+    "actual": "high",
+    "dims": [
+      1920,
+      1080
+    ],
+    "spent_ms": 2029,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 4,
+    "quality": "low",
+    "entry": 648,
+    "actual": "low",
+    "dims": [
+      640,
+      360
+    ],
+    "spent_ms": 2033,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 5,
+    "quality": "low",
+    "entry": 496,
+    "actual": "low",
+    "dims": [
+      640,
+      360
+    ],
+    "spent_ms": 2019,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 6,
+    "quality": "auto",
+    "entry": 717,
+    "actual": "high",
+    "dims": [
+      1600,
+      900
+    ],
+    "spent_ms": 2031,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  },
+  {
+    "i": 7,
+    "quality": "auto",
+    "entry": 672,
+    "actual": "high",
+    "dims": [
+      1600,
+      900
+    ],
+    "spent_ms": 2021,
+    "events": 1,
+    "contextLost": true,
+    "connected": false,
+    "canvases": 0
+  }
+]

@@ -1,0 +1,2 @@
+﻿trial,group,gapStart_ms,gapEnd_ms,gap_ms,startFromMark_ms,endFromMark_ms,raf_ms,task_ms,main_ms,worker_ms,node_ms,loaf_ms,callback_ms
+4,Q,238.2,308,69.8,-13206.6,-13136.8,66,58,83,0,0,62.3,24.1

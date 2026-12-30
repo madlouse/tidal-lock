@@ -1,0 +1,410 @@
+2026-12-30T08:51:37.325Z Chrome 159.0.8154.113 ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434)) enabled
+2026-12-30T08:51:37.661Z asset https://tidal-lock.vercel.app/ 200 hkg1::ft7tv-1798620697583-82a3777692be 4b3b4c1d114950370d02d26bb4f7dd3895d409565e169ae933d4bc0236c78bd4
+2026-12-30T08:51:37.928Z asset https://tidal-lock.vercel.app/assets/index-CpUkWW5t.css 200 hkg1::cxclm-1798620697679-c210b4fbbf70 611d763513a675ec868fa553c54c35736bf1837088b78c9a9b5c0541dadd34c0
+2026-12-30T08:51:38.026Z asset https://tidal-lock.vercel.app/assets/index-psCvUcdw.js 200 hkg1::rk5xz-1798620697679-1abcc8f8d970 cc9fe2c31ea3fe441bf86f25802e4377c88c1a3a421798669cccdb715fccbff4
+2026-12-30T08:51:38.043Z page ["https://tidal-lock.vercel.app/","潮汐禁区 · TIDAL LOCK",1920,1080,1,"visible","ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",false]
+2026-12-30T08:51:38.362Z therm Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+2026-12-30T08:51:38.729Z asset https://tidal-lock.vercel.app/assets/rolldown-runtime-P3Pd_6ND.js 200 hkg1::cxclm-1798620698684-4113388f8caf 2c55c133304e5e5f2cccfdb0cf7de66d8ee0f14725202fd1533084fe9f2f300e
+2026-12-30T08:51:38.731Z asset https://tidal-lock.vercel.app/assets/models-CfPTyTg0.js 200 hkg1::bk6h2-1798620698685-3811abd19a5a 48e714aa3c5206683ad3a18b22962861c96206d0c9d217ab76e9492aa3fbefb6
+2026-12-30T08:51:38.964Z asset https://tidal-lock.vercel.app/assets/game-BOp8tw59.css 200 hkg1::cxclm-1798620698684-5c535ae6ae52 9dae8c2c5ea953edd53d4dda9b46643f4094dc96df07f475b8beac4c4f14bbb1
+2026-12-30T08:51:38.998Z asset https://tidal-lock.vercel.app/assets/game-CCGCUj1v.js 200 hkg1::rk5xz-1798620698684-a4aefa6c4724 9279fd1d77c58006f15da310715ebb39aa19b58634dc1debb4b69c8bf9fa9f10
+2026-12-30T08:51:39.599Z asset https://tidal-lock.vercel.app/assets/render-DTV0k3z-.js 200 hkg1::bk6h2-1798620699536-ed297979048a 45db3247529d5dc152fa9fa17d3315493b63d64ec9e4fe347fbe301fad7376a7
+2026-12-30T08:51:39.612Z asset https://tidal-lock.vercel.app/assets/read-i-np8uSM.js 200 hkg1::vr2cb-1798620699537-5bcb8d35fed5 923ff6a50a96b49aaade3c781d1083c5037c6969366e45b4a0b6e4bbd7e6069d
+2026-12-30T08:51:39.694Z asset https://tidal-lock.vercel.app/assets/three.core-9e-mRIrW.js 200 hkg1::cxclm-1798620699537-a9704461cde5 432938d10da7402675e8ff8fedd1df86153e638851564d77b25fd76335f553b2
+2026-12-30T08:51:39.745Z asset https://tidal-lock.vercel.app/assets/effects-CxEwnPO4.js 200 hkg1::rk5xz-1798620699537-a974f7f9b69f 816af176a23dae282d61bc1b2482f3400548823ca1307d267226c95f93e2b69d
+2026-12-30T08:51:57.288Z trial01 {"mode":"scout","style":"clear","heal":true,"i":1} 1932 16285.4 120 10 10.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+2,030
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+测深仪
+2,030
+再来一局
+返回大厅 [8.4,4.1]
+2026-12-30T08:52:02.056Z timing trial01 {"loss":false,"count":42,"bytes":17211567}
+2026-12-30T08:52:19.680Z trial02 {"mode":"scout","style":"clear","heal":false,"i":2} 857 16295 120 10.1 11.7 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+2,030
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+测深仪
+2,030
+再来一局
+返回大厅 [3.1,5.9]
+2026-12-30T08:52:25.034Z timing trial02 {"loss":false,"count":42,"bytes":16538087}
+2026-12-30T08:52:42.972Z trial03 {"mode":"scout","style":"clear","heal":false,"i":3} 756 16790.3 120.1 10.2 11.4 行动阵亡
+行动用时
+00:15
+击倒
+0
+损失价值
+720
+
+本次未能带出物资，仓库资产不变。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+击倒者　狙击手 · SR-5 · 19  [8.1,4]
+2026-12-30T08:52:47.778Z timing trial03 {"loss":false,"count":35,"bytes":17082342}
+2026-12-30T08:53:05.397Z trial04 {"mode":"scout","style":"clear","heal":true,"i":4} 827 16332.9 119.1 10.2 69.8 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+720
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+应急电池
+720
+再来一局
+返回大厅 [12.6,4.6]
+2026-12-30T08:53:10.786Z timing trial04 {"loss":false,"count":164,"bytes":16259089}
+2026-12-30T08:53:28.152Z trial05 {"mode":"scout","style":"clear","heal":true,"i":5} 698 16218.6 120 10.2 17.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [7.5,2.7]
+2026-12-30T08:53:33.414Z timing trial05 {"loss":false,"count":36,"bytes":15787758}
+2026-12-30T08:53:50.751Z trial06 {"mode":"scout","style":"clear","heal":false,"i":6} 667 16205.2 120 10.1 10.7 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+1,660
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+光纤模块
+1,660
+再来一局
+返回大厅 [5.9,9.8]
+2026-12-30T08:53:55.198Z timing trial06 {"loss":false,"count":27,"bytes":16155008}
+2026-12-30T08:54:12.599Z trial07 {"mode":"scout","style":"clear","heal":false,"i":7} 724 16183.3 120.1 10.1 10.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [2.6,4.7]
+2026-12-30T08:54:17.029Z timing trial07 {"loss":false,"count":20,"bytes":16254339}
+2026-12-30T08:54:34.441Z trial08 {"mode":"scout","style":"clear","heal":true,"i":8} 692 16265.5 119.9 10.2 16.5 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [8.5,4.1]
+2026-12-30T08:54:38.965Z timing trial08 {"loss":false,"count":33,"bytes":16244919}
+2026-12-30T08:54:55.931Z trial09 {"mode":"scout","style":"clear","heal":true,"i":9} 689 16184.2 119.8 10.2 27.5 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+720
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+应急电池
+720
+再来一局
+返回大厅 [8.3,5]
+2026-12-30T08:55:00.510Z timing trial09 {"loss":false,"count":35,"bytes":16110610}
+2026-12-30T08:55:17.919Z trial10 {"mode":"scout","style":"clear","heal":false,"i":10} 722 16187.9 120.1 10.2 10.7 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [9.3,4.4]
+2026-12-30T08:55:23.814Z timing trial10 {"loss":false,"count":24,"bytes":15977735}
+2026-12-30T08:55:23.825Z therm Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+2026-12-30T08:55:41.145Z trial11 {"mode":"scout","style":"clear","heal":false,"i":11} 645 16218.9 120 10.2 17 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+720
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+应急电池
+720
+再来一局
+返回大厅 [4.1,4.5]
+2026-12-30T08:55:45.374Z timing trial11 {"loss":false,"count":20,"bytes":15727029}
+2026-12-30T08:56:02.701Z trial12 {"mode":"scout","style":"clear","heal":true,"i":12} 626 16184.6 120.1 10.1 10.7 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [6.6,4.7]
+2026-12-30T08:56:08.166Z timing trial12 {"loss":false,"count":19,"bytes":15796380}
+2026-12-30T08:56:25.690Z trial13 {"mode":"scout","style":"clear","heal":true,"i":13} 708 16297.3 120 10 16.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [9.1,3.8]
+2026-12-30T08:56:31.400Z timing trial13 {"loss":false,"count":28,"bytes":16190402}
+2026-12-30T08:56:48.711Z trial14 {"mode":"scout","style":"clear","heal":false,"i":14} 630 16198.6 120 10.1 14.5 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+380
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+防水胶带
+380
+再来一局
+返回大厅 [3.4,6.4]
+2026-12-30T08:56:54.004Z timing trial14 {"loss":false,"count":18,"bytes":16003947}
+2026-12-30T08:57:11.286Z trial15 {"mode":"scout","style":"clear","heal":false,"i":15} 606 16200.6 120.1 10.1 10.7 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [8.6,2.6]
+2026-12-30T08:57:17.151Z timing trial15 {"loss":false,"count":16,"bytes":16138727}
+2026-12-30T08:57:34.538Z trial16 {"mode":"scout","style":"clear","heal":true,"i":16} 649 16261.7 120 10.2 14.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [6.2,4.5]
+2026-12-30T08:57:40.131Z timing trial16 {"loss":false,"count":22,"bytes":16268329}
+2026-12-30T08:57:57.460Z trial17 {"mode":"scout","style":"clear","heal":true,"i":17} 664 16181.5 120 10.1 16.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+9,800
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+深海黑匣
+9,800
+再来一局
+返回大厅 [8.9,4.2]
+2026-12-30T08:58:01.984Z timing trial17 {"loss":false,"count":26,"bytes":15883530}
+2026-12-30T08:58:19.443Z trial18 {"mode":"scout","style":"clear","heal":false,"i":18} 767 16220.3 120 10 10.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [8.9,4.8]
+2026-12-30T08:58:25.250Z timing trial18 {"loss":false,"count":40,"bytes":16094527}
+2026-12-30T08:58:42.586Z trial19 {"mode":"scout","style":"clear","heal":false,"i":19} 642 16202.5 120 10 13.8 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+560
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+合金零件
+560
+再来一局
+返回大厅 [2.2,4.7]
+2026-12-30T08:58:48.243Z timing trial19 {"loss":false,"count":24,"bytes":16151311}
+2026-12-30T08:59:05.711Z trial20 {"mode":"scout","style":"clear","heal":true,"i":20} 722 16205.3 120 9.9 16.4 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+1,480
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+航海罗盘
+1,480
+再来一局
+返回大厅 [3.3,5.2]
+2026-12-30T08:59:11.129Z timing trial20 {"loss":false,"count":30,"bytes":15890400}
+2026-12-30T08:59:11.138Z therm Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+2026-12-30T08:59:28.539Z trial21 {"mode":"scout","style":"clear","heal":true,"i":21} 659 16220 120 9.9 13 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+720
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+应急电池
+720
+再来一局
+返回大厅 [8,2.6]
+2026-12-30T08:59:34.208Z timing trial21 {"loss":false,"count":35,"bytes":16238399}
+2026-12-30T08:59:51.280Z trial22 {"mode":"scout","style":"clear","heal":false,"i":22} 731 16280.4 120.1 9.9 11.6 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+380
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+防水胶带
+380
+再来一局
+返回大厅 [3.2,3.7]
+2026-12-30T08:59:57.182Z timing trial22 {"loss":false,"count":26,"bytes":16270213}
+2026-12-30T09:00:14.149Z trial23 {"mode":"scout","style":"clear","heal":false,"i":23} 683 16168.8 120 10 11.9 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+380
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+防水胶带
+380
+再来一局
+返回大厅 [5.8,3.7]
+2026-12-30T09:00:19.638Z timing trial23 {"loss":false,"count":36,"bytes":15967893}
+2026-12-30T09:00:36.998Z trial24 {"mode":"scout","style":"clear","heal":true,"i":24} 685 16200.2 120 10 17.1 撤离成功
+行动用时
+00:16
+击倒
+0
+带出价值
+4,680
+
+物资已存入本机仓库。
+
+侦察 · 命中 0 / 30 发 · 头部 0 发
+海图密匣
+4,680
+再来一局
+返回大厅 [7.4,3.3]
+2026-12-30T09:00:43.041Z timing trial24 {"loss":false,"count":27,"bytes":15964180}
+2026-12-30T09:00:43.048Z therm Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
