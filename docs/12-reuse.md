@@ -1,6 +1,6 @@
 # 下一次怎么做 · 制作与验证速查
 
-[项目记忆](../AGENTS.md) · [仓库技能](../.agents/skills/tidal-polish/SKILL.md) · [为什么这样做](11-retrospective.md)
+[项目记忆](../AGENTS.md) · [仓库技能](../.agents/skills/tidal-polish/SKILL.md) · [为什么这样做](11-retrospective.md) · [按品类借用一个决定](13-decisions.md)
 
 先选一个玩家动作，找到负责它的源文件、一个正例和一个反例。按需走一行，已有的同版本证据够用就引用。命令从项目根目录执行。项目使用 Node.js 22.12+，普通开发按[本地运行](../README.md#本地运行)安装锁文件依赖。定位事件与检查校验清单可直接运行，无需 npm 依赖。Git 检出目录内的校验与更新需要 Git。
 

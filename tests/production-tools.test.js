@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -115,5 +115,43 @@ test('frame selection follows the 30 fps capture clock and current simulation ev
     const result=find(...args)
     assert.equal(result.status,1)
     assert.equal(result.stdout,'')
+  }
+})
+
+test('design lookup pairs existing gear with motion and reads this checkout from any directory',()=>{
+  const get=(...args)=>{
+    const result=tool('find-decisions',args,tmpdir())
+    assert.equal(result.status,0,result.stderr)
+    return result.stdout
+  }
+  for(const q of ['增加一种新的守卫角色，复用现有装备和动作系统',
+    'add a guard role using existing gear and animations']){
+    const text=get(q)
+    assert.match(text,/角色与装备 · 命中.*动作与接触 · 命中/s)
+    assert.match(text,/tests\/actors\.test\.js/)
+    assert.doesNotMatch(text,/\]\(\.\.\//)
+    assert.match(text,new RegExp('单人默认.* '+createGame(1).bots.length+' 名守卫 · 双人 '+createGame(2).bots.length+' 名守卫'))
+  }
+  const cross=get('守卫呼援和狙击提示同时出现')
+  assert.match(cross,/\n预警与声音 · 命中/)
+  assert.match(cross,/tests\/dispatch\.test\.js/)
+  assert.equal(cross.match(/ · 命中 /g).length,2)
+  const repeat=get('守卫守卫守卫，互相挡枪，队友怎么让位')
+  assert.deepEqual([...repeat.matchAll(/^(.+) · 命中 /gm)].map(m=>m[1]),['守卫与协同','角色与装备'])
+  // English "ai" must not match the middle of "plain".
+  assert.match(get('plain text'),/没有匹配/)
+  assert.match(get('玩法主线'),/\(docs\/13-decisions\.md#关卡与遭遇\)/)
+  assert.doesNotMatch(get(),/ · 命中 /)
+})
+
+test('published decision notes link to real local evidence and remain discoverable',()=>{
+  const guide=new URL('../docs/13-decisions.md',import.meta.url)
+  const body=readFileSync(guide,'utf8')
+  const index=tool('find-decisions',[],tmpdir()).stdout
+  for(const [,title] of body.matchAll(/^## (.+)\r?\n\r?\n检索词/gm))
+    assert.ok(index.includes(title),title)
+  for(const [,link] of body.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){
+    if(link.startsWith('https://'))continue
+    assert.ok(existsSync(new URL(link,guide)),link)
   }
 })
