@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I13",
+  "issue_number": 13,
+  "head_sha": "4fa53dca1b832932f9673528965fa8b3ae56881f",
+  "branch": "orca/I13",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T04:27:05.410136+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "orca/I14..HEAD",
+      "exit_code": 0,
+      "output_tail": "19 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "artwork/rig/SHA256SUMS,docs/08-combat.md,docs/media/qa/13-corner.png,docs/media/qa/13-routes.csv,docs/media/qa/13-warning.png,scripts/check-routes.mjs,src/challenge.js,src/game.js,src/hud.js,src/main.js,src/map.js,src/range.js,src/sim.js,src/style.css,tests/gunplay.spec.js,tests/lobby.spec.js,tests/range.test.js,tests/squad.test.js,tests/visor.test.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/workflows/**,.gitlab-ci.yml,api/**,server/**,package*.json",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=28483"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/08-combat.md",
+      "exit_code": 0,
+      "output_tail": "size=27660"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/media/qa/13-corner.png",
+      "exit_code": 0,
+      "output_tail": "size=564075"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/media/qa/13-routes.csv",
+      "exit_code": 0,
+      "output_tail": "size=66629"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/media/qa/13-warning.png",
+      "exit_code": 0,
+      "output_tail": "size=559818"
+    },
+    {
+      "kind": "required_file",
+      "target": "scripts/check-routes.mjs",
+      "exit_code": 0,
+      "output_tail": "size=2287"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/challenge.js",
+      "exit_code": 0,
+      "output_tail": "size=644"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/game.js",
+      "exit_code": 0,
+      "output_tail": "size=10679"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/hud.js",
+      "exit_code": 0,
+      "output_tail": "size=27565"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/main.js",
+      "exit_code": 0,
+      "output_tail": "size=18336"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/map.js",
+      "exit_code": 0,
+      "output_tail": "size=1938"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/range.js",
+      "exit_code": 0,
+      "output_tail": "size=3244"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/sim.js",
+      "exit_code": 0,
+      "output_tail": "size=33857"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/style.css",
+      "exit_code": 0,
+      "output_tail": "size=33958"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/gunplay.spec.js",
+      "exit_code": 0,
+      "output_tail": "size=28368"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/lobby.spec.js",
+      "exit_code": 0,
+      "output_tail": "size=14035"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/range.test.js",
+      "exit_code": 0,
+      "output_tail": "size=4741"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/squad.test.js",
+      "exit_code": 0,
+      "output_tail": "size=21796"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/visor.test.js",
+      "exit_code": 0,
+      "output_tail": "size=6067"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/range.test.js tests/squad.test.js tests/visor.test.js",
+      "exit_code": 0,
+      "duration_ms": 447,
+      "output_tail": "test: a second player can aim at the lowered visor from either side, but not the space above it\nok 38 - a second player can aim at the lowered visor from either side, but not the space above it\n  ---\n  duration_ms: 1.97225\n  type: 'test'\n  ...\n# Subtest: a shot interrupting a pack search leaves from the displayed eye, including a turn or swap\nok 39 - a shot interrupting a pack search leaves from the displayed eye, including a turn or swap\n  ---\n  duration_ms: 1.539916\n  type: 'test'\n  ...\n1..39\n# tests 39\n# suites 0\n# pass 39\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 379.794458"
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-routes.mjs",
+      "exit_code": 0,
+      "duration_ms": 10014,
+      "output_tail": "dead,12.35,0,2,3,raider\n2072009,lockdown,counter,escaped,14.87,82,2,3,\n2095290,lockdown,counter,dead,13.12,0,2,3,sentry\n2118571,lockdown,counter,escaped,14.88,70,2,3,\n2141852,lockdown,counter,escaped,14.87,63,2,3,\n2165133,lockdown,counter,escaped,14.87,58,2,3,\n2188414,lockdown,counter,dead,12.52,0,2,3,raider\n2211695,lockdown,counter,dead,12.13,0,1,3,raider\n2234976,lockdown,counter,dead,12.93,0,1,3,raider\n2258257,lockdown,counter,dead,11.93,0,1,3,sentry\n2281538,lockdown,counter,escaped,14.87,69,1,3,\n2304819,lockdown,counter,dead,12.75,0,1,3,sentry\n2328100,lockdown,counter,dead,12.8,0,1,3,raider"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 295,
+      "output_tail": "map.test.js: OK\ntests/meter.js: OK\ntests/mix.html: OK\ntests/mix.js: OK\ntests/motion.html: OK\ntests/network.test.js: OK\ntests/offline.test.js: OK\ntests/online.spec.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 702,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-a-FxImFN.js             15.64 kB │ gzip:   7.59 kB\ndist/assets/index-CJf6ufLj.js              54.21 kB │ gzip:  24.98 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-Dcyoj_3q.js            116.99 kB │ gzip:  50.72 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-Bj_8jSl2.js              439.23 kB │ gzip: 282.42 kB\ndist/assets/effects-CHELWvto.js           502.88 kB │ gzip: 151.70 kB\n\n✓ built in 367ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/08-combat.md",
+    "docs/media/qa/13-corner.png",
+    "docs/media/qa/13-routes.csv",
+    "docs/media/qa/13-warning.png",
+    "scripts/check-routes.mjs",
+    "src/challenge.js",
+    "src/game.js",
+    "src/hud.js",
+    "src/main.js",
+    "src/map.js",
+    "src/range.js",
+    "src/sim.js",
+    "src/style.css",
+    "tests/gunplay.spec.js",
+    "tests/lobby.spec.js",
+    "tests/range.test.js",
+    "tests/squad.test.js",
+    "tests/visor.test.js"
+  ]
+}

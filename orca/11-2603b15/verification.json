@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I11",
+  "issue_number": 11,
+  "head_sha": "2603b15ea40b1f431bed2de86519284d6752a576",
+  "branch": "orca/I11",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T04:24:18.663761+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "main..HEAD",
+      "exit_code": 0,
+      "output_tail": "8 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "artwork/rig/SHA256SUMS,docs/media/qa/11-timeline.csv,scripts/check-hud.mjs,src/dispatch.js,src/hud.css,src/hud.js,tests/dispatch.test.js,tests/hud.html",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/workflows/**,.gitlab-ci.yml,api/**,server/**,package*.json",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=28299"
+    },
+    {
+      "kind": "required_file",
+      "target": "docs/media/qa/11-timeline.csv",
+      "exit_code": 0,
+      "output_tail": "size=4998"
+    },
+    {
+      "kind": "required_file",
+      "target": "scripts/check-hud.mjs",
+      "exit_code": 0,
+      "output_tail": "size=19600"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/dispatch.js",
+      "exit_code": 0,
+      "output_tail": "size=7860"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/hud.css",
+      "exit_code": 0,
+      "output_tail": "size=19358"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/hud.js",
+      "exit_code": 0,
+      "output_tail": "size=26266"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/dispatch.test.js",
+      "exit_code": 0,
+      "output_tail": "size=11310"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/hud.html",
+      "exit_code": 0,
+      "output_tail": "size=7818"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/dispatch.test.js tests/gunplay.test.js",
+      "exit_code": 0,
+      "duration_ms": 276,
+      "output_tail": "---\n  duration_ms: 7.886875\n  type: 'test'\n  ...\n# Subtest: a threshold rounded within a nanosecond plays the latch only once\nok 29 - a threshold rounded within a nanosecond plays the latch only once\n  ---\n  duration_ms: 0.504667\n  type: 'test'\n  ...\n# Subtest: J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps\nok 30 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps\n  ---\n  duration_ms: 5.03275\n  type: 'test'\n  ...\n1..30\n# tests 30\n# suites 0\n# pass 30\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 225.574875"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 449,
+      "output_tail": "sts/manifest.test.js: OK\ntests/map.test.js: OK\ntests/meter.js: OK\ntests/mix.html: OK\ntests/mix.js: OK\ntests/motion.html: OK\ntests/network.test.js: OK\ntests/offline.test.js: OK\ntests/online.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 996,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-Dhs2BrPY.js             15.61 kB │ gzip:   7.57 kB\ndist/assets/index-r4y8zXV5.js              53.63 kB │ gzip:  24.71 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-NP7AyjKK.js            116.99 kB │ gzip:  50.72 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-CfYWBfA6.js              437.63 kB │ gzip: 281.66 kB\ndist/assets/effects-Bnm9dj-P.js           502.88 kB │ gzip: 151.70 kB\n\n✓ built in 448ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "docs/media/qa/11-timeline.csv",
+    "scripts/check-hud.mjs",
+    "src/dispatch.js",
+    "src/hud.css",
+    "src/hud.js",
+    "tests/dispatch.test.js",
+    "tests/hud.html"
+  ]
+}

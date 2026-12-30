@@ -1,0 +1,6 @@
+Running 4 tests using 1 worker
+  ✓  1 tests/gunplay.spec.js:315:1 › J9 · 封锁开局，射手预警和最后一击与阵亡报告一致 (26.8s)
+  ✓  2 tests/gunplay.spec.js:384:1 › J11 · 锁定鼠标可先观察，开枪前试射不计时 (3.1s)
+  ✓  3 tests/pointer-lock.spec.js:41:1 › denied lock keeps usable controls on both shoulders after the toast expires (5.1s)
+  ✓  4 tests/pointer-lock.spec.js:74:1 › retry grants native lock without firing, Escape, resume and a fresh trial have no stale advice (2.0s)
+  4 passed (38.5s)

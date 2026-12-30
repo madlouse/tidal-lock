@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I14",
+  "issue_number": 14,
+  "head_sha": "24f5e1587802ffcdbffc1826aac05fce077c1374",
+  "branch": "orca/I14",
+  "passed": true,
+  "reason": "ok",
+  "reasons": [],
+  "verified_at": "2026-12-30T04:25:49.718672+00:00",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0,
+      "output_tail": "clean"
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "orca/I11..HEAD",
+      "exit_code": 0,
+      "output_tail": "5 file(s)"
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "artwork/rig/SHA256SUMS,src/controls.js,src/hud.js,src/ui.js,tests/pointer-lock.spec.js",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/workflows/**,.gitlab-ci.yml,api/**,server/**,package*.json",
+      "exit_code": 0,
+      "output_tail": "ok"
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "output_tail": "size=28392"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/controls.js",
+      "exit_code": 0,
+      "output_tail": "size=11131"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/hud.js",
+      "exit_code": 0,
+      "output_tail": "size=26355"
+    },
+    {
+      "kind": "required_file",
+      "target": "src/ui.js",
+      "exit_code": 0,
+      "output_tail": "size=6214"
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/pointer-lock.spec.js",
+      "exit_code": 0,
+      "output_tail": "size=5066"
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/dispatch.test.js tests/gunplay.test.js",
+      "exit_code": 0,
+      "duration_ms": 162,
+      "output_tail": "---\n  duration_ms: 5.346625\n  type: 'test'\n  ...\n# Subtest: a threshold rounded within a nanosecond plays the latch only once\nok 29 - a threshold rounded within a nanosecond plays the latch only once\n  ---\n  duration_ms: 0.154959\n  type: 'test'\n  ...\n# Subtest: J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps\nok 30 - J16: a held SR-5 scope settles by the first legal follow-up, including mixed timesteps\n  ---\n  duration_ms: 2.80325\n  type: 'test'\n  ...\n1..30\n# tests 30\n# suites 0\n# pass 30\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 126.874917"
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0,
+      "duration_ms": 313,
+      "output_tail": "map.test.js: OK\ntests/meter.js: OK\ntests/mix.html: OK\ntests/mix.js: OK\ntests/motion.html: OK\ntests/network.test.js: OK\ntests/offline.test.js: OK\ntests/online.spec.js: OK\ntests/pointer-lock.spec.js: OK\ntests/presentation.test.js: OK\ntests/profile.test.js: OK\ntests/quality.test.js: OK\ntests/raid.spec.js: OK\ntests/range.test.js: OK\ntests/recovery.spec.js: OK\ntests/reload-observer.js: OK\ntests/room-motion.test.js: OK\ntests/rooms.test.js: OK\ntests/scenarios.js: OK\ntests/scene.html: OK\ntests/sim.test.js: OK\ntests/software.test.js: OK\ntests/squad.test.js: OK\ntests/visor.test.js: OK\nvite.config.js: OK"
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0,
+      "duration_ms": 712,
+      "output_tail": "9 kB │ gzip:   5.83 kB\ndist/assets/models-BiHFAtab.js             15.61 kB │ gzip:   7.57 kB\ndist/assets/index-BCF1etSb.js              53.71 kB │ gzip:  24.74 kB\ndist/assets/read-i-np8uSM.js               67.35 kB │ gzip:  19.35 kB\ndist/assets/render-D-N5_sBF.js            116.99 kB │ gzip:  50.71 kB\ndist/assets/studio-C1Cpr_nP.js            166.25 kB │ gzip:  60.59 kB\ndist/assets/three.core-9e-mRIrW.js        214.73 kB │ gzip:  58.37 kB\ndist/assets/game-BIo_1IdL.js              437.87 kB │ gzip: 281.76 kB\ndist/assets/effects-DdZRBMoE.js           502.88 kB │ gzip: 151.70 kB\n\n✓ built in 332ms"
+    }
+  ],
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "src/controls.js",
+    "src/hud.js",
+    "src/ui.js",
+    "tests/pointer-lock.spec.js"
+  ]
+}

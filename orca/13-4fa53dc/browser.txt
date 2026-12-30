@@ -1,0 +1,6 @@
+Running 4 tests using 1 worker
+  ✓  1 tests/gunplay.spec.js:441:1 › J11 · 试射三靶，第一枪计时，重试与退出不写战绩或仓库 (8.2s)
+  ✓  2 tests/gunplay.spec.js:499:1 › J12 · 只用可见镜内信息找到封锁远哨，单发反制后退镜换枪 (6.8s)
+  ✓  3 tests/gunplay.spec.js:571:1 › J11 · 借墙断开瞄准再探出反击，重练还原目标且不计入行动 (6.0s)
+  ✓  4 tests/lobby.spec.js:159:3 › 触屏大厅 › J6 · 小屏配装、试射与换肩提示完整显示 (1.0s)
+  4 passed (23.0s)
