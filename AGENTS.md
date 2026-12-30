@@ -8,10 +8,13 @@
 | 改角色、武器、天气、音效 | [源文件与使用方](docs/12-reuse.md#从资产找到使用方) · [画面与体验取舍](docs/11-retrospective.md#怎样判断一处细节值不值得做) |
 | 加场景、路线、遭遇 | [地图与规则](docs/level.md) · [扩展一条路线](docs/12-reuse.md#扩展一条路线) |
 | 修战斗、交互、双人、存档 | [最小回归](docs/12-reuse.md#先按风险选检查) · [容易误判的案例](docs/11-retrospective.md#四张实机反馈改变了什么) |
+| 设计主线、品类取舍、验证旧经验 | [决策与反例](docs/13-decisions.md) · `node scripts/find-decisions.mjs "任务描述"` |
 | 把老方法用到新需求 | [横屏、扩图、巡逻、编组与背包](docs/12-reuse.md#迁移到下一批任务) |
 | 交付或复核 | [交接校验](docs/12-reuse.md#交接校验) · [实机清单](docs/10-devices.md#第二阶段实机验证清单) |
 
 例如 `$tidal-polish 复核 SM-36 越肩压近后，击倒提示是否和枪焰、弹数对得上`。先用 `node scripts/find-frames.mjs boarding kill` 定位，再按[取样步骤](docs/12-reuse.md#定位相邻帧)复核。
+
+做新设计时，先说清玩家能改变哪个结果，再借一个条件相似的决定。可用 `node scripts/find-decisions.mjs "新增守卫，复用已有动作"` 看本分支规则、证据和最容易复现的反例。碰到不成立的旧假设，收窄原条目的适用范围。
 
 ## 最容易在改动时丢掉的约束
 
