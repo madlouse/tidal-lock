@@ -2,7 +2,9 @@
 
 ## 第二阶段实机验证清单
 
-版本以[生产发布记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)列出的 Git 提交和部署编号为准。[正式大厅](https://tidal-lock.vercel.app/)用于实战。[本机试射](https://tidal-lock.vercel.app/check.html)使用独立存档。下表供逐设备填写。后续 [Mac mini 候选复测](11-retrospective.md#四张实机反馈改变了什么)已覆盖部分 Chrome 自动化场景，仍需区分本地构建、目标部署与真人操作。前期云端数据与录像只能作为功能和画面参照。
+先核对目标部署的 Git 提交和部署编号。[首期发布](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)对应 `0b18d91`，[返修后的正式站复测](11-retrospective.md#正式站复测改变了哪些结论)对应 `cca67a4`。[正式大厅](https://tidal-lock.vercel.app/)用于实战。[本机试射](https://tidal-lock.vercel.app/check.html)使用独立存档。下表按设备填写。
+
+2026-12-30 已有 M4、Chrome 159 的自动输入记录。[#12](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8212094155) 的三次异常要分别看首次举镜、复进及预计换肩窗口。后续复测记录动作用时与场景间隔，并注明是否首次进入、是否开跟踪或有并行任务。云端录像可作画面参照，锁屏自动输入未覆盖真人操作。
 
 ### 先固定条件
 
@@ -336,7 +338,7 @@ EVIDENCE_DIR=../guest node scripts/verify-away.mjs ROOM_CODE
 | 撤离 | 进圈治疗，带货撤离，刷新后打开仓库 | 结算与仓库物品或价值不一致，背包遮挡倒计时 |
 | 联机 | 两台设备从不同浏览器建房和加入，一方开菜单 | 在线时间停止、失联后重结算或装备不同步 |
 
-公开结果会注明浏览器和操作系统。Linux Chromium 的触控事件、WebKit 的平板窗口、横竖屏和安全区模拟能覆盖界面与输入逻辑。它们无法验证 iOS Safari、Mac mini 的图形驱动、真机触感、温升和续航。当前没有这些硬件的有效记录。
+公开结果会注明浏览器和操作系统。Linux Chromium 的触控事件、WebKit 的平板窗口、横竖屏和安全区模拟能覆盖界面与输入逻辑。这些模拟无法验证 iOS Safari、Mac mini 的图形驱动、真机触感、温升和续航。Mac mini 后续记录及未覆盖项见[本页开头](#第二阶段实机验证清单)。
 
 ## 复现
 

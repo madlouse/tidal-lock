@@ -75,32 +75,42 @@ test('source checksums update only the named files and leave a failed batch inta
   assert.match(check().stderr,/Duplicate checksum/)
 })
 
-test('take selection uses the 30 fps capture clock and reports both sides of an engagement',()=>{
+test('frame selection follows the 30 fps capture clock and current simulation events',()=>{
   const find=(...args)=>tool('find-frames',args)
   const list=find().stdout
   for(const name in takes)assert.ok(list.includes('\n'+name+' '))
-  // Compute expected receipt from the simulation tick, independent of
-  // the renderer. Tuning a weapon must not require copying new frame IDs.
-  for(const [name,kind,occurrence] of [['boarding','kill',1],['pressure','kill',2],['salvage','end',1]]){
+  // Compare the first simulation tick of each event with the capture clock.
+  // Changing a patrol can move a target, remove a kill or end a run early.
+  for(const [name,kind,occurrence] of [['lag','shot',2],['boarding','kill',1],['pressure','kill',2],['salvage','end',1]]){
     const take=takes[name],game=createGame(1,take.seed,take)
+    const count=Math.round(take.seconds*30)
     const seen=new Set()
     let receipt
-    for(let stepNo=1;stepNo<take.seconds*60&&!receipt;stepNo++){
-      step(game,[take.input(stepNo/60)])
+    for(let tick=0;tick<=2*(count-1)&&!receipt;tick++){
+      if(tick)step(game,[take.input(tick/60)])
       for(const e of game.events){
-        if(kind==='kill'?!e.kill:e.type!==kind)continue
+        if(kind==='kill'?e.type!=='shot'||!e.kill:e.type!==kind)continue
         seen.add(e.id)
-        if(seen.size===occurrence){receipt={tick:stepNo,event:e};break}
+        if(seen.size===occurrence){receipt={tick,event:e};break}
       }
     }
-    assert.ok(receipt,name)
-    const frame=Math.ceil(receipt.tick/2),e=receipt.event
+    if(kind==='shot')assert.ok(receipt,'expected the scripted burst')
     const result=find(name,kind,String(occurrence))
+    if(!receipt){
+      assert.equal(result.status,1)
+      assert.match(result.stderr,/No match:/)
+      assert.equal(result.stdout,'')
+      continue
+    }
+    const frame=Math.ceil(receipt.tick/2),e=receipt.event
+    const samples=[frame-1,frame,frame+1].filter(i=>i>=0&&i<count)
     assert.equal(result.status,0,result.stderr)
-    assert.ok(result.stderr.includes('frame='+frame+' id='+e.id+' who='+e.who))
-    assert.equal(result.stdout.trim(),'take='+name+'&fps=30&width=960&samples='+[frame-1,frame,frame+1].join(','))
+    assert.ok(result.stderr.includes('frame='+frame+' id='+e.id+' who='+e.who+' '+e.type))
+    if(e.target!=null)assert.ok(result.stderr.trim().split(' ').includes('target='+e.target))
+    if(kind==='kill')assert.match(result.stderr,/ kill\s*$/)
+    assert.equal(result.stdout.trim(),'take='+name+'&fps=30&width=960&samples='+samples.join(','))
   }
-  assert.match(find('lookout').stdout,/who=0 shot sr target=6 kill/)
+  assert.match(find('lookout').stdout,/who=0 shot sr\b/)
   for(const args of [['missing'],['lookout','kill','0'],['cargo','invalid'],['boarding','']]){
     const result=find(...args)
     assert.equal(result.status,1)

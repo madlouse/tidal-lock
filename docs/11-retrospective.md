@@ -76,7 +76,20 @@
 
 [中间候选](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8189131872)仍有 3 个超过 100 毫秒的场景间隔。另开浏览器只用 CSS 移动色块，也有一次 [298 毫秒的回调间隔](https://github.com/madlouse/tidal-lock/blob/aefe32b39333defa4cec9b65da5adde25a75113e/preflight/73cfd70/12/summary/control.csv)。这个对照提示环境也可能产生干扰，不能据此证明根因。
 
-最后的 [M4 本地记录](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8210428691)中，30 轮 180 枪的回执与绘制确认最大值分别为 11.9 和 27.8 毫秒，连续 47 局最长间隔 86.1 毫秒。本轮重新统计了[超过 100 毫秒的 150 条记录](https://github.com/madlouse/tidal-lock/blob/aefe32b39333defa4cec9b65da5adde25a75113e/orca/12-f51bfd5/metal/summary/over100.csv)，全部是举镜或换枪的动作回执。把这些和场景停顿混在一起，会修错对象。
+候选版本 `f51bfd5` 的 [M4 本地记录](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8210428691)中，30 轮 180 枪的回执与绘制确认最大值分别为 11.9 和 27.8 毫秒，连续 47 局最长间隔 86.1 毫秒。本轮重新统计了[超过 100 毫秒的 150 条记录](https://github.com/madlouse/tidal-lock/blob/aefe32b39333defa4cec9b65da5adde25a75113e/orca/12-f51bfd5/metal/summary/over100.csv)，全部是举镜或换枪的动作回执。把这些和场景停顿混在一起，会修错对象。
+
+## 正式站复测改变了哪些结论
+
+2026-12-30 的 Mac mini 回帖将 `cca67a4` 对应到部署 `dpl_7mBUrjjABREGCTqdhJ5Gsf8V9c3U`。[57 个文件逐一匹配](https://github.com/madlouse/tidal-lock/blob/fb2d0a0dbd29bc35b793c3333a620831d44cd969/live/cca67a4/12/release.txt)，两个客户端开箱，房主掉线后访客带出价值 4,680 的物资。[浏览器回归 46 项通过](https://github.com/madlouse/tidal-lock/blob/fb2d0a0dbd29bc35b793c3333a620831d44cd969/live/cca67a4/regression/browser.log)。这些是同一部署的功能证据。本轮读取了原始记录，没有另跑这批实机测试。
+
+| 现场复验 | 我会怎样用这份结果 |
+|---|---|
+| [双向预警](https://github.com/madlouse/tidal-lock/issues/11#issuecomment-8212200166) | 8 局中 3 局出现重叠，持续 48、130、167 毫秒，未见两行遮挡。第 8 局前方射手命中扣 37，未误报中断。保留逐射手的事件对照，整秒取图很容易错过问题 |
+| [绕墙](https://github.com/madlouse/tidal-lock/issues/13#issuecomment-8212200771) | 零开火自然随机局，较晚回切 1/4 撤离，提前分两次左移 3/4 撤离，仍有一局倒在出口前 2 米。练习能区分借墙和正面击倒。旧版固定哨位可作教学对照，玩家理解程度和新巡逻局要另测 |
+| [失去锁定](https://github.com/madlouse/tidal-lock/issues/14#issuecomment-8212306810) | 4.68 秒后短提示已消失，两肩仍给出转向和重试办法。锁屏时两次原生请求都报 `WrongDocumentError`。无头 Chrome 的释放和重锁成功，不能替代解锁桌面上的实体鼠标 |
+| [第一枪与长帧](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8212094155) | 30 轮 180 枪的回执与绘制确认最大值为 11.5 和 25.3 毫秒。另 47 局连续实战最长场景间隔 36.6 毫秒。固定试射中最差一轮的 P95 只有 10.7 毫秒，却出现了 3 次超过 100 毫秒的场景间隔 |
+
+**为什么 #12 仍开放。** 我按[正式站逐条记录](https://github.com/madlouse/tidal-lock/blob/fb2d0a0dbd29bc35b793c3333a620831d44cd969/live/cca67a4/12/summary/over100.csv)的指标分组。举镜 90 条、换枪 60 条，含动作时间。另有两次场景间隔 169.2 和 157.9 毫秒，分别靠近 SR-5 首次举镜和首枪后的复进。第三次 121.8 毫秒在节能档预计换肩的时间窗内，缺独立肩位回执，不能确定原因。[另四次开启跟踪的复测](https://github.com/madlouse/tidal-lock/issues/12#issuecomment-8212307421)有回归并行，未捕获这三处异常。保留原异常及条件，下一位要核的是这三个时段。功能通过、首枪改善与偶发问题未解可以同时成立。
 
 ## 怎样判断一处细节值不值得做
 
@@ -106,6 +119,8 @@
 
 例如把远哨的威胁换成会报警的密件。原来的镜片反光变成封带和风险提示，躲到墙后或反击变成放手离开或搜到底，随后由警报和守卫转向交代代价。可迁移的是预告、选择和后果。400 毫秒历史提示、右移绕墙、具体枪械数值都只在原问题里有依据。到了另一张图，先重新观察玩家站在哪里、能看见哪条路。
 
+后续[横屏、扩图、巡逻、编组和背包五个例子](12-reuse.md#迁移到下一批任务)展示如何保留一条判断，换掉仅对旧场景成立的条件。
+
 **验证有没有变快。** 下两个同类任务在原 PR 各留一句，记下首次可玩用了多久、复用了哪段输入、哪一步仍需手工返工、后来有没有漏掉同类问题。对照难度相近的改动。只缩短制作时间却让实机重复报错，就回到遗漏的那条反例。无需单独维护统计页面。
 
 ## 下次怎样收尾
@@ -114,4 +129,4 @@
 
 [换防自评](09-shift.md#怎么判断距离-9-分还有多远)记录过 6.5 → 8.4 → 8.5。这里没有重新打分。约 17 米处靠枪管认型号仍吃力，部分步态共用，熟悉路线后标准局可稳定绕行。下一次最值得看的，是陌生玩家第一次遇到条纹墙时做了什么、死亡后如何解释、换拇指操作能否主动重现。记录第一次需要帮助的位置，别提前告诉他要向哪边走。
 
-**版本边界。** [第一阶段生产记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)对应 `0b18d91`。[#15](https://github.com/madlouse/tidal-lock/pull/15)、[#16](https://github.com/madlouse/tidal-lock/pull/16)、[#17](https://github.com/madlouse/tidal-lock/pull/17)、[#18](https://github.com/madlouse/tidal-lock/pull/18)已合入本次复盘基准。合并树与 M4 试过的 `f51bfd5` 相同。该次为本机生产构建、M4 Metal、Chrome 159、1920 × 1080、120 Hz、静音、锁屏时的可见页面与自动输入。它没有测到物理出光、真人手感和听感。[#12](https://github.com/madlouse/tidal-lock/issues/12)仍待公网复核。手机、平板与解锁桌面的操作按[原清单](10-devices.md#第二阶段实机验证清单)分别验收。
+**版本边界。** [第一阶段生产记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)对应 `0b18d91`。[#15](https://github.com/madlouse/tidal-lock/pull/15)、[#16](https://github.com/madlouse/tidal-lock/pull/16)、[#17](https://github.com/madlouse/tidal-lock/pull/17)、[#18](https://github.com/madlouse/tidal-lock/pull/18)已合入本次复盘基准。合并树与 M4 本地复测的 `f51bfd5` 相同。[正式站结果](#正式站复测改变了哪些结论)另有部署记录。主要读数来自 Mac mini M4、Metal、Chrome 159、1920 × 1080、120 Hz、静音、锁屏时的可见页面与自动输入。未测到物理出光、真人手感和听感。手机、平板与解锁桌面的操作按[原清单](10-devices.md#第二阶段实机验证清单)分别验收。

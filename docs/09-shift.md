@@ -4,7 +4,7 @@
 
 ## 第一阶段新增验收路径
 
-按[正式站发布记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)核对部署。下列操作使用最新源码。后文有日期、提交或环境标记的画面和读数保留原有适用范围。Mac mini 与真机验收按[第二阶段清单](10-devices.md#第二阶段实机验证清单)执行。
+[首期发布记录](https://github.com/madlouse/tidal-lock/issues/10#issuecomment-8129542520)与[返修后的正式站复测](11-retrospective.md#正式站复测改变了哪些结论)对应不同部署。复验时注明使用的源码版本。后文有日期、提交或环境标记的画面和读数保留原有适用范围。Mac mini 与真机验收按[第二阶段清单](10-devices.md#第二阶段实机验证清单)执行。
 
 | 路径 | 从哪里开始 | 要核对的结果 |
 |---|---|---|
@@ -159,7 +159,7 @@ SM-36 每秒 15 发。如果每秒也恰好看到 15 帧，枪口会反复停在
 
 俯身时，房间同步搜索姿态、步态和身体朝向。站定、远离障碍时，搜背包会让头部中心从约 1.59 米降到 1.20 米，并向前探 23.4 厘米。搜普通箱只下降 5.5 厘米。[另一位玩家的面罩测点](../scripts/check-peer.mjs) 覆盖 864 段动作、56,376 帧。向可见头盔打出 281,844 次头部命中，另 36 条射线被场景挡住。弯腰后向原先的头部高度打了 12,348 次，都没有再击中该玩家。这组测量用同一时刻的位置，未模拟网络延迟。
 
-[服务端时序](../tests/frame-input.test.js) 检查延迟补算不能提前套用新方向或扳机。[客户端绘制](../tests/room-motion.test.js) 检查高刷新率、停止、卡顿、重置、贴箱、两人接近及准星判定。[房间测试](../tests/rooms.test.js) 使用实际 WebSocket 检查选枪、短点射、拒绝第三人、断线和撤离。公网实测单独记录在 [#10](https://github.com/madlouse/tidal-lock/issues/10)。
+[服务端时序](../tests/frame-input.test.js) 检查延迟补算不能提前套用新方向或扳机。[客户端绘制](../tests/room-motion.test.js) 检查高刷新率、停止、卡顿、重置、贴箱、两人接近及准星判定。[房间测试](../tests/rooms.test.js) 使用实际 WebSocket 检查选枪、短点射、拒绝第三人、断线和撤离。公网实测见 [#10](https://github.com/madlouse/tidal-lock/issues/10) 及[返修版双人记录](11-retrospective.md#正式站复测改变了哪些结论)。
 
 ## 合围时的绘制开销
 
