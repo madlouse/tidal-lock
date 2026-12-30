@@ -1,6 +1,6 @@
 ---
 name: tidal-polish
-description: 在潮汐禁区 Tidal Lock 开发或验收新守卫、兵种、角色、武器、装备复用、动作系统、小队 AI、关卡、枪战、联机和实机反馈时使用。适用于自然语言任务如新增守卫、复用装备和动作、add a guard role using existing gear and animations。按玩家选择定位源码和最小回归。普通文案或纯仓库维护无需启动整套流程。
+description: 在潮汐禁区 Tidal Lock 做品类设计、复用经验、新增守卫、兵种、角色、武器、装备、动作、战斗 AI、关卡、联机、交互和实机验收时使用。可直接描述需求，如增加一种新的守卫角色，复用现有装备和动作系统，或 add a guard role using existing gear and animations。从玩家选择找到旧案例、适用边界、源码和最小回归。普通文案或纯仓库维护无需启动整套流程。
 ---
 
 # 从一个玩家决定开始
