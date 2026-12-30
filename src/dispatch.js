@@ -27,6 +27,22 @@ function liveWarning(active,side) {
   return {text:label+' · 找掩体',progress:first.lock}
 }
 
+// threats contains only living guards targeting this observer. Priority decides
+// which clock leads, never whether another actionable countdown exists.
+export function contactReadout(threats,{alarm,seal,sent,radio}){
+  const call=threats.find(b=>b.callProgress!=null)?.callProgress??null
+  const relay=call!=null?'通信兵呼援 · 进掩体打断':sent?'增援已出发 · 转移位置':''
+  const urgent=alarm?.text || seal
+  const fallback=radio?'守卫呼援 · 警戒侧翼':
+    threats.length>1?'多名守卫锁定':threats.length?'守卫锁定':''
+  return {
+    primary:urgent || relay || fallback,
+    meter:alarm?.progress??(seal?null:call),
+    secondary:urgent?relay:'',
+    call,
+  }
+}
+
 // Per HUD, on the game clock. Remember a compass sector only when its
 // shooter loses lock. Turning past a sector is not a lost lock, and an
 // unseen shooter must never update the last known direction.

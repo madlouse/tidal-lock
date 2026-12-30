@@ -116,8 +116,19 @@
 #rangeValue{grid-column:2;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;background:#071b22d4;color:#acfee3;padding:.24em .64em;letter-spacing:.06em}
 #pastContact:not(:empty){display:block;color:#d4d9dc;font-weight:500;font-size:.92em}
 #contact:not(.sniper):has(#liveContact:empty){background:var(--shade);border-color:#93acb5}
-#contact.relay{color:#ffdf94;background:linear-gradient(to right,#ffbd57 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat,#31200bef}
+#contact.relay:has(#relayContact:empty){color:#ffdf94;background:linear-gradient(to right,#ffbd57 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat,#31200bef}
 #contact.sniper{color:#ffe0c2;background:linear-gradient(to right,#ff7435 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat,#45150bea}
+/* Keep the sniper bar under its own line when the radio is active. */
+#contact.sniper:has(#relayContact:not(:empty)){background:#45150bea}
+#contact.sniper:has(#relayContact:not(:empty)) #liveContact{
+  display:block;padding-bottom:3px;
+  background:linear-gradient(to right,#ff7435 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat
+}
+#relayContact:empty{display:none}
+#relayContact:not(:empty){display:block;color:#ffdf94;margin-top:.15em;white-space:nowrap}
+#contact.relay #relayContact:not(:empty){
+  padding-bottom:3px;background:linear-gradient(to right,#ffbd57 var(--call),#ffffff30 var(--call)) bottom/100% 2px no-repeat
+}
 #cameraBtn[aria-pressed=true]{color:#ffba73}
 #task{bottom:20%;padding:.48em 1.1em;color:#ffdbac;border-left:2px solid var(--orange);font-size:1.04em;background:#07131cda}
 #task.acting{border:0;padding-bottom:.7em}
@@ -265,6 +276,17 @@
  [data-input=heal]{right:calc(var(--fire-right) + 134px)}
  [data-input=search]{bottom:calc(var(--thumb-y) + 65px);right:calc(var(--fire-right) + 73px)}
  #task,#task.compact{bottom:max(6%, var(--safe-bottom));max-width:calc(100% - 340px);text-align:center;white-space:normal}
+}
+/* On short landscape screens the top controls and ADS leave 40px for
+   two clocks plus a remembered direction. Keep the 46px touch targets. */
+@media(max-height:330px) and (min-width:541px){
+ .touch #contact:has(#relayContact:not(:empty)){
+   top:calc(var(--hud-top) + 45px);padding-block:0;line-height:12px
+ }
+ .touch #contact.sniper:has(#relayContact:not(:empty)) #liveContact,
+ .touch #contact.relay #relayContact:not(:empty){padding-bottom:2px;background-size:100% 2px}
+ .touch #relayContact:not(:empty){margin-top:0}
+ .touch #pastContact:not(:empty){line-height:11px}
 }
 .throughGlass .keys,.throughGlass #heading{display:none}
 @media(min-width:761px) and (min-height:561px){
