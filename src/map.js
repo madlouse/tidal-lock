@@ -2,6 +2,7 @@
 // Keep this module free of browser dependencies: it is also the server map.
 export const BOUNDS = 48
 export const EXIT_RADIUS = 3
+export const EXIT_SECONDS = 3
 export const EXITS = [{ x: 0, z: -36 }, { x: 0, z: 36 }]
 
 export const CACHES = [

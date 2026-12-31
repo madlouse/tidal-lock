@@ -9,6 +9,7 @@
 import * as T from 'three'
 import {combatCamera} from '../src/camera.js'
 import {createGame} from '../src/sim.js'
+import {CACHES} from '../src/map.js'
 import {setUpRange} from '../src/range.js'
 import {makeHud} from '../src/hud.js'
 import {backpackContents,bindCargo} from '../src/backpack.js'
@@ -148,9 +149,13 @@ window.layout=(name,touch)=>{
       Object.assign(me,{near:'body',inExit:true,extract:.32})
     }else if(name.startsWith('seal')){
       b.lock=0
+      Object.assign(me,{x:CACHES[5].x+1.7,z:CACHES[5].z})
       if(name==='seal-lost'){
         me.bag=[]
         me.value=0
+        // Our scan was sampled first. The opponent finished theirs in
+        // the same tick, so the last prompt may still point at this case.
+        Object.assign(me,{near:'cache',seal:5,search:.8})
         hud(state,[],0,false,[],false,camera,{pin:5})
         state.opened.push(5)
         state.time+=.14
@@ -166,6 +171,13 @@ window.layout=(name,touch)=>{
         me.near='cache'
         me.seal=5
         me.search=name==='seal-search'?.42:0
+        if(name==='seal-held')me.releaseSearch=true
+        if(['seal-full','seal-trade','seal-keep','seal-even'].includes(name)){
+          const first=name==='seal-even'?{name:'潮汐底图',value:6800}:{name:'铱金样本',value:12600}
+          me.bag=[first,...Array(5).fill({name:'防水胶带',value:380})]
+          me.value=me.bag.reduce((total,item)=>total+item.value,0)
+          me.exchange=name==='seal-full'?null:name==='seal-trade'?5:0
+        }
       }
     }else if(name.startsWith('pack')){
       b.lock=name==='pack-glint'?.6:0
@@ -205,7 +217,8 @@ window.layout=(name,touch)=>{
       events.push({type:'shot',who:0,target:9,kill:true,weapon:'smg',hit:'cloth',damage:27})
     }
   }
-  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,pin:name.startsWith('seal')?5:null,aidPress:+name.startsWith('aid-'),reduced:touch && name==='crossfire'})
+  const pin=name.startsWith('seal') && name!=='seal-trade'?5:null
+  hud(state,events,0,false,start?[]:[{x:me.x+1,z:me.z}],false,camera,{side:1,third:true,pin,aidPress:+name.startsWith('aid-'),reduced:touch && name==='crossfire'})
   return sounds
 }
 </script>

@@ -1,7 +1,7 @@
 // The same fixed-step rules run in the browser and in the room server.
 // Fields starting with _ are simulation details, never required by the view.
 import { setPatrol, sweep } from './patrol.js'
-import { BOTS, CACHES, EXITS, EXIT_RADIUS, STANDARD_POST } from './map.js'
+import { BOTS, CACHES, EXITS, EXIT_RADIUS, EXIT_SECONDS, STANDARD_POST } from './map.js'
 import { COVER, patrolClear, caseAt, radius, tuck } from './routing.js'
 import { coordinate, advance, turn, regroup, alertBanks, inspectSeal, clearLane, noticeRound } from './squad.js'
 
@@ -95,6 +95,10 @@ function finish(game, p, status) {
   p.next = null
   p.near = null
   p.seal=null
+  // Only the last uninterrupted hold counts. A lethal shot on the
+  // completion tick is resolved before escape, even with a full meter.
+  if ((status === 'dead' || status === 'timeout') && p.inExit && p.bag.length && p.extract > 0)
+    p.extractLeft = Math.max(0, (1-p.extract)*EXIT_SECONDS)
   if (status !== 'escaped') p.extract = 0
   emit(game, p.id, 'end', {status})
 }
@@ -651,7 +655,7 @@ function tickPlayer(game, p, input, dt, lids) {
     }
   }else p.healPose=0
   p.inExit = dist(p, EXITS[p.id]) <= EXIT_RADIUS+EPS
-  p.extract = p.inExit && p.bag.length ? p.extract + dt/3 : 0
+  p.extract = p.inExit && p.bag.length ? p.extract + dt/EXIT_SECONDS : 0
 }
 
 function tickBot(game,b,dt) {

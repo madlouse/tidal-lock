@@ -134,6 +134,7 @@
 #task.acting{border:0;padding-bottom:.7em}
 #task.compact{min-width:8em;text-align:center;bottom:13.5%;font-size:.95em}
 #task.exit{color:var(--mint)}
+#task.sealed #hint{white-space:pre-line}
 #meter{position:absolute;left:0;bottom:0;height:3px;background:currentColor}
 .vitals,#weapon{bottom:var(--hud-bottom);padding:.64em .97em}
 .vitals{left:var(--hud-left);min-width:16em;background:linear-gradient(90deg,#061219dc,#07151da3)}

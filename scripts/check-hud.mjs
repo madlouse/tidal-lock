@@ -28,6 +28,38 @@ try{
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(server.resolvedUrls.local[0]+'tests/hud.html')
   await page.waitForFunction(()=>window.layout!=null)
+  if(!process.argv.includes('--packs')){
+    await page.setViewportSize({width:667,height:287})
+    await page.evaluate(async()=>{
+      const {debrief}=await import('/src/results.js')
+      const {createGame}=await import('/src/sim.js')
+      const {hide}=await import('/src/ui.js')
+      const g=createGame(2),[other,p]=g.players
+      // Only the local player's last attempt belongs on their report.
+      Object.assign(other,{status:'dead',extractLeft:.7})
+      const hit={role:'raider',weapon:'smg',distance:6,interruptedHeal:true}
+      for(const [status,left,expected,saved=true] of [
+        ['dead',.9333,'还差约 0.9 秒'],['dead',0,'最后一刻中弹'],
+        ['dead',.25,'无法写入本机',false],['timeout',.25,'本段回放不写入',null],
+        ['timeout',.0333,'不到 0.1 秒'],['dead',undefined,'本次未能带出物资'],
+        ['lost',undefined,'本次未能带出物资'],['escaped',undefined,'已存入本机仓库']
+      ]){
+        Object.assign(p,{status,extractLeft:left,defeatedBy:status==='dead'?hit:null})
+        debrief(g,1,true,saved,hide)
+        const note=document.querySelector('.manifest').innerText
+        if(!note.includes(expected) || note.includes('0.7 秒') || note.includes('0.0 秒') ||
+          note.includes('还差')!==(left>0))
+          throw Error('Incorrect extraction debrief: '+note)
+        if(status==='dead' && left!=null){
+          const hint=document.querySelector('.loss small')
+          if(!hint.innerText.includes('进圈前') ||
+            hint.getBoundingClientRect().bottom>document.querySelector('.breakdown').getBoundingClientRect().bottom+1)
+            throw Error('Missing or clipped gate advice')
+        }
+        hide()
+      }
+    })
+  }
   const cdp=await page.context().newCDPSession(page)
   for(const [width,height,left=0,top=0,bottom=0,right=left] of [...sizes,...edges]){
     const insets={left,top,right,bottom}
@@ -92,7 +124,8 @@ try{
           'relay-call','relay-other','relay-stop','relay-sent','relay-lock','relay-seal',
           'relay-lock-zero','relay-lock-stop','relay-lock-sent','relay-lock-resume','relay-lock-other',
           'relay-lock-expired','relay-lock-pair','relay-lock-history','relay-lock-seal',
-          'seal','seal-search','seal-open','seal-dual','seal-lost','exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
+          'seal','seal-search','seal-held','seal-full','seal-trade','seal-keep','seal-even','seal-open','seal-dual','seal-lost',
+          'exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
           const title=(touch?'touch':'keys')+'-'+label
@@ -103,21 +136,29 @@ try{
           }
           if(label.startsWith('seal')){
             const goal=document.querySelector('#distance').textContent
+            const hint=document.querySelector('#hint').innerText
             if(label==='seal-dual'){
               if(!document.querySelector('#contact').textContent.includes('东西箱报警') ||
                 sounds.filter(s=>s==='seal').length!==1 || !document.getElementById('routeBtn').disabled)
                 issues.push({title,problem:'dual pickup warnings not combined'})
             }else if(label==='seal-lost'){
-              if(!document.getElementById('actionNote').textContent.includes('另搜物资') ||
+              if(hint || !document.getElementById('actionNote').textContent.includes('另搜物资') ||
                 !document.querySelector('#contact').textContent.includes('东箱报警'))
                 issues.push({title,problem:'wrong empty bag instruction'})
             }else if(label==='seal-open'){
               if(!goal.includes('撤离点') || !document.querySelector('#contact').textContent.includes('东箱报警') ||
                 !sounds.includes('seal') || !document.querySelector('#actionNote').textContent.includes('引航密钥'))
                 issues.push({title,problem:'sealed pickup lost its alarm, cargo or exit'})
-            }else if(!goal.includes('东箱') || !document.querySelector('#hint').textContent.includes('会报警') ||
-              !document.querySelector('#routeBtn[aria-pressed="true"]'))
-              issues.push({title,problem:'missing risk before opening'})
+            }else{
+              const pinned=label!=='seal-trade'
+              const cargo={'seal-trade':'换出防水胶带，净增 6,420','seal-keep':'保留铱金样本，货值不变',
+                'seal-even':'保留潮汐底图，货值不变'}[label]||'东箱 6,800'
+              if(!goal.includes(pinned?'东箱':'撤离点') || !hint.includes('会报警') || !hint.includes(cargo) ||
+                (label==='seal-held' && !hint.includes('松开')) ||
+                (label==='seal-full' && !hint.includes('包满')) ||
+                document.getElementById('routeBtn').getAttribute('aria-pressed')!==String(pinned))
+                issues.push({title,problem:'missing cost, reward or action before opening'})
+            }
           }
           if((label.startsWith('aid-') || label==='treat') && document.querySelector('.vitals.rescue,#useAid.rescue'))
             issues.push({title,problem:'unavailable treatment is pulsing'})
