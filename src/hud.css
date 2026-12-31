@@ -114,7 +114,7 @@
 #peerNotice{display:block;color:#aeebe1;white-space:nowrap}
 #actionNote:not([hidden])+#peerNotice{margin-top:.12em;font-size:.96em}
 #rangeValue{grid-column:2;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;background:#071b22d4;color:#acfee3;padding:.24em .64em;letter-spacing:.06em}
-#pastContact:not(:empty){display:block;color:#d4d9dc;font-weight:500;font-size:.92em}
+#pastContact:not(:empty){display:block;color:#d4d9dc;font-weight:500;font-size:.92em;white-space:pre-line}
 #contact:not(.sniper):has(#liveContact:empty){background:var(--shade);border-color:#93acb5}
 #contact.relay:has(#relayContact:empty){color:#ffdf94;background:linear-gradient(to right,#ffbd57 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat,#31200bef}
 #contact.sniper{color:#ffe0c2;background:linear-gradient(to right,#ff7435 var(--lock),#ffffff30 var(--lock)) bottom/100% 3px no-repeat,#45150bea}

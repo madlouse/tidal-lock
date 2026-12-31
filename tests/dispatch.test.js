@@ -4,7 +4,7 @@ import { takes } from './scenarios.js'
 import { createGame, step, visible } from '../src/sim.js'
 import { RELAY_TIME } from '../src/squad.js'
 import { weapon } from '../src/weapons.js'
-import { burstTiming, dispatch, gearCues, spatialCue, sniperReadout, contactReadout, reflections } from '../src/dispatch.js'
+import { burstTiming, dispatch, gearCues, spatialCue, sniperReadout, contactReadout, breakReadout, reflections } from '../src/dispatch.js'
 import { EXITS } from '../src/map.js'
 
 test('TL-05: one delayed frame preserves a burst without delaying unrelated fire',()=>{
@@ -307,6 +307,32 @@ test('heel sounds use displacement. A blocked player, stale state and the local 
   p.moving=true
   p.z-=1.5
   assert.equal(draw().boot,null)
+})
+
+test('a break needs sustained pressure, a full second clear and a new contact to rearm',()=>{
+  const read=breakReadout()
+  assert.equal(read(1,false,true),false)
+  read(2,true,true)
+  read(2.1,false,true)
+  assert.equal(read(3.5,false,true),false)
+  read(4,true,true)
+  read(4.4,false,true)
+  assert.equal(read(5.39,false,true),false)
+  assert.equal(read(5.4,false,true),true)
+  assert.equal(read(5.4,false,true),true)
+  assert.equal(read(5.6,true,true),false)
+  read(6.1,false,true)
+  assert.equal(read(7.2,false,true),true)
+  assert.equal(read(7.21,false,false),false)
+  assert.equal(read(7.4,false,true),false)
+  read(8,true,true)
+  read(9,false,true)
+  assert.equal(read(11.5,false,true),false)
+  read(12,true,true)
+  read(13,false,true,true)
+  assert.equal(read(14,false,true),true)
+  assert.equal(read(14.1,false,true,true),false)
+  assert.equal(read(14.2,false,true),false)
 })
 
 test('gun reflections come from the nearby stack, swap ears on a turn and vanish on the open quay',()=>{

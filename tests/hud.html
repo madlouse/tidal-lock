@@ -128,6 +128,28 @@ window.layout=(name,touch)=>{
         me.near='cache'
         if(name==='clear-lock')Object.assign(b,{lock:0,target:null})
       }
+    }else if(name.startsWith('shore-')){
+      const id=name==='shore-lock'?11:10
+      Object.assign(me,{...CACHES[id],z:CACHES[id].z+1.6,hp:47})
+      state.opened.push(id)
+      b.lock=0
+      const draw=()=>hud(state,[],0,false,[],false,camera)
+      draw()
+      state.time+=.6
+      b.target=null
+      draw()
+      state.time+=1.05
+      if(name==='shore-empty')me.meds=0
+      if(name==='shore-lock'){
+        draw()
+        state.time+=.05
+        state.bots[1].target=0
+      }
+      if(name==='shore-heal')me.heal=1.6
+      if(name!=='shore-steps'){
+        draw()
+        return sounds
+      }
     }else if(name==='crossfire'){
       me.hp=24
       const {x,z}=me

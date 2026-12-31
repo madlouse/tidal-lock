@@ -1,7 +1,7 @@
 // Both ships' charts are extracted like any other item. The client can
 // choose a bearing, but only the room changes the shared case or cargo.
 import { CACHES, EXITS } from './map.js'
-import { patrolRoute } from './routing.js'
+import { patrolRoute,patrolDirect } from './routing.js'
 
 export const SEALS = [
   {id:5,label:'东箱',cargo:'引航密钥'},
@@ -43,20 +43,55 @@ export function approach(player,id){
   return [...(result||[]),box]
 }
 
-// Bearings are personal. Use the authoritative open list even after
-// missing a pickup event or reconnecting to a later snapshot.
-// A loaded carrier who leaves a flank needs the same corner guidance
-// on the way out. Keep the green distance tied to the actual exit ring.
-export function returnGuide(){
-  let route=[],next=-1
+// Both solo runs approach the same northern exit. The two outer cases
+// face opposite ways. Sight lines can change, but the route never reads AI.
+const shoreTurns={
+  10:[{x:37.5,z:-9.5,via:'穿箱巷'},{x:37.5,z:-35.5,via:'穿箱巷'}],
+  11:[{x:-45.6,z:-3.5,via:'绕短墙'},{x:-32,z:-12,via:'切内侧'},{x:-30,z:-28,via:'沿黄箱'}]
+}
+const distance=(p,q)=>Math.hypot(q.x-p.x,q.z-p.z)
+
+// Leave the suggestion once the carrier takes another lane. Advance on
+// crossing a turn as well as walking up to it, so a sprint needn't hit a pin.
+function shoreLine(id,goal){
+  let from=CACHES[id]
+  const turns=shoreTurns[id].slice()
+  return player=>{
+    for(;;){
+      const to=turns[0]??goal,dx=to.x-from.x,dz=to.z-from.z
+      const along=((player.x-from.x)*dx+(player.z-from.z)*dz)/(dx*dx+dz*dz)
+      const t=Math.max(0,Math.min(1,along))
+      // Allow a full stride around the outer face before judging a turn.
+      if(Math.hypot(player.x-from.x-t*dx,player.z-from.z-t*dz)>4)return null
+      if(!turns.length || (along<1 && distance(player,to)>1))return turns
+      from=turns.shift()
+    }
+  }
+}
+
+// Start once on actual pickup. Missing a loot sound or pausing at a
+// corner cannot restart the line. A purple pin always takes precedence.
+export function returnGuide(patrol=false){
+  let route=[],next=-1,seen=0,line,leg
   return (game,p,active)=>{
-    if(!active || !p.bag.length || p.inExit || game.range){next=-1;return null}
     const goal=EXITS[p.id]
-    if(game.time>=next){
-      route=patrolRoute(p,goal)
+    if(patrol && game.players.length===1 && game.difficulty!=='scout' && seen!==game.opened.length){
+      seen=game.opened.length
+      const id=game.opened.at(-1)
+      line=shoreTurns[id] && distance(p,CACHES[id])<3?shoreLine(id,goal):null
+    }
+    if(!active || !p.bag.length || p.inExit || game.range || !p.hp){next=-1;line=null;return null}
+    const turns=line?.(p)
+    if(!turns)line=null
+    const aim=turns?.[0]??goal
+    if(game.time>=next || aim!==leg || (line && route.length && !patrolDirect(p,route[0]))){
+      leg=aim
+      route=patrolRoute(p,aim)
+      if(aim!==goal && route.length)route.push(...turns.slice(1),goal)
       next=game.time+.28
     }
-    while(route.length>1 && Math.hypot(route[0].x-p.x,route[0].z-p.z)<.46)route.shift()
+    while(route.length>1 && distance(route[0],p)<.46 && (!line || patrolDirect(p,route[1])))route.shift()
+    if(line && route.length)return {route,point:route[0],shore:true,via:aim.via}
     return route.length>1?{route,point:route[0]}:null
   }
 }

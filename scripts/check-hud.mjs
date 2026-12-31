@@ -125,10 +125,24 @@ try{
           'relay-lock-zero','relay-lock-stop','relay-lock-sent','relay-lock-resume','relay-lock-other',
           'relay-lock-expired','relay-lock-pair','relay-lock-history','relay-lock-seal',
           'seal','seal-search','seal-held','seal-full','seal-trade','seal-keep','seal-even','seal-open','seal-dual','seal-lost',
+          'shore-aid','shore-empty','shore-lock','shore-heal','shore-steps',
           'exit-body','pack','pack-held','pack-search','pack-open','pack-other','pack-both','pack-glint']){
           const sounds=window.layout(label,touch)
           count++
           const title=(touch?'touch':'keys')+'-'+label
+          if(label.startsWith('shore-')){
+            const heading=document.getElementById('distance').textContent
+            const past=document.getElementById('pastContact')
+            const live=document.getElementById('liveContact').textContent
+            const aid=touch?'已断视线\n点十字治疗会减速':'已断视线\nQ 治疗会减速'
+            const expected=label==='shore-aid'?aid:label==='shore-empty'?'已断视线':''
+            const distance=label==='shore-lock'?'绕短墙 · 撤离 62 m':'穿箱巷 · 撤离 53 m'
+            if(heading!==(innerWidth<350?distance.replace('撤离 ',''):distance) ||
+              past.textContent!==expected || (expected && !past.offsetWidth) ||
+              (label==='shore-lock' && !live.includes('守卫锁定')) ||
+              (label==='shore-steps' && !live.includes('脚步')))
+              issues.push({title,problem:'stale shore direction or conflicting contact'})
+          }
           if(label==='exit-body'){
             const hint=document.getElementById('hint').textContent
             if(!hint.includes('撤离 3s') || !hint.includes('守卫包会报警'))

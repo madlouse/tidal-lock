@@ -2,9 +2,9 @@ import { $,icon } from './ui.js'
 import { EXITS, EXIT_SECONDS, BOUNDS, STANDARD_POST } from './map.js'
 import { routeGuide,returnGuide,sealAt,SEALS,SEAL_VALUE } from './manifest.js'
 import { chart } from './radar.js'
-import { fmt,clock } from './profile.js'
+import { fmt,clock,profile } from './profile.js'
 import { CAPACITY } from './cargo.js'
-import { dispatch, burstTiming, gearCues, spatialCue, sniperReadout, contactReadout, reflections } from './dispatch.js'
+import { dispatch, burstTiming, gearCues, spatialCue, sniperReadout, contactReadout, breakReadout, reflections } from './dispatch.js'
 import { aidReadout, magazineReadout } from './presentation.js'
 import { sound as playSound } from './audio.js'
 import { weapon, SLOTS, SWAP, SCOPE_RETURN, ROLE_LABEL, reloadProgress } from './weapons.js'
@@ -78,7 +78,8 @@ export function makeHud(index,online,sound=playSound){
   // bitmap under the loading screen instead of on the first SR-5 zoom.
   const prepareGlass=screen?.thread==='page'
   const scope=scopeGlass($('scope'),prepareGlass),sampleGlass=scopeReading(index)
-  const map=chart($('radar'),index),guideTo=routeGuide(),home=returnGuide()
+  const map=chart($('radar'),index),guideTo=routeGuide(),home=returnGuide(!online && profile.patrol)
+  const lostContact=breakReadout()
   const routeButton=$('routeBtn')
   let targets,woundedFrom=0,previousHp=100,engaged=false,wallHintUntil=-1
   let impact,equipped,arrow=0,flash='white',amount='',miss=-1,passAngle=0
@@ -319,6 +320,14 @@ export function makeHud(index,online,sound=playSound){
     const {primary,meter,secondary,call}=contactReadout(threats,{
       alarm,seal:t-lastSeal<3.2?warningText:'',sent:t<=relayUntil,radio:t<=radioUntil,
     })
+    // The same muted row as an interrupted lock. The exit distance, live
+    // alarms and any action in progress keep their own places and clocks.
+    const touch=$('field').classList.contains('touch')
+    const busy=focusing || primary || footHint || history || t-lastRound<=.58 || since<=.53 ||
+      t-miss<=.35 || me.heal || me.reload || me.swap || me.search || me.near || me.cycle || !me.mag
+    const opening=lostContact(t,threats.length>0,toExit?.shore,busy)
+    let respite=opening?'已断视线':''
+    if(opening && me.meds && me.hp<=75)respite+=touch?'\n点十字治疗会减速':'\nQ 治疗会减速'
     contact.classList.toggle('sniper',!!alarm)
     contact.classList.toggle('relay',call!=null)
     if(meter!=null)contact.style.setProperty('--lock',100*meter+'%')
@@ -327,11 +336,11 @@ export function makeHud(index,online,sound=playSound){
     const extra=$('relayContact')
     if(secondary && call!=null)extra.style.setProperty('--call',100*call+'%')
     else extra.style.removeProperty('--call')
-    contact.hidden=(!!trial && !lesson) || (!primary && !footHint && !history)
+    contact.hidden=(!!trial && !lesson) || (!primary && !footHint && !history && !respite)
     set('liveContact',contact.hidden?'':[primary,footHint].filter(Boolean).join(innerWidth<=540?'\n':'  /  '))
     set('relayContact',contact.hidden?'':secondary)
-    set('pastContact',history)
-    if(history)$('pastContact').style.opacity=opacity
+    set('pastContact',history||respite)
+    if(history || respite)$('pastContact').style.opacity=history?opacity:1
     $('whiz').hidden=t-miss>.35
     $('whiz').style.transform='translate(-50%,-50%) rotate('+(passAngle-yaw)+'rad)'
     $('crosshair').style.left=50+(frame?.x||0)*50+'%'
@@ -434,9 +443,10 @@ export function makeHud(index,online,sound=playSound){
       const point=trail?.point||target
       const dx=point.x-me.x,dz=point.z-me.z
       $('needle').style.transform='rotate('+(Math.atan2(dx,-dz)-yaw)+'rad)'
-      set('distance',bearing?sealAt(bearing.id).label+' · '+bearing.distance+' m':'撤离点 · '+Math.round(Math.hypot(target.x-me.x,target.z-me.z))+' m')
+      const via=toExit?.via
+      const label=via?via+(innerWidth<350?' · ':' · 撤离 '):'撤离点 · '
+      set('distance',bearing?sealAt(bearing.id).label+' · '+bearing.distance+' m':label+Math.round(Math.hypot(target.x-me.x,target.z-me.z))+' m')
     }
-    const touch=$('field').classList.contains('touch')
     const rival=me.near==='rival'
     const sealed=sealAt(me.seal)
     const prompt=me.near==='cache'?'物资箱':rival?'对手背包 · '+me.rivalItems+' 件':'守卫背包 · 会报警'
