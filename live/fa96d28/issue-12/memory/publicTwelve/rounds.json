@@ -1,0 +1,170 @@
+[
+  {
+    "i": 1,
+    "start": "2027-01-01T16:34:46.842Z",
+    "entry_incl_wait": 5967,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 2,
+    "start": "2027-01-01T16:34:53.072Z",
+    "entry_incl_wait": 1609,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 3,
+    "start": "2027-01-01T16:34:54.900Z",
+    "entry_incl_wait": 1209,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 4,
+    "start": "2027-01-01T16:34:56.323Z",
+    "entry_incl_wait": 1177,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 5,
+    "start": "2027-01-01T16:35:01.881Z",
+    "entry_incl_wait": 1433,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 6,
+    "start": "2027-01-01T16:35:03.532Z",
+    "entry_incl_wait": 1279,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 7,
+    "start": "2027-01-01T16:35:05.078Z",
+    "entry_incl_wait": 1236,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 8,
+    "start": "2027-01-01T16:35:06.533Z",
+    "entry_incl_wait": 1216,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 9,
+    "start": "2027-01-01T16:35:07.993Z",
+    "entry_incl_wait": 1145,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 10,
+    "start": "2027-01-01T16:35:09.359Z",
+    "entry_incl_wait": 1092,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 11,
+    "start": "2027-01-01T16:35:10.675Z",
+    "entry_incl_wait": 1230,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  },
+  {
+    "i": 12,
+    "start": "2027-01-01T16:35:12.124Z",
+    "entry_incl_wait": 1169,
+    "ready": true,
+    "view": "first",
+    "hardware": true,
+    "buffer": [
+      1600,
+      900
+    ],
+    "visible": true,
+    "focus": true
+  }
+]

@@ -1,0 +1,217 @@
+﻿profile,trial,preset,action,from_camera,to_camera,side_ms,offhand_ms,fov_ms,glass_ms,offset_ms,camera_label_ms,state_ms,intervals,peak_during_ms
+fixColdA,1,auto,AR aim,first,first,,,15.2,,,,190.1,23,10.2
+fixColdA,1,auto,AR to SMG,first,first,,,,,6.6,,198.4,24,10.1
+fixColdA,1,auto,first to third,first,shoulder,,,15.9,,15.9,108.1,108.1,13,9.8
+fixColdA,1,auto,swap shoulder,shoulder,shoulder,15.6,57.2,48.9,,15.6,,207.3,25,10.0
+fixColdA,1,auto,SMG to SR,shoulder,shoulder,,,,,114.2,,190.6,23,10.1
+fixColdA,1,auto,SR from third,shoulder,scope,,,122.8,89.6,24.4,99.6,332.5,40,10.2
+fixColdA,1,auto,third to first,shoulder,first,,,15.3,,7.2,98.7,98.7,12,10.4
+fixColdA,1,auto,SR from first,first,scope,,,106.7,81.8,106.7,315.3,315.3,38,10.1
+fixColdA,2,auto,AR aim,first,first,,,12.6,,,,195.5,24,10.2
+fixColdA,2,auto,AR to SMG,first,first,,,,,14.1,,189.0,23,10.0
+fixColdA,2,auto,first to third,first,shoulder,,,16.1,,16.1,106.9,106.9,13,9.3
+fixColdA,2,auto,swap shoulder,shoulder,shoulder,15.3,56.7,48.6,,15.3,,207.1,25,8.6
+fixColdA,2,auto,SMG to SR,shoulder,shoulder,,,,,,,196.4,24,10.2
+fixColdA,2,auto,SR from third,shoulder,scope,,,122.2,88.8,22.6,88.8,322.6,39,10.3
+fixColdA,2,auto,third to first,shoulder,first,,,14.4,,4.2,87.5,87.5,11,10.2
+fixColdA,2,auto,SR from first,first,scope,,,115.3,81.4,115.3,323.6,323.6,39,10.3
+fixColdA,3,auto,AR aim,first,first,,,17.4,,,,190.6,23,10.4
+fixColdA,3,auto,AR to SMG,first,first,,,,,14.6,,190.2,23,10.2
+fixColdA,3,auto,first to third,first,shoulder,,,13.8,,13.8,107.4,107.4,13,10.3
+fixColdA,3,auto,swap shoulder,shoulder,shoulder,15.5,56.4,48.7,,15.5,,206.5,25,10.0
+fixColdA,3,auto,SMG to SR,shoulder,shoulder,,,,,,,188.9,23,9.3
+fixColdA,3,auto,SR from third,shoulder,scope,,,109.1,74.3,17.4,74.3,317.2,38,10.3
+fixColdA,3,auto,third to first,shoulder,first,,,14.7,,6.4,89.7,89.7,11,10.2
+fixColdA,3,auto,SR from first,first,scope,,,115.9,81.3,115.9,322.6,322.6,39,9.9
+fixColdA,4,high,AR aim,first,first,,,14.2,,,,189.6,23,10.5
+fixColdA,4,high,AR to SMG,first,first,,,,,13.9,,188.7,23,10.1
+fixColdA,4,high,first to third,first,shoulder,,,16.6,,16.6,108.2,108.2,13,10.3
+fixColdA,4,high,swap shoulder,shoulder,shoulder,14.8,55.0,47.9,,14.8,,206.2,25,10.4
+fixColdA,4,high,SMG to SR,shoulder,shoulder,,,,,123.9,,199.0,24,9.8
+fixColdA,4,high,SR from third,shoulder,scope,,,125.5,92.1,25.3,92.1,334.0,40,10.2
+fixColdA,4,high,third to first,shoulder,first,,,13.6,,5,88.7,88.7,11,9.4
+fixColdA,4,high,SR from first,first,scope,,,116.1,82.8,116.1,324.5,324.5,39,9.9
+fixColdA,5,high,AR aim,first,first,,,15.9,,,,191.0,23,10.2
+fixColdA,5,high,AR to SMG,first,first,,,,,7.1,,198.8,24,10.3
+fixColdA,5,high,first to third,first,shoulder,,,17.9,,17.9,107.9,107.9,13,10.2
+fixColdA,5,high,swap shoulder,shoulder,shoulder,15.4,57.0,48.7,,15.4,,205.4,25,10.3
+fixColdA,5,high,SMG to SR,shoulder,shoulder,,,,,,,199.6,24,10
+fixColdA,5,high,SR from third,shoulder,scope,,,106.9,73.8,13.7,81.9,315.7,38,10.2
+fixColdA,5,high,third to first,shoulder,first,,,14.5,,4.3,87.7,87.7,11,10.2
+fixColdA,5,high,SR from first,first,scope,,,117.5,82.5,117.5,324.3,324.3,39,10.4
+fixColdA,6,high,AR aim,first,first,,,14.9,,,,190.1,23,10.2
+fixColdA,6,high,AR to SMG,first,first,,,,,7.4,,206.4,25,10.1
+fixColdA,6,high,first to third,first,shoulder,,,16.2,,16.2,107.8,107.8,13,9.6
+fixColdA,6,high,swap shoulder,shoulder,shoulder,16.3,57.7,48.9,,16.3,,207.7,25,10.2
+fixColdA,6,high,SMG to SR,shoulder,shoulder,,,,,49.0,,190.2,23,10.1
+fixColdA,6,high,SR from third,shoulder,scope,,,124,90.8,24.1,90.8,332.5,40,10.4
+fixColdA,6,high,third to first,shoulder,first,,,15.1,,7.2,90.2,90.2,11,9.8
+fixColdA,6,high,SR from first,first,scope,,,114.0,80.6,114.0,312.5,312.5,38,10.5
+fixColdA,7,low,AR aim,first,first,,,13.5,,,,188.3,23,10.4
+fixColdA,7,low,AR to SMG,first,first,,,,,16.7,,192.0,23,10.4
+fixColdA,7,low,first to third,first,shoulder,,,14.2,,14.2,105.1,105.1,13,10.3
+fixColdA,7,low,swap shoulder,shoulder,shoulder,14.9,56.4,48.2,,14.9,,206.8,25,10.3
+fixColdA,7,low,SMG to SR,shoulder,shoulder,,,,,173.2,,189.5,23,10.1
+fixColdA,7,low,SR from third,shoulder,scope,,,125.7,92.4,26.2,92.4,333.9,40,10.8
+fixColdA,7,low,third to first,shoulder,first,,,13.2,,6.2,89.6,89.6,11,10.1
+fixColdA,7,low,SR from first,first,scope,,,115.5,82.3,115.5,323.9,323.9,39,9.3
+fixColdA,8,low,AR aim,first,first,,,15.4,,,,198.4,24,10.0
+fixColdA,8,low,AR to SMG,first,first,,,,,5.5,,197.1,24,10.5
+fixColdA,8,low,first to third,first,shoulder,,,15.8,,15.8,107.4,107.4,13,10.1
+fixColdA,8,low,swap shoulder,shoulder,shoulder,15.9,57.4,49.3,,15.9,,207.5,25,10.2
+fixColdA,8,low,SMG to SR,shoulder,shoulder,,,,,,,198.9,24,9.4
+fixColdA,8,low,SR from third,shoulder,scope,,,105.5,80.5,13.9,80.5,313.9,38,9.7
+fixColdA,8,low,third to first,shoulder,first,,,15.4,,7.5,90.3,90.3,11,8.8
+fixColdA,8,low,SR from first,first,scope,,,116.4,83.5,116.4,324.8,324.8,39,10.5
+fixColdA,9,low,AR aim,first,first,,,16.0,,,,191.0,23,9.8
+fixColdA,9,low,AR to SMG,first,first,,,,,5.4,,195.5,24,10.7
+fixColdA,9,low,first to third,first,shoulder,,,15.3,,15.3,107,107,13,8.8
+fixColdA,9,low,swap shoulder,shoulder,shoulder,16.0,57.6,49.7,,16.0,,207.8,25,10.3
+fixColdA,9,low,SMG to SR,shoulder,shoulder,,,,,,,198.8,24,9.5
+fixColdA,9,low,SR from third,shoulder,scope,,,107.6,74.4,15.2,74.4,314.8,38,9.9
+fixColdA,9,low,third to first,shoulder,first,,,14.8,,6.4,98.1,98.1,12,10.2
+fixColdA,9,low,SR from first,first,scope,,,113.8,80.7,113.8,323.4,323.4,39,10.3
+fixColdB,1,auto,AR aim,first,first,,,15.8,,,,190.8,23,9.5
+fixColdB,1,auto,AR to SMG,first,first,,,,,15.9,,190.0,23,10.1
+fixColdB,1,auto,first to third,first,shoulder,,,16.0,,16.0,107.7,107.7,13,8.4
+fixColdB,1,auto,swap shoulder,shoulder,shoulder,15.5,57.2,48.8,,15.5,,207.2,25,9.7
+fixColdB,1,auto,SMG to SR,shoulder,shoulder,,,,,89.3,,197.3,24,10.4
+fixColdB,1,auto,SR from third,shoulder,scope,,,115.9,90.9,24.2,90.9,324.2,39,10.1
+fixColdB,1,auto,third to first,shoulder,first,,,14.8,,7.3,90.8,90.8,11,10.0
+fixColdB,1,auto,SR from first,first,scope,,,115.8,82.5,115.8,324.1,324.1,39,10.3
+fixColdB,2,auto,AR aim,first,first,,,14.8,,,,189.7,23,9.7
+fixColdB,2,auto,AR to SMG,first,first,,,,,5.6,,197.3,24,10.4
+fixColdB,2,auto,first to third,first,shoulder,,,14.1,,14.1,105,105,13,8.8
+fixColdB,2,auto,swap shoulder,shoulder,shoulder,15.7,57.4,49.0,,15.7,,207.1,25,9.9
+fixColdB,2,auto,SMG to SR,shoulder,shoulder,,,,,7.3,,207.3,25,10.1
+fixColdB,2,auto,SR from third,shoulder,scope,,,124.3,91.0,24.6,91.0,332.9,40,10.4
+fixColdB,2,auto,third to first,shoulder,first,,,14.5,,7.5,90.9,90.9,11,10.4
+fixColdB,2,auto,SR from first,first,scope,,,115.9,82.6,115.9,324.9,324.9,39,10.1
+fixColdB,3,auto,AR aim,first,first,,,14.1,,,,190.7,23,10.3
+fixColdB,3,auto,AR to SMG,first,first,,,,,14.7,,191.1,23,10.2
+fixColdB,3,auto,first to third,first,shoulder,,,16.3,,16.3,106.7,106.7,13,10.2
+fixColdB,3,auto,swap shoulder,shoulder,shoulder,13.4,64.9,46.8,,13.4,,206.8,25,10.3
+fixColdB,3,auto,SMG to SR,shoulder,shoulder,,,,,,,199.9,24,10.4
+fixColdB,3,auto,SR from third,shoulder,scope,,,122.5,89.2,22.4,89.2,322.4,39,10.5
+fixColdB,3,auto,third to first,shoulder,first,,,15.2,,6.9,90.3,90.3,11,9.9
+fixColdB,3,auto,SR from first,first,scope,,,115.3,82.0,115.3,323.6,323.6,39,10.5
+fixColdB,4,high,AR aim,first,first,,,16.0,,,,191.0,23,9.2
+fixColdB,4,high,AR to SMG,first,first,,,,,16.0,,191.1,23,9.7
+fixColdB,4,high,first to third,first,shoulder,,,17,,17,108.6,108.6,13,9.6
+fixColdB,4,high,swap shoulder,shoulder,shoulder,14.4,55.9,47.6,,14.4,,205.9,25,10.0
+fixColdB,4,high,SMG to SR,shoulder,shoulder,,,,,74.3,,199.3,24,9.6
+fixColdB,4,high,SR from third,shoulder,scope,,,115.7,90.6,23.9,90.6,332.3,40,9.7
+fixColdB,4,high,third to first,shoulder,first,,,14.2,,6.4,88.8,88.8,11,10.1
+fixColdB,4,high,SR from first,first,scope,,,113.2,81.1,113.2,322.7,322.7,39,9.8
+fixColdB,5,high,AR aim,first,first,,,15.6,,,,190.7,23,10.1
+fixColdB,5,high,AR to SMG,first,first,,,,,7.7,,199.4,24,10
+fixColdB,5,high,first to third,first,shoulder,,,13.0,,13.0,106.0,106.0,13,10.4
+fixColdB,5,high,swap shoulder,shoulder,shoulder,13.6,63.5,45.3,,13.6,,205.3,25,10.3
+fixColdB,5,high,SMG to SR,shoulder,shoulder,,,,,6.1,,197.8,24,10.3
+fixColdB,5,high,SR from third,shoulder,scope,,,124.1,90.8,24.1,90.8,332.5,40,10.0
+fixColdB,5,high,third to first,shoulder,first,,,14.3,,5.1,97.2,97.2,12,9.4
+fixColdB,5,high,SR from first,first,scope,,,114.6,81.4,114.6,322.7,322.7,39,10.4
+fixColdB,6,high,AR aim,first,first,,,14.3,,,,189.3,23,9.7
+fixColdB,6,high,AR to SMG,first,first,,,,,4.5,,213.9,26,10.0
+fixColdB,6,high,first to third,first,shoulder,,,13.9,,13.9,106.0,106.0,13,10.4
+fixColdB,6,high,swap shoulder,shoulder,shoulder,13.8,63.9,45.5,,13.8,,203.8,25,10.4
+fixColdB,6,high,SMG to SR,shoulder,shoulder,,,,,147.9,,197.6,24,10.3
+fixColdB,6,high,SR from third,shoulder,scope,,,105.9,72.7,14.2,80.9,312.9,38,10.4
+fixColdB,6,high,third to first,shoulder,first,,,14.3,,3.8,95.4,95.4,12,10.5
+fixColdB,6,high,SR from first,first,scope,,,114.9,81.3,114.9,323.3,323.3,39,10.4
+fixColdB,7,low,AR aim,first,first,,,13.2,,,,198.4,24,10.3
+fixColdB,7,low,AR to SMG,first,first,,,,,6.1,,196.6,24,10.3
+fixColdB,7,low,first to third,first,shoulder,,,16.1,,16.1,107.6,107.6,13,9.8
+fixColdB,7,low,swap shoulder,shoulder,shoulder,14.8,56.1,48.3,,14.8,,206.7,25,9.4
+fixColdB,7,low,SMG to SR,shoulder,shoulder,,,,,91.3,,199.1,24,10.5
+fixColdB,7,low,SR from third,shoulder,scope,,,114.7,81.3,23.4,89.5,322.8,39,10.2
+fixColdB,7,low,third to first,shoulder,first,,,14.1,,6.3,91.2,91.2,11,10.4
+fixColdB,7,low,SR from first,first,scope,,,115.5,82,115.5,322.2,322.2,39,10.4
+fixColdB,8,low,AR aim,first,first,,,15.1,,,,189.9,23,9.8
+fixColdB,8,low,AR to SMG,first,first,,,,,21.9,,197.7,24,10.2
+fixColdB,8,low,first to third,first,shoulder,,,15.9,,15.9,106.8,106.8,13,10.2
+fixColdB,8,low,swap shoulder,shoulder,shoulder,15.6,57.5,49.2,,15.6,,207.5,25,9.6
+fixColdB,8,low,SMG to SR,shoulder,shoulder,,,,,,,189.6,23,10.4
+fixColdB,8,low,SR from third,shoulder,scope,,,107.8,74.5,14.9,74.5,316.7,38,11.1
+fixColdB,8,low,third to first,shoulder,first,,,14.8,,7.7,91.4,91.4,11,10.2
+fixColdB,8,low,SR from first,first,scope,,,106.7,81.4,131.7,315.1,315.1,38,10.4
+fixColdB,9,low,AR aim,first,first,,,15.3,,,,189.9,23,10.3
+fixColdB,9,low,AR to SMG,first,first,,,,,6.5,,198.5,24,10.6
+fixColdB,9,low,first to third,first,shoulder,,,16.3,,16.3,108.1,108.1,13,10.3
+fixColdB,9,low,swap shoulder,shoulder,shoulder,16.1,58.0,48.6,,16.1,,207.8,25,10.4
+fixColdB,9,low,SMG to SR,shoulder,shoulder,,,,,,,206.3,25,10
+fixColdB,9,low,SR from third,shoulder,scope,,,121.2,87.7,22.3,87.7,329.4,40,10.3
+fixColdB,9,low,third to first,shoulder,first,,,15.9,,7.5,99.3,99.3,12,9.3
+fixColdB,9,low,SR from first,first,scope,,,106.3,81.9,106.3,314.7,314.7,38,10.5
+fixColdC,1,auto,AR aim,first,first,,,14.2,,,,189.4,23,10.4
+fixColdC,1,auto,AR to SMG,first,first,,,,,15.5,,190.5,23,10.4
+fixColdC,1,auto,first to third,first,shoulder,,,15.9,,15.9,107.5,107.5,13,10.0
+fixColdC,1,auto,swap shoulder,shoulder,shoulder,14.0,55.7,47.2,,14.0,,204.0,25,10.2
+fixColdC,1,auto,SMG to SR,shoulder,shoulder,,,,,67.8,,191.2,23,10.3
+fixColdC,1,auto,SR from third,shoulder,scope,,,122.9,90.9,22.9,90.9,331.3,40,10.5
+fixColdC,1,auto,third to first,shoulder,first,,,15.5,,7.2,90.4,90.4,11,8.4
+fixColdC,1,auto,SR from first,first,scope,,,107.4,73.6,107.4,315.8,315.8,38,9.9
+fixColdC,2,auto,AR aim,first,first,,,16.4,,,,191.6,23,10.0
+fixColdC,2,auto,AR to SMG,first,first,,,,,5.6,,198.3,24,10.4
+fixColdC,2,auto,first to third,first,shoulder,,,14.3,,14.3,107.3,107.3,13,10.2
+fixColdC,2,auto,swap shoulder,shoulder,shoulder,15.0,56.6,48.1,,15.0,,206.8,25,10.0
+fixColdC,2,auto,SMG to SR,shoulder,shoulder,,,,,,,198.6,24,10.4
+fixColdC,2,auto,SR from third,shoulder,scope,,,105.5,80.5,13.9,80.5,322.1,39,10.0
+fixColdC,2,auto,third to first,shoulder,first,,,15.4,,7.0,88.7,88.7,11,9.2
+fixColdC,2,auto,SR from first,first,scope,,,115.7,82.5,115.7,323.5,323.5,39,10.4
+fixColdC,3,auto,AR aim,first,first,,,15.0,,,,190.3,23,9.9
+fixColdC,3,auto,AR to SMG,first,first,,,,,16.0,,192.2,23,9.9
+fixColdC,3,auto,first to third,first,shoulder,,,14.3,,14.3,107.4,107.4,13,10.3
+fixColdC,3,auto,swap shoulder,shoulder,shoulder,16.4,56.3,49.9,,16.4,,208.4,25,10.4
+fixColdC,3,auto,SMG to SR,shoulder,shoulder,,,,,197.3,,197.3,24,10.4
+fixColdC,3,auto,SR from third,shoulder,scope,,,122.7,90.7,24.4,90.7,322.6,39,10.3
+fixColdC,3,auto,third to first,shoulder,first,,,17.0,,9.1,92.0,92.0,11,10.3
+fixColdC,3,auto,SR from first,first,scope,,,112.7,71.1,112.7,313.8,313.8,38,10.4
+fixColdC,4,high,AR aim,first,first,,,13.8,,,,188.8,23,10.1
+fixColdC,4,high,AR to SMG,first,first,,,,,16.0,,190.7,23,10.6
+fixColdC,4,high,first to third,first,shoulder,,,15.9,,15.9,108.0,108.0,13,10.5
+fixColdC,4,high,swap shoulder,shoulder,shoulder,14.5,57.3,48.7,,14.5,,207.0,25,10.1
+fixColdC,4,high,SMG to SR,shoulder,shoulder,,,,,172.7,,190.5,23,9.8
+fixColdC,4,high,SR from third,shoulder,scope,,,124.1,89.1,24.3,89.1,332.4,40,10.3
+fixColdC,4,high,third to first,shoulder,first,,,15.7,,7.7,90.7,90.7,11,10.3
+fixColdC,4,high,SR from first,first,scope,,,113.1,79.1,113.1,322.5,322.5,39,10.2
+fixColdC,5,high,AR aim,first,first,,,13.9,,,,189.5,23,10.4
+fixColdC,5,high,AR to SMG,first,first,,,,,15.9,,190.0,23,10.0
+fixColdC,5,high,first to third,first,shoulder,,,14.8,,14.8,106.0,106.0,13,9.9
+fixColdC,5,high,swap shoulder,shoulder,shoulder,16.1,58.6,50.1,,16.1,,207.1,25,10.1
+fixColdC,5,high,SMG to SR,shoulder,shoulder,,,,,190.8,,190.8,23,10.2
+fixColdC,5,high,SR from third,shoulder,scope,,,120.0,86.7,21.7,86.7,330.4,40,10.4
+fixColdC,5,high,third to first,shoulder,first,,,15.8,,6.2,89.7,89.7,11,10.4
+fixColdC,5,high,SR from first,first,scope,,,105.5,72.6,105.5,313.7,313.7,38,10.5
+fixColdC,6,high,AR aim,first,first,,,16.1,,,,190.7,23,10.3
+fixColdC,6,high,AR to SMG,first,first,,,,,7.5,,197.7,24,10.1
+fixColdC,6,high,first to third,first,shoulder,,,15.5,,15.5,106.2,106.2,13,10.5
+fixColdC,6,high,swap shoulder,shoulder,shoulder,15.7,55.7,49.1,,15.7,,207.5,25,10.3
+fixColdC,6,high,SMG to SR,shoulder,shoulder,,,,,98.6,,198.4,24,10.3
+fixColdC,6,high,SR from third,shoulder,scope,,,105.8,74.1,15.5,74.1,314.1,38,10.3
+fixColdC,6,high,third to first,shoulder,first,,,14.5,,4.6,89.7,89.7,11,10.2
+fixColdC,6,high,SR from first,first,scope,,,114.0,81.8,114.0,324.0,324.0,39,10.4
+fixColdC,7,low,AR aim,first,first,,,13.8,,,,189.9,23,10.2
+fixColdC,7,low,AR to SMG,first,first,,,,,7.0,,191.0,23,10.1
+fixColdC,7,low,first to third,first,shoulder,,,13.2,,13.2,106.5,106.5,13,9.9
+fixColdC,7,low,swap shoulder,shoulder,shoulder,16.0,57.5,49.2,,16.0,,207.5,25,9.9
+fixColdC,7,low,SMG to SR,shoulder,shoulder,,,,,156.5,,204.9,25,10.1
+fixColdC,7,low,SR from third,shoulder,scope,,,124.4,90.8,24.1,90.8,332.5,40,9.9
+fixColdC,7,low,third to first,shoulder,first,,,15.4,,6.8,99,99,12,10.3
+fixColdC,7,low,SR from first,first,scope,,,107.2,82.2,107.2,313.9,313.9,38,10.3
+fixColdC,8,low,AR aim,first,first,,,14.8,,,,189.9,23,9.8
+fixColdC,8,low,AR to SMG,first,first,,,,,7.5,,199.5,24,10.4
+fixColdC,8,low,first to third,first,shoulder,,,15.0,,15.0,106.6,106.6,13,10.3
+fixColdC,8,low,swap shoulder,shoulder,shoulder,14.9,57.4,49.2,,14.9,,205.9,25,10.4
+fixColdC,8,low,SMG to SR,shoulder,shoulder,,,,,40.3,,200.4,24,10.4
+fixColdC,8,low,SR from third,shoulder,scope,,,108.9,74.6,16.3,74.6,317.3,38,10.3
+fixColdC,8,low,third to first,shoulder,first,,,14.7,,6.2,89.6,89.6,11,9.1
+fixColdC,8,low,SR from first,first,scope,,,104.8,80.4,104.8,322.1,322.1,38,18.2
+fixColdC,9,low,AR aim,first,first,,,22.4,,,,206.2,25,10.3
+fixColdC,9,low,AR to SMG,first,first,,,,,7.7,,199.3,24,10.3
+fixColdC,9,low,first to third,first,shoulder,,,15.1,,15.1,107.5,107.5,13,10.2
+fixColdC,9,low,swap shoulder,shoulder,shoulder,14.6,56.4,47.3,,14.6,,206.5,25,10.2
+fixColdC,9,low,SMG to SR,shoulder,shoulder,,,,,,,199.9,24,10.3
+fixColdC,9,low,SR from third,shoulder,scope,,,107.6,82.8,16.2,82.8,315.9,38,10.3
+fixColdC,9,low,third to first,shoulder,first,,,14.1,,7.0,88.9,88.9,11,10.1
+fixColdC,9,low,SR from first,first,scope,,,115.3,83.7,115.3,324.5,324.5,39,10.2

@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="785" viewBox="0 0 1260 785" role="img" aria-labelledby="title desc">
+<title id="title">潮汐禁区 · 27 轮首枪</title>
+<desc id="desc">逐轮比较按下开火后收到回执和 GPU 绘制确认的时间，单位毫秒。测量不含物理设备与显示器延迟。</desc>
+<rect width="1260" height="785" fill="#f8faf9"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#12353b">
+<rect x="0" y="0" width="1260" height="7" fill="#007771" />
+<text x="46" y="49" font-weight="600" font-size="17" fill="#356064" text-anchor="start">潮汐禁区   /   正式站  fa96d28   /   2027-01-01 UTC</text>
+<text x="46" y="101" font-weight="700" font-size="33" fill="#17343d" text-anchor="start">三组新配置，逐轮查看首枪响应</text>
+<text x="46" y="138" font-weight="400" font-size="17" fill="#466469" text-anchor="start">Mac mini M4  ·  Chrome 159 有界面  ·  Metal  ·  1920 × 1080 @ 120 Hz  ·  系统锁屏，页面可见且持焦</text>
+<text x="45" y="195" font-weight="400" font-size="15" fill="#537077" text-anchor="start">毫秒</text>
+<rect x="799" y="180" width="14" height="14" fill="#007771" />
+<text x="823" y="194" font-weight="400" font-size="16" fill="#17343d" text-anchor="start">首枪回执</text>
+<rect x="935" y="180" width="14" height="14" fill="#A24517" />
+<text x="959" y="194" font-weight="400" font-size="16" fill="#17343d" text-anchor="start">首枪绘制确认</text>
+<rect x="1107" y="180" width="14" height="14" fill="#315184" />
+<text x="1131" y="194" font-weight="400" font-size="16" fill="#17343d" text-anchor="start">其余五枪峰值</text>
+<path d="M88 518.0 L1219 518.0" stroke="#cfdddc" stroke-width="1" fill="none"/>
+<text x="71" y="524.0" font-weight="400" font-size="15" fill="#5a7477" text-anchor="end">0</text>
+<path d="M88 443.5 L1219 443.5" stroke="#cfdddc" stroke-width="1" fill="none"/>
+<text x="71" y="449.5" font-weight="400" font-size="15" fill="#5a7477" text-anchor="end">10</text>
+<path d="M88 369.0 L1219 369.0" stroke="#cfdddc" stroke-width="1" fill="none"/>
+<text x="71" y="375.0" font-weight="400" font-size="15" fill="#5a7477" text-anchor="end">20</text>
+<path d="M88 294.5 L1219 294.5" stroke="#cfdddc" stroke-width="1" fill="none"/>
+<text x="71" y="300.5" font-weight="400" font-size="15" fill="#5a7477" text-anchor="end">30</text>
+<path d="M88 220.0 L1219 220.0" stroke="#cfdddc" stroke-width="1" fill="none"/>
+<text x="71" y="226.0" font-weight="400" font-size="15" fill="#5a7477" text-anchor="end">40</text>
+<rect x="91" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="149" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">自动</text>
+<g><title>配置 A 第 1 轮 · 首枪回执 9.8 ms</title>
+<rect x="95.4" y="444.99" width="7.2" height="73.01" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 1 轮 · 首枪绘制确认 27.2 ms</title>
+<rect x="104.4" y="315.36" width="7.2" height="202.64" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 1 轮 · 其余五枪绘制峰值 18.4 ms</title>
+<rect x="113.4" y="380.92" width="7.2" height="137.08" fill="#315184" rx="2"/>
+</g>
+<text x="108" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">1</text>
+<g><title>配置 A 第 2 轮 · 首枪回执 5.9 ms</title>
+<rect x="136.4" y="474.05" width="7.2" height="43.95" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 2 轮 · 首枪绘制确认 17.3 ms</title>
+<rect x="145.4" y="389.12" width="7.2" height="128.88" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 2 轮 · 其余五枪绘制峰值 19.1 ms</title>
+<rect x="154.4" y="375.7" width="7.2" height="142.3" fill="#315184" rx="2"/>
+</g>
+<text x="149" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">2</text>
+<g><title>配置 A 第 3 轮 · 首枪回执 8.9 ms</title>
+<rect x="177.4" y="451.69" width="7.2" height="66.31" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 3 轮 · 首枪绘制确认 17.0 ms</title>
+<rect x="186.4" y="391.35" width="7.2" height="126.65" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 3 轮 · 其余五枪绘制峰值 18.3 ms</title>
+<rect x="195.4" y="381.66" width="7.2" height="136.34" fill="#315184" rx="2"/>
+</g>
+<text x="190" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">3</text>
+<rect x="214" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="272" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">精细</text>
+<g><title>配置 A 第 4 轮 · 首枪回执 7.8 ms</title>
+<rect x="218.4" y="459.89" width="7.2" height="58.11" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 4 轮 · 首枪绘制确认 16.6 ms</title>
+<rect x="227.4" y="394.33" width="7.2" height="123.67" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 4 轮 · 其余五枪绘制峰值 21.0 ms</title>
+<rect x="236.4" y="361.55" width="7.2" height="156.45" fill="#315184" rx="2"/>
+</g>
+<text x="231" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">4</text>
+<text x="272" y="620" font-weight="650" font-size="20" fill="#17343d" text-anchor="middle">配置 A</text>
+<g><title>配置 A 第 5 轮 · 首枪回执 9.1 ms</title>
+<rect x="259.4" y="450.21" width="7.2" height="67.79" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 5 轮 · 首枪绘制确认 17.5 ms</title>
+<rect x="268.4" y="387.62" width="7.2" height="130.38" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 5 轮 · 其余五枪绘制峰值 20.0 ms</title>
+<rect x="277.4" y="369.0" width="7.2" height="149.0" fill="#315184" rx="2"/>
+</g>
+<text x="272" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">5</text>
+<g><title>配置 A 第 6 轮 · 首枪回执 8.9 ms</title>
+<rect x="300.4" y="451.69" width="7.2" height="66.31" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 6 轮 · 首枪绘制确认 16.8 ms</title>
+<rect x="309.4" y="392.84" width="7.2" height="125.16" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 6 轮 · 其余五枪绘制峰值 19.1 ms</title>
+<rect x="318.4" y="375.7" width="7.2" height="142.3" fill="#315184" rx="2"/>
+</g>
+<text x="313" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">6</text>
+<rect x="337" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="395" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">节能</text>
+<g><title>配置 A 第 7 轮 · 首枪回执 8.9 ms</title>
+<rect x="341.4" y="451.69" width="7.2" height="66.31" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 7 轮 · 首枪绘制确认 21.5 ms</title>
+<rect x="350.4" y="357.82" width="7.2" height="160.18" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 7 轮 · 其余五枪绘制峰值 13.1 ms</title>
+<rect x="359.4" y="420.4" width="7.2" height="97.6" fill="#315184" rx="2"/>
+</g>
+<text x="354" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">7</text>
+<g><title>配置 A 第 8 轮 · 首枪回执 9.6 ms</title>
+<rect x="382.4" y="446.48" width="7.2" height="71.52" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 8 轮 · 首枪绘制确认 14.5 ms</title>
+<rect x="391.4" y="409.98" width="7.2" height="108.02" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 8 轮 · 其余五枪绘制峰值 13.7 ms</title>
+<rect x="400.4" y="415.94" width="7.2" height="102.06" fill="#315184" rx="2"/>
+</g>
+<text x="395" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">8</text>
+<g><title>配置 A 第 9 轮 · 首枪回执 6.7 ms</title>
+<rect x="423.4" y="468.08" width="7.2" height="49.92" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 A 第 9 轮 · 首枪绘制确认 11.5 ms</title>
+<rect x="432.4" y="432.32" width="7.2" height="85.68" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 A 第 9 轮 · 其余五枪绘制峰值 12.9 ms</title>
+<rect x="441.4" y="421.89" width="7.2" height="96.11" fill="#315184" rx="2"/>
+</g>
+<text x="436" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">9</text>
+<path d="M463 211 L463 625" stroke="#839c9e" stroke-width="1.5" fill="none"/>
+<rect x="470" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="528" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">自动</text>
+<g><title>配置 B 第 1 轮 · 首枪回执 9.8 ms</title>
+<rect x="474.4" y="444.99" width="7.2" height="73.01" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 1 轮 · 首枪绘制确认 23.0 ms</title>
+<rect x="483.4" y="346.65" width="7.2" height="171.35" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 1 轮 · 其余五枪绘制峰值 18.8 ms</title>
+<rect x="492.4" y="377.94" width="7.2" height="140.06" fill="#315184" rx="2"/>
+</g>
+<text x="487" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">1</text>
+<g><title>配置 B 第 2 轮 · 首枪回执 9.6 ms</title>
+<rect x="515.4" y="446.48" width="7.2" height="71.52" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 2 轮 · 首枪绘制确认 16.5 ms</title>
+<rect x="524.4" y="395.07" width="7.2" height="122.93" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 2 轮 · 其余五枪绘制峰值 19.8 ms</title>
+<rect x="533.4" y="370.49" width="7.2" height="147.51" fill="#315184" rx="2"/>
+</g>
+<text x="528" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">2</text>
+<g><title>配置 B 第 3 轮 · 首枪回执 8.4 ms</title>
+<rect x="556.4" y="455.42" width="7.2" height="62.58" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 3 轮 · 首枪绘制确认 20.8 ms</title>
+<rect x="565.4" y="363.04" width="7.2" height="154.96" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 3 轮 · 其余五枪绘制峰值 26.0 ms</title>
+<rect x="574.4" y="324.3" width="7.2" height="193.7" fill="#315184" rx="2"/>
+</g>
+<text x="569" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">3</text>
+<rect x="593" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="651" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">精细</text>
+<g><title>配置 B 第 4 轮 · 首枪回执 9.2 ms</title>
+<rect x="597.4" y="449.46" width="7.2" height="68.54" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 4 轮 · 首枪绘制确认 17.5 ms</title>
+<rect x="606.4" y="387.62" width="7.2" height="130.38" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 4 轮 · 其余五枪绘制峰值 17.4 ms</title>
+<rect x="615.4" y="388.37" width="7.2" height="129.63" fill="#315184" rx="2"/>
+</g>
+<text x="610" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">4</text>
+<text x="651" y="620" font-weight="650" font-size="20" fill="#17343d" text-anchor="middle">配置 B</text>
+<g><title>配置 B 第 5 轮 · 首枪回执 8.9 ms</title>
+<rect x="638.4" y="451.69" width="7.2" height="66.31" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 5 轮 · 首枪绘制确认 17.2 ms</title>
+<rect x="647.4" y="389.86" width="7.2" height="128.14" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 5 轮 · 其余五枪绘制峰值 17.1 ms</title>
+<rect x="656.4" y="390.61" width="7.2" height="127.39" fill="#315184" rx="2"/>
+</g>
+<text x="651" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">5</text>
+<g><title>配置 B 第 6 轮 · 首枪回执 8.6 ms</title>
+<rect x="679.4" y="453.93" width="7.2" height="64.07" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 6 轮 · 首枪绘制确认 16.9 ms</title>
+<rect x="688.4" y="392.1" width="7.2" height="125.9" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 6 轮 · 其余五枪绘制峰值 17.5 ms</title>
+<rect x="697.4" y="387.62" width="7.2" height="130.38" fill="#315184" rx="2"/>
+</g>
+<text x="692" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">6</text>
+<rect x="716" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="774" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">节能</text>
+<g><title>配置 B 第 7 轮 · 首枪回执 8.8 ms</title>
+<rect x="720.4" y="452.44" width="7.2" height="65.56" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 7 轮 · 首枪绘制确认 13.2 ms</title>
+<rect x="729.4" y="419.66" width="7.2" height="98.34" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 7 轮 · 其余五枪绘制峰值 17.5 ms</title>
+<rect x="738.4" y="387.62" width="7.2" height="130.38" fill="#315184" rx="2"/>
+</g>
+<text x="733" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">7</text>
+<g><title>配置 B 第 8 轮 · 首枪回执 10.5 ms</title>
+<rect x="761.4" y="439.77" width="7.2" height="78.23" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 8 轮 · 首枪绘制确认 20.4 ms</title>
+<rect x="770.4" y="366.02" width="7.2" height="151.98" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 8 轮 · 其余五枪绘制峰值 14.1 ms</title>
+<rect x="779.4" y="412.95" width="7.2" height="105.05" fill="#315184" rx="2"/>
+</g>
+<text x="774" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">8</text>
+<g><title>配置 B 第 9 轮 · 首枪回执 8.6 ms</title>
+<rect x="802.4" y="453.93" width="7.2" height="64.07" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 B 第 9 轮 · 首枪绘制确认 13.0 ms</title>
+<rect x="811.4" y="421.15" width="7.2" height="96.85" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 B 第 9 轮 · 其余五枪绘制峰值 12.9 ms</title>
+<rect x="820.4" y="421.89" width="7.2" height="96.11" fill="#315184" rx="2"/>
+</g>
+<text x="815" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">9</text>
+<path d="M842 211 L842 625" stroke="#839c9e" stroke-width="1.5" fill="none"/>
+<rect x="849" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="907" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">自动</text>
+<g><title>配置 C 第 1 轮 · 首枪回执 9.6 ms</title>
+<rect x="853.4" y="446.48" width="7.2" height="71.52" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 1 轮 · 首枪绘制确认 22.2 ms</title>
+<rect x="862.4" y="352.61" width="7.2" height="165.39" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 1 轮 · 其余五枪绘制峰值 33.3 ms</title>
+<rect x="871.4" y="269.92" width="7.2" height="248.08" fill="#315184" rx="2"/>
+</g>
+<text x="866" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">1</text>
+<g><title>配置 C 第 2 轮 · 首枪回执 7.6 ms</title>
+<rect x="894.4" y="461.38" width="7.2" height="56.62" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 2 轮 · 首枪绘制确认 15.7 ms</title>
+<rect x="903.4" y="401.04" width="7.2" height="116.96" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 2 轮 · 其余五枪绘制峰值 17.1 ms</title>
+<rect x="912.4" y="390.61" width="7.2" height="127.39" fill="#315184" rx="2"/>
+</g>
+<text x="907" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">2</text>
+<g><title>配置 C 第 3 轮 · 首枪回执 9.0 ms</title>
+<rect x="935.4" y="450.95" width="7.2" height="67.05" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 3 轮 · 首枪绘制确认 17.5 ms</title>
+<rect x="944.4" y="387.62" width="7.2" height="130.38" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 3 轮 · 其余五枪绘制峰值 20.2 ms</title>
+<rect x="953.4" y="367.51" width="7.2" height="150.49" fill="#315184" rx="2"/>
+</g>
+<text x="948" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">3</text>
+<rect x="972" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="1030" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">精细</text>
+<g><title>配置 C 第 4 轮 · 首枪回执 7.6 ms</title>
+<rect x="976.4" y="461.38" width="7.2" height="56.62" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 4 轮 · 首枪绘制确认 16.9 ms</title>
+<rect x="985.4" y="392.1" width="7.2" height="125.9" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 4 轮 · 其余五枪绘制峰值 19.3 ms</title>
+<rect x="994.4" y="374.21" width="7.2" height="143.79" fill="#315184" rx="2"/>
+</g>
+<text x="989" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">4</text>
+<text x="1030" y="620" font-weight="650" font-size="20" fill="#17343d" text-anchor="middle">配置 C</text>
+<g><title>配置 C 第 5 轮 · 首枪回执 7.2 ms</title>
+<rect x="1017.4" y="464.36" width="7.2" height="53.64" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 5 轮 · 首枪绘制确认 15.8 ms</title>
+<rect x="1026.4" y="400.29" width="7.2" height="117.71" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 5 轮 · 其余五枪绘制峰值 18.6 ms</title>
+<rect x="1035.4" y="379.43" width="7.2" height="138.57" fill="#315184" rx="2"/>
+</g>
+<text x="1030" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">5</text>
+<g><title>配置 C 第 6 轮 · 首枪回执 8.2 ms</title>
+<rect x="1058.4" y="456.91" width="7.2" height="61.09" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 6 轮 · 首枪绘制确认 17.9 ms</title>
+<rect x="1067.4" y="384.64" width="7.2" height="133.36" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 6 轮 · 其余五枪绘制峰值 21.1 ms</title>
+<rect x="1076.4" y="360.81" width="7.2" height="157.19" fill="#315184" rx="2"/>
+</g>
+<text x="1071" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">6</text>
+<rect x="1095" y="559" width="116" height="31" fill="#e4eeeb" rx="5"/>
+<text x="1153" y="581" font-weight="400" font-size="16" fill="#17343d" text-anchor="middle">节能</text>
+<g><title>配置 C 第 7 轮 · 首枪回执 9.3 ms</title>
+<rect x="1099.4" y="448.72" width="7.2" height="69.28" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 7 轮 · 首枪绘制确认 13.9 ms</title>
+<rect x="1108.4" y="414.44" width="7.2" height="103.56" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 7 轮 · 其余五枪绘制峰值 18.9 ms</title>
+<rect x="1117.4" y="377.19" width="7.2" height="140.81" fill="#315184" rx="2"/>
+</g>
+<text x="1112" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">7</text>
+<g><title>配置 C 第 8 轮 · 首枪回执 6.8 ms</title>
+<rect x="1140.4" y="467.34" width="7.2" height="50.66" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 8 轮 · 首枪绘制确认 11.1 ms</title>
+<rect x="1149.4" y="435.31" width="7.2" height="82.69" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 8 轮 · 其余五枪绘制峰值 14.8 ms</title>
+<rect x="1158.4" y="407.74" width="7.2" height="110.26" fill="#315184" rx="2"/>
+</g>
+<text x="1153" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">8</text>
+<g><title>配置 C 第 9 轮 · 首枪回执 8.4 ms</title>
+<rect x="1181.4" y="455.42" width="7.2" height="62.58" fill="#007771" rx="2"/>
+</g>
+<g><title>配置 C 第 9 轮 · 首枪绘制确认 12.7 ms</title>
+<rect x="1190.4" y="423.38" width="7.2" height="94.62" fill="#A24517" rx="2"/>
+</g>
+<g><title>配置 C 第 9 轮 · 其余五枪绘制峰值 14.3 ms</title>
+<rect x="1199.4" y="411.46" width="7.2" height="106.54" fill="#315184" rx="2"/>
+</g>
+<text x="1194" y="543" font-weight="400" font-size="14" fill="#597070" text-anchor="middle">9</text>
+<path d="M45 649 L1218 649" stroke="#95acab" stroke-width="1" fill="none"/>
+<text x="46" y="688" font-weight="600" font-size="20" fill="#17343d" text-anchor="start">27 次首枪中，回执最长 10.5 毫秒，绘制确认最长 27.2 毫秒。全程 162 枪的绘制确认最长 33.3 毫秒。</text>
+<text x="46" y="729" font-weight="400" font-size="17" fill="#496168" text-anchor="start">间隔按场景更新计。每组先从大厅进入普通局，随后在同一标签页完成九轮试射。</text>
+<text x="46" y="758" font-weight="400" font-size="17" fill="#496168" text-anchor="start">计时从游戏收到输入开始。绘制确认包含 GPU 查询等待，无法代表实体设备到屏幕出光的延迟。</text>
+</g>
+</svg>

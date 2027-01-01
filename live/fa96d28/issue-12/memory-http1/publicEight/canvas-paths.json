@@ -1,0 +1,962 @@
+{
+  "counts": {
+    "object WebGL2RenderingContext (prototype) / (file)": 1,
+    "object WebGLProgram (prototype) / (file)": 1,
+    "object HTMLCanvasElement (internal cache) / (file)": 2,
+    "object CanvasRenderingContext2D (internal cache) / (file)": 1,
+    "object OffscreenCanvasRenderingContext2D": 1,
+    "object OffscreenCanvasRenderingContext2D (prototype) / (file)": 1,
+    "object CanvasPattern": 1,
+    "object CanvasPattern (prototype) / (file)": 1,
+    "object CanvasGradient (prototype) / (file)": 1,
+    "object WebGLContextEvent (internal cache) / (file)": 1,
+    "object WebGLContextEvent (prototype) / (file)": 1,
+    "object WebGLLoseContext (internal cache) / (file)": 1,
+    "object WebGLLoseContext (prototype) / (file)": 1,
+    "object OffscreenCanvas (internal cache) / (file)": 1,
+    "object OffscreenCanvas (prototype) / (file)": 1,
+    "object OffscreenCanvasRenderingContext2D (internal cache) / (file)": 1,
+    "object CanvasPattern (internal cache) / (file)": 1,
+    "object WebGL2RenderingContext (internal cache) / (file)": 1,
+    "object CanvasGradient (internal cache) / (file)": 1,
+    "object WebGLProgram (internal cache) / (file)": 1,
+    "object HTMLCanvasElement (prototype) / (file)": 2,
+    "object HTMLCanvasElement": 3,
+    "native <canvas id=\"chart\" width=\"560\" height=\"208\">": 1,
+    "object CanvasRenderingContext2D": 1,
+    "object CanvasRenderingContext2D (prototype) / (file)": 1,
+    "native CanvasRenderingContext2D": 1,
+    "object WebGLContextEvent": 1,
+    "object WebGLLoseContext": 1,
+    "object WebGL2RenderingContext": 1,
+    "object WebGLProgram": 1,
+    "object CanvasGradient": 1,
+    "object WebGLRenderingContext": 1,
+    "native blink::DisallowNewWrapper<blink::BasicHeapHashSet<blink::internal::HeapCollect": 1,
+    "native blink::CanvasResourceTracker": 1,
+    "native blink::HeapHashTableBacking<blink::HashTable<cppgc::internal::BasicMember<blin": 2,
+    "native blink::(anonymous namespace)::OffscreenCanvasRegistry": 1,
+    "native blink::LayoutHTMLCanvas": 1,
+    "native blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::CanvasRenderingCo": 1,
+    "native blink::CanvasRenderingContext2DState": 1,
+    "native blink::CanvasFontCache": 1
+  },
+  "summaries": [
+    {
+      "skip": false,
+      "items": [
+        {
+          "name": "HTMLCanvasElement (internal cache) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:10"
+            ],
+            [
+              "(Global handles)",
+              "internal",
+              "482 / V8PerContextData::context_"
+            ],
+            [
+              "system / NativeContext / (file)",
+              "internal",
+              "fast_template_instantiations_cache"
+            ],
+            [
+              "",
+              "internal",
+              "841"
+            ]
+          ],
+          "incoming": [
+            [
+              "",
+              "internal",
+              "841"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement (internal cache) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": false,
+          "path": [],
+          "incoming": [
+            [
+              "",
+              "internal",
+              "121 / part of key (system / ObjectTemplateInfo @211753)"
+            ],
+            [
+              "system / ObjectTemplateInfo",
+              "internal",
+              "1 / part of key (system / ObjectTemplateInfo @211753) -"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement (prototype) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:10"
+            ],
+            [
+              "(Global handles)",
+              "internal",
+              "482 / V8PerContextData::context_"
+            ],
+            [
+              "system / NativeContext / (file)",
+              "internal",
+              "fast_template_instantiations_cache"
+            ],
+            [
+              "",
+              "internal",
+              "828"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "prototype"
+            ]
+          ],
+          "incoming": [
+            [
+              "HTMLCanvasElement",
+              "property",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement (internal cache) / (file)",
+              "property",
+              "__proto__"
+            ],
+            [
+              "system / Map",
+              "internal",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ],
+            [
+              "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+              "property",
+              "__proto__"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::BodyStreamBuffer::BodyStreamBuffer(PassKey, Scri"
+            ],
+            [
+              "blink::BodyStreamBuffer",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:40"
+            ]
+          ],
+          "incoming": [
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:40"
+            ]
+          ]
+        },
+        {
+          "name": "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+          "kind": "native",
+          "detached": 1,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:10"
+            ],
+            [
+              "(Global handles)",
+              "internal",
+              "44 / DevTools console"
+            ],
+            [
+              "InjectedScript",
+              "property",
+              "document"
+            ],
+            [
+              "HTMLDocument",
+              "internal",
+              "cppgc_object"
+            ],
+            [
+              "HTMLDocument",
+              "element",
+              "element:62"
+            ],
+            [
+              "blink::TreeOrderedMap",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<blink::AtomicString, blink::KeyVa",
+              "element",
+              "element:6"
+            ],
+            [
+              "blink::TreeOrderedMap::MapEntry",
+              "element",
+              "element:1"
+            ]
+          ],
+          "incoming": [
+            [
+              "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+              "element",
+              "element:14"
+            ],
+            [
+              "CanvasRenderingContext2D",
+              "element",
+              "element:7"
+            ],
+            [
+              "HTMLCanvasElement",
+              "internal",
+              "cppgc_object"
+            ],
+            [
+              "blink::TreeOrderedMap::MapEntry",
+              "element",
+              "element:1"
+            ],
+            [
+              "Text",
+              "element",
+              "element:4"
+            ],
+            [
+              "Text",
+              "element",
+              "element:3"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement (prototype) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:10"
+            ],
+            [
+              "(Global handles)",
+              "internal",
+              "46 / DevTools console"
+            ],
+            [
+              "UtilityScript",
+              "property",
+              "global"
+            ],
+            [
+              "Window / (file)",
+              "element",
+              "element:21"
+            ],
+            [
+              "blink::LocalWindowProxyManager",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<int, blink::KeyValuePair<int, cpp",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::LocalWindowProxy",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:8"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ]
+          ],
+          "incoming": [
+            [
+              "HTMLCanvasElement",
+              "property",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement (internal cache) / (file)",
+              "property",
+              "__proto__"
+            ],
+            [
+              "system / Map",
+              "internal",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:10"
+            ],
+            [
+              "(Global handles)",
+              "internal",
+              "46 / DevTools console"
+            ],
+            [
+              "UtilityScript",
+              "property",
+              "global"
+            ],
+            [
+              "Window / (file)",
+              "element",
+              "element:21"
+            ],
+            [
+              "blink::LocalWindowProxyManager",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<int, blink::KeyValuePair<int, cpp",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::LocalWindowProxy",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:8"
+            ]
+          ],
+          "incoming": [
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:8"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement",
+          "kind": "object",
+          "detached": 0,
+          "reachable": false,
+          "path": [],
+          "incoming": [
+            [
+              "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+              "internal",
+              "part of key -> value pair in ephemeron table"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skip": true,
+      "items": [
+        {
+          "name": "HTMLCanvasElement (internal cache) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::AudioContext::AudioContext(LocalDOMWindow &, con"
+            ],
+            [
+              "AudioContext",
+              "property",
+              "__proto__"
+            ],
+            [
+              "AudioContext (prototype) / (file)",
+              "property",
+              "close"
+            ],
+            [
+              "close",
+              "internal",
+              "context"
+            ],
+            [
+              "system / NativeContext / (file)",
+              "internal",
+              "fast_template_instantiations_cache"
+            ],
+            [
+              "",
+              "internal",
+              "841"
+            ]
+          ],
+          "incoming": [
+            [
+              "",
+              "internal",
+              "841"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement (internal cache) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": false,
+          "path": [],
+          "incoming": [
+            [
+              "",
+              "internal",
+              "121 / part of key (system / ObjectTemplateInfo @211753)"
+            ],
+            [
+              "system / ObjectTemplateInfo",
+              "internal",
+              "1 / part of key (system / ObjectTemplateInfo @211753) -"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement (prototype) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::BodyStreamBuffer::BodyStreamBuffer(PassKey, Scri"
+            ],
+            [
+              "blink::BodyStreamBuffer",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:40"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ]
+          ],
+          "incoming": [
+            [
+              "HTMLCanvasElement",
+              "property",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement (internal cache) / (file)",
+              "property",
+              "__proto__"
+            ],
+            [
+              "system / Map",
+              "internal",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ],
+            [
+              "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+              "property",
+              "__proto__"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::BodyStreamBuffer::BodyStreamBuffer(PassKey, Scri"
+            ],
+            [
+              "blink::BodyStreamBuffer",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:40"
+            ]
+          ],
+          "incoming": [
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:40"
+            ]
+          ]
+        },
+        {
+          "name": "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+          "kind": "native",
+          "detached": 1,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::WebLocalFrameClient::WebLocalFrameClient()@../.."
+            ],
+            [
+              "blink::WebLocalFrameImpl",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::LocalFrame",
+              "element",
+              "element:12"
+            ],
+            [
+              "Window / (file)",
+              "element",
+              "element:5"
+            ],
+            [
+              "HTMLDocument",
+              "element",
+              "element:62"
+            ],
+            [
+              "blink::TreeOrderedMap",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<blink::AtomicString, blink::KeyVa",
+              "element",
+              "element:6"
+            ],
+            [
+              "blink::TreeOrderedMap::MapEntry",
+              "element",
+              "element:1"
+            ]
+          ],
+          "incoming": [
+            [
+              "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+              "element",
+              "element:14"
+            ],
+            [
+              "CanvasRenderingContext2D",
+              "element",
+              "element:7"
+            ],
+            [
+              "HTMLCanvasElement",
+              "internal",
+              "cppgc_object"
+            ],
+            [
+              "blink::TreeOrderedMap::MapEntry",
+              "element",
+              "element:1"
+            ],
+            [
+              "Text",
+              "element",
+              "element:4"
+            ],
+            [
+              "Text",
+              "element",
+              "element:3"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement (prototype) / (file)",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::WebLocalFrameClient::WebLocalFrameClient()@../.."
+            ],
+            [
+              "blink::WebLocalFrameImpl",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::LocalFrame",
+              "element",
+              "element:25"
+            ],
+            [
+              "blink::LocalWindowProxyManager",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<int, blink::KeyValuePair<int, cpp",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::LocalWindowProxy",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:8"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ]
+          ],
+          "incoming": [
+            [
+              "HTMLCanvasElement",
+              "property",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement (internal cache) / (file)",
+              "property",
+              "__proto__"
+            ],
+            [
+              "system / Map",
+              "internal",
+              "prototype"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ],
+            [
+              "HTMLCanvasElement",
+              "property",
+              "__proto__"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement",
+          "kind": "object",
+          "detached": 0,
+          "reachable": true,
+          "path": [
+            [
+              "",
+              "element",
+              "element:1"
+            ],
+            [
+              "(GC roots)",
+              "element",
+              "element:28"
+            ],
+            [
+              "C++ Persistent roots",
+              "internal",
+              "blink::WebLocalFrameClient::WebLocalFrameClient()@../.."
+            ],
+            [
+              "blink::WebLocalFrameImpl",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::LocalFrame",
+              "element",
+              "element:25"
+            ],
+            [
+              "blink::LocalWindowProxyManager",
+              "element",
+              "element:3"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<int, blink::KeyValuePair<int, cpp",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::LocalWindowProxy",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::ScriptStateImpl",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::V8PerContextData",
+              "element",
+              "element:1"
+            ],
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:8"
+            ]
+          ],
+          "incoming": [
+            [
+              "blink::HeapHashTableBacking<blink::HashTable<const blink::WrapperTypeInfo *, b",
+              "element",
+              "element:8"
+            ]
+          ]
+        },
+        {
+          "name": "HTMLCanvasElement",
+          "kind": "object",
+          "detached": 0,
+          "reachable": false,
+          "path": [],
+          "incoming": [
+            [
+              "<canvas id=\"chart\" width=\"560\" height=\"208\">",
+              "internal",
+              "part of key -> value pair in ephemeron table"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

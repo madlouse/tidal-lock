@@ -1,0 +1,8 @@
+﻿tag,build,n,roots,heap_before_dom,via_dispose,from4,end,delta,listeners_from4,listeners_end,max_increase,entry_p50_ms,entry_p95_ms,errors,accepted
+publicTwelve,published,12,12,,,263,271,8,43,43,0,963.5,2337,0,False
+publicEight,published,8,8,8,8,263,267,4,43,43,0,999.5,2507,0,False
+baseTwelve,exact,12,12,,,263,271,8,43,43,0,896.5,1524,0,False
+togetherTwelve,together,12,0,,,259,259,0,43,43,0,925.0,1305,0,True
+togetherEight,together,8,0,0,0,259,259,0,43,43,0,901.0,1372,0,True
+baseEight,exact,8,8,8,8,263,267,4,43,43,0,886.5,1348,0,False
+togetherLong,together,72,0,,,262,262,0,43,43,0,893.0,1019,0,True

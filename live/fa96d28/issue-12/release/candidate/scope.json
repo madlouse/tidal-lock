@@ -1,0 +1,43 @@
+{
+ "where": "local candidate before merging. The revision and deployment are checked separately.",
+ "tree": "149772959ed456f1e58db87230e0ba1e8df221aa",
+ "artifacts": 59,
+ "tests": [
+  {
+   "tag": "chrome",
+   "passed": 52
+  },
+  {
+   "tag": "webkit",
+   "passed": 16
+  },
+  {
+   "tag": "routes-1",
+   "passed": 4
+  },
+  {
+   "tag": "routes-2",
+   "passed": 4
+  },
+  {
+   "tag": "routes-3",
+   "passed": 4
+  },
+  {
+   "tag": "routes-4",
+   "passed": 4
+  },
+  {
+   "tag": "routes-5",
+   "passed": 4
+  },
+  {
+   "tag": "together-gun",
+   "passed": 58
+  },
+  {
+   "tag": "together-tests",
+   "passed": 294
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+﻿profile,quality,entered_ms,hz,p95_ms,max_ms,over100,shots,peak_ack_ms,peak_draw_ms
+liveC,auto,10389.7,120.063,10.2,11.8,0,6,11.2,22.7
+liveC,high,1355,120.076,10.2,15.2,0,6,9,17.3
+liveC,low,840,120.058,10.5,12.9,0,6,9.4,17.3

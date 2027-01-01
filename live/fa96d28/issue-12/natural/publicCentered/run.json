@@ -1,0 +1,343 @@
+{
+ "tree": "published",
+ "url": "https://tidal-lock.vercel.app/",
+ "name": "publicCentered",
+ "positionAfterEntry": [
+  900,
+  490
+ ],
+ "started": {
+  "time": "2027-01-01T18:30:51.816Z",
+  "lock": true,
+  "note": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+ },
+ "checks": [
+  {
+   "time": "2027-01-01T18:30:54.267Z",
+   "lock": true,
+   "note": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+   "time": "2027-01-01T18:31:54.231Z",
+   "lock": true,
+   "note": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  {
+   "time": "2027-01-01T18:32:58.786Z",
+   "lock": true,
+   "note": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+ ],
+ "cases": [
+  {
+   "number": 1,
+   "wallMs": 16858,
+   "level": "standard",
+   "view": "first",
+   "swap": false,
+   "shoot": true,
+   "initial": {
+    "loaded": true,
+    "camera": "first",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "撤离成功",
+   "value": 720,
+   "actual": 30,
+   "expected": 720
+  },
+  {
+   "number": 2,
+   "wallMs": 13691,
+   "level": "standard",
+   "view": "first",
+   "swap": false,
+   "shoot": false,
+   "initial": {
+    "loaded": true,
+    "camera": "first",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "撤离成功",
+   "value": 380,
+   "actual": 0,
+   "expected": 1100
+  },
+  {
+   "number": 3,
+   "wallMs": 15579,
+   "level": "lockdown",
+   "view": "first",
+   "swap": false,
+   "shoot": true,
+   "initial": {
+    "loaded": true,
+    "camera": "first",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "行动阵亡",
+   "value": 720,
+   "actual": 30,
+   "expected": 1100
+  },
+  {
+   "number": 4,
+   "wallMs": 8239,
+   "level": "lockdown",
+   "view": "first",
+   "swap": false,
+   "shoot": false,
+   "initial": {
+    "loaded": true,
+    "camera": "first",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "行动阵亡",
+   "value": 720,
+   "actual": 0,
+   "expected": 1100
+  },
+  {
+   "number": 5,
+   "wallMs": 16880,
+   "level": "scout",
+   "view": "first",
+   "swap": false,
+   "shoot": true,
+   "initial": {
+    "loaded": true,
+    "camera": "first",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "撤离成功",
+   "value": 720,
+   "actual": 30,
+   "expected": 1820
+  },
+  {
+   "number": 6,
+   "wallMs": 13828,
+   "level": "scout",
+   "view": "first",
+   "swap": false,
+   "shoot": false,
+   "initial": {
+    "loaded": true,
+    "camera": "first",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "撤离成功",
+   "value": 4680,
+   "actual": 0,
+   "expected": 6500
+  },
+  {
+   "number": 7,
+   "wallMs": 16901,
+   "level": "standard",
+   "view": "third",
+   "swap": true,
+   "shoot": true,
+   "initial": {
+    "loaded": true,
+    "camera": "shoulder",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "行动阵亡",
+   "value": 1660,
+   "actual": 30,
+   "expected": 6500
+  },
+  {
+   "number": 8,
+   "wallMs": 13197,
+   "level": "standard",
+   "view": "third",
+   "swap": false,
+   "shoot": false,
+   "initial": {
+    "loaded": true,
+    "camera": "shoulder",
+    "side": -1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "行动阵亡",
+   "value": 4680,
+   "actual": 0,
+   "expected": 6500
+  },
+  {
+   "number": 9,
+   "wallMs": 8498,
+   "level": "lockdown",
+   "view": "third",
+   "swap": true,
+   "shoot": true,
+   "initial": {
+    "loaded": true,
+    "camera": "shoulder",
+    "side": -1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "行动阵亡",
+   "value": 2030,
+   "actual": 30,
+   "expected": 6500
+  },
+  {
+   "number": 10,
+   "wallMs": 6365,
+   "level": "lockdown",
+   "view": "third",
+   "swap": false,
+   "shoot": false,
+   "initial": {
+    "loaded": true,
+    "camera": "shoulder",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "行动阵亡",
+   "value": 560,
+   "actual": 0,
+   "expected": 6500
+  },
+  {
+   "number": 11,
+   "wallMs": 16826,
+   "level": "scout",
+   "view": "third",
+   "swap": true,
+   "shoot": true,
+   "initial": {
+    "loaded": true,
+    "camera": "shoulder",
+    "side": 1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "撤离成功",
+   "value": 720,
+   "actual": 30,
+   "expected": 7220
+  },
+  {
+   "number": 12,
+   "wallMs": 13743,
+   "level": "scout",
+   "view": "third",
+   "swap": false,
+   "shoot": false,
+   "initial": {
+    "loaded": true,
+    "camera": "shoulder",
+    "side": -1,
+    "visible": true,
+    "focused": true,
+    "software": "false",
+    "auto": "auto",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "title": "撤离成功",
+   "value": 560,
+   "actual": 0,
+   "expected": 7780
+  }
+ ],
+ "errors": [],
+ "version": "159.0.8154.113",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+ "entry": "198ab94b451c9230429b7269db0f3b7c5b31b763c89ce7af6467f3f02b178c6e",
+ "end": {
+  "time": "2027-01-01T18:33:52.517Z",
+  "lock": true,
+  "note": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+ },
+ "passed": true
+}

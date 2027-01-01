@@ -1,0 +1,9 @@
+﻿action,n,side_ms_p95,side_ms_max,offhand_ms_p95,offhand_ms_max,fov_ms_p95,fov_ms_max,glass_ms_p95,glass_ms_max,offset_ms_p95,offset_ms_max,camera_label_ms_p95,camera_label_ms_max,state_ms_p95,state_ms_max,intervals_p95,intervals_max,peak_during_ms_p95,peak_during_ms_max
+AR aim,27,,,,,17.4,22.4,,,,,,,198.4,206.2,24,25,10.4,10.5
+AR to SMG,27,,,,,,,,,16.7,21.9,,,206.4,213.9,25,26,10.6,10.7
+first to third,27,,,,,17,17.9,,,17,17.9,108.2,108.6,108.2,108.6,13,13,10.5,10.5
+swap shoulder,27,16.3,16.4,63.9,64.9,49.9,50.1,,,16.3,16.4,,,207.8,208.4,25,25,10.4,10.4
+SMG to SR,27,,,,,,,,,197.3,197.3,,,206.3,207.3,25,25,10.4,10.5
+SR from third,27,,,,,125.5,125.7,92.1,92.4,25.3,26.2,92.4,99.6,333.9,334.0,40,40,10.8,11.1
+third to first,27,,,,,15.9,17.0,,,7.7,9.1,99,99.3,99,99.3,12,12,10.4,10.5
+SR from first,27,,,,,116.4,117.5,83.5,83.7,117.5,131.7,324.8,324.9,324.8,324.9,39,39,10.5,18.2

@@ -1,0 +1,4 @@
+﻿round,metric,start_ms,stop_ms,gap_ms,hud_ms,text,key,since_key_ms,started_during,call,overlapping_tasks
+82,scene,5543.0,5580.8,37.8,5488.1,通信兵呼援 · 进掩体打断  /  前方脚步,KeyW,4377.2,,call,
+82,scene,5599.6,5626.9,27.3,5580.8,通信兵呼援 · 进掩体打断  /  前方脚步,KeyW,4433.8,,call,
+115,scene,8195.6,8229,33.4,8169.5,前方狙击 · 找掩体  /  右侧脚步增援已出发 · 转移位置,KeyW,3881.0,,sent,

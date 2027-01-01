@@ -1,0 +1,28 @@
+{
+  "time": "2027-01-01T16:25:12.131764+00:00",
+  "hardware": [
+    "Model Name: Mac mini",
+    "Chip: Apple M4",
+    "Total Number of Cores: 10 (4 Performance and 6 Efficiency)",
+    "Memory: 16 GB",
+    "Chipset Model: Apple M4",
+    "Total Number of Cores: 10",
+    "Metal Support: Metal 4",
+    "Resolution: 1920 x 1080 (1080p FHD - Full High Definition)",
+    "UI Looks like: 1920 x 1080 @ 120.00Hz"
+  ],
+  "os": [
+    "ProductName:\t\tmacOS",
+    "ProductVersion:\t\t27.0.1",
+    "BuildVersion:\t\t26A434"
+  ],
+  "node": "v22.23.1",
+  "npm": "10.9.8",
+  "chrome": "159.0.8154.113",
+  "thermal": [
+    "Note: No thermal warning level has been recorded",
+    "Note: No performance warning level has been recorded",
+    "Note: No CPU power status has been recorded"
+  ],
+  "locked": true
+}

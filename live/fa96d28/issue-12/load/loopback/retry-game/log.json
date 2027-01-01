@@ -1,0 +1,199 @@
+{
+ "id": "retry-game",
+ "key": "/assets/game-aE9SSLIq.js",
+ "start": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:21:27.058Z"
+ },
+ "revision": "198ab94b451c9230429b7269db0f3b7c5b31b763c89ce7af6467f3f02b178c6e",
+ "events": [
+  {
+   "start": 328,
+   "path": "/index.html",
+   "status": 200,
+   "end": 328
+  },
+  {
+   "start": 336,
+   "path": "/title.ttf",
+   "status": 200,
+   "end": 336
+  },
+  {
+   "start": 339,
+   "path": "/assets/index-sKfW4WVh.js",
+   "status": 200,
+   "end": 339
+  },
+  {
+   "start": 340,
+   "path": "/assets/index-B05e85kY.css",
+   "status": 200,
+   "end": 340
+  },
+  {
+   "start": 340,
+   "path": "/port.webp",
+   "status": 200,
+   "end": 340
+  },
+  {
+   "start": 341,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 341
+  },
+  {
+   "start": 362,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 362
+  },
+  {
+   "start": 521,
+   "path": "/assets/game-aE9SSLIq.js",
+   "status": 503,
+   "end": 521
+  },
+  {
+   "start": 522,
+   "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+   "status": 200,
+   "end": 522
+  },
+  {
+   "start": 522,
+   "path": "/assets/models-BCVpc7-h.js",
+   "status": 200,
+   "end": 522
+  },
+  {
+   "start": 523,
+   "path": "/assets/game-ukF6xGd1.css",
+   "status": 200,
+   "end": 523
+  },
+  {
+   "start": 546,
+   "path": "/assets/game-aE9SSLIq.js",
+   "status": 200,
+   "end": 546
+  },
+  {
+   "start": 547,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 547
+  },
+  {
+   "start": 568,
+   "path": "/assets/lap-Ku8eWW4y.mp3",
+   "status": 200,
+   "end": 568
+  },
+  {
+   "start": 587,
+   "path": "/assets/rig-DnNT4czJ.glb",
+   "status": 200,
+   "end": 587
+  },
+  {
+   "start": 588,
+   "path": "/assets/field-VzjH4BKn.glb",
+   "status": 200,
+   "end": 588
+  },
+  {
+   "start": 588,
+   "path": "/assets/far-BfnqKLln.glb",
+   "status": 200,
+   "end": 588
+  },
+  {
+   "start": 589,
+   "path": "/assets/arms-DcFucqWQ.glb",
+   "status": 200,
+   "end": 589
+  },
+  {
+   "start": 590,
+   "path": "/assets/armsField-tKJSv4Ur.glb",
+   "status": 200,
+   "end": 590
+  },
+  {
+   "start": 591,
+   "path": "/assets/armsFar-BoZhes6W.glb",
+   "status": 200,
+   "end": 591
+  },
+  {
+   "start": 593,
+   "path": "/assets/render-OHREta7d.js",
+   "status": 200,
+   "end": 593
+  },
+  {
+   "start": 593,
+   "path": "/assets/effects-B6qadzC7.js",
+   "status": 200,
+   "end": 593
+  },
+  {
+   "start": 595,
+   "path": "/assets/three.core-CWszy6yG.js",
+   "status": 200,
+   "end": 595
+  },
+  {
+   "start": 596,
+   "path": "/assets/signal-ClS97jfI.js",
+   "status": 200,
+   "end": 596
+  },
+  {
+   "start": 596,
+   "path": "/assets/read--OwH-OvC.js",
+   "status": 200,
+   "end": 596
+  },
+  {
+   "start": 608,
+   "path": "/assets/bank-Cyw1R_yQ.webp",
+   "status": 200,
+   "end": 608
+  },
+  {
+   "start": 1473,
+   "path": "/mooring.webp",
+   "status": 200,
+   "end": 1473
+  }
+ ],
+ "states": [
+  {
+   "stage": "loaded",
+   "ms": 1014,
+   "visible": true,
+   "focus": true,
+   "dialog": "",
+   "count": "6 / 6",
+   "message": "等待画面就绪",
+   "buttons": [],
+   "playing": true
+  }
+ ],
+ "errors": [],
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+ "chrome": "159.0.8154.113",
+ "click": 373,
+ "enter": 1012,
+ "attempt": 1,
+ "home": true,
+ "end": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:21:28.574Z"
+ }
+}

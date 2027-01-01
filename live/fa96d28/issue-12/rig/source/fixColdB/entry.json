@@ -1,0 +1,17 @@
+{
+  "ms": 8732,
+  "dataset": {
+    "quality": "high",
+    "engine": "three.js r180",
+    "camera": "first",
+    "held": "ar",
+    "weapon": "ready",
+    "motion": "still",
+    "thread": "page",
+    "software": "false",
+    "compat": "false",
+    "requested": "auto",
+    "focus": true,
+    "visible": true
+  }
+}

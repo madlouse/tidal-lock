@@ -1,0 +1,4 @@
+﻿tag,build,n,roots,heap_before_dom,via_dispose,from4,end,delta,listeners_from4,listeners_end,max_increase,entry_p50_ms,entry_p95_ms,errors,accepted
+publicTwelve,published,12,0,,,259,259,0,43,43,0,1223.0,5967,0,True
+publicEight,published,8,0,0,0,259,259,0,43,43,0,2742.5,168696,0,True
+publicLong,published,72,0,,,262,262,0,43,43,0,1342.0,13062,0,True

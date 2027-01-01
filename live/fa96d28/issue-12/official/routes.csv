@@ -1,0 +1,23 @@
+﻿suite,begin_utc,finish_utc,test,size,elapsed,passed,pending,assertion,locator,timeout,screen
+j2,2027-01-01T19:30:14Z,2027-01-01T19:30:31Z,J2,1280×720,16.0s,True,,,,,
+j3,2027-01-01T19:30:31Z,2027-01-01T19:30:50Z,J3,1280×720,17.8s,True,,,,,
+routes,2027-01-01T18:35:00Z,2027-01-01T18:36:59Z,J1,1280×720,19.7s,False,装载港区与装备,Error: expect(locator).toHaveText(expected) failed,locator('#hp'),12000ms,routes/failure-J1-1280×720.png
+routes,2027-01-01T18:35:00Z,2027-01-01T18:36:59Z,J6,568×320,47.9s,False,装载港区与装备,Error: expect(locator).toHaveText(expected) failed,locator('#hp'),12000ms,routes/failure-J6-568×320.png
+routes,2027-01-01T18:35:00Z,2027-01-01T18:36:59Z,J6,844×390,30.5s,True,,,,,
+routes,2027-01-01T18:35:00Z,2027-01-01T18:36:59Z,J6,1180×820,18.2s,False,解析装备模型与天光,Error: expect(locator).toHaveText(expected) failed,locator('#hp'),12000ms,routes/failure-J6-1180×820.png
+routes2,2027-01-01T18:37:03Z,2027-01-01T18:39:04Z,J1,1280×720,32.4s,False,装载港区与装备,Error: expect(locator).toHaveText(expected) failed,locator('#hp'),12000ms,routes2/failure-J1-1280×720.png
+routes2,2027-01-01T18:37:03Z,2027-01-01T18:39:04Z,J6,568×320,21.0s,True,,,,,
+routes2,2027-01-01T18:37:03Z,2027-01-01T18:39:04Z,J6,844×390,39.3s,False,装载港区与装备,Error: expect(locator).toHaveText(expected) failed,locator('#hp'),12000ms,routes2/failure-J6-844×390.png
+routes2,2027-01-01T18:37:03Z,2027-01-01T18:39:04Z,J6,1180×820,26.1s,True,,,,,
+routes3,2027-01-01T18:40:17Z,2027-01-01T18:41:56Z,J1,1280×720,28.1s,True,,,,,
+routes3,2027-01-01T18:40:17Z,2027-01-01T18:41:56Z,J6,568×320,18.4s,True,,,,,
+routes3,2027-01-01T18:40:17Z,2027-01-01T18:41:56Z,J6,844×390,18.4s,True,,,,,
+routes3,2027-01-01T18:40:17Z,2027-01-01T18:41:56Z,J6,1180×820,33.1s,False,装载港区与装备,Error: expect(locator).toHaveText(expected) failed,locator('#hp'),12000ms,routes3/failure-J6-1180×820.png
+routes4,2027-01-01T19:28:40Z,2027-01-01T19:29:55Z,J1,1280×720,19.2s,True,,,,,
+routes4,2027-01-01T19:28:40Z,2027-01-01T19:29:55Z,J6,568×320,18.2s,True,,,,,
+routes4,2027-01-01T19:28:40Z,2027-01-01T19:29:55Z,J6,844×390,18.2s,True,,,,,
+routes4,2027-01-01T19:28:40Z,2027-01-01T19:29:55Z,J6,1180×820,19.2s,True,,,,,
+routes5,2027-01-01T19:39:17Z,2027-01-01T19:40:31Z,J1,1280×720,17.6s,True,,,,,
+routes5,2027-01-01T19:39:17Z,2027-01-01T19:40:31Z,J6,568×320,18.0s,True,,,,,
+routes5,2027-01-01T19:39:17Z,2027-01-01T19:40:31Z,J6,844×390,18.2s,True,,,,,
+routes5,2027-01-01T19:39:17Z,2027-01-01T19:40:31Z,J6,1180×820,19.1s,True,,,,,

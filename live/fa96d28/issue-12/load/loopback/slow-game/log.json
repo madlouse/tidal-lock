@@ -1,0 +1,226 @@
+{
+ "id": "slow-game",
+ "key": "/assets/game-aE9SSLIq.js",
+ "start": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:21:28.791Z"
+ },
+ "revision": "198ab94b451c9230429b7269db0f3b7c5b31b763c89ce7af6467f3f02b178c6e",
+ "events": [
+  {
+   "start": 334,
+   "path": "/index.html",
+   "status": 200,
+   "end": 334
+  },
+  {
+   "start": 340,
+   "path": "/title.ttf",
+   "status": 200,
+   "end": 340
+  },
+  {
+   "start": 342,
+   "path": "/assets/index-sKfW4WVh.js",
+   "status": 200,
+   "end": 342
+  },
+  {
+   "start": 343,
+   "path": "/assets/index-B05e85kY.css",
+   "status": 200,
+   "end": 343
+  },
+  {
+   "start": 343,
+   "path": "/port.webp",
+   "status": 200,
+   "end": 343
+  },
+  {
+   "start": 343,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 343
+  },
+  {
+   "start": 364,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 364
+  },
+  {
+   "start": 551,
+   "path": "/assets/game-aE9SSLIq.js",
+   "status": 200,
+   "end": 35554
+  },
+  {
+   "start": 552,
+   "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+   "status": 200,
+   "end": 552
+  },
+  {
+   "start": 552,
+   "path": "/assets/models-BCVpc7-h.js",
+   "status": 200,
+   "end": 552
+  },
+  {
+   "start": 553,
+   "path": "/assets/game-ukF6xGd1.css",
+   "status": 200,
+   "end": 553
+  },
+  {
+   "start": 583,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 583
+  },
+  {
+   "start": 35583,
+   "path": "/assets/lap-Ku8eWW4y.mp3",
+   "status": 200,
+   "end": 35583
+  },
+  {
+   "start": 35600,
+   "path": "/assets/rig-DnNT4czJ.glb",
+   "status": 200,
+   "end": 35600
+  },
+  {
+   "start": 35601,
+   "path": "/assets/field-VzjH4BKn.glb",
+   "status": 200,
+   "end": 35601
+  },
+  {
+   "start": 35601,
+   "path": "/assets/far-BfnqKLln.glb",
+   "status": 200,
+   "end": 35601
+  },
+  {
+   "start": 35603,
+   "path": "/assets/arms-DcFucqWQ.glb",
+   "status": 200,
+   "end": 35603
+  },
+  {
+   "start": 35606,
+   "path": "/assets/armsField-tKJSv4Ur.glb",
+   "status": 200,
+   "end": 35606
+  },
+  {
+   "start": 35607,
+   "path": "/assets/armsFar-BoZhes6W.glb",
+   "status": 200,
+   "end": 35607
+  },
+  {
+   "start": 35609,
+   "path": "/assets/render-OHREta7d.js",
+   "status": 200,
+   "end": 35609
+  },
+  {
+   "start": 35609,
+   "path": "/assets/effects-B6qadzC7.js",
+   "status": 200,
+   "end": 35609
+  },
+  {
+   "start": 35611,
+   "path": "/assets/three.core-CWszy6yG.js",
+   "status": 200,
+   "end": 35611
+  },
+  {
+   "start": 35611,
+   "path": "/assets/signal-ClS97jfI.js",
+   "status": 200,
+   "end": 35611
+  },
+  {
+   "start": 35612,
+   "path": "/assets/read--OwH-OvC.js",
+   "status": 200,
+   "end": 35612
+  },
+  {
+   "start": 35624,
+   "path": "/assets/bank-Cyw1R_yQ.webp",
+   "status": 200,
+   "end": 35624
+  },
+  {
+   "start": 36484,
+   "path": "/mooring.webp",
+   "status": 200,
+   "end": 36484
+  }
+ ],
+ "states": [
+  {
+   "stage": "at-5",
+   "ms": 5007,
+   "visible": true,
+   "focus": true,
+   "dialog": "部署中\n\n装载港区与装备\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。",
+   "count": "1 / 6",
+   "message": "装载港区与装备",
+   "buttons": [],
+   "playing": false
+  },
+  {
+   "stage": "at-30",
+   "ms": 30009,
+   "visible": true,
+   "focus": true,
+   "dialog": "部署中\n\n装载港区与装备\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。",
+   "count": "1 / 6",
+   "message": "装载港区与装备",
+   "buttons": [],
+   "playing": false
+  },
+  {
+   "stage": "escape",
+   "ms": 30393,
+   "visible": true,
+   "focus": true,
+   "dialog": "部署中\n\n装载港区与装备\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。",
+   "count": "1 / 6",
+   "message": "装载港区与装备",
+   "buttons": [],
+   "playing": false
+  },
+  {
+   "stage": "loaded",
+   "ms": 36007,
+   "visible": true,
+   "focus": true,
+   "dialog": "",
+   "count": "6 / 6",
+   "message": "等待画面就绪",
+   "buttons": [],
+   "playing": true
+  }
+ ],
+ "errors": [],
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+ "chrome": "159.0.8154.113",
+ "click": 377,
+ "enter": 36002,
+ "attempt": 1,
+ "home": true,
+ "end": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:22:05.316Z"
+ }
+}

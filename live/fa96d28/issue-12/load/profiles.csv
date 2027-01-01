@@ -1,0 +1,4 @@
+﻿sample,start_utc,config,protocol,edge,quality,connection_ms,document_ms,lobby_ms,input_ms,game_js_ms,models,received,model_phase_ms,active,entry_ms,recorded_wait_ms,error
+protocol1,2027-01-01T16:52:07.345Z,h1,http/1.1,,auto,5894,6779,7860,7920,2084,6,6,13747,True,52099,52099,
+protocol2,2027-01-01T16:53:15.457Z,default,h2,hkg1,auto,15120,16759,46365,46384,,0,0,,False,,240083,The expression evaluated to a falsy value:
+protocol3,2027-01-01T19:04:43.615Z,default,h2,hnd1,auto,534,691,1299,1323,242,6,6,701,True,4550,4550,

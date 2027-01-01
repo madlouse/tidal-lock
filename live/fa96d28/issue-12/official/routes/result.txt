@@ -1,0 +1,19 @@
+J1 1280×720
+Error: expect(locator).toHaveText(expected) failed
+locator('#hp')
+12000ms
+装载港区与装备
+✘ J1 · 搜箱、击倒、带出、持久化和下一局重置 (19.7s)
+J6 568×320
+Error: expect(locator).toHaveText(expected) failed
+locator('#hp')
+12000ms
+装载港区与装备
+✘ 完整触屏行动 568×320 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (47.9s)
+✓ 完整触屏行动 844×390 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (30.5s)
+J6 1180×820
+Error: expect(locator).toHaveText(expected) failed
+locator('#hp')
+12000ms
+解析装备模型与天光
+✘ 完整触屏行动 1180×820 › J6 · 长按搜箱和射击，摇杆冲刺后撤离 (18.2s)

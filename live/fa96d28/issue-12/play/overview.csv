@@ -1,0 +1,7 @@
+﻿tag,return_route,bank,mode,device,width,height,dpr,touch,view_after_search,quality,buffer,enter,two_cases,hp_before_return,value,first_break,aid_early,ring_hp,ring_ms,alive,deposited,elapsed_ms,frames,p95_ms,peak_ms,gt100,screenshots
+live01,compass,east,lockdown,desk,1280,720,1,False,first,high,1280x720,8012,True,100,940,,,87,22846,True,940,25826.1,3099,10.2,11.1,0,7
+live02,compass,west,lockdown,phone,844,390,2,True,third,high,1266x585,2419,True,87,5240,22023,,63,22827,True,5240,25706.9,3086,10.2,10.6,0,10
+live03,compass,west,standard,short,568,320,2,True,third,high,852x480,2167,True,94,1100,,,78,22852,True,1100,25719.8,3085,10.2,22.4,0,9
+live04,compass,east,standard,tablet,1180,820,2,True,first,high,1600x1111,2128,True,100,2410,,,64,23618,True,2410,26507.7,3179,10.2,27.9,0,9
+rail01,rail,east,lockdown,full,1920,1080,1,False,first,high,1600x900,1310,True,82,5430,,,29,24305,False,0,25342.3,3041,10.1,15.2,0,5
+rail02,rail,west,lockdown,full,1920,1080,1,False,first,high,1600x900,1249,True,100,12980,,,100,24387,True,12980,26946.7,3234,10,17,0,5

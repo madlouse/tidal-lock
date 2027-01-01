@@ -1,0 +1,241 @@
+{
+ "id": "retry-rig",
+ "key": "/assets/rig-DnNT4czJ.glb",
+ "start": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:21:25.114Z"
+ },
+ "revision": "198ab94b451c9230429b7269db0f3b7c5b31b763c89ce7af6467f3f02b178c6e",
+ "events": [
+  {
+   "start": 370,
+   "path": "/index.html",
+   "status": 200,
+   "end": 370
+  },
+  {
+   "start": 384,
+   "path": "/title.ttf",
+   "status": 200,
+   "end": 384
+  },
+  {
+   "start": 388,
+   "path": "/assets/index-sKfW4WVh.js",
+   "status": 200,
+   "end": 388
+  },
+  {
+   "start": 388,
+   "path": "/assets/index-B05e85kY.css",
+   "status": 200,
+   "end": 388
+  },
+  {
+   "start": 389,
+   "path": "/port.webp",
+   "status": 200,
+   "end": 389
+  },
+  {
+   "start": 389,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 389
+  },
+  {
+   "start": 411,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 411
+  },
+  {
+   "start": 582,
+   "path": "/assets/game-aE9SSLIq.js",
+   "status": 200,
+   "end": 582
+  },
+  {
+   "start": 583,
+   "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+   "status": 200,
+   "end": 583
+  },
+  {
+   "start": 584,
+   "path": "/assets/models-BCVpc7-h.js",
+   "status": 200,
+   "end": 584
+  },
+  {
+   "start": 584,
+   "path": "/assets/game-ukF6xGd1.css",
+   "status": 200,
+   "end": 584
+  },
+  {
+   "start": 610,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 610
+  },
+  {
+   "start": 626,
+   "path": "/assets/lap-Ku8eWW4y.mp3",
+   "status": 200,
+   "end": 626
+  },
+  {
+   "start": 648,
+   "path": "/assets/rig-DnNT4czJ.glb",
+   "status": 503,
+   "end": 648
+  },
+  {
+   "start": 648,
+   "path": "/assets/field-VzjH4BKn.glb",
+   "status": 200,
+   "end": 648
+  },
+  {
+   "start": 649,
+   "path": "/assets/far-BfnqKLln.glb",
+   "status": 200,
+   "end": 649
+  },
+  {
+   "start": 649,
+   "path": "/assets/arms-DcFucqWQ.glb",
+   "status": 200,
+   "end": 649
+  },
+  {
+   "start": 651,
+   "path": "/assets/armsField-tKJSv4Ur.glb",
+   "status": 200,
+   "end": 651
+  },
+  {
+   "start": 652,
+   "path": "/assets/armsFar-BoZhes6W.glb",
+   "status": 200,
+   "end": 652
+  },
+  {
+   "start": 748,
+   "path": "/assets/rig-DnNT4czJ.glb",
+   "status": 200,
+   "end": 748
+  },
+  {
+   "start": 749,
+   "path": "/assets/field-VzjH4BKn.glb",
+   "status": 200,
+   "end": 749
+  },
+  {
+   "start": 749,
+   "path": "/assets/far-BfnqKLln.glb",
+   "status": 200,
+   "end": 749
+  },
+  {
+   "start": 749,
+   "path": "/assets/arms-DcFucqWQ.glb",
+   "status": 200,
+   "end": 749
+  },
+  {
+   "start": 750,
+   "path": "/assets/armsField-tKJSv4Ur.glb",
+   "status": 200,
+   "end": 750
+  },
+  {
+   "start": 751,
+   "path": "/assets/armsFar-BoZhes6W.glb",
+   "status": 200,
+   "end": 751
+  },
+  {
+   "start": 752,
+   "path": "/assets/render-OHREta7d.js",
+   "status": 200,
+   "end": 752
+  },
+  {
+   "start": 752,
+   "path": "/assets/effects-B6qadzC7.js",
+   "status": 200,
+   "end": 752
+  },
+  {
+   "start": 753,
+   "path": "/assets/three.core-CWszy6yG.js",
+   "status": 200,
+   "end": 753
+  },
+  {
+   "start": 753,
+   "path": "/assets/signal-ClS97jfI.js",
+   "status": 200,
+   "end": 753
+  },
+  {
+   "start": 754,
+   "path": "/assets/read--OwH-OvC.js",
+   "status": 200,
+   "end": 754
+  },
+  {
+   "start": 764,
+   "path": "/assets/bank-Cyw1R_yQ.webp",
+   "status": 200,
+   "end": 764
+  },
+  {
+   "start": 1684,
+   "path": "/mooring.webp",
+   "status": 200,
+   "end": 1684
+  }
+ ],
+ "states": [
+  {
+   "stage": "error-1",
+   "ms": 247,
+   "visible": true,
+   "focus": true,
+   "dialog": "无法进入行动\n\n请确认网络正常并启用 WebGL 2 硬件加速，然后重试。\n\n明白了",
+   "buttons": [
+    "",
+    "明白了"
+   ],
+   "playing": false
+  },
+  {
+   "stage": "loaded",
+   "ms": 1168,
+   "visible": true,
+   "focus": true,
+   "dialog": "",
+   "count": "6 / 6",
+   "message": "等待画面就绪",
+   "buttons": [],
+   "playing": true
+  }
+ ],
+ "errors": [],
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+ "chrome": "159.0.8154.113",
+ "click": 423,
+ "enter": 1167,
+ "attempt": 2,
+ "home": true,
+ "end": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:21:26.842Z"
+ }
+}

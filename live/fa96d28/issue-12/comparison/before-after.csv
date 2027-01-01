@@ -1,0 +1,4 @@
+﻿location,revision_or_tree,active_ms,raids,updates,scene_per_sec,p95,max_ms,gt25,gt100,world_after,release_ok,external_drift,external_final_skew,fixed_trials,shots,ack_ms_max,draw_ms_max
+previous-public,f29bc9115c3d1396dce90b9ea45ea24166c61a26,1800149.3,145,216072,120.03,10.2,97.3,12,0,145,False,7.462,-4.7,27,162,56.8,77.8
+same-tree-local,149772959ed456f1e58db87230e0ba1e8df221aa,1800246.9,146,216097,120.0374,10.1,110.7,7,1,0,True,16.437,-17.3,27,162,12.5,36.7
+new-public,fa96d28b2607d7ad1a456cc5c6cb34a0287c9bd5,1803725.7,147,216547,120.0554,10.1,37.8,3,0,0,True,10.462,-11.5,27,162,23.4,33.3

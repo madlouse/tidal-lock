@@ -1,0 +1,4 @@
+﻿round,difficulty,route,view,shoulder_swap,start_ms,end_ms,interval_ms,window,call_before,call_after,before,after,prev_key,prev_type,ms_since_prev,actions_in_gap,next_key,to_next_ms,within_200_ms
+82,lockdown,rush,third,False,5543.0,5580.8,37.8,True,True,True,通信兵呼援 · 进掩体打断  /  前方脚步,通信兵呼援 · 进掩体打断  /  前方脚步,KeyW,keydown,4377.2,,ShiftLeft,2414.5,0
+82,lockdown,rush,third,False,5599.6,5626.9,27.3,True,True,True,通信兵呼援 · 进掩体打断  /  前方脚步,通信兵呼援 · 进掩体打断  /  前方脚步,KeyW,keydown,4433.8,,ShiftLeft,2368.4,0
+115,standard,clear,third,False,8195.6,8229,33.4,False,False,False,前方狙击 · 找掩体  /  右侧脚步增援已出发 · 转移位置,前方狙击 · 找掩体  /  右侧脚步增援已出发 · 转移位置,KeyW,keydown,3881.0,,ShiftLeft,2996.6,0

@@ -1,0 +1,11 @@
+Room at https://tidal-lock.vercel.app Chromium 159.0.8154.113 + WebKit 27.2 with emulated tablet input
+Startup [[[1.568,"start"],[3.939,"sync",0],[4.186,"decode"],[5.137,"port"],[5.137,"actors"],[5.137,"frame"],[5.137,"present"],[5.172,"input"],[5.742,"sync",0.0333]],[[3.65,"start"],[3.939,"sync",0],[4.275,"decode"],[4.512,"port"],[4.885,"actors"],[5.248,"frame"],[5.321,"present"],[5.363,"input"],[5.743,"sync",0.0333]]]
+Joined [
+  [ 'high', 'page', 'false', 'false', 1280, 720 ],
+  [ 'high', 'page', 'false', 'false', 1600, 1111 ]
+]
+Both report new weapons, same opened case and same loot value 380
+Swapped at 2.5 2.5
+Menu at 02:54 HP 100
+Last session 放弃行动 shared frames [ 79, 129 ]
+PASS J4/J10. Guest stayed connected, scoped, fired once and retained a single online result after reload.

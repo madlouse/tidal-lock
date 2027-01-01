@@ -1,0 +1,8 @@
+﻿test,asset,responses,max_hold_ms,waiting,entry_ms,clicks,returned
+baseline,/assets/game-aE9SSLIq.js,200,0,,1424,1,True
+slow-game,/assets/game-aE9SSLIq.js,200,35003,at-5 1 / 6 | at-30 1 / 6 | escape 1 / 6,36002,1,True
+slow-rig,/assets/rig-DnNT4czJ.glb,200,35001,at-5 1 / 6 | at-30 1 / 6 | escape 1 / 6,36151,1,True
+retry-game,/assets/game-aE9SSLIq.js,503/200,0,,1012,1,True
+retry-rig,/assets/rig-DnNT4czJ.glb,503/200,0,error-1 error,1167,2,True
+second-bank,/assets/bank-Cyw1R_yQ.webp,200/200/200,13002,second-5 2 / 6 | second-11 2 / 6,1155/13631/627,3,True
+error-bank,/assets/bank-Cyw1R_yQ.webp,200/503/200,0,,1005/578/603,3,True

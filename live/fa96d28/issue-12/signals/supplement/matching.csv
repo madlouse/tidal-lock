@@ -1,0 +1,10 @@
+﻿group,browser,run,at_ms,gap_ms,prior,after_prior_ms,next,before_next_ms,related,rep,self,window_n,window_peak_ms,over25
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameA,1,0,16,12.1,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameA,2,0,16,11,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameA,3,0,16,11.8,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameB,1,0,16,10.7,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameB,2,0,16,11.2,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameB,3,0,16,10.5,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameC,1,0,16,10.9,0
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameC,2,1,10,41.4,1
+game,gameC,2,6315.9,41.4,swap,460.9,fire,470.3,gameC,3,0,16,10.4,0

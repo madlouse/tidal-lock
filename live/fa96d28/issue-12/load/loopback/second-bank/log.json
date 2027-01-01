@@ -1,0 +1,261 @@
+{
+ "id": "second-bank",
+ "key": "/assets/bank-Cyw1R_yQ.webp",
+ "start": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:22:46.990Z"
+ },
+ "revision": "198ab94b451c9230429b7269db0f3b7c5b31b763c89ce7af6467f3f02b178c6e",
+ "events": [
+  {
+   "start": 598,
+   "path": "/index.html",
+   "status": 200,
+   "end": 598
+  },
+  {
+   "start": 603,
+   "path": "/title.ttf",
+   "status": 200,
+   "end": 603
+  },
+  {
+   "start": 606,
+   "path": "/assets/index-sKfW4WVh.js",
+   "status": 200,
+   "end": 606
+  },
+  {
+   "start": 607,
+   "path": "/port.webp",
+   "status": 200,
+   "end": 607
+  },
+  {
+   "start": 609,
+   "path": "/assets/index-B05e85kY.css",
+   "status": 200,
+   "end": 609
+  },
+  {
+   "start": 610,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 610
+  },
+  {
+   "start": 631,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 631
+  },
+  {
+   "start": 851,
+   "path": "/assets/game-aE9SSLIq.js",
+   "status": 200,
+   "end": 851
+  },
+  {
+   "start": 853,
+   "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+   "status": 200,
+   "end": 853
+  },
+  {
+   "start": 856,
+   "path": "/assets/models-BCVpc7-h.js",
+   "status": 200,
+   "end": 856
+  },
+  {
+   "start": 857,
+   "path": "/assets/game-ukF6xGd1.css",
+   "status": 200,
+   "end": 857
+  },
+  {
+   "start": 892,
+   "path": "/mark.svg",
+   "status": 200,
+   "end": 892
+  },
+  {
+   "start": 915,
+   "path": "/assets/lap-Ku8eWW4y.mp3",
+   "status": 200,
+   "end": 915
+  },
+  {
+   "start": 936,
+   "path": "/assets/rig-DnNT4czJ.glb",
+   "status": 200,
+   "end": 936
+  },
+  {
+   "start": 938,
+   "path": "/assets/field-VzjH4BKn.glb",
+   "status": 200,
+   "end": 938
+  },
+  {
+   "start": 938,
+   "path": "/assets/far-BfnqKLln.glb",
+   "status": 200,
+   "end": 938
+  },
+  {
+   "start": 939,
+   "path": "/assets/armsFar-BoZhes6W.glb",
+   "status": 200,
+   "end": 939
+  },
+  {
+   "start": 939,
+   "path": "/assets/arms-DcFucqWQ.glb",
+   "status": 200,
+   "end": 939
+  },
+  {
+   "start": 942,
+   "path": "/assets/armsField-tKJSv4Ur.glb",
+   "status": 200,
+   "end": 942
+  },
+  {
+   "start": 947,
+   "path": "/assets/render-OHREta7d.js",
+   "status": 200,
+   "end": 947
+  },
+  {
+   "start": 948,
+   "path": "/assets/effects-B6qadzC7.js",
+   "status": 200,
+   "end": 948
+  },
+  {
+   "start": 948,
+   "path": "/assets/three.core-CWszy6yG.js",
+   "status": 200,
+   "end": 948
+  },
+  {
+   "start": 949,
+   "path": "/assets/signal-ClS97jfI.js",
+   "status": 200,
+   "end": 949
+  },
+  {
+   "start": 949,
+   "path": "/assets/read--OwH-OvC.js",
+   "status": 200,
+   "end": 949
+  },
+  {
+   "start": 964,
+   "path": "/assets/bank-Cyw1R_yQ.webp",
+   "status": 200,
+   "end": 964
+  },
+  {
+   "start": 1903,
+   "path": "/mooring.webp",
+   "status": 200,
+   "end": 1903
+  },
+  {
+   "start": 1965,
+   "path": "/assets/bank-Cyw1R_yQ.webp",
+   "status": 200,
+   "end": 14967
+  },
+  {
+   "start": 15717,
+   "path": "/assets/bank-Cyw1R_yQ.webp",
+   "status": 200,
+   "end": 15717
+  }
+ ],
+ "states": [
+  {
+   "stage": "arrive-1",
+   "ms": 1158,
+   "visible": true,
+   "focus": true,
+   "dialog": "",
+   "count": "6 / 6",
+   "message": "等待画面就绪",
+   "buttons": [],
+   "playing": true
+  },
+  {
+   "stage": "second-5",
+   "ms": 5021,
+   "visible": true,
+   "focus": true,
+   "dialog": "部署中\n\n解析装备模型与天光\n\n2 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。",
+   "count": "2 / 6",
+   "message": "解析装备模型与天光",
+   "buttons": [],
+   "playing": false
+  },
+  {
+   "stage": "second-11",
+   "ms": 10574,
+   "visible": true,
+   "focus": true,
+   "dialog": "部署中\n\n解析装备模型与天光\n\n2 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。",
+   "count": "2 / 6",
+   "message": "解析装备模型与天光",
+   "buttons": [],
+   "playing": false
+  },
+  {
+   "stage": "arrive-2",
+   "ms": 13634,
+   "visible": true,
+   "focus": true,
+   "dialog": "",
+   "count": "6 / 6",
+   "message": "等待画面就绪",
+   "buttons": [],
+   "playing": true
+  },
+  {
+   "stage": "arrive-3",
+   "ms": 628,
+   "visible": true,
+   "focus": true,
+   "dialog": "",
+   "count": "6 / 6",
+   "message": "等待画面就绪",
+   "buttons": [],
+   "playing": true
+  }
+ ],
+ "errors": [],
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+ "chrome": "159.0.8154.113",
+ "trials": [
+  {
+   "n": 1,
+   "ms": 1155
+  },
+  {
+   "n": 2,
+   "ms": 13631
+  },
+  {
+   "n": 3,
+   "ms": 627
+  }
+ ],
+ "click": 15680,
+ "home": true,
+ "end": {
+  "lock": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "utc": "2027-01-01T17:23:03.414Z"
+ }
+}

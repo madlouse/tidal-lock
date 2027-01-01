@@ -1,0 +1,12 @@
+{
+  "transport": "http/1.1 requested",
+  "time": "2027-01-01T16:58:08.501Z",
+  "sha": "198ab94b451c9230429b7269db0f3b7c5b31b763c89ce7af6467f3f02b178c6e",
+  "url": "https://tidal-lock.vercel.app/",
+  "inspect": "heap",
+  "version": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "webgl": "enabled",
+  "mode": "plain",
+  "n": 8
+}

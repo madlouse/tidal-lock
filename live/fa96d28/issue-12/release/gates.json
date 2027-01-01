@@ -1,0 +1,20 @@
+{
+  "tests": {
+    "tests": 294,
+    "pass": 294,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "hud": 9088,
+  "backpacks": 384,
+  "manifest": 345,
+  "staged": 59,
+  "src": 456,
+  "stageComplete": "2027-01-01T16:28:06.634659+00:00",
+  "published": "2027-01-01T16:28:31.617000+00:00",
+  "before": "f29bc9115c3d1396dce90b9ea45ea24166c61a26",
+  "commit": "fa96d28b2607d7ad1a456cc5c6cb34a0287c9bd5",
+  "release": "dpl_v2MTmQSmvJNbCEKPfncz5kHg2ZDD"
+}
