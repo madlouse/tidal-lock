@@ -104,7 +104,8 @@ export function returnGuide(patrol=false){
     // On a northbound leg a grid point can fall behind a shoulder caught
     // on a corner. Show the sidestep instead of sending the runner back.
     // Both the lateral step and the approach to the turn must be walkable.
-    if(turns?.length && aim.z<p.z && Math.abs(aim.x-p.x)<2 &&
+    if(turns?.length && aim.z<p.z && Math.abs(aim.x-p.x)<1 &&
+        (route[0]?.z>p.z || (p.sprint && !p.moving)) &&
         !patrolDirect(p,{x:p.x,z:Math.max(p.z-.45,aim.z)})){
       const side={x:aim.x,z:p.z}
       if(patrolDirect(p,side) && patrolDirect(side,aim))

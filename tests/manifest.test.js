@@ -280,6 +280,21 @@ test('J20: a cancelled search leaves navigation alone, keeping the better cargo 
   assert.ok(home(g,p,true)?.shore)
 })
 
+test('J20: clear the shoulder only when blocked, keep the bearing on a normal approach',()=>{
+  const g=createGame(1,23281,{patrol:true}),[p]=g.players
+  g.bots=[]
+  Object.assign(p,{x:-43,z:8.55})
+  step(g,[{search:true}],1.1)
+  const home=returnGuide(true)
+  home(g,p,true)
+  Object.assign(p,{x:-43.8,z:8.43,sprint:true,moving:true})
+  assert.ok(home(g,p,true).point.z<p.z)
+  Object.assign(p,{x:-44.85,z:-.02,moving:false})
+  const side=home(g,p,true)
+  assert.equal(side.point.z,p.z)
+  assert.ok(side.point.x<p.x && patrolDirect(p,side.point) && patrolDirect(side.point,side.route[1]))
+})
+
 test('outer pickups: opt in on a fresh solo patrol pickup, never steer back from a fork or a purple pin',()=>{
   for(const id of [10,11]){
     const g=createGame(1,7,{patrol:true,difficulty:'lockdown'}),[p]=g.players
