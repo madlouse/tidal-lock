@@ -144,10 +144,37 @@ test('design lookup pairs existing gear with motion and reads this checkout from
   assert.doesNotMatch(get(),/ · 命中 /)
 })
 
+test('a script brief retrieves one design tradeoff, its case and a counterexample',()=>{
+  const get=(...args)=>{
+    const result=tool('find-decisions',args,tmpdir())
+    assert.equal(result.status,0,result.stderr)
+    return result.stdout
+  }
+  const brief=get('写外环回程剧本')
+  assert.deepEqual([...brief.matchAll(/^(.+) · 命中 /gm)].map(m=>m[1]),['基本设计与剧本','紧张与释放'])
+  assert.equal(brief.match(/^第 \d+ 条/gm).length,1)
+  for(const text of [brief,get('--idea','18'),get('第１８条紧张与释放')]){
+    assert.match(text,/第 18 条 · 紧张与释放 · 转用/)
+    assert.match(text,/docs\/media\/qa\/shore-returns\.csv/)
+    assert.match(text,/1583108/)
+  }
+  assert.match(get('连击计量条'),/第 3 条 · 连击计量条 · 舍弃/)
+  assert.match(get('第 17 条'),/隐藏捷径 · 暂缓/)
+  assert.match(get('J18 回港核账'),/第 13 条 · 就差一点 · 已用/)
+  assert.doesNotMatch(get('工单 #18 J18 规划第 2 条路线'),/^第 \d+ 条/m)
+  assert.doesNotMatch(get('释放资源'),/紧张与释放 · 命中/)
+  const missing=tool('find-decisions',['--idea','21'],tmpdir())
+  assert.equal(missing.status,1)
+  assert.match(missing.stderr,/--idea/)
+})
+
 test('published decision notes link to real local evidence and remain discoverable',()=>{
   const guide=new URL('../docs/13-decisions.md',import.meta.url)
   const body=readFileSync(guide,'utf8')
   const index=tool('find-decisions',[],tmpdir()).stdout
+  const ideas=[...body.matchAll(/^\| (\d+) \| [^|]+ \| (已用|转用|暂缓|舍弃) \| .+\]\(#([^)]+)\) \|/gm)]
+  assert.deepEqual(ideas.map(m=>Number(m[1])),Array.from({length:20},(_,n)=>n+1))
+  for(const [,,,card] of ideas)assert.ok(index.includes(card),card)
   for(const [,title] of body.matchAll(/^## (.+)\r?\n\r?\n检索词/gm))
     assert.ok(index.includes(title),title)
   for(const [,link] of body.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){

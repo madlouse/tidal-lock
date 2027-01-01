@@ -43,6 +43,30 @@ export function contactReadout(threats,{alarm,seal,sent,radio}){
   }
 }
 
+// A momentary break at a corner isn't a chance to act. Observe the union
+// of live contacts, never squad memory or the patrol behind cover. Once
+// spent, the cue needs a new sustained contact. No guaranteed safe timer.
+export function breakReadout(){
+  let start,clear
+  return (t,locked,active,busy=false)=>{
+    if(locked){
+      if(clear!=null || start==null)start=t
+      clear=null
+      return false
+    }
+    if(start==null)return false
+    clear??=t
+    // A warning fading during the first second doesn't spend the cue.
+    // Once a live warning displaces it, never flash it a second time.
+    const due=t-clear>=1-1e-8
+    if(clear-start<.4-1e-8 || t-clear>=2.4 || !active || (due && busy)){
+      start=null
+      return false
+    }
+    return due
+  }
+}
+
 // Per HUD, on the game clock. Remember a compass sector only when its
 // shooter loses lock. Turning past a sector is not a lost lock, and an
 // unseen shooter must never update the last known direction.

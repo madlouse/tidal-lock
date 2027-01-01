@@ -35,6 +35,7 @@ const PATROL=[...COVER,...cases]
 const inside=(b,x,z)=>x>b.x0-radius && x<b.x1+radius && z>b.z0-radius && z<b.z1+radius
 export function caseAt(x,z){return cases.find(b=>inside(b,x,z))}
 export function patrolClear(x,z){return clear(x,z,PATROL)}
+export function patrolDirect(from,to){return direct(from,to,PATROL)}
 export function patrolRoute(from,to){return route(from,to,PATROL)}
 
 export function clear(x, z, obstacles=COVER) {

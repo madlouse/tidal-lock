@@ -4,7 +4,7 @@ import { createGame,step } from '../src/sim.js'
 import { caseContact } from '../src/cases.js'
 import { CACHES,EXITS } from '../src/map.js'
 import { nextBearing,routeGuide,returnGuide,SEALS,SEAL_VALUE,approach } from '../src/manifest.js'
-import { patrolClear,patrolRoute } from '../src/routing.js'
+import { patrolClear,patrolDirect,patrolRoute } from '../src/routing.js'
 import { coordinate,inspectSeal } from '../src/squad.js'
 import { packOffer } from '../src/cargo.js'
 import { record } from '../src/profile.js'
@@ -202,6 +202,122 @@ test('J15: following only the live turn arrow from each spawn gets within actual
     assert.equal(home(g,p,true),null)
     step(g,[],3.01)
     assert.equal(p.status,'escaped')
+  }
+})
+
+test('outer pickups: a runner can follow every green turn from either side of the lid',()=>{
+  // Isolate geometry. A real crossing with six guards belongs in check-shore-routes.
+  for(const id of [10,11])for(const dt of [1/30,.1,.2]){
+    for(const [dx,dz] of [[0,1.6],[0,-1.6],[-1.29,0],[1.29,0],[1.73,1.73],[-.94,2.26],[-.725,1.25574]]){
+      const g=createGame(1,23281,{patrol:true}),[p]=g.players
+      const home=returnGuide(true),goal=EXITS[0]
+      g.bots=[]
+      Object.assign(p,{x:CACHES[id].x+dx,z:CACHES[id].z+dz})
+      step(g,[{search:true}],1.1)
+      assert.deepEqual(g.opened,[id])
+      const labels=new Set()
+      while(!p.inExit && g.time<16){
+        const guide=home(g,p,true)
+        assert.ok(guide?.shore,`${id} abandoned at ${p.x},${p.z} dt=${dt}`)
+        assert.deepEqual(guide.route.at(-1),goal)
+        if(guide.via)labels.add(guide.via)
+        let from=p
+        for(const point of guide.route){
+          assert.ok(patrolClear(point.x,point.z) && patrolDirect(from,point))
+          from=point
+        }
+        const {x,z}=guide.point
+        step(g,[{sprint:true,forward:1,yaw:Math.atan2(x-p.x,p.z-z)}],dt)
+      }
+      assert.ok(p.inExit)
+      assert.deepEqual([...labels],id===10?['穿箱巷']:['绕短墙','切内侧','沿黄箱'])
+      assert.equal(home(g,p,true),null)
+    }
+  }
+})
+
+test('J20: eight-way movement clears both stacks and the short walls without analog steering',()=>{
+  // Keep looking in one direction. Read the arrow every tick, change
+  // keys less often. A distant arrow alone can send a runner into a corner.
+  for(const [id,dx,dz,frames,yaw,threshold=.36] of [
+    [10,0,1.55,5,0],[11,1.29,0,3,0],[11,-1.29,0,6,0],[10,0,-1.6,3,-.22],
+    // One decision every quarter second, choosing the nearest of eight headings.
+    [10,0,1.55,15,0,Math.sin(Math.PI/8)],[11,-.94,2.26,15,0,Math.sin(Math.PI/8)]
+  ]){
+    const g=createGame(1,23281,{patrol:true}),[p]=g.players,home=returnGuide(true)
+    g.bots=[]
+    Object.assign(p,{x:CACHES[id].x+dx,z:CACHES[id].z+dz})
+    for(let i=0;i<66;i++)step(g,[{search:true,yaw}])
+    const key=v=>Math.abs(v)>threshold?Math.sign(v):0
+    let input
+    for(let tick=0;tick<14*60 && !p.inExit;tick++){
+      const guide=home(g,p,true)
+      assert.ok(guide?.shore,`lost line at ${p.x},${p.z}`)
+      assert.ok(patrolDirect(p,guide.point))
+      if(tick%frames===0){
+        const a=Math.atan2(guide.point.x-p.x,p.z-guide.point.z)-yaw
+        input={sprint:true,yaw,right:key(Math.sin(a)),forward:key(Math.cos(a))}
+      }
+      step(g,[input])
+    }
+    assert.ok(p.inExit,`case ${id}, stuck at ${p.x},${p.z}`)
+  }
+})
+
+test('J20: a cancelled search leaves navigation alone, keeping the better cargo still opens the route',()=>{
+  const g=createGame(1,23281,{patrol:true}),[p]=g.players,home=returnGuide(true)
+  g.bots=[]
+  start(p,10)
+  p.bag=Array.from({length:6},(_,i)=>({name:'stock'+i,value:i?200:SEAL_VALUE}))
+  p.value=SEAL_VALUE+1000
+  const offer=packOffer(p,0)
+  step(g,[{search:true,offer}],.65)
+  step(g,[{offer}])
+  assert.ok(!home(g,p,true)?.shore)
+  step(g,[{search:true,offer}],1.1)
+  assert.ok(g.events.some(e=>e.type==='loot' && e.kept))
+  assert.equal(p.value,SEAL_VALUE+1000)
+  assert.ok(home(g,p,true)?.shore)
+})
+
+test('J20: clear the shoulder only when blocked, keep the bearing on a normal approach',()=>{
+  const g=createGame(1,23281,{patrol:true}),[p]=g.players
+  g.bots=[]
+  Object.assign(p,{x:-43,z:8.55})
+  step(g,[{search:true}],1.1)
+  const home=returnGuide(true)
+  home(g,p,true)
+  Object.assign(p,{x:-43.8,z:8.43,sprint:true,moving:true})
+  assert.ok(home(g,p,true).point.z<p.z)
+  Object.assign(p,{x:-44.85,z:-.02,moving:false})
+  const side=home(g,p,true)
+  assert.equal(side.point.z,p.z)
+  assert.ok(side.point.x<p.x && patrolDirect(p,side.point) && patrolDirect(side.point,side.route[1]))
+})
+
+test('outer pickups: opt in on a fresh solo patrol pickup, never steer back from a fork or a purple pin',()=>{
+  for(const id of [10,11]){
+    const g=createGame(1,7,{patrol:true,difficulty:'lockdown'}),[p]=g.players
+    start(p,id)
+    p.bag.push({value:380})
+    const home=returnGuide(true)
+    assert.ok(!home(g,p,true)?.shore)
+    g.opened.push(id)
+    const arrow=home(g,p,true)
+    assert.ok(arrow.shore)
+    assert.ok(!returnGuide(false)(g,p,true)?.shore)
+    assert.ok(!returnGuide(true)({...g,difficulty:'scout'},p,true)?.shore)
+    assert.ok(!returnGuide(true)({...g,players:[p,p]},p,true)?.shore)
+    assert.equal(returnGuide(true)({...g,range:{}},p,true),null)
+    const pin=returnGuide(true)
+    assert.equal(pin(g,p,false),null)
+    assert.ok(!pin(g,p,true)?.shore)
+    // Ignore the seed, current guard positions and lock state.
+    assert.deepEqual(returnGuide(true)({...g,bots:[]},p,true),arrow)
+    Object.assign(p,{x:Math.sign(p.x)*46,z:-14})
+    assert.ok(!home(g,p,true)?.shore)
+    start(p,id)
+    assert.ok(!home(g,p,true)?.shore)
   }
 })
 
