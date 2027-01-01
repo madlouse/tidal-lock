@@ -239,18 +239,21 @@ test('outer pickups: a runner can follow every green turn from either side of th
 test('J20: eight-way movement clears both stacks and the short walls without analog steering',()=>{
   // Keep looking in one direction. Read the arrow every tick, change
   // keys less often. A distant arrow alone can send a runner into a corner.
-  for(const [id,dx,dz,frames,yaw] of [
-    [10,0,1.55,5,0],[11,1.29,0,3,0],[11,-1.29,0,6,0],[10,0,-1.6,3,-.22]
+  for(const [id,dx,dz,frames,yaw,threshold=.36] of [
+    [10,0,1.55,5,0],[11,1.29,0,3,0],[11,-1.29,0,6,0],[10,0,-1.6,3,-.22],
+    // One decision every quarter second, choosing the nearest of eight headings.
+    [10,0,1.55,15,0,Math.sin(Math.PI/8)],[11,-.94,2.26,15,0,Math.sin(Math.PI/8)]
   ]){
     const g=createGame(1,23281,{patrol:true}),[p]=g.players,home=returnGuide(true)
     g.bots=[]
     Object.assign(p,{x:CACHES[id].x+dx,z:CACHES[id].z+dz})
     for(let i=0;i<66;i++)step(g,[{search:true,yaw}])
-    const key=v=>Math.abs(v)>.36?Math.sign(v):0
+    const key=v=>Math.abs(v)>threshold?Math.sign(v):0
     let input
     for(let tick=0;tick<14*60 && !p.inExit;tick++){
       const guide=home(g,p,true)
       assert.ok(guide?.shore,`lost line at ${p.x},${p.z}`)
+      assert.ok(patrolDirect(p,guide.point))
       if(tick%frames===0){
         const a=Math.atan2(guide.point.x-p.x,p.z-guide.point.z)-yaw
         input={sprint:true,yaw,right:key(Math.sin(a)),forward:key(Math.cos(a))}

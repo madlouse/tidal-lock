@@ -101,6 +101,15 @@ export function returnGuide(patrol=false){
     // At sprint speed, two steering samples can straddle a near waypoint.
     // Skip it only when the entire next segment is clear of solid cover.
     while(route.length>1 && distance(route[0],p)<(line?1:.46) && (!line || patrolDirect(p,route[1])))route.shift()
+    // On a northbound leg a grid point can fall behind a shoulder caught
+    // on a corner. Show the sidestep instead of sending the runner back.
+    // Both the lateral step and the approach to the turn must be walkable.
+    if(turns?.length && aim.z<p.z && Math.abs(aim.x-p.x)<2 &&
+        !patrolDirect(p,{x:p.x,z:Math.max(p.z-.45,aim.z)})){
+      const side={x:aim.x,z:p.z}
+      if(patrolDirect(p,side) && patrolDirect(side,aim))
+        return {route:[side,...turns,goal],point:side,shore:true,via:aim.via}
+    }
     if(line && route.length)return {route,point:route[0],shore:true,via:aim.via}
     return route.length>1?{route,point:route[0]}:null
   }
