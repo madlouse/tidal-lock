@@ -45,9 +45,16 @@ export function approach(player,id){
 
 // Both solo runs approach the same northern exit. The two outer cases
 // face opposite ways. Sight lines can change, but the route never reads AI.
+// Aim just past each inside corner before pointing down a long straight.
+// A distant bearing alone can round to "forward" on an eight-way keyboard
+// while the player's shoulder still clips the stack or the end of a wall.
 const shoreTurns={
-  10:[{x:37.5,z:-9.5,via:'穿箱巷'},{x:37.5,z:-35.5,via:'穿箱巷'}],
-  11:[{x:-45.6,z:-3.5,via:'绕短墙'},{x:-32,z:-12,via:'切内侧'},{x:-30,z:-28,via:'沿黄箱'}]
+  10:[-9.5,-11.5,-17.5,-35.5].map(z=>({x:37.5,z,via:'穿箱巷'})),
+  11:[
+    {x:-45.6,z:.9,via:'绕短墙'},{x:-45.6,z:-3.5,via:'绕短墙'},
+    {x:-32,z:-12,via:'切内侧'},{x:-30,z:-28.5,via:'沿黄箱'},
+    {x:-19,z:-32.5}
+  ]
 }
 const distance=(p,q)=>Math.hypot(q.x-p.x,q.z-p.z)
 
@@ -69,8 +76,9 @@ function shoreLine(id,goal){
   }
 }
 
-// Start once on actual pickup. Missing a loot sound or pausing at a
-// corner cannot restart the line. A purple pin always takes precedence.
+// Start once on opening, even if a full pack kept the more valuable cargo.
+// Missing a loot sound or pausing at a corner cannot restart the line.
+// A purple pin always takes precedence.
 export function returnGuide(patrol=false){
   let route=[],next=-1,seen=0,line,leg
   return (game,p,active)=>{
@@ -90,7 +98,9 @@ export function returnGuide(patrol=false){
       if(aim!==goal && route.length)route.push(...turns.slice(1),goal)
       next=game.time+.28
     }
-    while(route.length>1 && distance(route[0],p)<.46 && (!line || patrolDirect(p,route[1])))route.shift()
+    // At sprint speed, two steering samples can straddle a near waypoint.
+    // Skip it only when the entire next segment is clear of solid cover.
+    while(route.length>1 && distance(route[0],p)<(line?1:.46) && (!line || patrolDirect(p,route[1])))route.shift()
     if(line && route.length)return {route,point:route[0],shore:true,via:aim.via}
     return route.length>1?{route,point:route[0]}:null
   }
