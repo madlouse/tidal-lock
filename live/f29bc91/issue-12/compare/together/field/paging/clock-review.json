@@ -1,0 +1,13 @@
+{
+  "method": "Original fixed clock tolerance",
+  "threshold_ms": 12,
+  "passed": false,
+  "raw_clock_drift_ms": 16.437,
+  "start_skew_ms": -0.3,
+  "end_skew_ms": -17.3,
+  "max_round_wall_skew_ms": 17.3,
+  "max_round_residual_ms": 1.03,
+  "secondary_range_ms": 24,
+  "secondary_offsets": 49,
+  "per_frame_attribution": false
+}

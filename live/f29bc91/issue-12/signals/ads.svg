@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1140 644" width="1140" height="644" aria-labelledby="t d">
+<title id="t">潮汐禁区 · 第一轮松开瞄准前出现 108.4 ms 间隔</title><desc id="d">自动档追踪 A 组首轮。Chrome 合成绘制和缓冲交换调用分别相隔 91.835 与 97.464 毫秒。场景更新间隔 108.4 毫秒，松开瞄准的脚本延后 77.4 毫秒。各轨道重叠。</desc>
+<style>text{fill:#17333c;font:17px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.m{font:15px Menlo,monospace;fill:#336363}.h{font-size:30px;font-weight:680}.strong{font-weight:600}.s{font-size:16px;fill:#405d61}.bad{fill:#99371c;font-weight:630}.inv{fill:white;font:600 16px Menlo,monospace}</style>
+<rect x="0.00" y="0" width="1140.00" height="644" fill="#fcfcfa" rx="0"/>
+<rect x="0.00" y="0" width="1140.00" height="6" fill="#973d20" rx="0"/>
+<text x="39.00" y="44" class="m" text-anchor="start">TIDAL LOCK  /  F29BC91  /  CHROME · M4 · 120 Hz  /  TRACE A1</text>
+<text x="39.00" y="90" class="h" text-anchor="start">松开瞄准前的 108.4 毫秒</text>
+<text x="39.00" y="127" class="s" text-anchor="start">自动档追踪 A 组第 1 轮。上一枪于 2848.0 ms 确认绘制，下一次转向按键在 4055.5 ms。</text>
+<rect x="197.00" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="197.00" y="525" class="m" text-anchor="middle">3400</text>
+<rect x="307.88" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="307.88" y="525" class="m" text-anchor="middle">3450</text>
+<rect x="418.75" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="418.75" y="525" class="m" text-anchor="middle">3500</text>
+<rect x="529.62" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="529.62" y="525" class="m" text-anchor="middle">3550</text>
+<rect x="640.50" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="640.50" y="525" class="m" text-anchor="middle">3600</text>
+<rect x="751.38" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="751.38" y="525" class="m" text-anchor="middle">3650</text>
+<rect x="862.25" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="862.25" y="525" class="m" text-anchor="middle">3700</text>
+<rect x="973.12" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="973.12" y="525" class="m" text-anchor="middle">3750</text>
+<rect x="1084.00" y="187" width="0.90" height="309" fill="#cbd8d7" rx="0"/>
+<text x="1084.00" y="525" class="m" text-anchor="middle">3800</text>
+<text x="180.00" y="525" class="s" text-anchor="end">轮内时间 ms</text>
+<text x="181.00" y="215" class="strong" text-anchor="end">场景更新</text>
+<rect x="197.00" y="192" width="887.00" height="34" fill="#e6eeed" rx="3"/>
+<rect x="197.00" y="192" width="12.31" height="34" fill="#136c6b" rx="2"/>
+<rect x="210.31" y="192" width="18.29" height="34" fill="#136c6b" rx="2"/>
+<rect x="229.60" y="192" width="17.18" height="34" fill="#136c6b" rx="2"/>
+<rect x="247.78" y="192" width="14.30" height="34" fill="#136c6b" rx="2"/>
+<rect x="263.08" y="192" width="20.51" height="34" fill="#136c6b" rx="2"/>
+<rect x="284.59" y="192" width="18.74" height="34" fill="#136c6b" rx="2"/>
+<rect x="304.33" y="192" width="13.19" height="34" fill="#136c6b" rx="2"/>
+<rect x="318.52" y="192" width="19.84" height="34" fill="#136c6b" rx="2"/>
+<rect x="339.36" y="192" width="14.97" height="34" fill="#136c6b" rx="2"/>
+<rect x="355.33" y="192" width="18.74" height="34" fill="#136c6b" rx="2"/>
+<rect x="375.07" y="192" width="18.96" height="34" fill="#136c6b" rx="2"/>
+<rect x="395.02" y="192" width="18.29" height="34" fill="#136c6b" rx="2"/>
+<rect x="414.31" y="192" width="89.47" height="34" fill="#136c6b" rx="2"/>
+<rect x="504.79" y="192" width="53.11" height="34" fill="#136c6b" rx="2"/>
+<rect x="558.90" y="192" width="239.38" height="34" fill="#a94225" rx="2"/>
+<text x="679.08" y="214" class="inv" text-anchor="middle">108.4 ms</text>
+<rect x="799.27" y="192" width="28.05" height="34" fill="#136c6b" rx="2"/>
+<rect x="828.32" y="192" width="34.26" height="34" fill="#136c6b" rx="2"/>
+<rect x="863.58" y="192" width="11.86" height="34" fill="#136c6b" rx="2"/>
+<rect x="876.44" y="192" width="16.96" height="34" fill="#136c6b" rx="2"/>
+<rect x="894.40" y="192" width="16.30" height="34" fill="#136c6b" rx="2"/>
+<rect x="911.70" y="192" width="25.83" height="34" fill="#136c6b" rx="2"/>
+<rect x="938.53" y="192" width="13.19" height="34" fill="#136c6b" rx="2"/>
+<rect x="952.72" y="192" width="16.07" height="34" fill="#136c6b" rx="2"/>
+<rect x="969.80" y="192" width="11.86" height="34" fill="#136c6b" rx="2"/>
+<rect x="982.66" y="192" width="21.84" height="34" fill="#136c6b" rx="2"/>
+<rect x="1005.50" y="192" width="16.30" height="34" fill="#136c6b" rx="2"/>
+<rect x="1022.80" y="192" width="15.85" height="34" fill="#136c6b" rx="2"/>
+<rect x="1039.65" y="192" width="21.40" height="34" fill="#136c6b" rx="2"/>
+<rect x="1062.05" y="192" width="15.41" height="34" fill="#136c6b" rx="2"/>
+<rect x="1078.46" y="192" width="4.54" height="34" fill="#136c6b" rx="2"/>
+<text x="181.00" y="266" class="strong" text-anchor="end">独立动画回调</text>
+<rect x="197.00" y="243" width="887.00" height="34" fill="#e6eeed" rx="3"/>
+<rect x="408.11" y="243" width="54.44" height="34" fill="#487893" rx="2"/>
+<rect x="518.54" y="243" width="259.56" height="34" fill="#a94225" rx="2"/>
+<text x="648.82" y="265" class="inv" text-anchor="middle">117.5 ms</text>
+<text x="181.00" y="317" class="strong" text-anchor="end">主线程长任务</text>
+<rect x="197.00" y="294" width="887.00" height="34" fill="#e6eeed" rx="3"/>
+<rect x="517.43" y="294" width="185.27" height="34" fill="#7e6692" rx="2"/>
+<text x="610.56" y="316" class="inv" text-anchor="middle">84 ms</text>
+<text x="181.00" y="368" class="strong" text-anchor="end">合成绘制调用</text>
+<rect x="197.00" y="345" width="887.00" height="34" fill="#e6eeed" rx="3"/>
+<rect x="197.00" y="345" width="6.56" height="34" fill="#1f687e" rx="2"/>
+<rect x="204.56" y="345" width="20.18" height="34" fill="#1f687e" rx="2"/>
+<rect x="225.74" y="345" width="14.78" height="34" fill="#1f687e" rx="2"/>
+<rect x="241.51" y="345" width="16.06" height="34" fill="#1f687e" rx="2"/>
+<rect x="258.57" y="345" width="21.83" height="34" fill="#1f687e" rx="2"/>
+<rect x="281.40" y="345" width="16.29" height="34" fill="#1f687e" rx="2"/>
+<rect x="298.69" y="345" width="14.63" height="34" fill="#1f687e" rx="2"/>
+<rect x="314.33" y="345" width="20.71" height="34" fill="#1f687e" rx="2"/>
+<rect x="336.03" y="345" width="14.09" height="34" fill="#1f687e" rx="2"/>
+<rect x="351.12" y="345" width="18.69" height="34" fill="#1f687e" rx="2"/>
+<rect x="370.81" y="345" width="20.13" height="34" fill="#1f687e" rx="2"/>
+<rect x="391.94" y="345" width="14.76" height="34" fill="#1f687e" rx="2"/>
+<rect x="407.69" y="345" width="35.70" height="34" fill="#1f687e" rx="2"/>
+<rect x="444.40" y="345" width="17.78" height="34" fill="#1f687e" rx="2"/>
+<rect x="463.17" y="345" width="57.19" height="34" fill="#1f687e" rx="2"/>
+<rect x="521.36" y="345" width="202.64" height="34" fill="#1f687e" rx="2"/>
+<text x="623.19" y="367" class="inv" text-anchor="middle">91.835 ms</text>
+<rect x="725.01" y="345" width="95.41" height="34" fill="#1f687e" rx="2"/>
+<rect x="821.41" y="345" width="41.97" height="34" fill="#1f687e" rx="2"/>
+<rect x="864.38" y="345" width="6.91" height="34" fill="#1f687e" rx="2"/>
+<rect x="872.29" y="345" width="19.70" height="34" fill="#1f687e" rx="2"/>
+<rect x="892.99" y="345" width="13.98" height="34" fill="#1f687e" rx="2"/>
+<rect x="907.97" y="345" width="16.68" height="34" fill="#1f687e" rx="2"/>
+<rect x="925.65" y="345" width="17.47" height="34" fill="#1f687e" rx="2"/>
+<rect x="944.12" y="345" width="17.41" height="34" fill="#1f687e" rx="2"/>
+<rect x="962.53" y="345" width="16.39" height="34" fill="#1f687e" rx="2"/>
+<rect x="979.91" y="345" width="18.28" height="34" fill="#1f687e" rx="2"/>
+<rect x="999.20" y="345" width="18.53" height="34" fill="#1f687e" rx="2"/>
+<rect x="1018.72" y="345" width="15.93" height="34" fill="#1f687e" rx="2"/>
+<rect x="1035.65" y="345" width="18.96" height="34" fill="#1f687e" rx="2"/>
+<rect x="1055.61" y="345" width="16.43" height="34" fill="#1f687e" rx="2"/>
+<rect x="1073.04" y="345" width="9.96" height="34" fill="#1f687e" rx="2"/>
+<text x="181.00" y="419" class="strong" text-anchor="end">缓冲交换调用</text>
+<rect x="197.00" y="396" width="887.00" height="34" fill="#e6eeed" rx="3"/>
+<rect x="197.00" y="396" width="6.73" height="34" fill="#2a6c91" rx="2"/>
+<rect x="204.73" y="396" width="20.21" height="34" fill="#2a6c91" rx="2"/>
+<rect x="225.95" y="396" width="14.88" height="34" fill="#2a6c91" rx="2"/>
+<rect x="241.82" y="396" width="15.96" height="34" fill="#2a6c91" rx="2"/>
+<rect x="258.79" y="396" width="21.85" height="34" fill="#2a6c91" rx="2"/>
+<rect x="281.64" y="396" width="16.47" height="34" fill="#2a6c91" rx="2"/>
+<rect x="299.11" y="396" width="14.52" height="34" fill="#2a6c91" rx="2"/>
+<rect x="314.63" y="396" width="20.73" height="34" fill="#2a6c91" rx="2"/>
+<rect x="336.37" y="396" width="13.99" height="34" fill="#2a6c91" rx="2"/>
+<rect x="351.36" y="396" width="18.90" height="34" fill="#2a6c91" rx="2"/>
+<rect x="371.26" y="396" width="19.92" height="34" fill="#2a6c91" rx="2"/>
+<rect x="392.18" y="396" width="14.83" height="34" fill="#2a6c91" rx="2"/>
+<rect x="408.01" y="396" width="38.51" height="34" fill="#2a6c91" rx="2"/>
+<rect x="447.52" y="396" width="15.97" height="34" fill="#2a6c91" rx="2"/>
+<rect x="464.49" y="396" width="58.17" height="34" fill="#2a6c91" rx="2"/>
+<rect x="523.67" y="396" width="215.13" height="34" fill="#2a6c91" rx="2"/>
+<text x="631.73" y="418" class="inv" text-anchor="middle">97.464 ms</text>
+<rect x="739.79" y="396" width="86.22" height="34" fill="#2a6c91" rx="2"/>
+<rect x="827.01" y="396" width="64.29" height="34" fill="#2a6c91" rx="2"/>
+<rect x="892.30" y="396" width="3.48" height="34" fill="#2a6c91" rx="2"/>
+<rect x="896.79" y="396" width="4.65" height="34" fill="#2a6c91" rx="2"/>
+<rect x="902.43" y="396" width="27.54" height="34" fill="#2a6c91" rx="2"/>
+<rect x="930.97" y="396" width="5.79" height="34" fill="#2a6c91" rx="2"/>
+<rect x="937.76" y="396" width="10.65" height="34" fill="#2a6c91" rx="2"/>
+<rect x="949.41" y="396" width="13.47" height="34" fill="#2a6c91" rx="2"/>
+<rect x="963.88" y="396" width="15.92" height="34" fill="#2a6c91" rx="2"/>
+<rect x="980.79" y="396" width="18.41" height="34" fill="#2a6c91" rx="2"/>
+<rect x="1000.20" y="396" width="17.73" height="34" fill="#2a6c91" rx="2"/>
+<rect x="1018.93" y="396" width="18.21" height="34" fill="#2a6c91" rx="2"/>
+<rect x="1038.13" y="396" width="16.74" height="34" fill="#2a6c91" rx="2"/>
+<rect x="1055.87" y="396" width="16.45" height="34" fill="#2a6c91" rx="2"/>
+<rect x="1073.32" y="396" width="9.68" height="34" fill="#2a6c91" rx="2"/>
+<text x="181.00" y="470" class="strong" text-anchor="end">显示链路回调</text>
+<rect x="197.00" y="447" width="887.00" height="34" fill="#e6eeed" rx="3"/>
+<rect x="197.00" y="447" width="6.47" height="34" fill="#126b65" rx="2"/>
+<rect x="204.47" y="447" width="20.16" height="34" fill="#126b65" rx="2"/>
+<rect x="225.64" y="447" width="14.68" height="34" fill="#126b65" rx="2"/>
+<rect x="241.32" y="447" width="16.15" height="34" fill="#126b65" rx="2"/>
+<rect x="258.47" y="447" width="21.84" height="34" fill="#126b65" rx="2"/>
+<rect x="281.31" y="447" width="16.25" height="34" fill="#126b65" rx="2"/>
+<rect x="298.56" y="447" width="14.58" height="34" fill="#126b65" rx="2"/>
+<rect x="314.14" y="447" width="20.74" height="34" fill="#126b65" rx="2"/>
+<rect x="335.88" y="447" width="14.09" height="34" fill="#126b65" rx="2"/>
+<rect x="350.97" y="447" width="18.52" height="34" fill="#126b65" rx="2"/>
+<rect x="370.49" y="447" width="20.34" height="34" fill="#126b65" rx="2"/>
+<rect x="391.84" y="447" width="14.66" height="34" fill="#126b65" rx="2"/>
+<rect x="407.50" y="447" width="24.40" height="34" fill="#126b65" rx="2"/>
+<rect x="432.90" y="447" width="12.52" height="34" fill="#126b65" rx="2"/>
+<rect x="446.42" y="447" width="15.59" height="34" fill="#126b65" rx="2"/>
+<rect x="463.01" y="447" width="16.16" height="34" fill="#126b65" rx="2"/>
+<rect x="480.17" y="447" width="21.68" height="34" fill="#126b65" rx="2"/>
+<rect x="502.85" y="447" width="13.33" height="34" fill="#126b65" rx="2"/>
+<rect x="517.18" y="447" width="18.26" height="34" fill="#126b65" rx="2"/>
+<rect x="536.44" y="447" width="18.72" height="34" fill="#126b65" rx="2"/>
+<rect x="556.16" y="447" width="16.75" height="34" fill="#126b65" rx="2"/>
+<rect x="573.91" y="447" width="16.37" height="34" fill="#126b65" rx="2"/>
+<rect x="591.27" y="447" width="20.05" height="34" fill="#126b65" rx="2"/>
+<rect x="612.32" y="447" width="15.08" height="34" fill="#126b65" rx="2"/>
+<rect x="628.41" y="447" width="17.41" height="34" fill="#126b65" rx="2"/>
+<rect x="646.82" y="447" width="17.83" height="34" fill="#126b65" rx="2"/>
+<rect x="665.65" y="447" width="17.62" height="34" fill="#126b65" rx="2"/>
+<rect x="684.27" y="447" width="17.22" height="34" fill="#126b65" rx="2"/>
+<rect x="702.50" y="447" width="17.27" height="34" fill="#126b65" rx="2"/>
+<rect x="720.77" y="447" width="19.68" height="34" fill="#126b65" rx="2"/>
+<rect x="741.45" y="447" width="19.21" height="34" fill="#126b65" rx="2"/>
+<rect x="761.65" y="447" width="15.25" height="34" fill="#126b65" rx="2"/>
+<rect x="777.90" y="447" width="16.62" height="34" fill="#126b65" rx="2"/>
+<rect x="795.52" y="447" width="16.84" height="34" fill="#126b65" rx="2"/>
+<rect x="813.36" y="447" width="18.29" height="34" fill="#126b65" rx="2"/>
+<rect x="832.65" y="447" width="18.24" height="34" fill="#126b65" rx="2"/>
+<rect x="851.89" y="447" width="18.53" height="34" fill="#126b65" rx="2"/>
+<rect x="871.43" y="447" width="15.02" height="34" fill="#126b65" rx="2"/>
+<rect x="887.45" y="447" width="18.60" height="34" fill="#126b65" rx="2"/>
+<rect x="907.05" y="447" width="15.90" height="34" fill="#126b65" rx="2"/>
+<rect x="923.95" y="447" width="17.73" height="34" fill="#126b65" rx="2"/>
+<rect x="942.68" y="447" width="17.20" height="34" fill="#126b65" rx="2"/>
+<rect x="960.88" y="447" width="17.25" height="34" fill="#126b65" rx="2"/>
+<rect x="979.13" y="447" width="18.09" height="34" fill="#126b65" rx="2"/>
+<rect x="998.21" y="447" width="18.85" height="34" fill="#126b65" rx="2"/>
+<rect x="1018.06" y="447" width="15.60" height="34" fill="#126b65" rx="2"/>
+<rect x="1034.66" y="447" width="19.06" height="34" fill="#126b65" rx="2"/>
+<rect x="1054.72" y="447" width="16.70" height="34" fill="#126b65" rx="2"/>
+<rect x="1072.42" y="447" width="10.58" height="34" fill="#126b65" rx="2"/>
+<path d="M629.63 176V499" stroke="#973d20" stroke-width="1.8" stroke-dasharray="4 3"/>
+<path d="M801.27 176V499" stroke="#17333c" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="624.63" y="167" class="bad" text-anchor="end">计划松开 3595.1</text>
+<text x="806.27" y="167" class="strong" text-anchor="start">实际派发 3672.5</text>
+<text x="39.00" y="571" class="bad" text-anchor="start">场景更新间隔从 3563.2 到 3671.6 ms。检查页触发松开右键的事件比原计划晚 77.4 ms。</text>
+<text x="39.00" y="607" class="s" text-anchor="start">独立动画回调只标出 ≥25 ms 的间隔。不同轨道重叠，不能相加。派发延后不能替代物理鼠标延迟。</text>
+</svg>

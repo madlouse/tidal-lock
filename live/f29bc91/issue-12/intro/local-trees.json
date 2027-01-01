@@ -1,0 +1,59 @@
+{
+  "main": "f29bc9115c3d1396dce90b9ea45ea24166c61a26",
+  "productionTree": "fa870029d977311b807f1d7f2bb8b7b94694e254",
+  "steps": [
+    {
+      "input": "f29bc9115c3d1396dce90b9ea45ea24166c61a26",
+      "pr": 38,
+      "tip": "85119f4daec62668ca5996edf9ea7591a93f3c3b",
+      "tree": "6cd94b52523911bd8ec094d78d65a17e39394d5b",
+      "qa": "f48cec626e3a99198975c697c0b922b52ef07848",
+      "delta": [
+        "artwork/rig/SHA256SUMS",
+        "tests/raid.spec.js"
+      ],
+      "src": "2b4b6f8dab01f8dca56d3c8f83b5c3fe220dae45"
+    },
+    {
+      "input": "f48cec626e3a99198975c697c0b922b52ef07848",
+      "pr": 39,
+      "tip": "cb75f62d14d737b5c24c220e7871ec1548143f46",
+      "tree": "980db7d4b288d2a3409cdc866bd16b3299fc36de",
+      "qa": "18486499bce32ed1247fca69e66004737efac9a9",
+      "delta": [
+        "artwork/rig/SHA256SUMS",
+        "tests/raid.spec.js"
+      ],
+      "src": "2b4b6f8dab01f8dca56d3c8f83b5c3fe220dae45"
+    },
+    {
+      "input": "18486499bce32ed1247fca69e66004737efac9a9",
+      "pr": 41,
+      "tip": "1739bdda6b652b6bccaa262cc73f46c7764caee5",
+      "tree": "149772959ed456f1e58db87230e0ba1e8df221aa",
+      "qa": "8f4a0d1eb16dd3625ccb400a152c053e2f7918cb",
+      "delta": [
+        "artwork/rig/SHA256SUMS",
+        "src/actors.js",
+        "src/kit/effects.js",
+        "tests/actors.test.js"
+      ],
+      "src": "02f196b0c22a380e2dfb4965c545d064d7b06bb0"
+    }
+  ],
+  "only41": {
+    "input": "f29bc9115c3d1396dce90b9ea45ea24166c61a26",
+    "pr": 41,
+    "tip": "1739bdda6b652b6bccaa262cc73f46c7764caee5",
+    "tree": "55fd52d60299181a972030927119d8746a17e858",
+    "qa": "1a5a38c535f47be44cddc427208a5a75b5f70b3f",
+    "delta": [
+      "artwork/rig/SHA256SUMS",
+      "src/actors.js",
+      "src/kit/effects.js",
+      "tests/actors.test.js"
+    ],
+    "src": "02f196b0c22a380e2dfb4965c545d064d7b06bb0"
+  },
+  "measured": "149772959ed456f1e58db87230e0ba1e8df221aa"
+}

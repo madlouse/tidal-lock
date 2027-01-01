@@ -1,0 +1,4 @@
+﻿group,phase,n,best_entry,worst_entry,ack_low,ack_p95,ack_high,event_to_ack_max,peak_fire,peak_shoulder,peak_view,peak_all,over100
+live,all,12,562,857,6,9.7,9.7,11.0,10.4,10.7,10.6,24.5,0
+live,first,3,828,857,7.7,9.3,9.3,11.0,10.3,10.5,10.3,24.5,0
+live,repeat,9,562,751,6,9.7,9.7,11.0,10.4,10.7,10.6,16.2,0

@@ -1,0 +1,8 @@
+﻿round,metric,start_ms,stop_ms,gap_ms,hud_ms,text,key,since_key_ms,started_during,call,overlapping_tasks
+10,scene,7025.9,7051.8,25.9,6891.5,通信兵呼援 · 进掩体打断  /  身后脚步,KeyW,5861.6,,call,
+74,scene,6965.2,6992.1,26.9,6944.4,右侧狙击 · 找掩体  /  身后脚步增援已出发 · 转移位置,KeyW,5815.1,,sent,
+89,scene,5833.3,5944,110.7,5777.1,通信兵呼援 · 进掩体打断  /  右侧脚步,KeyW,1526.4,,call,longtask @5828.7 | long-animation-frame @5820.5
+89,scene,5955.4,5982.7,27.3,5777.1,通信兵呼援 · 进掩体打断  /  右侧脚步,KeyW,1648.5,,call,
+131,scene,6593.8,6633.7,39.9,6533.9,通信兵呼援 · 进掩体打断  /  左侧脚步,KeyW,2271.7,,call,longtask @6622.5 | long-animation-frame @6611.6
+131,scene,6633.7,6723.8,90.1,6533.9,通信兵呼援 · 进掩体打断  /  左侧脚步,KeyW,2311.6,,call,longtask @6622.5 | longtask @6723.7 | long-animation-frame @6611.6 | long-animation-frame @6720.4
+131,scene,6723.8,6807.5,83.7,6723.8,通信兵呼援 · 进掩体打断  /  身后脚步,KeyW,2401.7,,call,longtask @6723.7 | long-animation-frame @6720.4

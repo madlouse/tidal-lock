@@ -1,0 +1,13 @@
+﻿round,metric,start_ms,stop_ms,gap_ms,hud_ms,text,key,since_key_ms,started_during,call,overlapping_tasks
+16,scene,0.0,61.1,61.1,0,,,,,other,long-animation-frame @-669.8 | long-animation-frame @3.8
+16,scene,61.1,90.1,29,0,,,,,other,long-animation-frame @3.8
+27,scene,4756.1,4785,28.9,4664.2,守卫呼援 · 警戒侧翼  /  右侧脚步,KeyW,447.3,,other,longtask @4777.1 | long-animation-frame @4758.3
+27,scene,4785.0,4882.3,97.3,4785,守卫呼援 · 警戒侧翼  /  右侧脚步,KeyW,476.2,,other,longtask @4777.1 | long-animation-frame @4758.3
+34,scene,9503.2,9540.7,37.5,9453.4,身后狙击 · 找掩体,KeyW,8356.2,,scope,
+34,scene,9571.4,9636.8,65.4,9540.7,身后狙击 · 找掩体,KeyW,8424.4,,scope,long-animation-frame @9575.6
+45,scene,2976.6,3004.2,27.6,2919.3,守卫呼援 · 警戒侧翼,Space,102.1,,other,
+59,scene,2706.0,2731.6,25.6,2624.9,守卫呼援 · 警戒侧翼,mouse2,99.5,,other,
+96,scene,12111.9,12137.1,25.2,12075.6,右侧狙击 · 找掩体  /  身后脚步,KeyQ,1940.5,,scope,
+119,scene,0.0,27.4,27.4,0,,,,,other,long-animation-frame @-605.3
+119,scene,369.4,408.1,38.7,178.9,,KeyE,252.9,,other,
+123,scene,6492.3,6520.4,28.1,6475.5,前方狙击 · 找掩体  /  身后脚步通信兵呼援 · 进掩体打断,KeyW,2195.5,,call+scope,

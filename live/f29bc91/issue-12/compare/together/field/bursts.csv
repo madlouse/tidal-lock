@@ -1,0 +1,6 @@
+﻿round,style,mode,view,swap,start_ms,stop_ms,wall_ms,intervals,max_ms,individual_over100,values
+10,rush,lockdown,third,0,7025.9,7051.8,25.9,1,25.9,0,25.9
+74,rush,standard,first,0,6965.2,6992.1,26.9,1,26.9,0,26.9
+89,clear,scout,first,0,5833.3,5944,110.7,1,110.7,1,110.7
+89,clear,scout,first,0,5955.4,5982.7,27.3,1,27.3,0,27.3
+131,clear,scout,third,1,6593.8,6807.5,213.7,3,90.1,0,39.9 / 90.1 / 83.7

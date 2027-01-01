@@ -1,0 +1,11 @@
+﻿round,style,mode,view,swap,start_ms,stop_ms,wall_ms,intervals,max_ms,individual_over100,values
+16,rush,lockdown,first,0,0.0,90.1,90.1,2,61.1,0,61.1 / 29
+27,clear,lockdown,first,0,4756.1,4882.3,126.2,2,97.3,0,28.9 / 97.3
+34,rush,lockdown,third,0,9503.2,9540.7,37.5,1,37.5,0,37.5
+34,rush,lockdown,third,0,9571.4,9636.8,65.4,1,65.4,0,65.4
+45,clear,lockdown,third,0,2976.6,3004.2,27.6,1,27.6,0,27.6
+59,clear,scout,third,1,2706.0,2731.6,25.6,1,25.6,0,25.6
+96,rush,scout,third,1,12111.9,12137.1,25.2,1,25.2,0,25.2
+119,clear,scout,third,0,0.0,27.4,27.4,1,27.4,0,27.4
+119,clear,scout,third,0,369.4,408.1,38.7,1,38.7,0,38.7
+123,clear,lockdown,first,0,6492.3,6520.4,28.1,1,28.1,0,28.1

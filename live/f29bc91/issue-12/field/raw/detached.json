@@ -1,0 +1,15 @@
+{
+  "total": 197,
+  "groups": {
+    "CANVAS": {
+      "roots": 52,
+      "retained": 52,
+      "firstChildren": 0
+    },
+    "CANVAS#world": {
+      "roots": 145,
+      "retained": 163,
+      "firstChildren": 0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "active_ms": 1800149.3,
+  "rounds": 145,
+  "intervals": 216072,
+  "pooled_hz": 120.03,
+  "p95": 10.2,
+  "max": 97.3,
+  "exceeds25": 12,
+  "over100": 0,
+  "pre_input": 3,
+  "first_interval": 2,
+  "results": {
+    "行动阵亡": 86,
+    "撤离成功": 59
+  },
+  "balance": 83310,
+  "cases": 31,
+  "largest_delta": 0.0619,
+  "markers": 34,
+  "new_assets": 13,
+  "sizes": {
+    "1600x900": 145
+  },
+  "resize": 0,
+  "action_inputs": 146,
+  "receipts": 146,
+  "seen_left": 42,
+  "swaps": 36,
+  "detached": {
+    "total": 197,
+    "groups": {
+      "CANVAS": {
+        "roots": 52,
+        "retained": 52,
+        "firstChildren": 0
+      },
+      "CANVAS#world": {
+        "roots": 145,
+        "retained": 163,
+        "firstChildren": 0
+      }
+    }
+  },
+  "flags": [
+    [
+      136,
+      "margin",
+      null
+    ],
+    [
+      "end",
+      "retained CANVAS#world",
+      145
+    ]
+  ]
+}

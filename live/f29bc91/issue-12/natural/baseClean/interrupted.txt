@@ -1,0 +1,10 @@
+exact 1 行动阵亡 30
+exact 2 行动阵亡 0
+exact 3 行动阵亡 30
+exact 4 行动阵亡 0
+exact 5 行动阵亡 30
+exact 6 撤离成功 0
+locator.waitFor: Timeout 47000ms exceeded.
+  - waiting for locator('#back') to be visible
+  name: 'TimeoutError'
+Node.js v22.23.1

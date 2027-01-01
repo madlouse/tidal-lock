@@ -1,0 +1,19 @@
+{
+  "samples": 150164,
+  "elapsed_ms": 1986542.265,
+  "median_ms": 13.494,
+  "p95_ms": 15.112,
+  "max_ms": 74.833,
+  "max_clock_shift": 7.462,
+  "start_skew": -0.5,
+  "end_skew": -4.7,
+  "p95_probe_ms": 0.143,
+  "max_probe_ms": 57.61,
+  "cost_pct": 0.63,
+  "levels": [
+    1.0,
+    2.0
+  ],
+  "host_swap_in": 364013,
+  "host_swap_out": 423716
+}

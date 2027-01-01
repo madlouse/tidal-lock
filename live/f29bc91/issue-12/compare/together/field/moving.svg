@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1140" height="612" viewBox="0 0 1140 612" aria-labelledby="head explain">
+<title id="head">第 89 局 · 奔跑中的 110.7 毫秒</title>
+<desc id="explain">Mac mini M4 的本地候选在侦察局中出现 110.7 毫秒场景更新间隔，与 Chrome 108 毫秒长任务和 98.4 毫秒长动画帧重叠。角色一直按住 W 和 Shift，屏幕更新间隔与 Chrome 主线程统计不能相加。</desc>
+<style>text{font:17px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#17333c}.h{font-size:31px;font-weight:650}.min{font-size:15px;fill:#476264}.strong{font-weight:600}.m{font:15px Menlo,monospace;fill:#406160}.alert{fill:#96381b;font-weight:600}.bar{font:600 16px Menlo,monospace;fill:#fff}.sm{font-size:16px;fill:#395b5d}</style>
+<rect x="0.00" y="0" width="1140.00" height="612" rx="0" fill="#fafcfb"/>
+<rect x="0.00" y="0" width="9.00" height="612" rx="0" fill="#be5534"/>
+<text x="44.00" y="43" class="m" text-anchor="start">LOCAL   /   #41   /   ROUND 089   /   M4   +   CHROME 159</text>
+<text x="44.00" y="92" class="h" text-anchor="start">向撤离点奔跑时，场景更新间隔达到 110.7 毫秒</text>
+<text x="44.00" y="128" class="sm" text-anchor="start">侦察 · 第一人称 · 自动画质　按住 Shift 和 W 前进。上一次按键距这段间隔的起点已有 1,526.4 毫秒。</text>
+<text x="44.00" y="181" class="m" text-anchor="start">局内时间 · ms</text>
+<text x="333.31" y="181" class="m" text-anchor="middle">5800</text>
+<line x1="333.31" y1="193" x2="333.31" y2="455" stroke="#d2e0dd" stroke-width="1"/>
+<text x="478.83" y="181" class="m" text-anchor="middle">5850</text>
+<line x1="478.83" y1="193" x2="478.83" y2="455" stroke="#d2e0dd" stroke-width="1"/>
+<text x="624.34" y="181" class="m" text-anchor="middle">5900</text>
+<line x1="624.34" y1="193" x2="624.34" y2="455" stroke="#d2e0dd" stroke-width="1"/>
+<text x="769.86" y="181" class="m" text-anchor="middle">5950</text>
+<line x1="769.86" y1="193" x2="769.86" y2="455" stroke="#d2e0dd" stroke-width="1"/>
+<text x="915.38" y="181" class="m" text-anchor="middle">6000</text>
+<line x1="915.38" y1="193" x2="915.38" y2="455" stroke="#d2e0dd" stroke-width="1"/>
+<text x="1060.90" y="181" class="m" text-anchor="middle">6050</text>
+<line x1="1060.90" y1="193" x2="1060.90" y2="455" stroke="#d2e0dd" stroke-width="1"/>
+<rect x="430.22" y="198" width="322.18" height="254" rx="0" fill="#fbeadd"/>
+<line x1="430.22" y1="197" x2="430.22" y2="456" stroke="#c15b3d" stroke-width="1.1"/>
+<line x1="752.40" y1="197" x2="752.40" y2="456" stroke="#c15b3d" stroke-width="1.1"/>
+<text x="44.00" y="221" class="strong" text-anchor="start">游戏场景更新</text>
+<text x="44.00" y="244" class="min" text-anchor="start">两次更新之间</text>
+<text x="44.00" y="289" class="strong" text-anchor="start">Chrome 长任务</text>
+<text x="44.00" y="312" class="min" text-anchor="start">主线程任务</text>
+<text x="44.00" y="357" class="strong" text-anchor="start">Chrome 长动画帧</text>
+<text x="44.00" y="380" class="min" text-anchor="start">长动画帧接口</text>
+<text x="44.00" y="425" class="strong" text-anchor="start">其中的脚本回调</text>
+<text x="44.00" y="448" class="min" text-anchor="start">接口可见的回调</text>
+<rect x="246.70" y="211" width="19.16" height="30" rx="2" fill="#8dc7be"/>
+<rect x="267.36" y="211" width="25.57" height="30" rx="2" fill="#8dc7be"/>
+<rect x="294.43" y="211" width="22.07" height="30" rx="2" fill="#8dc7be"/>
+<rect x="318.00" y="211" width="23.24" height="30" rx="2" fill="#8dc7be"/>
+<rect x="342.74" y="211" width="22.36" height="30" rx="2" fill="#8dc7be"/>
+<rect x="366.61" y="211" width="21.49" height="30" rx="2" fill="#8dc7be"/>
+<rect x="389.60" y="211" width="39.83" height="30" rx="2" fill="#8dc7be"/>
+<rect x="430.92" y="211" width="320.68" height="30" rx="2" fill="#b34727"/>
+<rect x="753.10" y="211" width="31.68" height="30" rx="2" fill="#8dc7be"/>
+<rect x="786.28" y="211" width="77.95" height="30" rx="2" fill="#e3ad5a"/>
+<rect x="865.73" y="211" width="3.16" height="30" rx="2" fill="#8dc7be"/>
+<rect x="870.39" y="211" width="5.48" height="30" rx="2" fill="#8dc7be"/>
+<rect x="877.37" y="211" width="21.20" height="30" rx="2" fill="#8dc7be"/>
+<rect x="900.07" y="211" width="22.95" height="30" rx="2" fill="#8dc7be"/>
+<rect x="924.52" y="211" width="22.95" height="30" rx="2" fill="#8dc7be"/>
+<rect x="948.97" y="211" width="22.36" height="30" rx="2" fill="#8dc7be"/>
+<rect x="972.83" y="211" width="22.66" height="30" rx="2" fill="#8dc7be"/>
+<rect x="996.99" y="211" width="22.66" height="30" rx="2" fill="#8dc7be"/>
+<rect x="1021.14" y="211" width="22.95" height="30" rx="2" fill="#8dc7be"/>
+<rect x="1045.59" y="211" width="19.16" height="30" rx="2" fill="#8dc7be"/>
+<rect x="1066.25" y="211" width="22.95" height="30" rx="2" fill="#8dc7be"/>
+<text x="591.31" y="232" class="bar" text-anchor="middle">110.7 ms</text>
+<rect x="416.84" y="279" width="314.32" height="30" rx="3" fill="#216a64"/>
+<text x="574.00" y="300" class="bar" text-anchor="middle">108.0 ms</text>
+<rect x="392.97" y="347" width="286.38" height="30" rx="3" fill="#236376"/>
+<text x="536.16" y="368" class="bar" text-anchor="middle">98.4 ms</text>
+<rect x="440.41" y="415" width="132.13" height="30" rx="3" fill="#4b5672"/>
+<text x="506.48" y="436" class="bar" text-anchor="middle">45.4 ms</text>
+<text x="430.22" y="477" class="m" text-anchor="middle">5833.3</text>
+<text x="752.40" y="477" class="m" text-anchor="middle">5944.0</text>
+<line x1="43.00" y1="502" x2="1095.00" y2="502" stroke="#d2e0dd" stroke-width="1"/>
+<text x="44.00" y="538" class="strong" text-anchor="start">画面信息</text>
+<text x="161.00" y="538" class="sm" text-anchor="start">生命 92，弹匣已空，出现通信兵呼援提示。前后两条距离提示分别为 56 米和 54 米。</text>
+<text x="44.00" y="575" class="strong" text-anchor="start">如何解读</text>
+<text x="161.00" y="575" class="sm" text-anchor="start">各行使用同一时间轴，时长相互重叠。脚本回调只占一部分，尚未确认停顿的具体原因。</text>
+</svg>
