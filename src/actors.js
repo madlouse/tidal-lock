@@ -114,11 +114,11 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
     unit.lens=lens
     lens.position.z=-.19
     unit.weapon.root.add(lens)
-    const glint=new T.Sprite(new T.SpriteMaterial({map:soft,color:0xffba70,
+    const glint=new fx.Sprite(new T.SpriteMaterial({map:soft,color:0xffba70,
       blending:T.AdditiveBlending,depthWrite:false}))
     glint.position.z=-.236
     unit.weapon.root.add(glint)
-    const arc=new T.Sprite(glint.material)
+    const arc=new fx.Sprite(glint.material)
     arc.position.copy(glint.position)
     unit.weapon.root.add(arc)
     return (a,index,time,distance)=>{
@@ -245,7 +245,7 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
     for(const node of roots) {
       node.removeFromParent()
       node.traverse(object=>{
-        if(object.geometry && !object.isSprite)resources.add(object.geometry)
+        if(object.geometry && (!object.isSprite || object instanceof fx.Sprite))resources.add(object.geometry)
         if(object.material)resources.add(object.material)
         if(object.material?.map)resources.add(object.material.map)
         if(object.isInstancedMesh)resources.add(object)

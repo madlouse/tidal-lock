@@ -24,13 +24,24 @@ export function radialMap() {
 // A bounded pool for bright short tracers, sparks and muzzle light. All
 // streaks share one instanced draw. No physics or damage is decided here.
 export function effects(world) {
+  // Three's default sprite quad is global. Each renderer that draws it
+  // registers a dispose listener holding its WebGL context. Own one quad
+  // per raid, including the warm-up copies made by Object3D.clone().
+  let quad
+  class Sprite extends T.Sprite {
+    constructor(material) {
+      super(material)
+      quad??=this.geometry.clone()
+      this.geometry=quad
+    }
+  }
   const flame=ignition(),fog=plume()
   const burstLight=new T.PointLight(0xffa548,0,2.4,2)
   world.add(burstLight)
   // Shot events use absolute actor IDs. Both operators (0–1) and all
   // eight guards (2–9) can have an active muzzle flash in the same frame.
   const flares = Array.from({length:2+8},()=>{
-    const sprite=new T.Sprite(new T.SpriteMaterial({
+    const sprite=new Sprite(new T.SpriteMaterial({
       map:flame,color:0xffedcf,blending:T.AdditiveBlending,depthWrite:false,fog:false,
     }))
     sprite.name='Muzzle flash'
@@ -67,7 +78,7 @@ export function effects(world) {
     return {mesh,v:new T.Vector3(),axis:new T.Vector3(),age:0}
   })
   const smoke=Array.from({length:20},()=>{
-    const puff=new T.Sprite(new T.SpriteMaterial({map:fog,color:0xe4e1d5,transparent:true,depthWrite:false}))
+    const puff=new Sprite(new T.SpriteMaterial({map:fog,color:0xe4e1d5,transparent:true,depthWrite:false}))
     puff.name='Drift'
     puff.visible=false
     world.add(puff)
@@ -464,5 +475,5 @@ export function effects(world) {
       release(overlay)
     }
   }
-  return {update,follow,fire,burstLight,prime,prepare,shapes}
+  return {update,follow,fire,burstLight,prime,prepare,shapes,Sprite}
 }
