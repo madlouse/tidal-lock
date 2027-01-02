@@ -1,0 +1,2 @@
+Recorded mouse gestures 2 pointer lock true
+PASS single file, offline, fixed drill, manual mouse, counters, export and separate storage

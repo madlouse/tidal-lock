@@ -1,0 +1,400 @@
+{
+  "tag": "models-chrome",
+  "start": {
+    "utc": "2027-01-02T11:06:26.532Z",
+    "lock": true,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "7dfb6a60cfa182947e8154c0fc35a988740a2d68e01bc6619668a96fc7396fe1",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 386,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 386,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 393,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 393,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 399,
+      "path": "/assets/index-DB6HRCDC.js",
+      "key": "/assets/index-DB6HRCDC.js",
+      "n": 1,
+      "retry": false,
+      "at": 399,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 399,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 399,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 399,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 399,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 400,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 400,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 432,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 2,
+      "retry": false,
+      "at": 432,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 625,
+      "path": "/assets/game-DvPSjgOD.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 625,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 626,
+      "path": "/assets/hud-D2lGnbWv.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 626,
+      "status": 200,
+      "bytes": 440065
+    },
+    {
+      "t": 627,
+      "path": "/assets/models-CKHLp5Bm.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "delay": 18000,
+      "aborted": 1870
+    },
+    {
+      "t": 652,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 3,
+      "retry": false,
+      "at": 652,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 947,
+      "path": "/assets/game-BCOU0kPt.js",
+      "key": "game",
+      "n": 2,
+      "retry": false,
+      "at": 947,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 961,
+      "path": "/assets/hud-D2lGnbWv.js",
+      "key": "hud",
+      "n": 2,
+      "retry": true,
+      "at": 961,
+      "status": 200,
+      "bytes": 440065
+    },
+    {
+      "t": 966,
+      "path": "/assets/models-CKHLp5Bm.js",
+      "key": "models",
+      "n": 2,
+      "retry": true,
+      "at": 966,
+      "status": 200,
+      "bytes": 17158
+    },
+    {
+      "t": 979,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 979,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 997,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "at": 997,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 998,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "at": 998,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 999,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "at": 999,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 1000,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "at": 1000,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 1001,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "at": 1001,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 1002,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "at": 1002,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 1003,
+      "path": "/assets/render-BFub0Odu.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 1003,
+      "status": 200,
+      "bytes": 2286
+    },
+    {
+      "t": 1004,
+      "path": "/assets/effects-tvbStd3u.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 1004,
+      "status": 200,
+      "bytes": 503393
+    },
+    {
+      "t": 1004,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 1004,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 1004,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 1004,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 1004,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 1004,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 1006,
+      "path": "/assets/camera-CaqR-B32.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 1006,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 1007,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 1007,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 1007,
+      "path": "/assets/effects-tvbStd3u.js",
+      "key": "effect",
+      "n": 2,
+      "retry": true,
+      "at": 1007,
+      "status": 200,
+      "bytes": 503393
+    },
+    {
+      "t": 1007,
+      "path": "/assets/camera-CaqR-B32.js",
+      "key": "camera",
+      "n": 2,
+      "retry": true,
+      "at": 1009,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 1026,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "at": 1026,
+      "status": 200,
+      "bytes": 137252
+    }
+  ],
+  "checks": [
+    {
+      "label": "before",
+      "t": 895,
+      "ms": 443,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载行动程序\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载行动程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "restart",
+      "t": 1819,
+      "ms": 894,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "click": 925,
+  "workers": 1,
+  "workerEnds": 1,
+  "finish": {
+    "utc": "2027-01-02T11:06:28.593Z",
+    "lock": true,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

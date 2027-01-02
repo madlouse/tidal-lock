@@ -1,0 +1,4 @@
+  ✓  1 tests/recovery.spec.js:5:1 › J5 · 模型下载损坏后在同一标签页重试，不留旧画布或失败战绩 (2.4s)
+  ✓  2 tests/recovery.spec.js:54:3 › 单人进场 · 取消等待中的行动程序后可立即重进 (2.9s)
+  ✓  3 tests/recovery.spec.js:54:3 › 单人进场 · 取消等待中的装备下载后可立即重进 (1.8s)
+  3 passed (7.8s)
