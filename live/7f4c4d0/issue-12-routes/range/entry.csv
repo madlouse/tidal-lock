@@ -1,0 +1,4 @@
+﻿profile,utc,lobby_entry_ms,host_checks,lock_checks,focus_loss,files_checked,renderer,browser
+A,2027-01-02T16:19:24.213Z,1067,13,0,0,14,"ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",159.0.8154.113
+B,2027-01-02T16:23:16.845Z,1021,13,0,0,14,"ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",159.0.8154.113
+C,2027-01-02T16:27:10.267Z,1046,13,0,0,14,"ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",159.0.8154.113

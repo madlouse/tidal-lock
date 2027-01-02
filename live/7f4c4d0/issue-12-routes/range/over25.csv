@@ -1,0 +1,7 @@
+﻿phase,profile,seq,preset,start_ms,end_ms,duration_ms,preceding,next
+fixed,A,1,auto,1419.8,1464.3,44.5,fire,aim
+fixed,A,1,auto,1936.1,1965.9,29.8,fire,aim
+fixed,A,1,auto,2052.1,2082.6,30.5,fire,aim
+fixed,A,1,auto,4071.1,4096.3,25.2,turn,turn
+fixed,C,6,high,6529.4,6556,26.6,swap,fire
+fixed,C,6,high,16127.9,16153,25.1,aim,fire

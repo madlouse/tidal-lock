@@ -1,0 +1,50 @@
+{
+  "chrome": "159.0.8154.113",
+  "results": [
+    {
+      "width": 1366,
+      "height": 900,
+      "total": 144,
+      "stateTests": 892,
+      "jumps": 27,
+      "offline": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "total": 144,
+      "stateTests": 22,
+      "jumps": 4,
+      "offline": true,
+      "errors": []
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "total": 144,
+      "stateTests": 22,
+      "jumps": 4,
+      "offline": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "total": 144,
+      "stateTests": 22,
+      "jumps": 4,
+      "offline": true,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "total": 144,
+      "stateTests": 22,
+      "jumps": 4,
+      "offline": true,
+      "errors": []
+    }
+  ]
+}

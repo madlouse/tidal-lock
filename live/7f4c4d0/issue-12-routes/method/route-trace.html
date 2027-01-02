@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮汐禁区 · 普通局逐帧复核</title>
+<style>
+:root{color-scheme:dark;--bg:#081517;--sheet:#102225;--hair:#2a4649;--text:#edf6f4;--note:#a9c5c4;--teal:#73ded1;--gold:#ffb45c;--red:#ff786a;--purple:#bdbeff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1160px,92%);margin:auto}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--hair)}.brand{font-weight:650;letter-spacing:.1em}.brand b,small,.sub,footer,.stats li span,.hint{color:var(--note)}small{font-size:13px}.brand b{font-size:13px;font-weight:500;letter-spacing:.03em;padding-left:.7rem;margin-left:.7rem;border-left:1px solid var(--hair)}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:white}h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(25px,3.3vw,35px);letter-spacing:.01em;margin:17px 0 2px}h2{font-size:21px}h3{font-size:17px}.alert{color:var(--gold)}.bad{color:var(--red)}.ok{color:var(--teal)}
+.stats{display:grid;list-style:none;padding:0;grid-template-columns:repeat(4,1fr);margin:16px 0 19px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stats li{display:grid;gap:2px;padding:12px 0}.stats li b{font-size:25px;line-height:1.25}.stats li span{font-size:14px}
+.panel{background:var(--sheet);padding:18px 21px 15px;border:1px solid var(--hair);border-radius:14px}nav{justify-content:flex-start;gap:8px;margin-bottom:14px}
+label{font-size:13px;color:var(--note);display:grid;gap:4px;min-width:0}
+button,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid #416266;border-radius:7px;padding:8px 10px;cursor:pointer;font-size:15px;min-height:41px;max-width:100%;min-width:0}select{padding-right:22px}
+button:hover,select:hover{border-color:var(--teal)}select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.4;cursor:auto}
+nav label:nth-child(3){flex:1;min-width:190px}.buttons{display:flex;align-self:flex-end;gap:6px}.buttons button{min-width:42px}
+#spot{width:100%;max-width:414px}.target{min-width:min(100%,306px)}
+.line{gap:8px 13px}.heading{min-width:0}.focus{padding-top:13px;border-top:1px solid var(--hair)}
+#chart{width:100%;overflow:hidden;margin-top:8px}svg{display:block;width:100%;font-family:inherit}
+.legend{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;color:var(--note);font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#caption{font-size:14px;line-height:1.65;margin:8px 0 4px;color:var(--text)}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:19px 0}.explain p{font-size:14px;margin-top:5px;color:var(--note);overflow-wrap:anywhere}.explain article{padding-left:14px;border-left:2px solid var(--hair)}footer{border-top:1px solid var(--hair);padding:16px 0 32px;font-size:13px}
+summary{padding:12px 0;color:var(--teal);cursor:pointer}details{border-top:1px solid var(--hair);margin-top:12px}
+table{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums;text-align:right}table button{min-height:32px;font-size:13px;padding:4px 8px}
+td,th{border-bottom:1px solid var(--hair);padding:7px 6px;white-space:nowrap}th{color:var(--note);font-weight:500}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto;max-height:318px}
+@media(max-width:780px){nav{display:grid;grid-template-columns:1fr 1fr}nav label:nth-child(3){min-width:0}.stats{grid-template-columns:1fr 1fr}.stats li{padding:9px 0}.stats li b{font-size:21px}header{padding:13px 0;gap:4px 10px}.panel{padding:15px 12px}.explain{grid-template-columns:1fr}nav label:nth-child(3){grid-column:1/-1}nav .buttons{grid-column:1/-1}.buttons button{flex:1}.target,#spot{width:100%;max-width:none}h2{font-size:18px}select{font-size:14px;padding-left:7px;padding-right:14px}#caption{font-size:13px}.sub{font-size:14px}}
+@media(max-width:395px){.brand b{margin-left:7px;padding-left:7px}header small{font-size:12px}header,main,footer{width:94%}.panel{padding:12px 10px}.stats li b{font-size:19px}.stats li span{font-size:13px}h1{margin-top:13px}.legend{gap:3px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header><div class="brand">潮汐禁区<b>Mac mini M4 · #12</b></div><small>正式站 7f4c4d0 · 2027-01-02 UTC</small></header>
+<main>
+<h1>两条实战路线的逐帧记录</h1>
+<p class="sub" id="intro"></p>
+<ul id="scores" class="stats"></ul>
+<section class="panel" aria-label="复核普通局">
+<div id="jump" class="line" style="justify-content:flex-start;margin-bottom:13px;font-size:14px"><span class="sub">查看未达标的对局</span></div>
+<nav>
+<label>路线<select id="mode"><option value="all">两条路线</option><option value="first">封锁 · 第一人称</option><option value="third">侦察 · 左肩</option></select></label>
+<label>记录方法<select id="method"><option value="all">全部</option><option value="full">详细跟踪</option><option value="marks">仅时间标记</option></select></label>
+<label>对局，按最慢场景更新排序<select id="run"></select></label>
+<div class="buttons"><button id="prev" aria-label="上一局">上一局</button><button id="next" aria-label="下一局">下一局</button></div>
+</nav>
+<div class="line focus">
+<div class="heading"><h2 id="description"></h2><div class="hint" id="stats"></div></div>
+<label class="target">时间定位<select id="spot"></select></label>
+</div>
+<div id="chart"></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>≤25 ms</span><span><i style="background:var(--gold)"></i>25–100 ms（不含 25）</span><span><i style="background:var(--red)"></i>&gt;100 ms</span><span><i style="background:var(--purple)"></i>所选时刻</span></div>
+<div id="caption" aria-live="polite"></div>
+<details id="list"><summary id="count"></summary><div class="scroll"><table><thead><tr><th>跳转</th><th>来源</th><th>起点 ms</th><th>终点 ms</th><th>时长 ms</th><th>距撤离点</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+<section class="explain">
+<article><h3>这三行各代表什么</h3><p>第一行是游戏场景更新，第二行记录浏览器合成，第三行标出 GPU 进程交换缓冲区的时刻。每个色块的宽度对应相邻两次记录的间隔。仅记录时间标记的对局缺少后两行。三个时钟均不能直接测量屏幕出光。</p></article>
+<article><h3>如何判断是否达标</h3><p>每局场景更新至少 60 次/秒且 P95 不超过 25 ms，另列全部超过 100 ms 的间隔。Chrome 159 独立后台进程使用 Apple M4 Metal。1920×1080 视口，自动档。上轮出现的 125.2 和 122.5 ms 停顿仍在原报告中保留。</p></article>
+</section>
+</main>
+<footer><span>按局筛选只改变下方明细，顶部始终显示整个对照组。校准四局另表记录。</span><a href="https://github.com/madlouse/tidal-lock/issues/12" target="_blank" rel="noreferrer">查看 GitHub #12 ↗</a></footer>
+<script type="application/json" id="raw">/*ACTIVE_SAMPLE*/</script>
+<script>
+'use strict'
+const by=id=>document.getElementById(id),input=JSON.parse(by('raw').textContent),runs=input.runs
+const clocks={scene:'场景更新',draw:'合成提交',gpu:'缓冲交换'}
+const keyMap={scene:'scene',draw:'drawSwap',gpu:'gpuSwap'}
+const nameMap={scene:'场景更新',drawSwap:'合成提交',gpuSwap:'缓冲交换'}
+function differences(q){return q.slice(1).map((t,i)=>[t,Number((t-q[i]).toFixed(3))])}
+function maxOf(a){return a.reduce((best,v)=>best&&best[1]>=v[1]?best:v,null)}
+const fmt=(v,n=1)=>Number(v).toFixed(n)
+const route=r=>r.third?'侦察 · 左肩':'封锁 · 第一人称'
+function tone(q){return q>100?'#ff786a':q>25?'#ffb45c':'#73ded1'}
+function makeOptions(sel,arr){
+ const opts=arr.map(([id,t])=>{const o=document.createElement('option');o.value=id;o.textContent=t;return o})
+ by(sel).replaceChildren(...opts)
+}
+for(const r of runs){
+ r.series={scene:r.scene,draw:differences(r.draw),gpu:differences(r.gpu)}
+ r.slowest=maxOf(r.scene)[1]
+}
+const allShots=runs.flatMap(r=>r.shot.map(v=>v[1])).filter(Number.isFinite)
+const qualified=runs.filter(r=>!r.miss).length,nFull=runs.filter(r=>r.full).length
+by('intro').textContent=nFull+' 局详细跟踪，'+(runs.length-nFull)+' 局仅记录时间标记。'+'按住 E 搜首箱，两次按住开火键，向撤离点冲刺。'
+by('scores').innerHTML=[
+ ['逐局达标',qualified+' / '+runs.length,qualified===runs.length?'ok':'alert'],
+ ['最长场景间隔',fmt(Math.max(...runs.map(r=>r.slowest)))+' ms',''],
+ ['开火回执',allShots.length+' / '+(2*runs.length),''],
+ ['最慢开火回执',allShots.length?fmt(Math.max(...allShots))+' ms':'无记录','']
+].map(([k,v,c])=>'<li><span>'+k+'</span><b class="'+c+'">'+v+'</b></li>').join('')
+let active=[],r,choices=[],selected,visibleGaps=[]
+function filter(){
+ const m=by('mode').value,h=by('method').value
+ active=runs.filter(r=>(m==='all'||r.third===(m==='third'))&&(h==='all'||r.full===(h==='full'))).sort((a,b)=>b.slowest-a.slowest||a.id.localeCompare(b.id))
+ makeOptions('run',active.map(x=>[x.id,x.id+' · '+route(x)+' · '+fmt(x.slowest)+' ms'+(x.miss?' · 未达标':'')]))
+ const allowed=new Set(active.map(r=>r.id))
+ visibleGaps=input.gaps.filter(x=>allowed.has(x[0])).sort((a,b)=>b[4]-a[4])
+ by('count').textContent='筛选结果中超过 25 ms 的全部间隔 · '+visibleGaps.length+' 条'
+ by('rows').replaceChildren()
+ for(const [id,clock,start,end,d,f]of visibleGaps){
+  const tr=document.createElement('tr'),go=document.createElement('button')
+  go.textContent=id
+  go.addEventListener('click',()=>{
+   by('run').value=id
+   pick()
+   const target=choices.findIndex(a=>a.key===clock&&Math.abs(a.time-end)<.002)
+   if(target>=0){by('spot').value=target;draw()}
+   by('chart').scrollIntoView({block:'center'})
+  })
+  const first=document.createElement('td');first.append(go);tr.append(first)
+  for(const txt of [nameMap[clock],fmt(start,2),fmt(end,2),fmt(d,2),f===''?'—':f+' m']){
+   const td=document.createElement('td');td.textContent=txt;tr.append(td)
+  }
+  by('rows').append(tr)
+ }
+ pick()
+}
+function pick(){
+ r=active[by('run').selectedIndex]
+ by('description').textContent=r.id+'  '+route(r)+' · '+r.result
+ by('stats').textContent=fmt(r.hz,4)+' 次/秒 · P95 '+fmt(r.p95)+' ms · '+(r.miss?'未达标':'达标')
+ by('stats').className=r.miss?'alert':'sub'
+ by('prev').disabled=by('run').selectedIndex===0
+ by('next').disabled=by('run').selectedIndex===active.length-1
+ choices=[]
+ for(const [kind,title]of Object.entries(clocks)){
+  const best=maxOf(r.series[kind])
+  if(best)choices.push({key:keyMap[kind],label:'最慢'+title,time:best[0],length:best[1]})
+ }
+ choices.push({label:'按住 E 搜首箱',time:r.e})
+ for(const [i,s]of r.shot.entries())choices.push({label:i?'第二次开火':'第一次开火',time:s[0],ack:s[1]})
+ if(r.shift!=null)choices.push({label:'松开冲刺键',time:r.shift})
+ for(const [id,clock,start,end,d]of visibleGaps){
+  if(id===r.id&&!choices.some(x=>x.key===clock&&Math.abs(end-x.time)<.002))
+   choices.push({key:clock,label:nameMap[clock]+' '+fmt(end,0)+' ms 处',time:end,length:d})
+ }
+ makeOptions('spot',choices.map((x,i)=>[i,x.label+' · '+(x.length?fmt(x.length,2)+' ms':fmt(x.time/1000,3)+' s')]))
+ draw()
+}
+function draw(){
+ selected=choices[by('spot').selectedIndex]
+ const target=selected.time,mid=target-(selected.length||0)/2
+ const width=Math.max(260,by('chart').clientWidth),compact=width<620
+ const total=r.scene.at(-1)[0]
+ const span=Math.max((compact?375:640),(selected.length||0)*1.75)
+ const start=Math.max(0,Math.min(mid-span/2,total-span))
+ const end=start+span
+ const left=compact?9:12,right=width-left
+ const pos=t=>left+(t-start)*(right-left)/span
+ const wBar=(a,b)=>Math.max(.5,pos(b)-pos(a)-1)
+ const h=compact?72:68,bottom=3*h+12,red=tone(selected.length||0)
+ const path=['<svg viewBox="0 0 '+width+' '+(bottom+31)+'" role="img" aria-label="按对局时间对齐场景更新、合成提交与缓冲交换">']
+ const txt=(x,y,s,color='#a9c5c4',align='start',size=13)=>path.push('<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+align+'" fill="'+color+'">'+s+'</text>')
+ const step=(compact?150:100)*Math.max(1,Math.ceil(span/750))
+ for(let t=Math.ceil(start/step)*step;t<end;t+=step){
+  if(pos(t)<30||pos(t)>width-30)continue
+  path.push('<path d="M'+pos(t)+' 25V'+bottom+'" stroke="#2f4d50" stroke-width="1" stroke-dasharray="2 5"/>')
+  txt(pos(t),bottom+18,fmt(t/1000,2)+' s','#a9c5c4','middle',12)
+ }
+ let y=0
+ for(const [kind,title]of Object.entries(clocks)){
+  const seq=r.series[kind],lineY=y+31
+  txt(left,y+19,title,'#eff6f4')
+  const here=seq.filter(([at,d])=>at>start&&at-d<end)
+  const p=maxOf(here)
+  const cur=keyMap[kind]===selected.key
+  const msg=p?'窗口峰值 '+fmt(p[1],2)+' ms':(!seq.length?'未采集此时钟':'窗口无样本')
+  txt(right,y+19,msg,p&&p[1]>25?tone(p[1]):'#bfdbdb','end',12)
+  path.push('<rect x="'+left+'" width="'+(right-left)+'" y="'+lineY+'" height="23" fill="#0a1719" rx="2"/>')
+  for(const [at,d]of here){
+   const a=Math.max(at-d,start),b=Math.min(at,end),active=cur&&Math.abs(at-target)<.002
+   const x=pos(a),w=wBar(a,b)
+   path.push('<rect x="'+x+'" y="'+lineY+'" width="'+w+'" height="23" fill="'+tone(d)+'" opacity="'+(active||d>25?1:.7)+'" rx="1"><title>'+title+'　'+fmt(at-d,2)+'–'+fmt(at,2)+' ms　间隔 '+fmt(d,2)+' ms</title></rect>')
+   if(active)path.push('<rect x="'+(x-1)+'" y="'+(lineY-2)+'" width="'+(w+2)+'" height="27" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>')
+  }
+  y+=h
+ }
+ for(let j=0;j<3;j++)path.push('<path d="M'+pos(target)+' '+(j*h+24)+'v39" stroke="#bdbeff" stroke-width="2"/>')
+ path.push('</svg>')
+ by('chart').innerHTML=path.join('')
+ const output=[]
+ output.push(r.time+' UTC · '+(r.full?'详细跟踪':'仅时间标记')+' · 进场 '+fmt(r.entry/1000,3)+' 秒。')
+ if(selected.key){
+  output.push(nameMap[selected.key]+'区间 '+fmt(target-selected.length,2)+'–'+fmt(target,2)+' ms。')
+  const timing=input.gaps.find(g=>g[0]===r.id&&g[1]===selected.key&&Math.abs(g[3]-target)<.002)
+  const counters=input.counts.find(g=>g[0]===r.id&&g[1]===selected.key&&Math.abs(g[2]-target)<.002)
+  if(timing){
+   if(timing[5]!=='')output.push('区间开始前最近一次 HUD 距离为 '+timing[5]+' 米。')
+   if(timing[10]!=='')output.push('有浏览器长任务与此间隔重叠 '+fmt(timing[10],1)+' ms。')
+   if(timing[6]!=='')output.push('重叠最多的页面主线程任务耗时 '+fmt(timing[6],2)+' ms'+(timing[7]!==''?'，其中 CPU 时间 '+fmt(timing[7],2)+' ms':'')+'。')
+   if(counters)output.push('两侧各放宽 25 ms 后，页面和 GPU 进程分别调入 '+counters[3]+' 和 '+counters[4]+' 页。仅用于排查时间关联。')
+  }
+ }else{
+  output.push(selected.label+'发生在 '+fmt(target,1)+' ms。')
+  if('ack'in selected)output.push(selected.ack==null?'未读到回执。':'收到开火回执用时 '+fmt(selected.ack)+' ms。')
+ }
+ by('caption').textContent=output.join(' ')
+}
+by('mode').onchange=by('method').onchange=filter
+by('run').onchange=pick
+by('spot').onchange=draw
+for(const [id,amount]of [['prev',-1],['next',1]])by(id).onclick=()=>{by('run').selectedIndex+=amount;pick()}
+function jumpTo(id){
+ if(!runs.some(v=>v.id===id))return
+ by('mode').value=by('method').value='all'
+ filter()
+ by('run').value=id
+ pick()
+}
+for(const failed of runs.filter(q=>q.miss)){
+ const btn=document.createElement('button')
+ btn.type='button';btn.value=failed.id;btn.textContent=failed.id+' · '+fmt(failed.slowest,1)+' ms'
+ btn.className='alert'
+ btn.addEventListener('click',()=>jumpTo(failed.id))
+ by('jump').append(btn)
+}
+filter()
+jumpTo(location.hash.slice(1))
+window.addEventListener('hashchange',()=>jumpTo(location.hash.slice(1)))
+window.addEventListener('resize',draw)
+</script>
+</body></html>
