@@ -98,3 +98,73 @@ for(const target of ['script','model']){
     expect(await page.pageErrors()).toEqual([])
   })
 }
+
+test('可选天光响应一直未到时继续行动，下局重新下载，此后复用',async({page})=>{
+  test.setTimeout(100000)
+  let release,requests=0
+  const hold=new Promise(resolve=>{release=resolve})
+  await page.context().route(/\/bank(?:-[\w-]+)?\.webp(?:\?.*)?$/,async route=>{
+    if(route.request().resourceType()!=='fetch')return route.continue()
+    if(++requests===1)await hold
+    await route.continue()
+  })
+  await page.goto('/')
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true')
+  try{
+    for(const expected of [1,2,2]){
+      await page.locator('#go').click()
+      await expect(page.locator('#hp')).toHaveText('100',{timeout:25000})
+      await expect(page.locator('#world')).toHaveCount(1)
+      expect(requests).toBe(expected)
+      await page.keyboard.press('Escape')
+      await page.locator('#abandon').click()
+      await page.locator('#confirmLeave').click()
+      await page.locator('#back').click()
+      await expect(page.locator('#field canvas')).toHaveCount(0)
+    }
+  }finally{release()}
+  expect(await page.pageErrors()).toEqual([])
+})
+
+test('渲染线程脚本未到时取消，重进避开未完成的下载，后续沿用可用地址',async({page})=>{
+  // Select the compatibility branch without changing the actual WebGL device.
+  await page.addInitScript(()=>{
+    const get=WebGL2RenderingContext.prototype.getParameter
+    WebGL2RenderingContext.prototype.getParameter=function(key){
+      return key===0x9246?'SwiftShader':get.call(this,key)
+    }
+  })
+  const urls=[]
+  let release
+  const hold=new Promise(resolve=>{release=resolve})
+  await page.context().route(/\/render-worker(?:-[\w-]+)?\.js(?:\?.*)?$/,async route=>{
+    const url=route.request().url()
+    // The dev server also exposes the page-side module at ?worker&url.
+    if(url.includes('?worker&')||url.endsWith('?worker'))return route.continue()
+    urls.push(url)
+    if(urls.length===1)await hold
+    await route.continue()
+  })
+  await page.goto('/')
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true')
+  try{
+    await page.locator('#go').click()
+    await expect.poll(()=>urls.length).toBe(1)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#modal')).toBeHidden({timeout:1000})
+    for(let i=0;i<2;i++){
+      await page.locator('#go').click()
+      await expect.poll(()=>urls.length).toBe(i+2)
+      expect(urls[i+1]).not.toBe(urls[0])
+      await expect(page.locator('#hp')).toHaveText('100',{timeout:25000})
+      await expect(page.locator('#world')).toHaveAttribute('data-thread','worker')
+      await page.keyboard.press('Escape')
+      await page.locator('#abandon').click()
+      await page.locator('#confirmLeave').click()
+      await page.locator('#back').click()
+      await expect(page.locator('#world')).toHaveCount(0)
+    }
+    expect(urls[1]).toBe(urls[2])
+  }finally{release()}
+  expect(await page.pageErrors()).toEqual([])
+})

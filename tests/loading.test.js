@@ -188,3 +188,131 @@ test('a delayed preload never evaluates stale code or keeps a load handler',asyn
     assert.equal(link.onerror,null)
   }
 })
+
+async function panorama(t){
+  const {loadWeather}=await import('../src/weather.js')
+  const cache={},calls=[],images=[]
+  const bitmap=Object.getOwnPropertyDescriptor(globalThis,'createImageBitmap')
+  t.after(()=>{
+    if(bitmap)Object.defineProperty(globalThis,'createImageBitmap',bitmap)
+    else delete globalThis.createImageBitmap
+  })
+  const io={
+    fetch:()=>({ok:true,blob:async()=>new Blob(['sky'])}),
+    decode:async blob=>{
+      const image={blob,closed:0,close(){this.closed++}}
+      images.push(image)
+      return image
+    }
+  }
+  t.mock.method(globalThis,'fetch',(url,options)=>{
+    assert.ok(url.pathname.endsWith('/bank.webp'))
+    calls.push(options?.signal)
+    return io.fetch()
+  })
+  globalThis.createImageBitmap=(blob,settings)=>{
+    assert.deepEqual(settings,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
+    return io.decode(blob)
+  }
+  return {load:signal=>loadWeather(cache,signal),cache,calls,images,io}
+}
+
+test('each sky has its own bitmap but only successful bytes survive the raid',async t=>{
+  const {load,cache,calls,images}=await panorama(t)
+  const a=await load()
+  a.close()
+  const b=await load()
+  assert.equal(calls.length,1)
+  assert.equal(images.length,2)
+  assert.notEqual(a,b)
+  assert.equal(cache.bank,b.blob)
+  assert.equal(a.blob,b.blob)
+  assert.equal(b.closed,0)
+  b.close()
+})
+
+test('a 503 or corrupt panorama does not poison later attempts',async t=>{
+  const {load,cache,calls,io}=await panorama(t)
+  const {fetch,decode}=io
+  io.fetch=()=>({ok:false,status:503})
+  assert.equal(await load(),null)
+  assert.equal(cache.bank,undefined)
+  io.fetch=fetch
+  io.decode=async()=>{throw Error('Bad WebP')}
+  assert.equal(await load(),null)
+  assert.equal(cache.bank,undefined)
+  io.decode=decode
+  const good=await load()
+  assert.ok(good)
+  good.close()
+  io.decode=async()=>{throw Error('Cannot decode cached image')}
+  assert.equal(await load(),null)
+  assert.equal(cache.bank,undefined)
+  io.decode=decode
+  ;(await load()).close()
+  assert.equal(calls.length,4)
+})
+
+test('a hanging sky response or body is cancelled within one second and can recover',async t=>{
+  const {load,cache,calls,io}=await panorama(t)
+  t.mock.timers.enable({apis:['setTimeout']})
+  const fetch=io.fetch
+  for(const stage of ['headers','body']){
+    let resume,reading
+    const pending=new Promise(resolve=>{resume=resolve})
+    const started=new Promise(resolve=>{reading=resolve})
+    io.fetch=()=>{
+      if(stage==='headers'){reading();return pending}
+      return {ok:true,blob:()=>{reading();return pending}}
+    }
+    const attempt=load()
+    await started
+    t.mock.timers.tick(1000)
+    assert.equal(await attempt,null)
+    assert.ok(calls.at(-1).aborted)
+    assert.equal(cache.bank,undefined)
+    resume(stage==='headers'?fetch():new Blob(['late']))
+  }
+  io.fetch=fetch
+  ;(await load()).close()
+  assert.equal(calls.length,3)
+})
+
+test('late decode closes its own bitmap without replacing a newer panorama',async t=>{
+  const {load,cache,images,io}=await panorama(t)
+  t.mock.timers.enable({apis:['setTimeout']})
+  const {decode}=io
+  let release,begun
+  const waiting=new Promise(resolve=>{release=resolve})
+  const started=new Promise(resolve=>{begun=resolve})
+  io.decode=blob=>{begun(blob);return waiting}
+  const pending=load()
+  const stale=await started
+  t.mock.timers.tick(1000)
+  assert.equal(await pending,null)
+  io.decode=decode
+  const live=await load()
+  const old=await decode(stale)
+  release(old)
+  await Promise.resolve()
+  assert.equal(cache.bank,live.blob)
+  assert.deepEqual(images.map(i=>i.closed),[0,1])
+  live.close()
+})
+
+test('cancelling a raid stops the sky request without discarding good bytes',async t=>{
+  const {load,cache,io,calls}=await panorama(t)
+  const abort=new AbortController()
+  const {fetch}=io
+  io.fetch=()=>new Promise(()=>{})
+  const pending=load(abort.signal)
+  abort.abort()
+  assert.equal(await pending,null)
+  assert.ok(calls[0].aborted)
+  io.fetch=fetch
+  const sky=await load()
+  sky.close()
+  assert.equal(await load(abort.signal),null)
+  assert.equal(cache.bank,sky.blob)
+  assert.equal(calls.length,2)
+})

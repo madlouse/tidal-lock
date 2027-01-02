@@ -3,7 +3,21 @@ import { roomMotion } from './room-motion.js'
 import { entryModule } from './loading.js'
 import { chooseGraphics } from './quality.js'
 import { encodedModels, forgetModels } from './models.js'
-import RenderWorker from './render-worker.js?worker'
+import RenderWorker from './render-worker.js?worker&url'
+
+// Workers are per raid. Only the validated, immutable WebP bytes survive.
+const weather={}
+
+// Terminating a worker does not necessarily release its in-flight script
+// request. Keep the working URL until a startup fails before the first reply.
+let retryWorker=false
+function openWorker(){
+  // The standalone build supplies an inline constructor instead of a URL.
+  if(typeof RenderWorker==='function')return new RenderWorker()
+  const suffix=RenderWorker.includes('?')?'&retry':'?retry'
+  return new Worker(retryWorker?RenderWorker+suffix:RenderWorker,
+    import.meta.env.DEV?{type:'module'}:undefined)
+}
 
 function presented(canvas,frame) {
   if(frame.shot){
@@ -32,16 +46,17 @@ function offscreen(options,first,lost,progress,signal) {
   return new Promise((resolve,reject)=>{
     const canvas=document.createElement('canvas')
     const surface=canvas.transferControlToOffscreen()
-    const worker=new RenderWorker()
+    const worker=openWorker()
     canvas.dataset.quality=options.low?'low':'high'
     canvas.dataset.thread='worker'
     canvas.dataset.software=String(options.software && !options.compat)
     canvas.dataset.compat=String(options.compat)
-    let ready=false,started=false,closed=false,timer
+    let ready=false,started=false,closed=false,replied=false,timer
     let steps=[],pendingReload=0,pendingId='ar'
     const fail=error=>{
       if(closed)return
       closed=true
+      if(!replied)retryWorker=!retryWorker
       signal?.removeEventListener('abort',abort)
       clearTimeout(timer)
       worker.terminate()
@@ -83,6 +98,7 @@ function offscreen(options,first,lost,progress,signal) {
       }
     }
     worker.onmessage=({data})=>{
+      replied=true
       if(data.closed){
         clearTimeout(timer)
         worker.terminate()
@@ -90,6 +106,10 @@ function offscreen(options,first,lost,progress,signal) {
       }
       if(closed)return
       if(data.error)return fail(new Error(data.error))
+      if('bank' in data){
+        weather.bank=data.bank
+        return
+      }
       if(data.loading){
         if(!started && progress(data.loading))watch()
         return
@@ -120,7 +140,7 @@ export async function startDisplay(mode,state,index,lost,pose={},progress=()=>tr
   try {
     signal?.throwIfAborted()
     signal?.addEventListener('abort',release,{once:true})
-    const options={low,software,compat,auto:mode==='auto',fine:mode==='high',buffers:await encodedModels(low,entry)}
+    const options={low,software,compat,auto:mode==='auto',fine:mode==='high',weather,buffers:await encodedModels(low,entry)}
     signal?.throwIfAborted()
     // Rooms credit completed model downloads as before. For solo play,
     // distinguish a pending renderer import from actual mesh decoding.
