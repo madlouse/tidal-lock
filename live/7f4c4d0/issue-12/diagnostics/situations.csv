@@ -1,0 +1,17 @@
+﻿subset,case,total_rounds,matching_rounds,affected_rounds,samples,p95_ms,max_ms,over25,over100
+first24,call,24,24,0,5498,17.6,19.4,0,0
+first24,emptyLeftLocked,24,3,1,66,20.6,33.8,2,0
+first24,exactScoutCase,24,2,1,50,21.8,33.8,2,0
+first24,exit,24,12,0,1891,18,18.8,0,0
+first24,other,24,22,0,6186,17.7,23,0,0
+first24,reinforcements,24,19,0,2700,17.7,20.6,0,0
+first24,scoutClearShoulder,24,2,1,1957,18.1,33.8,2,0
+first24,sprint13to17,24,16,1,446,18.1,33.8,2,0
+rest,call,121,121,3,27179,17.5,53.9,6,0
+rest,emptyLeftLocked,121,15,0,292,17.8,18.7,0,0
+rest,exactScoutCase,121,9,0,202,16.8,17.6,0,0
+rest,exit,121,81,0,12226,17.7,21.4,0,0
+rest,other,121,111,3,32069,17.7,125.2,5,1
+rest,reinforcements,121,106,4,15323,17.6,39.6,5,0
+rest,scoutClearShoulder,121,10,0,9783,16.9,20.5,0,0
+rest,sprint13to17,121,97,0,2843,17.6,21.9,0,0

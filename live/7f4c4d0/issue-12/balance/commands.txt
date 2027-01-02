@@ -1,0 +1,5 @@
+default 2027-01-02T14:58:48Z node scripts/check-shore-routes.mjs --details --verify
+reserve 2027-01-02T14:59:03Z node scripts/check-shore-routes.mjs --details --verify --extra
+pace 2027-01-02T14:59:19Z node scripts/check-shore-routes.mjs --details --pace --verify
+pace-reserve 2027-01-02T14:59:45Z node scripts/check-shore-routes.mjs --details --pace --verify --extra
+gunplay 2027-01-02T15:00:09Z node scripts/check-gunplay.mjs 100

@@ -1,0 +1,13 @@
+﻿batch,hz,first,second,count,both,only_first,only_second,neither,net
+original,60,rail,cover,200,129,8,40,23,32
+original,60,cover,early,200,166,3,11,20,8
+original,60,rail,early,200,132,5,45,18,40
+original,30,rail,cover,200,131,6,43,20,37
+original,30,cover,early,200,170,4,9,17,5
+original,30,rail,early,200,131,6,48,15,42
+reserve,60,rail,cover,200,111,10,48,31,38
+reserve,60,cover,early,200,154,5,13,28,8
+reserve,60,rail,early,200,113,8,54,25,46
+reserve,30,rail,cover,200,112,9,50,29,41
+reserve,30,cover,early,200,157,5,8,30,3
+reserve,30,rail,early,200,115,6,50,29,44

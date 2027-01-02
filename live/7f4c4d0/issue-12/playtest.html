@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>潮汐禁区 · 试玩记录</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#142c2f,#edf6f4);--sub:light-dark(#4c6261,#bccdc9);--line:light-dark(#bececa,#425856);--paper:light-dark(#faf9f5,#101919);--pad:light-dark(#eff3f0,#182827);--accent:light-dark(#06685d,#8bdecb);--bar:light-dark(#084840,#99ecda);--front:light-dark(#fff,#071612)}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px max(18px,env(safe-area-inset-right)) 50px max(18px,env(safe-area-inset-left));max-width:760px;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif}
+header{border-top:4px solid var(--accent);padding-top:1.15em}
+h1,h2{line-height:1.25;margin:0}h1{letter-spacing:.04em;font-size:clamp(25px,5vw,35px)}
+h2{font-size:20px;margin:1.55em 0 1em;padding-top:1.3em;border-top:1px solid var(--line)}
+p{margin:.75em 0}a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+.eyebrow{font-size:14px;letter-spacing:.035em;color:var(--accent);font-weight:650;margin:0 0 .75em}
+ol{padding-left:1.45em}li{padding-left:.32em;margin:.5em 0}li::marker{color:var(--accent);font-weight:650}
+.hint,small{color:var(--sub);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+input,button,textarea,select{font:inherit;max-width:100%;border:1px solid var(--line);color:inherit;background:var(--pad);border-radius:6px;padding:8px 12px;min-height:46px;width:100%;min-width:0}
+button{cursor:pointer;width:auto;background:var(--bar);color:var(--front);font-weight:650;border:0}
+textarea{resize:vertical}
+label{display:grid;gap:5px;font-weight:550}label input,label select,label textarea{font-weight:400}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.linkset{display:flex;gap:20px;flex-wrap:wrap;margin-block:10px}
+fieldset{margin:1.25em 0;min-inline-size:0;padding:0;border:0}
+legend{font-weight:620;padding:0;margin-bottom:.42em}
+.choices{display:grid;grid-template-columns:repeat(5,1fr) 1.55fr;gap:6px}
+.choices label{display:block;cursor:pointer;position:relative}
+.choices input{position:absolute;opacity:0;inset:0;margin:0;min-height:0;height:100%;width:100%;cursor:pointer}
+.choices span{display:grid;place-items:center;text-align:center;min-height:48px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:var(--pad)}
+.choices input:checked+span{color:var(--front);background:var(--bar);border-color:var(--bar);font-weight:700}
+.choices input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+footer{margin-top:28px}
+#result{min-height:210px;font-size:15px}
+#generated{margin-top:20px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px}
+#copy{background:var(--pad);border:1px solid var(--line);color:var(--ink)}
+#status{color:var(--accent);font-weight:650;min-height:1.6em}
+@media(max-width:380px){.choices{gap:4px;grid-template-columns:repeat(5,minmax(0,1fr)) 1.6fr}.choices span{font-size:15px}body{padding-inline:14px}}
+@media print{button,#generated,.linkset{display:none}}
+</style>
+<header>
+<p class="eyebrow">TIDAL LOCK　 /　7f4c4d0</p>
+<h1>潮汐禁区 · 试玩记录</h1>
+<p>每位玩家用一台设备填一份。按自己的体验记录，没有试过的动作选“未测”。不需要姓名、账号或房间号。</p>
+<div class="linkset"><a href="https://tidal-lock.vercel.app/" target="_blank" rel="noopener noreferrer">打开正式站</a><a href="https://tidal-lock.vercel.app/check.html" target="_blank" rel="noopener noreferrer">打开本机试射</a></div>
+<p class="hint">记录表可以离线使用。游戏需要联网。目标版本为 7f4c4d0，可选择试射页导出的文件核对该样本的版本。记录只在本机处理。关闭前请自行保存。</p>
+</header>
+<main>
+<h2>试玩顺序</h2>
+<ol>
+<li>第一次体验普通单人行动后，在大厅挑一把枪进入试射。跟着移动靶开火，试一遍举镜、换肩和切换视角。记住最容易或最难跟上的目标。</li>
+<li>回到大厅，重新进入普通单人行动。先搜箱，再选路。遇到守卫后尝试横移、还击或绕行。试着在背包里交换物品，记下这局如何结束。</li>
+<li>用触屏时横过来玩。边移动边开火，中途转竖，再转回横屏。平板可以再试一次分屏。留意松开后还会不会射击，手指会不会遮住目标。</li>
+</ol>
+<form id="record" autocomplete="off">
+<h2>首次进场与再进场</h2>
+<p class="hint">第一次打开后先试单人行动，再从同一页返回重进。如果需要等待，记录最后看到的提示、等待多久，以及如何恢复。未观察到的项目请留空。</p>
+<div class="row">
+<label>首次进场<input name="initial" maxlength="180" placeholder="从点击到可操作，大约多久"></label>
+<label>同页重进<input name="repeat" maxlength="180" placeholder="哪一局，是否等得更久"></label>
+</div><br>
+<label>取消、超时与恢复<textarea name="recovery" rows="2" maxlength="720" placeholder="操作步骤、能否回大厅、重试结果"></textarea></label>
+<h2>核对试射页样本（可选）</h2>
+<label>选择导出的单份 JSON<input id="probe" type="file" accept="application/json,.json"></label>
+<p class="hint">只提取版本、画质、场景间隔和开火时间。版本核对仅适用于选中的文件。其他局次和当前网站需另行核实。请保留原始文件。</p>
+<p id="probeInfo" role="status" style="white-space:pre-line;overflow-wrap:anywhere">未选择样本</p>
+<button type="button" id="clearProbe">清除样本</button>
+<h2>设备与对局</h2>
+<div class="row">
+<label>试玩日期<input name="day" type="date"></label>
+<label>游戏版本<select name="version"><option>没有核对版本</option><option>已核对 7f4c4d0</option><option>其他版本，见备注</option></select></label>
+<label>设备与系统<input name="device" maxlength="120" placeholder="机型、系统及版本"></label>
+<label>浏览器与输入<input name="browser" maxlength="120" placeholder="浏览器版本、触控或键鼠"></label>
+<label>画质、方向与电量模式<input name="quality" maxlength="120" placeholder="画质档、横竖屏、是否低电量"></label>
+<label>对局配置<input name="mode" maxlength="120" placeholder="难度、视角、枪械与路线"></label>
+<label>本局结果<select name="ending"><option>未记录</option><option>成功撤离</option><option>阵亡</option><option>主动放弃</option><option>无法继续</option><option>只试射</option></select></label>
+<label>时长与带出情况<input name="loot" maxlength="120" placeholder="行动时长、物资和结算"></label>
+</div>
+<h2>操作和判断</h2>
+<p class="hint">1 很难控制　2 比较费力　3 基本可用　4 顺手　5 很自然。可以逐项选择“未测”。</p>
+<div id="actions"></div>
+<label>第一次遭遇守卫时发生了什么
+<textarea name="firstContact" rows="3" maxlength="900" placeholder="先注意到什么，做了什么，后来发生了什么。没有遇到就写未遇到。"></textarea></label>
+<br>
+<label>哪一次动作最不舒服
+<textarea name="moment" rows="4" maxlength="1200" placeholder="当时在哪里、操纵了什么、预期和实际观察有什么差异。如果没有，可以写无。"></textarea></label>
+<br>
+<label>最想保留的体验与其他观察
+<textarea name="note" rows="3" maxlength="1200" placeholder="例如发现巡逻的线索、转屏后还能否操作、卡顿发生时的动作。"></textarea></label>
+<br>
+<button type="submit">生成本地记录</button>
+</form>
+<section id="generated" hidden>
+<label>本次填写内容<textarea id="result" readonly rows="14"></textarea></label>
+<div class="buttons"><button type="button" id="save">保存为文本</button><button type="button" id="copy">复制记录</button></div>
+<p role="status" id="status"></p>
+</section>
+</main>
+<footer class="hint">请保留失败、卡顿和未测项。表格不会把分数换算为项目总分。</footer>
+<script>
+const by=s=>document.getElementById(s)
+const record=by('record')
+const items=['听清子弹与脚步的来向','听出命中、落空和击倒的区别','跟枪时保持准星对准移动目标','开镜后找到并瞄准目标','近距离转向并找到来敌','移动与射击同时进行','触屏按钮的布局与拇指触达','从外观判断守卫的下一步动作','同时出现两条警示时选择先应对哪一条']
+const fields={initial:'首次进场',repeat:'同页重进',recovery:'取消、超时与恢复',day:'试玩日期',version:'版本核对',device:'设备与系统',browser:'浏览器与输入',quality:'画质、方向与电量模式',mode:'对局配置',ending:'本局结果',loot:'时长与带出情况'}
+const now=new Date()
+by('record').elements.day.value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+items.forEach((title,i)=>{
+ const field=document.createElement('fieldset'),legend=document.createElement('legend'),options=document.createElement('div')
+ legend.textContent=title
+ options.className='choices'
+ for(const val of ['1','2','3','4','5','未测']){
+  const wrap=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span')
+  input.type='radio';input.name='score'+i;input.value=val;text.textContent=val;wrap.append(input,text);options.append(wrap)
+ }
+ field.append(legend,options);by('actions').append(field)
+})
+record.addEventListener('input',()=>{by('generated').hidden=true;by('status').textContent=''})
+const target='f660970ab9f645bb84f33491e95a1cef5a6fa646355204d0d140e572a72022cf'
+let turn=0
+function renderFile(text,busy=false){
+ by('probeInfo').textContent=text
+ by('generated').hidden=true
+ by('status').textContent=''
+ record.querySelector('button[type=submit]').disabled=busy
+}
+by('clearProbe').onclick=()=>{turn++;by('probe').value='';renderFile('未选择样本')}
+by('probe').onchange=async()=>{
+ const n=++turn,file=by('probe').files[0]
+ if(!file)return renderFile('未选择样本')
+ renderFile('正在读取本地文件…',true)
+ try{
+  if(file.size>12*1024*1024)throw Error()
+  const s=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+  if(n!==turn)return
+  const bounded=x=>Number.isFinite(x)&&x>=0&&x<=300000
+  if(!s||typeof s.base!=='string'||!/^[a-f0-9]{64}$/.test(s.base)||!Array.isArray(s.gaps)||!s.gaps.length||s.gaps.length>50000||!s.gaps.every(r=>Array.isArray(r)&&bounded(r[0])&&bounded(r[1]))||!s.gaps.every((r,j)=>!j||r[0]>=s.gaps[j-1][0])||!bounded(s.activeMs)||s.activeMs<=0||s.gaps.at(-1)[0]>s.activeMs+1||!Array.isArray(s.inputs)||s.inputs.length>5000||!s.inputs.every(i=>i&&typeof i.kind==='string'))throw Error()
+  const status=[]
+  if(s.base!==target)status.push('版本不符')
+  if(!s.complete||s.interrupted||s.resumed||s.resized)status.push('中断、未完成或窗口变化')
+  if(s.software||s.compat)status.push('软件或兼容渲染')
+  const g=s.gaps.map(r=>r[1]).sort((a,b)=>a-b)
+  const first=s.inputs.find(i=>i.kind==='fire')
+  const ms=n=>bounded(n)?n+' ms':'未记录'
+  const preset={auto:'自动',high:'精细',low:'节能'}
+  const lines=[s.base===target?'样本版本对应 7f4c4d0':'样本版本与 7f4c4d0 不符',s.base]
+  if(status.length)lines.push('单列记录，'+status.join('、')+'。')
+  lines.push((s.auto&&s.range?'固定试射':s.range?'自由试射':'手动实战')+' · '+(Object.hasOwn(preset,s.requested)?preset[s.requested]:'未知档位')+' · 时长 '+(s.activeMs/1000).toFixed(2)+' 秒')
+  lines.push('每秒场景更新 '+(g.length*1000/s.activeMs).toFixed(3)+' 次，P95 '+ms(g[Math.ceil(g.length*.95)-1])+'，最长 '+ms(g.at(-1))+'，超过 100 ms 共 '+g.filter(v=>v>100).length+' 次。')
+  lines.push('首枪回执 '+ms(first?.receipt)+'，绘制确认 '+ms(first?.drawn)+'。')
+  renderFile(lines.join('\n'))
+ }catch{if(n===turn)renderFile('文件无法读取或格式不符。保留原始文件，可继续记录体验。')}
+}
+record.addEventListener('submit',e=>{
+ e.preventDefault()
+ const data=new FormData(record),get=k=>String(data.get(k)||'').trim()||'未填写'
+ const list=['潮汐禁区 · 独立试玩记录','目标版本 7f4c4d0']
+ for(const [k,title]of Object.entries(fields))list.push(title+'　'+get(k))
+ list.push('','可选样本',by('probeInfo').textContent,'','操作体验（1–5 分）')
+ items.forEach((t,i)=>list.push(t+'　'+get('score'+i)))
+ list.push('','首次遭遇',get('firstContact'),'','最不舒服的动作',''+get('moment'),'','保留与其他观察',get('note'))
+ by('result').value=list.join('\n')
+ by('generated').hidden=false
+ by('generated').scrollIntoView({block:'nearest'})
+})
+by('save').onclick=()=>{
+ const link=document.createElement('a')
+ const blob=new Blob([by('result').value+'\n'],{type:'text/plain;charset=utf-8'})
+ link.href=URL.createObjectURL(blob)
+ link.download='Tidal-Lock-7f4c4d0-Playtest-'+(record.elements.day.value||'undated')+'.txt'
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+by('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(by('result').value);by('status').textContent='已复制到剪贴板。'}
+ catch{by('result').focus();by('result').select();by('status').textContent='已选中文字。请使用系统复制命令。'}
+}
+</script>
+</html>

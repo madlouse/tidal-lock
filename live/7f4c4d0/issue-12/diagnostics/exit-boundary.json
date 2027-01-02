@@ -1,0 +1,92 @@
+[
+  {
+    "hz": 30,
+    "wait": 0,
+    "progressBefore": 0,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.966666666666667,
+    "rounding": "3.0",
+    "deposits": 0
+  },
+  {
+    "hz": 30,
+    "wait": 1,
+    "progressBefore": 0.011111111111111112,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.933333333333333,
+    "rounding": "2.9",
+    "deposits": 0
+  },
+  {
+    "hz": 30,
+    "wait": 6,
+    "progressBefore": 0.06666666666666667,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.7666666666666666,
+    "rounding": "2.8",
+    "deposits": 0
+  },
+  {
+    "hz": 60,
+    "wait": 0,
+    "progressBefore": 0,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.9833333333333334,
+    "rounding": "3.0",
+    "deposits": 0
+  },
+  {
+    "hz": 60,
+    "wait": 1,
+    "progressBefore": 0.005555555555555556,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.966666666666667,
+    "rounding": "3.0",
+    "deposits": 0
+  },
+  {
+    "hz": 60,
+    "wait": 6,
+    "progressBefore": 0.03333333333333333,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.8833333333333333,
+    "rounding": "2.9",
+    "deposits": 0
+  },
+  {
+    "hz": 120,
+    "wait": 0,
+    "progressBefore": 0,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.9916666666666667,
+    "rounding": "3.0",
+    "deposits": 0
+  },
+  {
+    "hz": 120,
+    "wait": 1,
+    "progressBefore": 0.002777777777777778,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.9833333333333334,
+    "rounding": "3.0",
+    "deposits": 0
+  },
+  {
+    "hz": 120,
+    "wait": 6,
+    "progressBefore": 0.016666666666666666,
+    "progressAfter": 0,
+    "cause": "dead",
+    "seconds": 2.9416666666666664,
+    "rounding": "2.9",
+    "deposits": 0
+  }
+]

@@ -1,0 +1,5 @@
+﻿tag,start,stop,gap,concurrent_images_by_utc
+live04,15775.2,15808.5,33.3,pin-2
+live04,15891.8,15919,27.2,
+live04,18858.4,18883.6,25.2,
+rail01,6966.0,6991.3,25.3,

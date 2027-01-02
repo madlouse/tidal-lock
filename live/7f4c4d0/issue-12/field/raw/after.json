@@ -1,0 +1,42 @@
+[
+  {
+    "step": "end",
+    "documents": 2,
+    "nodes": 1521,
+    "jsEventListeners": 927,
+    "usedSize": 66042548,
+    "totalSize": 121159680,
+    "embedderHeapUsedSize": 49539144,
+    "backingStorageSize": 134679890
+  },
+  {
+    "step": "gc190",
+    "documents": 2,
+    "nodes": 274,
+    "jsEventListeners": 68,
+    "usedSize": 12879516,
+    "totalSize": 15876096,
+    "embedderHeapUsedSize": 2278904,
+    "backingStorageSize": 7806648
+  },
+  {
+    "step": "idle",
+    "documents": 2,
+    "nodes": 274,
+    "jsEventListeners": 68,
+    "usedSize": 12884136,
+    "totalSize": 15876096,
+    "embedderHeapUsedSize": 2278904,
+    "backingStorageSize": 7806648
+  },
+  {
+    "step": "gc2",
+    "documents": 2,
+    "nodes": 274,
+    "jsEventListeners": 68,
+    "usedSize": 12879552,
+    "totalSize": 14041088,
+    "embedderHeapUsedSize": 2251992,
+    "backingStorageSize": 7806648
+  }
+]

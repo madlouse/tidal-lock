@@ -1,0 +1,198 @@
+{
+  "head": "7f4c4d019ccdf286de06aed36f82035ad7f9aa95",
+  "start": "2027-01-02T14:01:44.147Z",
+  "duration": 179901.55299999999,
+  "count": 18,
+  "passed": 18,
+  "expected": 18,
+  "failure": 0,
+  "flaky": 0,
+  "skipped": 0,
+  "index": "f660970ab9f645bb84f33491e95a1cef5a6fa646355204d0d140e572a72022cf",
+  "screens": {
+    "contact.png": [
+      1164282,
+      "861a44e48bb0dc4cd55c9e7393cc9911cb65d4ead2131bf36435ea2748e3332b"
+    ],
+    "pack.png": [
+      71530,
+      "662ebc6f00d7cee454351163935a227d911a89494d4a1d7aea107fd4657a5bfd"
+    ],
+    "quiet.png": [
+      1144063,
+      "dab6dc4fed477f83e6ae7caa8eb71e54dfcd3809f5316367588e58a0b2cce94d"
+    ],
+    "shift-accuracy.png": [
+      260173,
+      "5af5bac26445b2ccbb460ff37027ca9f6491167668b32d91ad3c09bfaf7e6bb3"
+    ],
+    "shift-after-lock.png": [
+      893120,
+      "75fe981251a77c1d641a44e494b6ae80ddc19fb717e690e6a77dce219b765cbf"
+    ],
+    "shift-before-lock.png": [
+      892678,
+      "38de40aa3bf2182c41d97503b548ab5ec643e21bdc92b0ea975c1a600805993e"
+    ],
+    "shift-compact.png": [
+      721277,
+      "66b564b43e24f417bd39c6cf63a46041e5d17aa511f7fae83c34604df64c4858"
+    ],
+    "shift-cover.png": [
+      524452,
+      "d9a9f421d220326ef691c566de5971cc3eb3428dc08996882ccebde0c5540e2d"
+    ],
+    "shift-debrief.png": [
+      206117,
+      "baaf057c143940c5becf40befd49a5e4161bb4d10544b4e775d1da7ff2b7eaf6"
+    ],
+    "shift-duel-smg.png": [
+      119823,
+      "f0ac9a63623c08f511aeef2571e1a593b319d3284cfcbb0af31545d8d70a0966"
+    ],
+    "shift-duel-sr.png": [
+      119747,
+      "9839bd96b35c4cbcc77018d8e3e4563f1a1e64667cd2cdf303333e682663c4e0"
+    ],
+    "shift-exposed.png": [
+      550750,
+      "d7575fbbf6ce10cbda31d13587ff5de77db51c22d5febfc0fead4d3a1f52493f"
+    ],
+    "shift-impact.png": [
+      586260,
+      "325eb04a4c4184953471ce110d0e0d4cf1fcae9764d77d79696fa3048b122f98"
+    ],
+    "shift-left.png": [
+      743903,
+      "bdca78d22324b20b34efce9c564cda32b0650c7bfddf6d5c42b210d8d2765d64"
+    ],
+    "shift-lockdown.png": [
+      279953,
+      "bd059e4a4cf445c43e358e76c7c4b80d346ac3e2da2cc466be5bb79d00ed1764"
+    ],
+    "shift-loss-report-320.png": [
+      124271,
+      "6e875897307ab4bfcb6c2dde53f2550a60876a74f931d88dfb3c1fa80c862bc4"
+    ],
+    "shift-loss-report-667.png": [
+      129895,
+      "96ba4c06c937c8c343903397d4c5c8de0f08dddaddff77c21f1128ed08408d85"
+    ],
+    "shift-loss-report-844.png": [
+      223013,
+      "23e9d94a4fdfc38ddcba3fcced7171acc20c36dd1648b2a4e150cd04dd0a6234"
+    ],
+    "shift-loss-report-960.png": [
+      360236,
+      "89d78ff2de76768cb93c9ed217275a7c71d810b45aec382071df794e20dbc9e3"
+    ],
+    "shift-mobile-left.png": [
+      393937,
+      "f1b3aeeb6fa8badf18fea2090346ec29db266e19c167e0481b9575a3c3c16b70"
+    ],
+    "shift-mobile-pause.png": [
+      131335,
+      "9a19e417a8e83f4938e8339f1b5403ba3c4a2f73cbd1df38db7e7dfa295043ea"
+    ],
+    "shift-mobile-reset.png": [
+      395802,
+      "20c400c11d9dca7bedc38270197e40e77cc70e7c421e15977ce177a50db613ee"
+    ],
+    "shift-mobile-scope.png": [
+      228485,
+      "ee5add5781fd95c42e4cebf20ce100a926f854d218e09fd3f06419aacfd71543"
+    ],
+    "shift-post.png": [
+      545376,
+      "dc0d45da49d80897c9ab4f261f62afc5b5946b9de7236f5afdbbadaab75e8f07"
+    ],
+    "shift-reacquire.png": [
+      521172,
+      "0e6ecc547324321b3ad2c7793ed2680762bc7190ce398776f53f4efef8a7e222"
+    ],
+    "shift-room-0.png": [
+      424311,
+      "e465287d7c59be48fd88944bc6889bf4d737f30c5d74fca7fdadb163785495e3"
+    ],
+    "shift-room-1.png": [
+      452564,
+      "13c4996f867e198792e4e1a9aa8ba102152d185d1032480219987025e6f25088"
+    ],
+    "shift-scout.png": [
+      398508,
+      "7144291eed32b393ecd2893b5d7c39d1dbd0bf5d49fd4f3cf8c62fdf894db47c"
+    ],
+    "shift-sighted.png": [
+      469019,
+      "a176800e7f340f9cfe01859308261b792dec91495b102de9a30b16a2eb0f1542"
+    ],
+    "shift-signal-call.png": [
+      423391,
+      "767db1d53263075cf607e9b0b06bb5d3b0229ab28a1ae6f94e7e3c89bcfbfd91"
+    ],
+    "shift-signal-sent.png": [
+      426741,
+      "a2ad26e4e8acc8428c05ad88c538382d15c15ff7b94566d8c8b8e7df0b9fb333"
+    ],
+    "shift-signal-sighted.png": [
+      287001,
+      "b52a6d156dc80e16d0172ee4c0bbf56b7417709b556f74550df1ef2e38cf2736"
+    ],
+    "shift-standard.png": [
+      98116,
+      "64705a5b1de08d9e29ff230d779648667f5b4995ee8e97f05e5942ea4cb19dff"
+    ],
+    "shift-trained.png": [
+      363224,
+      "f61d9a262488cf8a3125aba6a125ae05fc033fc11a6788d4b6c4a5ef2b5276a2"
+    ],
+    "shift-trial-0.png": [
+      545583,
+      "93cf4edcf1fe18d4e2ef7563ba9754c57c4d82aec1583f23936ec2fb80c7be96"
+    ],
+    "shift-trial-1.png": [
+      538410,
+      "71eb2d2767df32bd2e5974d23a9d8c8ee1890f4a7d04a0ef4a7481d511f11fc6"
+    ],
+    "shift-trial-2.png": [
+      524546,
+      "15f923d9b1d6bbbedf20fd7097e17d0c2761478ec2104d93c760a41ce1e51341"
+    ],
+    "shift-trial-report-320.png": [
+      133058,
+      "ac755be166a54413c2731603b0f6a3f5a96fe3722c82ce4fc26ee065cfdf9618"
+    ],
+    "shift-trial-report-667.png": [
+      141237,
+      "f2d87dce729eb14eb0ec8d3cf5f544b6fc8a6a011da7b4f4207178a0b4c58811"
+    ],
+    "shift-trial-report-844.png": [
+      231740,
+      "1177a4365c1bbc04baa880f8de822a4cd41e1578b7b240a40c8651517ab94109"
+    ],
+    "shift-trial-report-960.png": [
+      369453,
+      "9cbb22a2e69f29dfbc61a5256759555ee8ed068e58b7709ad8b6230f2653f8ca"
+    ],
+    "shift-trial-score.png": [
+      292120,
+      "ef4fcbf43e48d4a35e55cb7583385abdfc1278b2e9fd44ca0949d92441caf905"
+    ],
+    "shift-trial.png": [
+      841603,
+      "67b97f98315b5f0c76e079c890b1afdea5eb5ec52eadd6d5f69a494fb7b100a5"
+    ],
+    "shift-wall-exit.png": [
+      1142354,
+      "9be82dfab123b869e7b55b5a3051fc8cf088513b8e5658a58c89009d79f86532"
+    ],
+    "shift-wall.png": [
+      626633,
+      "eb8b607015dff115a7e5eb31ae8347071b261dd47beff7316590e7e7ada85ad3"
+    ],
+    "shift-warning.png": [
+      579618,
+      "eabd429d45b55bd65b3da3b39596fef44c5777e4469d4fa5285b705d30258283"
+    ]
+  }
+}

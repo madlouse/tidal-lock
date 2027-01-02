@@ -1,0 +1,5 @@
+﻿batch,trial,route,view,cutoff_m,start_ms,gap_ms,span_ms,cost_ms,pageins,gpu_pageins,browser_pageins,swapin,swapout
+B,4,clear,third,13,12828.5,38.5,104.127,0.122,217,144,0,12,0
+B,4,clear,third,13,12867.0,122.5,180.778,0.181,626,298,6,12,0
+B,4,clear,third,13,12989.5,32.8,95.937,0.181,449,125,20,0,0
+B,4,clear,third,13,13022.3,58,123.372,0.181,445,120,25,0,0
