@@ -14,7 +14,8 @@
 | 通信兵、已有配装的派生兵种 | [制作示例](../src/kit/signal.js)用 [shape](../src/kit/prop.js) 生成两件刚性附件。沿用巡卫基础模型与 AR-30 | [挂点和动作](../src/kit/pose.js) → [检视表](../src/kit/catalog.js)与[实际布防](../src/sim.js)。先核对近景和远景，再试持枪与倒地。见下方做法 |
 | 动作、接触、对时 | [步态](../src/kit/stride.js)、[支撑](../src/kit/support.js)、[动作求解](../src/kit/pose.js) → [关键帧取样](../artwork/rig/animation.mjs)与 [editor.py](../artwork/rig/editor.py) | 可打开 `Tidal-Lock.blend` 和 `Shift.blend` 修姿势或检查时间轴。导出脚本不会读回手修。另存手修，决定是否回写求解器。改了可编辑工程再用 `bash scripts/check-keyframes.sh` 核对 |
 | 枪焰、命中、准镜 | [射击事件](../src/sim.js) → [特效](../src/kit/effects.js)、[粒子](../src/kit/particles.js)、[瞄具](../src/sights.js)、[显示时序](../src/presentation.js) | 枪焰跟可见枪口，弹着保留射击时的世界位置，HUD 按当前相机投影。检查连发、慢帧、切枪和中断。首用路径还要检查准备失败时的渲染状态 |
-| 货柜、地面、起重机、船、水与光 | [关卡](level.md)与 [level.js](../src/level.js) 组合 `freight.js`、`paving.js`、`gantry.js`、`shore.js` 等。仅天空源改变时考虑[重烘焙](../artwork/weather/README.md#还原环境) `bank.cpp → bank.webp` | [天气](../src/weather.js)、[海面](../src/ocean.js)、[反射](../src/reflection.js)共享方向与尺度。移箱先改地图。检查背面、反向岸线、低角度和转头接缝 |
+| 货柜、地面、起重机、船、水与光 | [关卡](level.md)与 [level.js](../src/level.js) 组合 `freight.js`、`paving.js`、`gantry.js`、`shore.js` 等。天空源改变时[重烘焙](../artwork/weather/README.md#还原环境) `bank.cpp → bank.webp` | [天气](../src/weather.js)、[海面](../src/ocean.js)、[反射](../src/reflection.js)共享方向与尺度。移箱先改地图。检查背面、反向岸线、低角度和转头接缝 |
+| 硬表面、环境反射、透光 | [材质与照明源](../artwork/weather/README.md#实时材质与光照) → `quay.bin` → [加载](../src/finish.js)与[光照](../src/coat.js) | [硬壳与湿地](../src/dock-surface.js)、[装备](../src/kit/surface.js)、[弹壳](../src/kit/brass.js)共享港区环境。改天空、地图或探针位置时复核烘焙。固定光向试开盖，换视角查划痕和反射 |
 | 普通话呼援、脚步、枪声、海浪 | [频道](../artwork/radio/README.md)的 WAV → `watches.bin`，[港区声场](../artwork/quay/README.md)的 FLAC → `reports.bin`、`lap.mp3`。两处均有 `bake.py` | [小队](../src/squad.js)决定能否回应，[方向与时序](../src/dispatch.js)、[音源表](../src/field-audio.js)、[播放](../src/audio.js)接线。改变话长同步改切点和回应间隔。重建已有素材不需要在线生成或私有音色 |
 
 **先做一把，再换一把。** 旧步枪瞄具先用 Sculta 验证孔真正通视。新短枪沿用连接方式，但需要直匣和不同手位。再用长枪的短匣、拉柄和退镜检验哪些部位不能共用。三个可复用层次分别是坐标与材质、动作接口、按枪型变化的结构。单独调整某一把枪时，无需重做另两把。
@@ -51,7 +52,7 @@
 | 连发、复进、换弹 · `weapons.js`、`presentation.js` | `gunplay.test.js`、`presentation.test.js`、`frame-input.test.js` | J3、J7、J11。换弹一半切枪，旧匣不能补满。只在慢帧出错时看 [reload-observer.js](../tests/reload-observer.js) 的同次更新记录 |
 | 合围、遮挡、预警 · `squad.js`、`dispatch.js` | `squad.test.js`、`dispatch.test.js`，追击行为变化再用 `node scripts/check-pursuit.mjs` | J9、J16。目击后接应，失联后搜旧位置。同伴挡路时后排先收枪。双狙一人射击，另一人的进度仍要正确 |
 | 主道、墙、箱、难度 · `map.js`、`routing.js`、`cases.js`、`range.js` | `map.test.js`、`range.test.js`、`manifest.test.js`，动了路线再对照[配对样本](#扩展一条路线) | J1、J11、J15。两岸、开闭盖、真断线与直接击倒、上一局结束再开一局。高掩体、可被射中的低箱和纯装饰分别处理 |
-| 海岸、光照、画质差异 · `weather.js`、`level.js` | `harbor.test.js`、`lighting.test.js`、`cover.test.js` | 先看两岸同一地标和反射。裁剪到阴影、镜头一转才漏缝或起伏的船脱离系缆都要回到场景中查 |
+| 海岸、光照、画质差异 · `weather.js`、`level.js` | `harbor.test.js`、`lighting.test.js`、`finish.test.js`、`cover.test.js` | 先看两岸同一地标和反射。裁剪到阴影、镜头一转才漏缝或起伏的船脱离系缆都要回到场景中查 |
 | 声音与静音 · `audio.js`、`dispatch.js` | `audio-route.test.js`、`squad.test.js`。需要试听时 `out=$(mktemp -d) && EVIDENCE_DIR="$out" node scripts/verify-mix.mjs` | 单独与密集交火各听一次，转向、暂停、退出再进。无人接令不能有回应。静音玩家仍需方向，文字不能泄露坐标 |
 | 拖屏、漏点、锁定失败 · `controls.js`、`game.js`、`hud.js` | `node scripts/check-controls.mjs`、`pointer-lock.spec.js` | J6、J8、J11。左拇指不断开，右指滑后触发、取消、转屏。通知消失后仍会转向，F 重试不耗弹 |
 | 风险、背包、结算、旧档 · `cargo.js`、`manifest.js`、`profile.js` | `cargo.test.js`、`manifest.test.js`、`profile.test.js` | J2、J13–15、J18。取消不报警，满包预选可撤回，刷新与旧标签不重复入库。双人用同一件货核对两端收支 |

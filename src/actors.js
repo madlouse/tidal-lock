@@ -55,7 +55,7 @@ function fighter(kits,material,human,soft,marker,low,software) {
   return {...person,shadow:shadow.group,shadowSample:shadow.sample,pickup,update}
 }
 
-export function createActors(scene,camera,{low=false,renderer,kits,software=false,port=null}) {
+export function createActors(scene,camera,{low=false,renderer,kits,software=false,port=null,finish=null}) {
   // Capture the empty level once. Reflecting the viewmodel in its own sights
   // would both obscure the target and couple the probe to the first spawn.
   const probe=port||(renderer?capturePort(renderer,scene,low||software):null)
@@ -63,18 +63,18 @@ export function createActors(scene,camera,{low=false,renderer,kits,software=fals
   const flash=cpu?new T.Vector4():null
   const fabric=fabricMap(), soft=radialMap()
   const pixelAngle={value:0}
-  const materials=[false,true].map(human=>finishMaterial(fabric,{cpu,flash,human,probe,pixelAngle:human?null:pixelAngle}))
+  const materials=[false,true].map(human=>finishMaterial(fabric,{cpu,flash,human,probe,pixelAngle:human?null:pixelAngle,finish}))
   const guards={sentry:materials[0],signal:materials[0]}
   for(const role of ['raider','marksman']){
-    guards[role]=finishMaterial(fabric,{cpu,flash,probe,role,pixelAngle})
+    guards[role]=finishMaterial(fabric,{cpu,flash,probe,role,pixelAngle,finish})
     materials.push(guards[role])
   }
-  const view=finishMaterial(fabric,{cpu,flash,human:true,probe,view:true})
+  const view=finishMaterial(fabric,{cpu,flash,human:true,probe,view:true,finish})
   const gun=viewWeapon(camera,kits.near,view,low)
   const magazine=gun.mount.getObjectByName('Magazine')
   const world=new T.Group()
   scene.add(world)
-  const fx=effects(world)
+  const fx=effects(world,finish)
   // A first kill can finish settling while the player changes shoulders.
   // Share one marker geometry, with a different tint for a rival's pack.
   const marker=new T.OctahedronGeometry(.088)

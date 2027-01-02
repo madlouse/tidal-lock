@@ -3,6 +3,7 @@ import { $, show, hide, icon } from '../ui.js'
 import { chooseGraphics, frameGate, sceneScale } from '../quality.js'
 import { profile } from '../profile.js'
 import { loadStudio } from '../models.js'
+import { loadFinish, portFinish } from '../finish.js'
 import { studioLight } from './studio-light.js'
 import { studio } from './studio.js'
 import { models, order } from './catalog.js'
@@ -10,9 +11,11 @@ import './inspect.css'
 
 export async function inspect(onConfigure) {
   const modal=$('modal')
+  const abort=new AbortController()
   let canceled=false,renderer,stage,frame,observer,gate,polish
   const clean=()=>{
     canceled=true
+    abort.abort()
     observer?.disconnect()
     clearTimeout(polish)
     cancelAnimationFrame(frame)
@@ -45,6 +48,11 @@ export async function inspect(onConfigure) {
     const limit=fine?context.getParameter(context.MAX_RENDERBUFFER_SIZE):undefined
     gate=frameGate(context,software)
     renderer=new T.WebGLRenderer({canvas,context})
+    if(!software && !low){
+      const pack=await loadFinish(abort.signal)
+      if(canceled)return release()
+      light.finish=portFinish(pack,context)
+    }
     if(software && light.probe){
       try{
         const {prepareStudio}=await import('../software/studio.js')

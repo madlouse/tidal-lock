@@ -35,6 +35,11 @@ async function run(){
   const ext=ctx.getExtension('WEBGL_debug_renderer_info')
   console.log('WebGL',ext?ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL):'adapter',ctx.getContextAttributes().antialias,innerWidth,innerHeight)
   const display=await createView(canvas,ctx,{low,software:cpu,fine:params.has('fine'),buffers:await encodedModels(low)})
+  // HTTP 200 is not enough. A late decode may have selected fallback colours.
+  if(!low && !cpu && !display.hasPortLight){
+    display.dispose()
+    throw Error('Missing sky or surface pack in full-detail combat capture')
+  }
   const hud=makeHud(0,false,(type,pan=0,gain=1,id='ar',delay=0)=>track.push([game.time+delay,type,id,pan,gain]))
   const p=game.players[0]
   let id=0,ads=0,i=0,fallAt

@@ -6,6 +6,7 @@
 <div><button>Next</button> <output></output></div>
 <script type="module">
 import { loadWeather } from '/src/weather.js'
+import { checkedFinish } from './surface.js'
 import * as T from 'three'
 import { createLevel } from '../src/level.js'
 import { CACHES, EXITS } from '../src/map.js'
@@ -16,7 +17,9 @@ const low = new URLSearchParams(location.search).get('quality') === 'low'
 const check = (ok, why) => { if (!ok) throw new Error(why) }
 async function* frames() {
   const scene = new T.Scene()
-  const level = createLevel(scene,low,false,await loadWeather())
+  const renderer = new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:!low})
+  const finish=await checkedFinish(renderer,low)
+  const level=createLevel(scene,low,false,await loadWeather(),false,finish)
   for (const [i, exit] of EXITS.entries()) {
     for (const t of [0, Math.PI/4, Math.PI/2]) {
       level.update(t, new Set(), i)
@@ -38,7 +41,6 @@ async function* frames() {
   }
   // Count environment draws without a weapon, NPCs or HUD. The static shadow
   // map in full quality updates only on the first render.
-  const renderer = new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:!low})
   renderer.setSize(800,450)
   renderer.shadowMap.enabled = !low
   renderer.shadowMap.type = T.PCFShadowMap
@@ -47,6 +49,8 @@ async function* frames() {
   const draw = () => {
     renderer.info.reset()
     renderer.render(scene,camera)
+    const gl=renderer.getContext()
+    check(gl.getError()===gl.NO_ERROR,'WebGL error drawing environment')
     return renderer.info.render.calls
   }
   const {players} = createGame(2)
@@ -79,6 +83,13 @@ async function* frames() {
   const lids = []
   scene.traverse(o=>{if (o.isMesh && o.rotation.order==='YXZ') lids.push(o)})
   check(lids.length===CACHES.length, 'Each cache must have its own hinged lid')
+  check(lids.every(lid=>!!lid.geometry.attributes.panelData===!low && !lid.castShadow),
+    'Wrong case style or unnecessary dynamic shadow')
+  if(!low){
+    const material=lids[0].material
+    check(material.isMeshStandardMaterial && material.envMap===finish.light,'Missing filtered harbour')
+    check(finish.normal.isCompressedTexture===true || finish.normal.format===T.RGFormat,'Missing normal map')
+  }
   const cache=CACHES[0]
   camera.position.set(0,EYE,32)
   camera.lookAt(cache.x,.5,cache.z)
@@ -90,9 +101,10 @@ async function* frames() {
   check(lids.slice(1).every(o=>!release(o)),'Only searched case unlocks')
   level.update(3.3,opened,0)
   check(lids[0].rotation.x< -1.5 && lids.slice(1).every(o=>o.rotation.x===0), 'Only searched lid opens')
+  check(lids[0].castShadow===!low && lids.slice(1).every(o=>!o.castShadow),'Wrong lid caster')
   yield {frame:'searched',calls:draw()}
   level.update(0,closed,1)
-  check(lids.every(o=>o.rotation.x===0 && !release(o)), 'Lids must reset')
+  check(lids.every(o=>o.rotation.x===0 && !release(o) && !o.castShadow), 'Lids and shadows must reset')
   yield {frame:'reset',calls:draw()}
   level.dispose()
   const {geometries,textures} = renderer.info.memory

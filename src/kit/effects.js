@@ -23,7 +23,7 @@ export function radialMap() {
 
 // A bounded pool for bright short tracers, sparks and muzzle light. All
 // streaks share one instanced draw. No physics or damage is decided here.
-export function effects(world) {
+export function effects(world,finish) {
   // Three's default sprite quad is global. Each renderer that draws it
   // registers a dispose listener holding its WebGL context. Own one quad
   // per raid, including the warm-up copies made by Object3D.clone().
@@ -69,7 +69,7 @@ export function effects(world) {
     sprite.visible=false
     return {sprite,plumeAxis,ttl:0}
   })
-  const {shapes,material}=spentCases()
+  const {shapes,material}=spentCases(finish)
   const cases=Array.from({length:12},()=>{
     const mesh=new T.Mesh(shapes.ar,material)
     mesh.name='Ejected brass'

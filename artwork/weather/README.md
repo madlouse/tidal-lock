@@ -42,6 +42,39 @@ OPTIONS='harbor&width=960&fps=24' EVIDENCE_DIR="$out/shore" node scripts/render-
 
 最后一条命令需要项目的 npm 依赖和 Chromium。16 秒分为八个连续的双秒镜头，依次检查中路、箱门、开盖、艇身、系缆、反向岸桥、灯塔与隔离墩。镜头切换时不做补帧。参与渲染的关卡、材质和交互时间与项目共用。
 
+### 实时材质与光照
+
+先看交互距离下能认出的材料，再看特写。用已有取样器固定机位开盖，随后让箱子保持关闭并绕行，最后换到逆光的紫封箱。以下命令分别输出三个短样本，使用相同的箱体和开盖时钟。
+
+```sh
+out=$(mktemp -d)
+for shot in fixed orbit seal; do
+  OPTIONS="harbor&case=$shot&width=960&fps=24&samples=96,109,110,111,112,113,114,115,119,131,143" \
+    EVIDENCE_DIR="$out/$shot" node scripts/render-motion.mjs
+done
+node --test tests/lighting.test.js tests/finish.test.js
+```
+
+看橡胶带会不会闪出孤立白点，黄铜扣转过光源时能否保留底色，织带和内衬是否误吃硬壳的磨损。印字随箱盖，反射随视线。实战补看 `deck` 的 44、79–81、113–115 帧和 `lookout` 的 30 帧。确认近景高光没有盖住来袭、远哨、准星或出口。更多判断见[场景与材质](../../docs/13-decisions.md#场景与材质)。
+
+**制作。** `bank.cpp` 以相同种子输出未限幅的线性天光。[环境卷积](probe.js)从港内观察点拍空场，对半浮点立方体做 PMREM 过滤，按 RGB9_E5 打包。[漆面](coating.mjs)的高度来自橘皮、磨穿、粉尘和同向拖痕。按高度差生成 BC5 双通道法线和各级 mip，按八个方向的遮挡生成 AO。线性 RGBA 分别装遮蔽、粗糙度、露底和底色明度。原有商标和印字图集按 sRGB 解码。模型、云层和漆面都来自项目原作。
+
+**使用。** [运行时](../../src/finish.js)共享解包字节，每个视图独立持有纹理。无 RGTC 时从同一 BC5 数据恢复 RG8。普通硬件全细节路径使用环境照明，检视台保留自己的灯和 ACES。实战按材质处理高光和暗部，HUD 和准星独立。静态云层只烘焙亮部泛光，空气散射沿视线采样 3D 遮挡场。遮挡来自固定掩体，人物和开盖的动态投影走原来的阴影通道。没有逐帧重算天空、动态光柱或全屏泛光。节能、软件与兼容路径沿用原材质。下载失败、取消或包版本不匹配不妨碍进场。
+
+**复核首帧。** 完整路径在六组模型解码后，同时请求天空与材质，沿用各自 750 毫秒的等待上限。正常对局可回退。复核时用 `tests/combat.html` 通过同一个 `createView` 取画，完整路径缺少任一资源就会中止取样。冷启动查看构建包时，核对画面的云层、箱扣和实际纹理绑定。HTTP 200 仍可能遇到超时或解码失败。软件与节能档保留原先的天光加载顺序。
+
+**重建。** 常规构建直接使用 `src/quay.bin`。改云层、码头布局、太阳、环境探针或漆层生成时，在项目根目录用上述编译环境、已锁定的 npm 依赖和 Chromium 按需重建。保留中间文件便于单独重做漆层。不同驱动的半浮点卷积结果可能有微小差异，换平台时复核光向与实际帧。打包布局改变时同步更新 `coating.mjs` 和 `src/finish.js` 的版本。
+
+```sh
+out=$(mktemp -d)
+g++ -std=c++17 -O3 -ffp-contract=off -fno-math-errno -fopenmp \
+  artwork/weather/bank.cpp -l:libwebp.so.7 -o "$out/bank"
+OMP_NUM_THREADS=3 "$out/bank" 512 4 3 "$out/sky.rgb" --linear
+node artwork/weather/filter.mjs "$out/sky.rgb" "$out/port.rgb9"
+node artwork/weather/coating.mjs "$out/port.rgb9" "$out/sky.rgb" "$out/quay.bin"
+cmp src/quay.bin "$out/quay.bin"
+```
+
 ### 24 秒的环境复核
 
 最后四个镜头从桥桩下方看斜拉索、从马路尽头看两排索的间隔，再从东岸看岸桥结构和水里的倒影。以 24 帧每秒输出，12 个镜头共 576 张画面。单独的声音通道重放游戏本身的海浪和物资箱声音，整条轨道保持连续。水声的距离与方向按镜头位置和水平朝向计算，在第 4.58 秒开启箱锁。观察机位没有脚步、对白或交火。

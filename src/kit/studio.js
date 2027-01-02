@@ -67,10 +67,11 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
   renderer.toneMapping=T.ACESFilmicToneMapping
   const sky=backdrop(probe)
   const map=fabricMap(),contact=radialMap()
-  const human=finishMaterial(map,{human:true,probe})
-  const watch=finishMaterial(map,{probe})
-  const raider=finishMaterial(map,{probe,role:'raider'})
-  const marksman=finishMaterial(map,{probe,role:'marksman'})
+  const rig={probe,finish:light.finish,studio:true}
+  const human=finishMaterial(map,{...rig,human:true})
+  const watch=finishMaterial(map,rig)
+  const raider=finishMaterial(map,{...rig,role:'raider'})
+  const marksman=finishMaterial(map,{...rig,role:'marksman'})
   const cloth={sentry:watch,raider,marksman,signal:watch}
   const characters=models.map(({role,gun})=>gun?null:operator(parts,role?cloth[role]:human,!role))
   const rifle=new T.Group()
@@ -86,7 +87,7 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
     ambient.intensity=gun?1.04:.91
     renderer.toneMappingExposure=gun?1.132:1.025
     key.intensity=gun?3.72:3.23
-    fill.intensity=gun?.98:.695
+    fill.intensity=light.finish?(gun?.82:.52):(gun?.98:.695)
     key.position.set((gun?2.87:2.09)*side,gun?4.82:4.4,gun?-1.07:.648)
     edge.position.set(-.48*side,.984,1.43)
     fill.position.set(-2*side,1,-4)
@@ -223,6 +224,7 @@ export function studio(renderer,parts,low=false,initial='ar',light={}) {
       obj.material.dispose()
     }
     for(const r of [map,contact,probe,human,watch,raider,marksman,key.shadow])r.dispose()
+    light.finish?.dispose()
     painter?.dispose()
     painter=null
     scene.clear()
