@@ -1,0 +1,2514 @@
+{
+  "tag": "natural1",
+  "start": {
+    "utc": "2027-01-02T12:22:20.399Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": true,
+  "worker": false,
+  "events": [],
+  "checks": [
+    {
+      "label": "pending-1",
+      "t": 2713,
+      "ms": 761,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-1",
+      "t": 2781,
+      "ms": 829,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-2",
+      "t": 3029,
+      "ms": 54,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-2",
+      "t": 3095,
+      "ms": 120,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-3",
+      "t": 3338,
+      "ms": 50,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-3",
+      "t": 3381,
+      "ms": 93,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-4",
+      "t": 3629,
+      "ms": 55,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-4",
+      "t": 3697,
+      "ms": 123,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-5",
+      "t": 3930,
+      "ms": 41,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-5",
+      "t": 3962,
+      "ms": 73,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-6",
+      "t": 4215,
+      "ms": 60,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-6",
+      "t": 4281,
+      "ms": 126,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-7",
+      "t": 4512,
+      "ms": 38,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-7",
+      "t": 4545,
+      "ms": 71,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-8",
+      "t": 4763,
+      "ms": 27,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-8",
+      "t": 4830,
+      "ms": 94,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-9",
+      "t": 5063,
+      "ms": 40,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-9",
+      "t": 5095,
+      "ms": 72,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-10",
+      "t": 5347,
+      "ms": 58,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-10",
+      "t": 5414,
+      "ms": 125,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-11",
+      "t": 5648,
+      "ms": 41,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-11",
+      "t": 5680,
+      "ms": 73,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-12",
+      "t": 5931,
+      "ms": 57,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-12",
+      "t": 6013,
+      "ms": 139,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "match",
+      "t": 16363,
+      "ms": 10134,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 16580,
+      "ms": 10351,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 236.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": false,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "net": [
+    {
+      "path": "/assets/game-B3bYwAsn.js",
+      "start": 2169,
+      "ts": 2585616.232035,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 2244,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 77,
+      "proxyEnd": -1,
+      "end": 2245,
+      "size": 3513
+    },
+    {
+      "path": "/assets/hud-TrYhifkL.js",
+      "start": 2169,
+      "ts": 2585616.23229,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 2671,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 105,
+      "proxyEnd": -1,
+      "end": 2672,
+      "size": 286536
+    },
+    {
+      "path": "/assets/models-D4KH0s0g.js",
+      "start": 2170,
+      "ts": 2585616.232325,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 2262,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 87,
+      "proxyEnd": -1,
+      "end": 2262,
+      "size": 8776
+    },
+    {
+      "path": "/mark.svg",
+      "start": 2221,
+      "ts": 2585616.289919,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 2670,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 446,
+      "proxyEnd": -1,
+      "end": 2670,
+      "size": 45
+    },
+    {
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "start": 2700,
+      "ts": 2585616.76169,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 2768,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 76,
+      "proxyEnd": -1,
+      "end": 3046,
+      "size": 241194
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 2708,
+      "ts": 2585616.776789,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2757
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 2708,
+      "ts": 2585616.776909,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2757
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 2708,
+      "ts": 2585616.776938,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2757
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 2708,
+      "ts": 2585616.776971,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2757
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 2708,
+      "ts": 2585616.776994,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2757
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 2709,
+      "ts": 2585616.777018,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2757
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3027,
+      "ts": 2585617.096632,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3073
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3028,
+      "ts": 2585617.096713,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3073
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3028,
+      "ts": 2585617.09675,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3073
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3028,
+      "ts": 2585617.096776,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3073
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3028,
+      "ts": 2585617.096804,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3073
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3028,
+      "ts": 2585617.096835,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3073
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3332,
+      "ts": 2585617.401003,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3357
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3333,
+      "ts": 2585617.401144,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3357
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3333,
+      "ts": 2585617.401226,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3357
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3333,
+      "ts": 2585617.401299,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3357
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3333,
+      "ts": 2585617.40138,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3357
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3333,
+      "ts": 2585617.401457,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3357
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3627,
+      "ts": 2585617.696697,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3673
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3627,
+      "ts": 2585617.69677,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3673
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3628,
+      "ts": 2585617.696804,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3673
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3628,
+      "ts": 2585617.696832,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3673
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3628,
+      "ts": 2585617.696862,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3673
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3628,
+      "ts": 2585617.696893,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3673
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3929,
+      "ts": 2585617.997738,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3940
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3929,
+      "ts": 2585617.997816,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3940
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3929,
+      "ts": 2585617.997846,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3940
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3929,
+      "ts": 2585617.997878,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3940
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3929,
+      "ts": 2585617.997907,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3940
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3929,
+      "ts": 2585617.997933,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3940
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 4213,
+      "ts": 2585618.280563,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4257
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 4213,
+      "ts": 2585618.280803,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4257
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 4213,
+      "ts": 2585618.280904,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4257
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 4213,
+      "ts": 2585618.280999,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4257
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 4213,
+      "ts": 2585618.28109,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4257
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 4213,
+      "ts": 2585618.281158,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4257
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 4511,
+      "ts": 2585618.580068,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4523
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 4511,
+      "ts": 2585618.580146,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4523
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 4511,
+      "ts": 2585618.580178,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4523
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 4511,
+      "ts": 2585618.580209,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4523
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 4511,
+      "ts": 2585618.580238,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4523
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 4511,
+      "ts": 2585618.58027,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4524
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 4762,
+      "ts": 2585618.830598,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4806
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 4762,
+      "ts": 2585618.830715,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4806
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 4762,
+      "ts": 2585618.830764,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4807
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 4762,
+      "ts": 2585618.8308,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4807
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 4762,
+      "ts": 2585618.830829,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4807
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 4762,
+      "ts": 2585618.830865,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 4807
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 5061,
+      "ts": 2585619.130032,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5073
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 5061,
+      "ts": 2585619.130101,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5073
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 5061,
+      "ts": 2585619.130132,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5073
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 5061,
+      "ts": 2585619.130161,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5073
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 5061,
+      "ts": 2585619.130196,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5073
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 5061,
+      "ts": 2585619.130231,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5073
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 5345,
+      "ts": 2585619.414397,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5390
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 5346,
+      "ts": 2585619.414482,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5390
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 5346,
+      "ts": 2585619.414516,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5390
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 5346,
+      "ts": 2585619.414551,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5390
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 5346,
+      "ts": 2585619.41458,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5390
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 5346,
+      "ts": 2585619.414619,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5390
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 5646,
+      "ts": 2585619.714391,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5657
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 5646,
+      "ts": 2585619.714547,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5657
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 5646,
+      "ts": 2585619.714631,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5657
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 5646,
+      "ts": 2585619.714737,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5657
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 5646,
+      "ts": 2585619.714811,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5657
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 5646,
+      "ts": 2585619.714873,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5657
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 5929,
+      "ts": 2585619.997644,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5990
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 5929,
+      "ts": 2585619.997776,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5990
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 5929,
+      "ts": 2585619.997844,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5990
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 5929,
+      "ts": 2585619.997906,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5990
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 5929,
+      "ts": 2585619.997991,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5990
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 5929,
+      "ts": 2585619.998064,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 5990
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 6260,
+      "ts": 2585620.329281,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 12239,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 5979,
+      "proxyEnd": -1,
+      "end": 14731,
+      "size": 569797
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 6260,
+      "ts": 2585620.329365,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 12211,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 5951,
+      "proxyEnd": -1,
+      "end": 13318,
+      "size": 177390
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 6260,
+      "ts": 2585620.329405,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 12181,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 5920,
+      "proxyEnd": -1,
+      "end": 12661,
+      "size": 63041
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 6260,
+      "ts": 2585620.32944,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 12733,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 6473,
+      "proxyEnd": -1,
+      "end": 14753,
+      "size": 419172
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 6260,
+      "ts": 2585620.32948,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 12240,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 5979,
+      "proxyEnd": -1,
+      "end": 13459,
+      "size": 230886
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 6260,
+      "ts": 2585620.329516,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 12383,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 6122,
+      "proxyEnd": -1,
+      "end": 12809,
+      "size": 61411
+    },
+    {
+      "path": "/assets/render-BkSVyaj7.js",
+      "start": 14757,
+      "ts": 2585628.823845,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15011,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 1,
+      "receiveHeadersEnd": 254,
+      "proxyEnd": -1,
+      "end": 15011,
+      "size": 1618
+    },
+    {
+      "path": "/assets/effects-DvbBoc6g.js",
+      "start": 14757,
+      "ts": 2585628.82406,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15271,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 248,
+      "proxyEnd": -1,
+      "end": 15271,
+      "size": 156316
+    },
+    {
+      "path": "/assets/three.core-CWszy6yG.js",
+      "start": 14757,
+      "ts": 2585628.824204,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15004,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 81,
+      "proxyEnd": -1,
+      "end": 15004,
+      "size": 62624
+    },
+    {
+      "path": "/assets/signal-ClS97jfI.js",
+      "start": 14757,
+      "ts": 2585628.824357,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15005,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 245,
+      "proxyEnd": -1,
+      "end": 15005,
+      "size": 1950
+    },
+    {
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "start": 14757,
+      "ts": 2585628.824452,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15010,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 251,
+      "proxyEnd": -1,
+      "end": 15010,
+      "size": 365
+    },
+    {
+      "path": "/assets/camera-psvo56tm.js",
+      "start": 14757,
+      "ts": 2585628.824559,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15316,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 512,
+      "proxyEnd": -1,
+      "end": 15316,
+      "size": 49536
+    },
+    {
+      "path": "/assets/read--OwH-OvC.js",
+      "start": 14758,
+      "ts": 2585628.824677,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15005,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 246,
+      "proxyEnd": -1,
+      "end": 15005,
+      "size": 20082
+    },
+    {
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "start": 15329,
+      "ts": 2585629.390904,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 15410,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 88,
+      "proxyEnd": -1,
+      "end": 15649,
+      "size": 137505
+    },
+    {
+      "path": "/mooring.webp",
+      "start": 16520,
+      "ts": 2585630.586002,
+      "cache": false,
+      "protocol": "h2",
+      "status": 200,
+      "headers": 16592,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 75,
+      "proxyEnd": -1,
+      "end": 16739,
+      "size": 133638
+    }
+  ],
+  "stages": [
+    [
+      1951,
+      "home"
+    ],
+    [
+      2166,
+      "加载行动程序"
+    ],
+    [
+      2700,
+      "检查图形环境"
+    ],
+    [
+      2707,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      2775,
+      "行动战绩"
+    ],
+    [
+      3010,
+      "加载行动程序"
+    ],
+    [
+      3015,
+      "检查图形环境"
+    ],
+    [
+      3027,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3091,
+      "行动战绩"
+    ],
+    [
+      3307,
+      "加载行动程序"
+    ],
+    [
+      3310,
+      "检查图形环境"
+    ],
+    [
+      3332,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3377,
+      "行动战绩"
+    ],
+    [
+      3611,
+      "加载行动程序"
+    ],
+    [
+      3617,
+      "检查图形环境"
+    ],
+    [
+      3627,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3692,
+      "行动战绩"
+    ],
+    [
+      3910,
+      "加载行动程序"
+    ],
+    [
+      3916,
+      "检查图形环境"
+    ],
+    [
+      3928,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3958,
+      "行动战绩"
+    ],
+    [
+      4195,
+      "加载行动程序"
+    ],
+    [
+      4201,
+      "检查图形环境"
+    ],
+    [
+      4211,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      4275,
+      "行动战绩"
+    ],
+    [
+      4494,
+      "加载行动程序"
+    ],
+    [
+      4498,
+      "检查图形环境"
+    ],
+    [
+      4510,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      4541,
+      "行动战绩"
+    ],
+    [
+      4743,
+      "加载行动程序"
+    ],
+    [
+      4749,
+      "检查图形环境"
+    ],
+    [
+      4761,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      4826,
+      "行动战绩"
+    ],
+    [
+      5044,
+      "加载行动程序"
+    ],
+    [
+      5049,
+      "检查图形环境"
+    ],
+    [
+      5060,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      5091,
+      "行动战绩"
+    ],
+    [
+      5328,
+      "加载行动程序"
+    ],
+    [
+      5334,
+      "检查图形环境"
+    ],
+    [
+      5345,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      5409,
+      "行动战绩"
+    ],
+    [
+      5625,
+      "加载行动程序"
+    ],
+    [
+      5631,
+      "检查图形环境"
+    ],
+    [
+      5645,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      5676,
+      "行动战绩"
+    ],
+    [
+      5911,
+      "加载行动程序"
+    ],
+    [
+      5916,
+      "检查图形环境"
+    ],
+    [
+      5928,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      6008,
+      "行动战绩"
+    ],
+    [
+      6244,
+      "加载行动程序"
+    ],
+    [
+      6247,
+      "检查图形环境"
+    ],
+    [
+      6259,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      12660,
+      "下载装备模型 · 还剩 5 项"
+    ],
+    [
+      12809,
+      "下载装备模型 · 还剩 4 项"
+    ],
+    [
+      13318,
+      "下载装备模型 · 还剩 3 项"
+    ],
+    [
+      13458,
+      "下载装备模型 · 还剩 2 项"
+    ],
+    [
+      14731,
+      "下载装备模型 · 还剩 1 项"
+    ],
+    [
+      14755,
+      "加载场景程序"
+    ],
+    [
+      15324,
+      "解析装备模型与天光"
+    ],
+    [
+      16232,
+      "配置角色与光照"
+    ],
+    [
+      16309,
+      "等待画面就绪"
+    ]
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "method": "Esc",
+      "cancel": 31,
+      "entry": 761,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4515880,
+      "backing": 4188961
+    },
+    {
+      "n": 2,
+      "method": "button",
+      "cancel": 64,
+      "entry": 54,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4553108,
+      "backing": 4188973
+    },
+    {
+      "n": 3,
+      "method": "Esc",
+      "cancel": 41,
+      "entry": 50,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4585612,
+      "backing": 4188973
+    },
+    {
+      "n": 4,
+      "method": "button",
+      "cancel": 65,
+      "entry": 55,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4641564,
+      "backing": 4188973
+    },
+    {
+      "n": 5,
+      "method": "Esc",
+      "cancel": 29,
+      "entry": 41,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4664452,
+      "backing": 4188973
+    },
+    {
+      "n": 6,
+      "method": "button",
+      "cancel": 63,
+      "entry": 60,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4667264,
+      "backing": 4188973
+    },
+    {
+      "n": 7,
+      "method": "Esc",
+      "cancel": 31,
+      "entry": 38,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4676444,
+      "backing": 4188973
+    },
+    {
+      "n": 8,
+      "method": "button",
+      "cancel": 65,
+      "entry": 27,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4688048,
+      "backing": 4188973
+    },
+    {
+      "n": 9,
+      "method": "Esc",
+      "cancel": 30,
+      "entry": 40,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4712748,
+      "backing": 4188973
+    },
+    {
+      "n": 10,
+      "method": "button",
+      "cancel": 64,
+      "entry": 58,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4716796,
+      "backing": 4188973
+    },
+    {
+      "n": 11,
+      "method": "Esc",
+      "cancel": 30,
+      "entry": 41,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4721812,
+      "backing": 4188973
+    },
+    {
+      "n": 12,
+      "method": "button",
+      "cancel": 61,
+      "entry": 57,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4724136,
+      "backing": 4188973
+    }
+  ],
+  "click": 6229,
+  "workers": 1,
+  "workerEnds": 1,
+  "detached": {
+    "total": 0,
+    "groups": {}
+  },
+  "enterMs": 10124,
+  "final": {
+    "documents": 2,
+    "nodes": 277,
+    "jsEventListeners": 60,
+    "usedSize": 9812228,
+    "backing": 7803979
+  },
+  "last": {
+    "total": 0,
+    "groups": {}
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 13\n\n    at file://[fixture]/lab/cycle-diag.mjs:73:9",
+  "actions": [
+    {
+      "at": 1266,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2039,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2039,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2046,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2065,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2071,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2071,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2079,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2299,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2350,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 2363,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2381,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2385,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2385,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2396,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2597,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2629,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2629,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2632,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2666,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2671,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2671,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2679,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2899,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2950,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 2963,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2983,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2987,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2987,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2996,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3199,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 3221,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3221,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3230,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3248,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 3251,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3251,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3263,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3484,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 3532,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 3546,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3565,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 3570,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3570,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3579,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3782,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 3803,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3803,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3813,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3831,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 3835,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3835,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3846,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4032,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 4083,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 4096,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4116,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 4120,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 4120,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 4129,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4333,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 4354,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 4354,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 4363,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4382,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 4385,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 4385,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 4396,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4617,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 4667,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 4679,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4700,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 4703,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 4703,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 4713,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4915,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 4939,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 4939,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 4946,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 4966,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 4970,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 4970,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 4979,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 5200,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 5265,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 5280,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 5298,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 5302,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 5302,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 5313,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 5533,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 15629,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 15719,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 15767,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 15799,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 15813,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 15831,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 15846,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 15865,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 15892,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 15892,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 15896,
+      "name": "close",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T12:22:38.730Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2027-01-02T12:16:36.053Z",
+  "name": "tidal-lock",
+  "id": "dpl_8s9mbG8oRKBD4UudjZymxh7Ycrcj",
+  "url": "tidal-lock-3uk08r84b-jekhwangs-projects.vercel.app",
+  "target": "production",
+  "sha": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "ref": "main",
+  "state": "READY",
+  "aliasListed": false,
+  "aliasError": null,
+  "created": 1798892177221,
+  "ready": 1798892189897
+}

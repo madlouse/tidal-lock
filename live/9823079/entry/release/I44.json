@@ -1,0 +1,168 @@
+{
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I44",
+  "head_sha": "b34df5ba542e2f10ef176e4881f3a50945588af1",
+  "branch": "orca/I44",
+  "passed": true,
+  "verified_at": "2027-01-02T11:14:20.725051+00:00",
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "src/display.js",
+    "src/game.js",
+    "src/loading.js",
+    "src/main.js",
+    "src/models.js",
+    "src/render.js",
+    "src/style.css",
+    "tests/loading.test.js",
+    "tests/recovery.spec.js",
+    "vite.config.js"
+  ],
+  "scope_expanded": false,
+  "tree": "339ad72dfec1761db7e8c82a4627591af86ada1c",
+  "parent": "fa96d28b2607d7ad1a456cc5c6cb34a0287c9bd5",
+  "briefSHA": "97afcc7146b5774a13425300af4559fa183fc78cdb7771711e6d0ae81106cb75",
+  "receiptSHA": "913464a9bfee6fa1dd0bfeb19cdb19ccc003aa447e5f1ca1cfb0da593370a38e",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "origin/main..HEAD",
+      "exit_code": 0
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "artwork/rig/SHA256SUMS,src/display.js,src/game.js,src/loading.js,src/main.js,src/models.js,src/render-worker.js,src/render.js,src/style.css,src/ui.js,tests/loading.test.js,tests/recovery.spec.js,vite.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/sim.js,src/controls.js,src/quality.js,public/**,scripts/**,playwright.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "src/display.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "src/main.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/loading.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "vite.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check vite.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/display.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/game.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/loading.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/main.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/models.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/render-worker.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/render.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/ui.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/loading.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/loading.test.js tests/quality.test.js tests/rooms.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-reticle.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-kit.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm test",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0
+    }
+  ]
+}

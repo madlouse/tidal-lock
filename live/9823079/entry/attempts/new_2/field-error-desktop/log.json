@@ -1,0 +1,474 @@
+{
+  "tag": "field-error-desktop",
+  "start": {
+    "utc": "2027-01-02T12:23:42.666Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": true,
+  "worker": false,
+  "events": [
+    {
+      "key": "game",
+      "n": 1,
+      "path": "/assets/game-B3bYwAsn.js",
+      "t": 1307,
+      "retry": false,
+      "status": 200,
+      "at": 1441,
+      "bytes": 5323,
+      "sha": "72703d6a7e6ea1aeb11bc93044fb58536a4b1fbb1ec1fe470f7508d1b388a86c",
+      "completed": 1461,
+      "matched": true
+    },
+    {
+      "key": "hud",
+      "n": 1,
+      "path": "/assets/hud-TrYhifkL.js",
+      "t": 1307,
+      "retry": false,
+      "status": 200,
+      "at": 1441,
+      "bytes": 440209,
+      "sha": "488af5cc59c78b61ae783276d54124a581823ab31217879e260e16964e52a777",
+      "completed": 1476,
+      "matched": true
+    },
+    {
+      "key": "models",
+      "n": 1,
+      "path": "/assets/models-D4KH0s0g.js",
+      "t": 1308,
+      "retry": false,
+      "status": 200,
+      "at": 1392,
+      "bytes": 17158,
+      "sha": "9862ecd2e42a77d7e210fcde562634cb830bc81c51d7992cdbce09b5579140b1",
+      "completed": 1393,
+      "matched": true
+    },
+    {
+      "key": "rig",
+      "n": 1,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "t": 1476,
+      "retry": false,
+      "aborted": 1484,
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "key": "field",
+      "n": 1,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "t": 1477,
+      "retry": false,
+      "synthetic": true,
+      "status": 503,
+      "at": 1479,
+      "aborted": 1484,
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "key": "rig",
+      "n": 2,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "t": 1576,
+      "retry": false,
+      "status": 200,
+      "at": 1665,
+      "bytes": 962668,
+      "sha": "a81db7c5665924cc5f2e61f606d4f1fc0c65f818adad037606953da2219a600d",
+      "completed": 1820,
+      "matched": true
+    },
+    {
+      "key": "field",
+      "n": 2,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "t": 1577,
+      "retry": false,
+      "status": 200,
+      "at": 1733,
+      "bytes": 253432,
+      "sha": "d04251888cd070ece6be8b27033d1b7f8911d5f7f8b677a51bc4ad56d0906a2e",
+      "completed": 1807,
+      "matched": true
+    },
+    {
+      "key": "render",
+      "n": 1,
+      "path": "/assets/render-BkSVyaj7.js",
+      "t": 1821,
+      "retry": false,
+      "status": 200,
+      "at": 1903,
+      "bytes": 2401,
+      "sha": "d2b996cc8706fe58cc0e6a7666b2466178c768ac8196f08fc854194580dff8c7",
+      "completed": 1905,
+      "matched": true
+    },
+    {
+      "key": "effect",
+      "n": 1,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "t": 1821,
+      "retry": false,
+      "status": 200,
+      "at": 1925,
+      "bytes": 503873,
+      "sha": "f455ae6dbe159938dfe2c128682ac8ee16e9d11274b5cb1e252919c2312cbee9",
+      "completed": 1950,
+      "matched": true
+    },
+    {
+      "key": "core",
+      "n": 1,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "t": 1821,
+      "retry": false,
+      "status": 200,
+      "at": 1908,
+      "bytes": 227522,
+      "sha": "7a1486d0eeaec27667baf448b9a9170fd71c53679c13658046075174cff5e632",
+      "completed": 1910,
+      "matched": true
+    },
+    {
+      "key": "camera",
+      "n": 1,
+      "path": "/assets/camera-psvo56tm.js",
+      "t": 1821,
+      "retry": false,
+      "status": 200,
+      "at": 1908,
+      "bytes": 115529,
+      "sha": "53023bbba4d13d7a60fe3d8a90f5caa9db98cd219f941c6292049f1ad6a7ec04",
+      "completed": 1911,
+      "matched": true
+    },
+    {
+      "key": "bank",
+      "n": 1,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "t": 1933,
+      "retry": false,
+      "status": 200,
+      "at": 2010,
+      "bytes": 137252,
+      "sha": "b5346898578f0d4555ed0bb332633cb0168d8fb9c60881afb073dbfd646b7e76",
+      "completed": 2021,
+      "matched": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "error",
+      "t": 1512,
+      "ms": 369,
+      "visible": true,
+      "focus": true,
+      "dialog": "无法进入行动\n\n请确认网络正常并启用 WebGL 2 硬件加速，然后重试。\n\n返回大厅\n重新进入",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 274.546875,
+          "exposed": true
+        },
+        {
+          "id": "understood",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 211,
+          "x": 424,
+          "y": 390.4375,
+          "exposed": true
+        },
+        {
+          "id": "tryAgain",
+          "text": "重新进入",
+          "height": 54,
+          "width": 209,
+          "x": 647,
+          "y": 390.4375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "arrived",
+      "t": 2695,
+      "ms": 1166,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 2895,
+      "ms": 1366,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 236.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Error: Equipment failed to load (503)\n    at sn ([base]/assets/models-D4KH0s0g.js:20:2775)\n    at async [base]/assets/models-D4KH0s0g.js:20:3286\n    at async Promise.all "
+  ],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "mode": "page interception",
+  "click": 1529,
+  "click0": 1143,
+  "workers": 1,
+  "workerEnds": 1,
+  "arrivedMs": 1165,
+  "progress": [
+    {
+      "at": 878,
+      "step": "加载行动程序",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1033,
+      "step": "检查图形环境",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1048,
+      "step": "下载装备模型 · 还剩 6 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1056,
+      "step": "",
+      "visible": false,
+      "failed": true,
+      "ms": null
+    },
+    {
+      "at": 1130,
+      "step": "加载行动程序",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1133,
+      "step": "检查图形环境",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1149,
+      "step": "下载装备模型 · 还剩 6 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1278,
+      "step": "下载装备模型 · 还剩 5 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1291,
+      "step": "下载装备模型 · 还剩 4 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1377,
+      "step": "下载装备模型 · 还剩 3 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1382,
+      "step": "下载装备模型 · 还剩 2 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1383,
+      "step": "下载装备模型 · 还剩 1 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1392,
+      "step": "加载场景程序",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1503,
+      "step": "解析装备模型与天光",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 2160,
+      "step": "配置角色与光照",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 2237,
+      "step": "等待画面就绪",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 2327,
+      "step": "",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    }
+  ],
+  "actions": [
+    {
+      "at": 746,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 1061,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1129,
+      "name": "click",
+      "id": "tryAgain"
+    },
+    {
+      "at": 1144,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2256,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2325,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 2363,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 2396,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 2411,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2429,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 2444,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2462,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2489,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2489,
+      "name": "cancel",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T12:23:45.785Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

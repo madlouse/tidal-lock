@@ -1,0 +1,20 @@
+{
+  "at": "2027-01-02T12:17:25.004Z",
+  "alias": "tidal-lock.vercel.app",
+  "deploymentId": "dpl_8s9mbG8oRKBD4UudjZymxh7Ycrcj",
+  "host": "tidal-lock-3uk08r84b-jekhwangs-projects.vercel.app",
+  "deployment": {
+    "at": "2027-01-02T12:17:25.802Z",
+    "name": "tidal-lock",
+    "id": "dpl_8s9mbG8oRKBD4UudjZymxh7Ycrcj",
+    "url": "tidal-lock-3uk08r84b-jekhwangs-projects.vercel.app",
+    "target": "production",
+    "sha": "98230797f72a0320bd2c622410c77a2fc239c540",
+    "ref": "main",
+    "state": "READY",
+    "aliasListed": false,
+    "aliasError": null,
+    "created": 1798892177221,
+    "ready": 1798892189897
+  }
+}

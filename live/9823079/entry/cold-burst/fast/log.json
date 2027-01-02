@@ -1,0 +1,3664 @@
+{
+  "tag": "fast",
+  "start": {
+    "utc": "2027-01-02T12:27:03.519Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 411,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 411,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 417,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 417,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 419,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 419,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 420,
+      "path": "/assets/index-Ci2D4Wdy.js",
+      "key": "/assets/index-Ci2D4Wdy.js",
+      "n": 1,
+      "retry": false,
+      "at": 420,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 421,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 421,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 421,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 421,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 449,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 2,
+      "retry": false,
+      "at": 449,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 633,
+      "path": "/assets/game-B3bYwAsn.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 633,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 634,
+      "path": "/assets/hud-TrYhifkL.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 634,
+      "status": 200,
+      "bytes": 440209
+    },
+    {
+      "t": 636,
+      "path": "/assets/models-D4KH0s0g.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 636,
+      "status": 200,
+      "bytes": 17158
+    },
+    {
+      "t": 673,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 673,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 684,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 3,
+      "retry": false,
+      "at": 684,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 695,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "delay": 900,
+      "aborted": 738,
+      "at": 1594,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 695,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "delay": 900,
+      "aborted": 738,
+      "at": 1594,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 695,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 900,
+      "aborted": 738,
+      "at": 1596,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 695,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 900,
+      "aborted": 738,
+      "at": 1596,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 696,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 900,
+      "aborted": 738,
+      "at": 1596,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 697,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 900,
+      "aborted": 738,
+      "at": 1597,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 1007,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 2,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1053,
+      "at": 1908,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 1007,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 2,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1053,
+      "at": 1908,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 1008,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 2,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1053,
+      "at": 1908,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 1008,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 2,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1053,
+      "at": 1908,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 1008,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 2,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1053,
+      "at": 1908,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 1008,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 2,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1053,
+      "at": 1908,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 1308,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 3,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1320,
+      "at": 2207,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 1308,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 3,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1320,
+      "at": 2208,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 1309,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 3,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1320,
+      "at": 2210,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 1309,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 3,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1320,
+      "at": 2210,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 1310,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 3,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1320,
+      "at": 2210,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 1310,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 3,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1320,
+      "at": 2210,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 1592,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 4,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1636,
+      "at": 2494,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 1592,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 4,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1636,
+      "at": 2494,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 1592,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 4,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1636,
+      "at": 2494,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 1592,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 4,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1636,
+      "at": 2494,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 1593,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 4,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1636,
+      "at": 2494,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 1593,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 4,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1636,
+      "at": 2494,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 1891,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 5,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1903,
+      "at": 2790,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 1891,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 5,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1903,
+      "at": 2790,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 1891,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 5,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1903,
+      "at": 2791,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 1891,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 5,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1903,
+      "at": 2791,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 1892,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 5,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1903,
+      "at": 2791,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 1892,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 5,
+      "retry": false,
+      "delay": 900,
+      "aborted": 1903,
+      "at": 2791,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 2142,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 6,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2186,
+      "at": 3042,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 2142,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 6,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2186,
+      "at": 3042,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 2142,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 6,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2187,
+      "at": 3042,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 2143,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 6,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2187,
+      "at": 3043,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 2143,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 6,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2186,
+      "at": 3043,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 2144,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 6,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2186,
+      "at": 3043,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 2442,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 7,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2452,
+      "at": 3341,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 2442,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 7,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2453,
+      "at": 3342,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 2442,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 7,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2453,
+      "at": 3342,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 2443,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 7,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2453,
+      "at": 3344,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 2444,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 7,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2453,
+      "at": 3344,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 2444,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 7,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2453,
+      "at": 3344,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 2725,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 8,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2770,
+      "at": 3626,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 2725,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 8,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2770,
+      "at": 3626,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 2725,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 8,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2770,
+      "at": 3626,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 2726,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 8,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2770,
+      "at": 3626,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 2726,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 8,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2770,
+      "at": 3626,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 2726,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 8,
+      "retry": false,
+      "delay": 900,
+      "aborted": 2770,
+      "at": 3626,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 3025,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 9,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3036,
+      "at": 3926,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 3025,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 9,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3036,
+      "at": 3926,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 3025,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 9,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3036,
+      "at": 3926,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 3025,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 9,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3036,
+      "at": 3926,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 3026,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 9,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3036,
+      "at": 3926,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 3026,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 9,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3036,
+      "at": 3926,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 3308,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 10,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3353,
+      "at": 4210,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 3309,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 10,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3353,
+      "at": 4210,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 3309,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 10,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3353,
+      "at": 4210,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 3309,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 10,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3353,
+      "at": 4210,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 3310,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 10,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3353,
+      "at": 4211,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 3310,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 10,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3353,
+      "at": 4211,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 3609,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 11,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3619,
+      "at": 4510,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 3609,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 11,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3619,
+      "at": 4510,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 3609,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 11,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3619,
+      "at": 4510,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 3610,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 11,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3620,
+      "at": 4510,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 3610,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 11,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3620,
+      "at": 4510,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 3610,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 11,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3620,
+      "at": 4510,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 3857,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 12,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3919,
+      "at": 4759,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 3858,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 12,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3920,
+      "at": 4759,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 3858,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 12,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3920,
+      "at": 4759,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 3858,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 12,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3920,
+      "at": 4759,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 3858,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 12,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3920,
+      "at": 4759,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 3859,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 12,
+      "retry": false,
+      "delay": 900,
+      "aborted": 3920,
+      "at": 4759,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 4190,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 13,
+      "retry": false,
+      "delay": 900,
+      "at": 5091,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 4190,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 13,
+      "retry": false,
+      "delay": 900,
+      "at": 5093,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 4190,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 13,
+      "retry": false,
+      "delay": 900,
+      "at": 5093,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 4190,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 13,
+      "retry": false,
+      "delay": 900,
+      "at": 5093,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 4190,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 13,
+      "retry": false,
+      "delay": 900,
+      "at": 5094,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 4191,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 13,
+      "retry": false,
+      "delay": 900,
+      "at": 5095,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 5107,
+      "path": "/assets/render-BkSVyaj7.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 5107,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 5108,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 5108,
+      "status": 200,
+      "bytes": 503873
+    },
+    {
+      "t": 5108,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 5108,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 5109,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 5109,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 5110,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 5110,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 5111,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 5111,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 5111,
+      "path": "/assets/camera-psvo56tm.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 5111,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 5120,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "at": 5120,
+      "status": 200,
+      "bytes": 137252
+    },
+    {
+      "t": 5910,
+      "path": "/mooring.webp",
+      "key": "/mooring.webp",
+      "n": 1,
+      "retry": false,
+      "at": 5910,
+      "status": 200,
+      "bytes": 133376
+    }
+  ],
+  "checks": [
+    {
+      "label": "pending-1",
+      "t": 702,
+      "ms": 222,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-1",
+      "t": 760,
+      "ms": 280,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-2",
+      "t": 1009,
+      "ms": 59,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-2",
+      "t": 1076,
+      "ms": 126,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-3",
+      "t": 1310,
+      "ms": 41,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-3",
+      "t": 1341,
+      "ms": 72,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-4",
+      "t": 1596,
+      "ms": 63,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-4",
+      "t": 1659,
+      "ms": 126,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-5",
+      "t": 1894,
+      "ms": 42,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-5",
+      "t": 1924,
+      "ms": 72,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-6",
+      "t": 2146,
+      "ms": 30,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-6",
+      "t": 2210,
+      "ms": 94,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-7",
+      "t": 2444,
+      "ms": 43,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-7",
+      "t": 2474,
+      "ms": 73,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-8",
+      "t": 2728,
+      "ms": 62,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-8",
+      "t": 2794,
+      "ms": 128,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-9",
+      "t": 3028,
+      "ms": 43,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-9",
+      "t": 3059,
+      "ms": 74,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-10",
+      "t": 3312,
+      "ms": 61,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-10",
+      "t": 3377,
+      "ms": 126,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-11",
+      "t": 3611,
+      "ms": 42,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-11",
+      "t": 3641,
+      "ms": 72,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "pending-12",
+      "t": 3861,
+      "ms": 28,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "home-12",
+      "t": 3941,
+      "ms": 108,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "match",
+      "t": 5795,
+      "ms": 1638,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 5974,
+      "ms": 1817,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 236.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "net": [
+    {
+      "path": "/assets/game-B3bYwAsn.js",
+      "start": 640,
+      "ts": 2585897.822989,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 658,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 658,
+      "size": 5511
+    },
+    {
+      "path": "/assets/hud-TrYhifkL.js",
+      "start": 640,
+      "ts": 2585897.823222,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 660,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 2,
+      "proxyEnd": -1,
+      "end": 660,
+      "size": 440399
+    },
+    {
+      "path": "/assets/models-D4KH0s0g.js",
+      "start": 640,
+      "ts": 2585897.823254,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 660,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 4,
+      "proxyEnd": -1,
+      "end": 660,
+      "size": 17347
+    },
+    {
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "start": 684,
+      "ts": 2585897.863074,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 688,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 689,
+      "size": 241076
+    },
+    {
+      "path": "/mark.svg",
+      "start": 685,
+      "ts": 2585897.874347,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 690,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 690,
+      "size": 397
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 695,
+      "ts": 2585897.884806,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 737
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 696,
+      "ts": 2585897.884872,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 737
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 696,
+      "ts": 2585897.884903,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 737
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 696,
+      "ts": 2585897.884931,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 738
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 696,
+      "ts": 2585897.884958,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 738
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 696,
+      "ts": 2585897.884984,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 738
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 1007,
+      "ts": 2585898.197159,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1053
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 1007,
+      "ts": 2585898.19723,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1053
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 1007,
+      "ts": 2585898.197264,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1053
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 1007,
+      "ts": 2585898.197294,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1053
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 1007,
+      "ts": 2585898.197322,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1053
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 1007,
+      "ts": 2585898.19735,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1053
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 1308,
+      "ts": 2585898.497808,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1319
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 1308,
+      "ts": 2585898.497913,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1319
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 1308,
+      "ts": 2585898.497944,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1320
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 1308,
+      "ts": 2585898.497973,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1320
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 1308,
+      "ts": 2585898.498004,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1320
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 1308,
+      "ts": 2585898.498038,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1320
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 1592,
+      "ts": 2585898.781261,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1636
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 1592,
+      "ts": 2585898.781442,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1636
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 1592,
+      "ts": 2585898.781553,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1636
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 1592,
+      "ts": 2585898.781626,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1636
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 1593,
+      "ts": 2585898.781702,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1636
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 1593,
+      "ts": 2585898.781778,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1636
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 1891,
+      "ts": 2585899.080557,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1903
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 1891,
+      "ts": 2585899.080648,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1903
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 1891,
+      "ts": 2585899.080689,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1903
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 1891,
+      "ts": 2585899.080724,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1903
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 1891,
+      "ts": 2585899.08076,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1903
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 1891,
+      "ts": 2585899.080794,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 1903
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 2143,
+      "ts": 2585899.331583,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2186
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 2143,
+      "ts": 2585899.331749,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2186
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 2143,
+      "ts": 2585899.331831,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2186
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 2143,
+      "ts": 2585899.331907,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2186
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 2143,
+      "ts": 2585899.332023,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2186
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 2143,
+      "ts": 2585899.332177,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2186
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 2442,
+      "ts": 2585899.631434,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2453
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 2442,
+      "ts": 2585899.63159,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2453
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 2442,
+      "ts": 2585899.631677,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2453
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 2442,
+      "ts": 2585899.631751,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2453
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 2442,
+      "ts": 2585899.631815,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2453
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 2442,
+      "ts": 2585899.631892,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2453
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 2725,
+      "ts": 2585899.914034,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2769
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 2725,
+      "ts": 2585899.914181,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2769
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 2725,
+      "ts": 2585899.914264,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2770
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 2725,
+      "ts": 2585899.914334,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2770
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 2725,
+      "ts": 2585899.9144,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2770
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 2725,
+      "ts": 2585899.914483,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 2770
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3025,
+      "ts": 2585900.214561,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3036
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3025,
+      "ts": 2585900.21472,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3036
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3025,
+      "ts": 2585900.214791,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3036
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3025,
+      "ts": 2585900.214871,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3036
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3025,
+      "ts": 2585900.214952,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3036
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3025,
+      "ts": 2585900.215026,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3036
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3309,
+      "ts": 2585900.498112,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3352
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3309,
+      "ts": 2585900.498288,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3353
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3309,
+      "ts": 2585900.498372,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3353
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3309,
+      "ts": 2585900.498451,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3353
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3310,
+      "ts": 2585900.498523,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3353
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3310,
+      "ts": 2585900.498609,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3353
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3609,
+      "ts": 2585900.798119,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3619
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3609,
+      "ts": 2585900.798291,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3620
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3609,
+      "ts": 2585900.79837,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3620
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3609,
+      "ts": 2585900.798442,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3620
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3609,
+      "ts": 2585900.798513,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3620
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3609,
+      "ts": 2585900.798578,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3620
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 3858,
+      "ts": 2585901.047247,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3920
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 3858,
+      "ts": 2585901.047384,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3920
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 3858,
+      "ts": 2585901.04747,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3920
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 3858,
+      "ts": 2585901.047546,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3920
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 3858,
+      "ts": 2585901.047615,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3920
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 3858,
+      "ts": 2585901.047682,
+      "cancelled": true,
+      "failure": "net::ERR_ABORTED",
+      "drop": 3920
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 4190,
+      "ts": 2585901.380238,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5096,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 902,
+      "proxyEnd": -1,
+      "end": 5097,
+      "size": 962853
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 4190,
+      "ts": 2585901.380312,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5097,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 903,
+      "proxyEnd": -1,
+      "end": 5099,
+      "size": 253617
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 4190,
+      "ts": 2585901.380348,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5098,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 904,
+      "proxyEnd": -1,
+      "end": 5100,
+      "size": 93912
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 4190,
+      "ts": 2585901.380379,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5098,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 904,
+      "proxyEnd": -1,
+      "end": 5102,
+      "size": 837113
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 4190,
+      "ts": 2585901.380413,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5098,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 905,
+      "proxyEnd": -1,
+      "end": 5104,
+      "size": 324305
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 4190,
+      "ts": 2585901.380445,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5098,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 905,
+      "proxyEnd": -1,
+      "end": 5104,
+      "size": 83272
+    },
+    {
+      "path": "/assets/render-BkSVyaj7.js",
+      "start": 5111,
+      "ts": 2585902.297252,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5111,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 5111,
+      "size": 2589
+    },
+    {
+      "path": "/assets/effects-DvbBoc6g.js",
+      "start": 5111,
+      "ts": 2585902.297428,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5115,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 5115,
+      "size": 504063
+    },
+    {
+      "path": "/assets/three.core-CWszy6yG.js",
+      "start": 5111,
+      "ts": 2585902.297567,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5112,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 5112,
+      "size": 227712
+    },
+    {
+      "path": "/assets/signal-ClS97jfI.js",
+      "start": 5111,
+      "ts": 2585902.297655,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5111,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 5111,
+      "size": 3408
+    },
+    {
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "start": 5111,
+      "ts": 2585902.297728,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5112,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 3,
+      "proxyEnd": -1,
+      "end": 5112,
+      "size": 407
+    },
+    {
+      "path": "/assets/camera-psvo56tm.js",
+      "start": 5111,
+      "ts": 2585902.297803,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5112,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 3,
+      "proxyEnd": -1,
+      "end": 5112,
+      "size": 115719
+    },
+    {
+      "path": "/assets/read--OwH-OvC.js",
+      "start": 5111,
+      "ts": 2585902.297896,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5112,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 2,
+      "proxyEnd": -1,
+      "end": 5112,
+      "size": 67548
+    },
+    {
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "start": 5125,
+      "ts": 2585902.310197,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5179,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 0,
+      "proxyEnd": -1,
+      "end": 5180,
+      "size": 137430
+    },
+    {
+      "path": "/mooring.webp",
+      "start": 5911,
+      "ts": 2585903.10019,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 5919,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 0,
+      "proxyEnd": -1,
+      "end": 5919,
+      "size": 133554
+    }
+  ],
+  "stages": [
+    [
+      479,
+      "home"
+    ],
+    [
+      637,
+      "加载行动程序"
+    ],
+    [
+      683,
+      "检查图形环境"
+    ],
+    [
+      694,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      755,
+      "行动战绩"
+    ],
+    [
+      989,
+      "加载行动程序"
+    ],
+    [
+      992,
+      "检查图形环境"
+    ],
+    [
+      1007,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      1072,
+      "行动战绩"
+    ],
+    [
+      1290,
+      "加载行动程序"
+    ],
+    [
+      1296,
+      "检查图形环境"
+    ],
+    [
+      1307,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      1338,
+      "行动战绩"
+    ],
+    [
+      1575,
+      "加载行动程序"
+    ],
+    [
+      1581,
+      "检查图形环境"
+    ],
+    [
+      1591,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      1656,
+      "行动战绩"
+    ],
+    [
+      1874,
+      "加载行动程序"
+    ],
+    [
+      1880,
+      "检查图形环境"
+    ],
+    [
+      1890,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      1921,
+      "行动战绩"
+    ],
+    [
+      2120,
+      "加载行动程序"
+    ],
+    [
+      2124,
+      "检查图形环境"
+    ],
+    [
+      2142,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      2205,
+      "行动战绩"
+    ],
+    [
+      2424,
+      "加载行动程序"
+    ],
+    [
+      2430,
+      "检查图形环境"
+    ],
+    [
+      2441,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      2471,
+      "行动战绩"
+    ],
+    [
+      2708,
+      "加载行动程序"
+    ],
+    [
+      2714,
+      "检查图形环境"
+    ],
+    [
+      2724,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      2789,
+      "行动战绩"
+    ],
+    [
+      3007,
+      "加载行动程序"
+    ],
+    [
+      3013,
+      "检查图形环境"
+    ],
+    [
+      3025,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3056,
+      "行动战绩"
+    ],
+    [
+      3291,
+      "加载行动程序"
+    ],
+    [
+      3297,
+      "检查图形环境"
+    ],
+    [
+      3308,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3373,
+      "行动战绩"
+    ],
+    [
+      3590,
+      "加载行动程序"
+    ],
+    [
+      3596,
+      "检查图形环境"
+    ],
+    [
+      3608,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3637,
+      "行动战绩"
+    ],
+    [
+      3837,
+      "加载行动程序"
+    ],
+    [
+      3839,
+      "检查图形环境"
+    ],
+    [
+      3857,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      3937,
+      "行动战绩"
+    ],
+    [
+      4173,
+      "加载行动程序"
+    ],
+    [
+      4179,
+      "检查图形环境"
+    ],
+    [
+      4190,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      5098,
+      "下载装备模型 · 还剩 5 项"
+    ],
+    [
+      5105,
+      "下载装备模型 · 还剩 4 项"
+    ],
+    [
+      5105,
+      "下载装备模型 · 还剩 3 项"
+    ],
+    [
+      5106,
+      "下载装备模型 · 还剩 2 项"
+    ],
+    [
+      5106,
+      "下载装备模型 · 还剩 1 项"
+    ],
+    [
+      5107,
+      "加载场景程序"
+    ],
+    [
+      5121,
+      "解析装备模型与天光"
+    ],
+    [
+      5695,
+      "配置角色与光照"
+    ],
+    [
+      5765,
+      "等待画面就绪"
+    ]
+  ],
+  "tries": 12,
+  "lag": 900,
+  "patience": 0,
+  "rest": 0,
+  "runs": [
+    {
+      "n": 1,
+      "method": "Esc",
+      "cancel": 31,
+      "entry": 222,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4300228,
+      "backing": 4183408
+    },
+    {
+      "n": 2,
+      "method": "button",
+      "cancel": 65,
+      "entry": 59,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4330344,
+      "backing": 4183420
+    },
+    {
+      "n": 3,
+      "method": "Esc",
+      "cancel": 29,
+      "entry": 41,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4585352,
+      "backing": 4188945
+    },
+    {
+      "n": 4,
+      "method": "button",
+      "cancel": 61,
+      "entry": 63,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4641244,
+      "backing": 4188945
+    },
+    {
+      "n": 5,
+      "method": "Esc",
+      "cancel": 28,
+      "entry": 42,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4664132,
+      "backing": 4188945
+    },
+    {
+      "n": 6,
+      "method": "button",
+      "cancel": 60,
+      "entry": 30,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4666944,
+      "backing": 4188945
+    },
+    {
+      "n": 7,
+      "method": "Esc",
+      "cancel": 28,
+      "entry": 43,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4676124,
+      "backing": 4188945
+    },
+    {
+      "n": 8,
+      "method": "button",
+      "cancel": 63,
+      "entry": 62,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4687728,
+      "backing": 4188945
+    },
+    {
+      "n": 9,
+      "method": "Esc",
+      "cancel": 29,
+      "entry": 43,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4712428,
+      "backing": 4188945
+    },
+    {
+      "n": 10,
+      "method": "button",
+      "cancel": 63,
+      "entry": 61,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4716372,
+      "backing": 4188945
+    },
+    {
+      "n": 11,
+      "method": "Esc",
+      "cancel": 28,
+      "entry": 42,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4721500,
+      "backing": 4188945
+    },
+    {
+      "n": 12,
+      "method": "button",
+      "cancel": 61,
+      "entry": 28,
+      "documents": 2,
+      "nodes": 244,
+      "jsEventListeners": 60,
+      "usedSize": 4723800,
+      "backing": 4188945
+    }
+  ],
+  "click": 4157,
+  "workers": 1,
+  "workerEnds": 1,
+  "detached": {
+    "total": 0,
+    "groups": {}
+  },
+  "enterMs": 1636,
+  "final": {
+    "documents": 2,
+    "nodes": 277,
+    "jsEventListeners": 60,
+    "usedSize": 9634712,
+    "backing": 7803895
+  },
+  "last": {
+    "total": 0,
+    "groups": {}
+  },
+  "totals": {
+    "issued": 78,
+    "completed": 6,
+    "aborted": 72,
+    "oldAfterCancel": 0
+  },
+  "actions": [
+    {
+      "at": 99,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 322,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 322,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 329,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 348,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 353,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 353,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 362,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 582,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 632,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 646,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 666,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 669,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 669,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 679,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 882,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 904,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 905,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 912,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 931,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 934,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 934,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 946,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1167,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 1216,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 1229,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1249,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 1252,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 1252,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 1262,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1466,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 1488,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 1488,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 1496,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1514,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 1517,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 1517,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 1529,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1713,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 1766,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 1779,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1798,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 1802,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 1802,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 1812,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2016,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2039,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2039,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2046,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2064,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2067,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2067,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2079,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2300,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2348,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 2362,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2382,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2387,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2387,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2396,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2599,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2622,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2622,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2629,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2648,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2652,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2652,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2662,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2883,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2932,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 2946,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2966,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2970,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2970,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2979,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3182,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 3205,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3205,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3212,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3231,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 3234,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3234,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3246,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3430,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 3497,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 3512,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3531,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 3534,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 3534,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 3546,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3765,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 5378,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 5428,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 5464,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 5497,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 5512,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 5530,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 5545,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 5563,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 5588,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 5588,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 5596,
+      "name": "close",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T12:27:11.110Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

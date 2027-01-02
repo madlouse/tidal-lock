@@ -1,0 +1,175 @@
+{
+  "tag": "game-escape-desktop",
+  "start": {
+    "utc": "2027-01-02T12:23:11.007Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": true,
+  "worker": false,
+  "events": [
+    {
+      "key": "game",
+      "n": 1,
+      "path": "/assets/game-B3bYwAsn.js",
+      "t": 1520,
+      "retry": false,
+      "delay": 35000
+    },
+    {
+      "key": "hud",
+      "n": 1,
+      "path": "/assets/hud-TrYhifkL.js",
+      "t": 1521,
+      "retry": false,
+      "status": 200,
+      "at": 2583,
+      "bytes": 440209,
+      "sha": "488af5cc59c78b61ae783276d54124a581823ab31217879e260e16964e52a777",
+      "completed": 2609,
+      "matched": true
+    },
+    {
+      "key": "models",
+      "n": 1,
+      "path": "/assets/models-D4KH0s0g.js",
+      "t": 1522,
+      "retry": false,
+      "status": 200,
+      "at": 1677,
+      "bytes": 17158,
+      "sha": "9862ecd2e42a77d7e210fcde562634cb830bc81c51d7992cdbce09b5579140b1",
+      "completed": 1678,
+      "matched": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "preparing",
+      "t": 1794,
+      "ms": 446,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载行动程序\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载行动程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "slow",
+      "t": 9671,
+      "ms": 8323,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载行动程序\n\n1 / 6\n\n准备时间较长，可以继续等待或重试。\n\n返回大厅\n重试",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载行动程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 234.109375,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 211,
+          "x": 424,
+          "y": 430.890625,
+          "exposed": true
+        },
+        {
+          "id": "retryDeploy",
+          "text": "重试",
+          "height": 54,
+          "width": 209,
+          "x": 647,
+          "y": 430.890625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": false,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "mode": "page interception",
+  "click": 1348,
+  "click0": 1348,
+  "progress": [
+    {
+      "at": 1073,
+      "step": "加载行动程序",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 9072,
+      "step": "加载行动程序",
+      "visible": true,
+      "failed": false,
+      "ms": null
+    }
+  ],
+  "interval": {
+    "fromClick": null,
+    "lastProgress": null,
+    "fromLast": null
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(log.interval.fromLast>0 && log.interval.fromLast<10000)\n\n    at file://[fixture]/lab/public-entry.mjs:75:5",
+  "actions": [
+    {
+      "at": 924,
+      "name": "click",
+      "id": ""
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T12:23:20.922Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "head": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "tree": "5be6077630ae13f50b59609a302e8a0940697fda",
+  "files": 62,
+  "notes": "本次为 2027-01-02 UTC 单机 Chrome 自动操作。WebKit 恢复、三档画面、离线、35 秒延迟的完整矩阵都在同内容的候选构建上验证。公网双人不注入本地 9.5 秒阻塞，脚本控制台只在本地计算的等待差值在公网显示为 NaN。公网改用双方的原始消息时间戳核对进度和倒计时。首次超时与已完成首局后的重复进入分别通过复验。冷启动连续取消时的请求放大仍需处理，两组网络不能用来单独推断原因。",
+  "plan": {
+    "verify": "verify",
+    "now": "now",
+    "sky": "sky",
+    "pair": "pair",
+    "cycle": "cycle",
+    "new": "new_3",
+    "worker": "worker",
+    "check": "check"
+  },
+  "output": "packets/site-entry",
+  "tested44": "b34df5ba542e2f10ef176e4881f3a50945588af1",
+  "head44": "c0007264805f967ff74e8cf897a3298818968460",
+  "key44": "I44-b34df5ba",
+  "pr44": 46,
+  "url44": "https://github.com/madlouse/tidal-lock/blob/c65289ebb6f9fcecfe4e41b863dbb4c989fab077/orca/I44-b34df5ba/",
+  "tested45": "4b0e393d70337a032483927f5716fd944ef615e9",
+  "head45": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "key45": "I45-4b0e393d",
+  "pr45": 47,
+  "url45": "https://github.com/madlouse/tidal-lock/blob/8ae932e135414c3e996d99f96a23022ebd8f77ce/orca/I45-4b0e393d/"
+}

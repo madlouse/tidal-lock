@@ -1,0 +1,17 @@
+{
+  "joined": [
+    0,
+    1
+  ],
+  "opened": [
+    2030,
+    720
+  ],
+  "dropped": true,
+  "joinMisses": 0,
+  "status": "escaped",
+  "kills": 2,
+  "hp": 42,
+  "value": 720,
+  "seconds": 13.5667
+}

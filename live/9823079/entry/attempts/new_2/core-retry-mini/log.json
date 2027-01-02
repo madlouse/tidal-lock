@@ -1,0 +1,311 @@
+{
+  "tag": "core-retry-mini",
+  "start": {
+    "utc": "2027-01-02T12:23:32.062Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 568,
+  "height": 320,
+  "touch": true,
+  "engine": "chrome",
+  "headless": true,
+  "live": true,
+  "worker": false,
+  "events": [
+    {
+      "key": "game",
+      "n": 1,
+      "path": "/assets/game-B3bYwAsn.js",
+      "t": 1652,
+      "retry": false,
+      "status": 200,
+      "at": 1799,
+      "bytes": 5323,
+      "sha": "72703d6a7e6ea1aeb11bc93044fb58536a4b1fbb1ec1fe470f7508d1b388a86c",
+      "completed": 1799,
+      "matched": true
+    },
+    {
+      "key": "hud",
+      "n": 1,
+      "path": "/assets/hud-TrYhifkL.js",
+      "t": 1653,
+      "retry": false,
+      "status": 200,
+      "at": 1841,
+      "bytes": 440209,
+      "sha": "488af5cc59c78b61ae783276d54124a581823ab31217879e260e16964e52a777",
+      "completed": 1877,
+      "matched": true
+    },
+    {
+      "key": "models",
+      "n": 1,
+      "path": "/assets/models-D4KH0s0g.js",
+      "t": 1653,
+      "retry": false,
+      "status": 200,
+      "at": 1797,
+      "bytes": 17158,
+      "sha": "9862ecd2e42a77d7e210fcde562634cb830bc81c51d7992cdbce09b5579140b1",
+      "completed": 1798,
+      "matched": true
+    },
+    {
+      "key": "rig",
+      "n": 1,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "t": 1878,
+      "retry": false,
+      "status": 200,
+      "at": 2055,
+      "bytes": 962668,
+      "sha": "a81db7c5665924cc5f2e61f606d4f1fc0c65f818adad037606953da2219a600d",
+      "completed": 2217,
+      "matched": true
+    },
+    {
+      "key": "field",
+      "n": 1,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "t": 1878,
+      "retry": false,
+      "status": 200,
+      "at": 2029,
+      "bytes": 253432,
+      "sha": "d04251888cd070ece6be8b27033d1b7f8911d5f7f8b677a51bc4ad56d0906a2e",
+      "completed": 2058,
+      "matched": true
+    },
+    {
+      "key": "render",
+      "n": 1,
+      "path": "/assets/render-BkSVyaj7.js",
+      "t": 2209,
+      "retry": false,
+      "status": 200,
+      "at": 2284,
+      "bytes": 2401,
+      "sha": "d2b996cc8706fe58cc0e6a7666b2466178c768ac8196f08fc854194580dff8c7",
+      "completed": 2285,
+      "matched": true
+    },
+    {
+      "key": "effect",
+      "n": 1,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "t": 2209,
+      "retry": false,
+      "status": 200,
+      "at": 2291,
+      "bytes": 503873,
+      "sha": "f455ae6dbe159938dfe2c128682ac8ee16e9d11274b5cb1e252919c2312cbee9",
+      "completed": 2308,
+      "matched": true
+    },
+    {
+      "key": "core",
+      "n": 1,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "t": 2209,
+      "retry": false,
+      "delay": 35000
+    },
+    {
+      "key": "camera",
+      "n": 1,
+      "path": "/assets/camera-psvo56tm.js",
+      "t": 2210,
+      "retry": false,
+      "status": 200,
+      "at": 2290,
+      "bytes": 115529,
+      "sha": "53023bbba4d13d7a60fe3d8a90f5caa9db98cd219f941c6292049f1ad6a7ec04",
+      "completed": 2292,
+      "matched": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "preparing",
+      "t": 2461,
+      "ms": 994,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载场景程序\n\n1 / 6\n\n靠近橙箱，长按搜索键。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载场景程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 472,
+          "y": 61.046875,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 448,
+          "x": 60,
+          "y": 207.9375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "slow",
+      "t": 10328,
+      "ms": 8861,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载场景程序\n\n1 / 6\n\n准备时间较长，可以继续等待或重试。\n\n返回大厅\n重试",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载场景程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 472,
+          "y": 61.046875,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 219,
+          "x": 60,
+          "y": 207.9375,
+          "exposed": true
+        },
+        {
+          "id": "retryDeploy",
+          "text": "重试",
+          "height": 54,
+          "width": 217,
+          "x": 291,
+          "y": 207.9375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": false,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "mode": "page interception",
+  "click": 1467,
+  "click0": 1467,
+  "workers": 1,
+  "workerEnds": 1,
+  "progress": [
+    {
+      "at": 1240,
+      "step": "加载行动程序",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1451,
+      "step": "检查图形环境",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1465,
+      "step": "下载装备模型 · 还剩 6 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1646,
+      "step": "下载装备模型 · 还剩 5 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1646,
+      "step": "下载装备模型 · 还剩 4 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1741,
+      "step": "下载装备模型 · 还剩 3 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1781,
+      "step": "下载装备模型 · 还剩 2 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1798,
+      "step": "下载装备模型 · 还剩 1 项",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 1798,
+      "step": "加载场景程序",
+      "visible": false,
+      "failed": false,
+      "ms": null
+    },
+    {
+      "at": 9800,
+      "step": "加载场景程序",
+      "visible": true,
+      "failed": false,
+      "ms": null
+    }
+  ],
+  "interval": {
+    "fromClick": null,
+    "lastProgress": null,
+    "fromLast": null
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(log.interval.fromLast>0 && log.interval.fromLast<10000)\n\n    at file://[fixture]/lab/public-entry.mjs:75:5",
+  "actions": [
+    {
+      "at": 1095,
+      "name": "click",
+      "id": ""
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T12:23:42.640Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

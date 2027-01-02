@@ -1,0 +1,13 @@
+﻿label,live,collectorPassed,localDelay,wait,rest,cancels,models,aborted,headersMin,headersMax,entry
+pub1,True,True,0,0,0,12,78,72,2120,2442,7669
+pub2,True,True,0,0,0,12,78,72,9062,9063,13713
+natural1,True,False,0,0,0,12,78,72,5920,6473,10124
+natural2,True,True,0,0,0,12,78,72,11360,11404,22359
+loc1,False,True,0,0,0,12,18,12,1,4,805
+loc2,False,True,0,0,0,12,18,12,1,6,781
+cold,False,True,900,0,0,0,6,0,902,903,1848
+once,False,True,900,200,0,1,12,6,903,906,1680
+fast,False,True,900,0,0,12,78,72,902,905,1636
+short,False,True,900,250,0,6,42,36,901,903,1637
+slow,False,True,1500,510,0,4,30,24,1504,1506,2263
+away,False,True,900,150,5900,2,18,12,902,907,1710
