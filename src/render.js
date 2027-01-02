@@ -18,13 +18,19 @@ export async function createView(canvas,context,options,progress){
   // The room milestone filter ignores an already reported download.
   progress?.('decode')
   const limit=options.fine&&!software?context.getParameter(context.MAX_RENDERBUFFER_SIZE):1600
-  const weather=loadWeather(options.weather,options.signal)
-  const lighting=low||software?null:loadFinish(options.signal)
+  const light=low||software
+  // On the full path, unpacking six meshes can keep the event loop busy
+  // for the entire request deadline. Give both optional sources the same
+  // bounded window *after* decoding. Keep the original worker/low path.
+  const weather=light?loadWeather(options.weather,options.signal):null
   const kits=await decodeModels(buffers).catch(error=>{
-    weather.then(image=>image?.close())
+    weather?.then(image=>image?.close())
     throw error
   })
-  const [sky,pack]=await Promise.all([weather,lighting])
+  const [sky,pack]=await Promise.all([
+    weather||loadWeather(options.weather,options.signal),
+    light?null:loadFinish(options.signal)
+  ])
   // Let the browser finish cancelling a timed-out fetch before synchronous
   // WebGL setup monopolizes this thread. A successful sky needs no delay.
   if(!sky && !options.signal?.aborted)await new Promise(resolve=>setTimeout(resolve,0))
@@ -35,7 +41,6 @@ export async function createView(canvas,context,options,progress){
   progress?.('port')
   const gate=frameGate(context,software)
   const renderer=new T.WebGLRenderer({canvas,context})
-  const light=low||software
   renderer.shadowMap.enabled=!light
   renderer.shadowMap.type=software?T.PCFSoftShadowMap:T.PCFShadowMap
   const scene=new T.Scene()
@@ -81,6 +86,7 @@ export async function createView(canvas,context,options,progress){
   let width,height,scale
   return {
     ready:gate.ready,
+    hasPortLight:!!sky && !!finish,
     draw({state,index,yaw,pitch,third,side,fall,reduced,ads,shots,elapsed,w,h,dpr,turn,interval},present=true){
       const player=state.players[index]
       const base=sceneScale(w,h,dpr,options,limit)
