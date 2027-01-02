@@ -90,6 +90,13 @@ dialog::backdrop{background:#020b0fa8;backdrop-filter:blur(7px)}
 }
 @keyframes deploy-sweep{to{transform:translateX(122%)}}
 .deployTip{text-wrap:balance;padding-top:13px;border-top:1px solid var(--line)}
+.deployActions{display:flex;gap:12px}
+.deployActions button{flex:1}
+@media(max-height:400px){
+  #sheet:has(.deployActions){gap:10px;padding:12px 20px}
+  #sheet:has(.deployActions) h2{padding-bottom:8px;font-size:20px}
+  #sheet .deployTip{line-height:1.5;padding-top:9px}
+}
 #sheet h2,.line,.entry{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #sheet h2{font-size:23px;letter-spacing:.07em;border-bottom:1px solid var(--line);padding-bottom:17px}
 #sheet h2 button{width:36px;height:36px;font-size:17px;color:#c5d1d3}

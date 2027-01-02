@@ -1,5 +1,6 @@
 import { presentation, reloadPhase } from './presentation.js'
 import { roomMotion } from './room-motion.js'
+import { entryModule } from './loading.js'
 import { chooseGraphics } from './quality.js'
 import { encodedModels, forgetModels } from './models.js'
 import RenderWorker from './render-worker.js?worker'
@@ -27,7 +28,7 @@ function packet(state,index,view,ads,elapsed,shots) {
 
 // A software WebGL call can take longer than a normal input heartbeat. Keep
 // network input on the page and allow only one submitted frame per worker.
-function offscreen(options,first,lost,progress) {
+function offscreen(options,first,lost,progress,signal) {
   return new Promise((resolve,reject)=>{
     const canvas=document.createElement('canvas')
     const surface=canvas.transferControlToOffscreen()
@@ -40,11 +41,15 @@ function offscreen(options,first,lost,progress) {
     let steps=[],pendingReload=0,pendingId='ar'
     const fail=error=>{
       if(closed)return
+      closed=true
+      signal?.removeEventListener('abort',abort)
       clearTimeout(timer)
       worker.terminate()
       if(started)lost()
       else reject(error)
     }
+    const abort=()=>fail(signal.reason)
+    signal?.addEventListener('abort',abort,{once:true})
     worker.onerror=event=>{
       event.preventDefault()
       fail(new Error(event.message||'Rendering worker unavailable'))
@@ -96,6 +101,7 @@ function offscreen(options,first,lost,progress) {
       if(started)display.onPresent?.()
       else{
         started=true
+        signal?.removeEventListener('abort',abort)
         resolve(display)
       }
     }
@@ -104,26 +110,40 @@ function offscreen(options,first,lost,progress) {
   })
 }
 
-export async function startDisplay(mode,state,index,lost,pose={},progress=()=>true){
+const loadRender=entryModule(()=>import('./render.js'),()=>import('./render.js?retry'),'render')
+export async function startDisplay(mode,state,index,lost,pose={},progress=()=>true,entry={}){
+  const {signal}=entry
   const {canvas,context,low,software:cpu,compat=false}=await chooseGraphics(mode)
   const software=cpu||compat
   const release=()=>context.getExtension('WEBGL_lose_context')?.loseContext()
   const first=packet(state,index,{...state.players[index],...pose},0,0,[])
   try {
-    const options={low,software,compat,auto:mode==='auto',fine:mode==='high',buffers:await encodedModels(low)}
-    progress('decode')
+    signal?.throwIfAborted()
+    signal?.addEventListener('abort',release,{once:true})
+    const options={low,software,compat,auto:mode==='auto',fine:mode==='high',buffers:await encodedModels(low,entry)}
+    signal?.throwIfAborted()
+    // Rooms credit completed model downloads as before. For solo play,
+    // distinguish a pending renderer import from actual mesh decoding.
+    if(entry.render)entry.render()
+    else progress('decode')
     if(software && typeof Worker!=='undefined' && canvas.transferControlToOffscreen){
       try {
-        const worker=await offscreen(options,first,lost,progress)
+        const worker=await offscreen(options,first,lost,progress,signal)
         release()
         return worker
       } catch(error) {
+        signal?.throwIfAborted()
         // Some engines expose OffscreenCanvas but only support 2D in workers.
         console.warn('Using on-page WebGL:',error.message)
       }
     }
-    const {createView}=await import('./render.js')
-    const view=await createView(canvas,context,{...options,shade:software},progress)
+    const {createView}=await loadRender(signal)
+    signal?.throwIfAborted()
+    const view=await createView(canvas,context,{...options,shade:software,signal},progress)
+    if(signal?.aborted){
+      view.dispose()
+      throw signal.reason
+    }
     progress('frame')
     let steps=presented(canvas,view.draw(first))
     progress('present')
@@ -140,9 +160,12 @@ export async function startDisplay(mode,state,index,lost,pose={},progress=()=>tr
       footfalls(){const result=steps;steps=[];return result}
     }
   } catch(error) {
-    release()
-    forgetModels()
+    if(!context.isContextLost())release()
+    // A cancelled attempt may finish after a later one has populated the cache.
+    if(!signal?.aborted)forgetModels()
     throw error
+  } finally {
+    signal?.removeEventListener('abort',release)
   }
 }
 

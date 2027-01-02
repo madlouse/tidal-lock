@@ -44,3 +44,57 @@ test('J5 · 模型下载损坏后在同一标签页重试，不留旧画布或�
   await expect(page.locator('.deployTrack')).toBeHidden()
   expect(await page.pageErrors()).toEqual([])
 })
+
+const gameScript=/\/game(?:-[\w-]+)?\.js(?:\?.*)?$/
+const model=/\/field(?:-[\w-]+)?\.glb(?:\?.*)?$/
+
+// Hold only the first request. A second launch must own its UI and its
+// WebGL context even if the old import/fetch completes while it is running.
+for(const target of ['script','model']){
+  test('单人进场 · 取消等待中的'+(target==='script'?'行动程序':'装备下载')+'后可立即重进',async({page})=>{
+    let release,started
+    const hold=new Promise(resolve=>{release=resolve})
+    const pending=new Promise(resolve=>{started=resolve})
+    let attempts=0
+    await page.route(target==='script'?gameScript:model,async route=>{
+      // Vite's development server also serves a JS module at field.glb?url.
+      if(target==='model' && route.request().resourceType()!=='fetch')return route.continue()
+      if(++attempts===1){
+        started()
+        await hold
+      }
+      await route.continue()
+    })
+    await page.goto('/')
+    await page.locator('#go').click()
+    try{
+      await pending
+      await expect(page.locator('#deployTask')).toContainText(target==='script'?'行动程序':'装备模型')
+      await expect(page.locator('#deployCount')).toHaveText('1 / 6')
+      await expect(page.locator('#cancelDeploy')).toBeVisible()
+      if(target==='script')await page.keyboard.press('Escape')
+      else await page.locator('#cancelDeploy').click()
+      await expect(page.locator('#modal')).toBeHidden({timeout:1000})
+      await expect(page.locator('#field canvas')).toHaveCount(0)
+      await page.locator('#history').click()
+      await expect(page.locator('.stats b').first()).toHaveText('0')
+      await page.keyboard.press('Escape')
+      await page.locator('#go').click()
+      // No stale pending promise can hold the new attempt hostage.
+      await expect(page.locator('#hp')).toHaveText('100',{timeout:20000})
+      expect(attempts).toBe(2)
+    }finally{release()}
+    await expect(page.locator('#hp')).toHaveText('100',{timeout:25000})
+    expect(await page.locator('#field canvas').evaluateAll(nodes=>nodes.map(c=>c.id).sort()))
+      .toEqual(['radar','scope','world'])
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#abandon')).toBeVisible()
+    await page.locator('#abandon').click()
+    await page.locator('#confirmLeave').click()
+    await page.locator('#back').click()
+    await expect(page.locator('#balance')).toHaveText('0')
+    await page.locator('#history').click()
+    await expect(page.locator('.entry')).toHaveCount(1)
+    expect(await page.pageErrors()).toEqual([])
+  })
+}
