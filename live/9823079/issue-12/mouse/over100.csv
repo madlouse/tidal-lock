@@ -1,0 +1,16 @@
+﻿profile,quality,action,weapon,time,hud,ack,drawn,peak_until_ack
+liveC,auto,aim,ar,2133.4,,200.3,,19.2
+liveC,auto,swap,ar,5815.2,,200.3,,16.9
+liveC,auto,swap,smg,10816.7,,185.2,,18.6
+liveC,auto,aim,sr,11831.4,,319.6,,18.3
+liveC,auto,aim,sr,15318.5,,316.6,,18.9
+liveC,high,aim,ar,2128.4,,184.1,,20
+liveC,high,swap,ar,5828,,200.8,,18.2
+liveC,high,swap,smg,10814.1,,197.3,,17.9
+liveC,high,aim,sr,11828.6,,334.9,,18.3
+liveC,high,aim,sr,15310.7,,320.3,,18.9
+liveC,low,aim,ar,2124.4,,199.1,,17.8
+liveC,low,swap,ar,5822.5,,182.1,,18.2
+liveC,low,swap,smg,10807.2,,200.7,,18.4
+liveC,low,aim,sr,11839,,319.9,,18.8
+liveC,low,aim,sr,15305.9,,315.9,,17.9

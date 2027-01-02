@@ -1,0 +1,36 @@
+{
+  "before": {
+    "origin": 1798893532369.3,
+    "time": 6724.799999713898,
+    "wall": 1798893539094,
+    "focus": true,
+    "visible": true
+  },
+  "after": {
+    "origin": 1798893532369.3,
+    "time": 1987196.5,
+    "wall": 1798895519552,
+    "focus": true,
+    "visible": true
+  },
+  "roles": [
+    {
+      "slot": 0,
+      "role": "page",
+      "exists": true,
+      "cdp_ms": 668631
+    },
+    {
+      "slot": 1,
+      "role": "GPU",
+      "exists": true,
+      "cdp_ms": 513708
+    },
+    {
+      "slot": 2,
+      "role": "browser",
+      "exists": true,
+      "cdp_ms": 12727
+    }
+  ]
+}

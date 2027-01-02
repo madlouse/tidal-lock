@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2027-01-02T12:27:45.861Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:27:52.683Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:28:12.671Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:28:31.746Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:28:51.265Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:29:10.896Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:29:30.225Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:29:49.246Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:30:08.610Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  },
+  {
+    "at": "2027-01-02T12:30:27.435Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "headless": true
+  }
+]

@@ -1,0 +1,198 @@
+{
+  "rig": {
+    "entries": [
+      2063,
+      4267,
+      1736
+    ],
+    "first": {
+      "count": 27,
+      "maxAck": 20.1,
+      "maxDraw": 40.5
+    },
+    "all": {
+      "count": 162,
+      "maxAck": 47.7,
+      "maxDraw": 99
+    },
+    "frames": 29712,
+    "hz": 60.09,
+    "p95": 18.1,
+    "peak": 59.8,
+    "late": [],
+    "misses": [
+      [
+        "C",
+        3,
+        59.668,
+        18.4
+      ]
+    ],
+    "actions": {
+      "aim": 81,
+      "swap": 54
+    },
+    "actionPeak": 24.4,
+    "swapPeak": 18.6,
+    "side": 32.7
+  },
+  "mouse": {
+    "count": 12,
+    "entries": [
+      1789,
+      596,
+      579,
+      583,
+      1892,
+      616,
+      608,
+      576,
+      1678,
+      728,
+      639,
+      619
+    ],
+    "peak": 16.7,
+    "total": 20.2,
+    "largest": 21.6,
+    "late": 0
+  },
+  "field": {
+    "rounds": 144,
+    "frames": 108543,
+    "seconds": 1806.5,
+    "hz": 60.0847,
+    "p95": 17.6,
+    "peak": 99.2,
+    "late": [],
+    "misses": [
+      [
+        68,
+        59.6656,
+        16.8
+      ]
+    ],
+    "entries": [
+      2268,
+      600,
+      1134
+    ],
+    "large": 0,
+    "shots": 144,
+    "maxAck": 16.9,
+    "wins": 59,
+    "balance": 75860
+  },
+  "memory": {
+    "rounds": 72,
+    "first": 1819,
+    "p50": 567,
+    "p95": 721,
+    "highest": 927,
+    "bank": 1,
+    "detached": 0,
+    "listeners": 43,
+    "heap": [
+      9.685,
+      10.426,
+      10.6,
+      10.67,
+      10.737,
+      10.762,
+      10.794
+    ],
+    "slow": []
+  },
+  "warm": {
+    "mouse/source/liveC/warm-auto": {
+      "hz": 60.108,
+      "p95": 17.8,
+      "peak": 19.2,
+      "count": 6,
+      "maxAck": 18.7,
+      "maxDraw": 29
+    },
+    "mouse/source/liveC/warm-high": {
+      "hz": 60.125,
+      "p95": 18.6,
+      "peak": 20.2,
+      "count": 6,
+      "maxAck": 18.5,
+      "maxDraw": 29.6
+    },
+    "mouse/source/liveC/warm-low": {
+      "hz": 60.092,
+      "p95": 18.4,
+      "peak": 27,
+      "count": 6,
+      "maxAck": 18.3,
+      "maxDraw": 22.9
+    },
+    "field/raw/afterplay-1": {
+      "hz": 60.088,
+      "p95": 18.3,
+      "peak": 20.3,
+      "count": 6,
+      "maxAck": 18.2,
+      "maxDraw": 28.2
+    },
+    "field/raw/afterplay-2": {
+      "hz": 60.093,
+      "p95": 18.1,
+      "peak": 19.2,
+      "count": 6,
+      "maxAck": 17.8,
+      "maxDraw": 27.9
+    },
+    "field/raw/afterplay-3": {
+      "hz": 60.094,
+      "p95": 18.2,
+      "peak": 20.7,
+      "count": 6,
+      "maxAck": 18,
+      "maxDraw": 27.5
+    }
+  },
+  "host": {
+    "rigA": {
+      "headless": true,
+      "locked": 0,
+      "checks": 10
+    },
+    "rigB": {
+      "headless": true,
+      "locked": 0,
+      "checks": 10
+    },
+    "rigC": {
+      "headless": true,
+      "locked": 0,
+      "checks": 10
+    },
+    "mouseA": {
+      "headless": true,
+      "locked": 0,
+      "checks": 6
+    },
+    "mouseB": {
+      "headless": true,
+      "locked": 0,
+      "checks": 6
+    },
+    "mouseC": {
+      "headless": true,
+      "locked": 0,
+      "checks": 9
+    },
+    "field": {
+      "headless": true,
+      "locked": 0,
+      "checks": 34
+    },
+    "memory": {
+      "headless": true,
+      "locked": 0,
+      "checks": 27
+    }
+  }
+}

@@ -1,0 +1,4 @@
+﻿batch,source,entry_ms,ms,hz,p95,peak,gt25,gt100,first_ack_ms,first_draw_ms,peak_ack_ms,peak_draw_ms
+ordinary30,afterplay-1.json,1060.1,18323.2,60.088,18.3,20.3,0,0,18.2,27,18.2,28.2
+ordinary30,afterplay-2.json,546.6,18304.9,60.093,18.1,19.2,0,0,17.8,26.7,17.8,27.9
+ordinary30,afterplay-3.json,535.5,18304.8,60.094,18.2,20.7,0,0,18,27.5,18,27.5

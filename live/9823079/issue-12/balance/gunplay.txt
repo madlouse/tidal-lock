@@ -1,0 +1,13 @@
+{"difficulty":"scout","path":"rush","n":100,"escaped":99,"median":47,"kills":1}
+{"difficulty":"scout","path":"medic","n":100,"escaped":100,"median":65.5,"kills":1}
+{"difficulty":"scout","path":"watch","n":100,"escaped":99,"median":100,"kills":2}
+{"difficulty":"scout","path":"weave","n":100,"escaped":100,"median":82,"kills":1}
+{"difficulty":"standard","path":"rush","n":100,"escaped":26,"median":0,"kills":1}
+{"difficulty":"standard","path":"medic","n":100,"escaped":29,"median":0,"kills":1}
+{"difficulty":"standard","path":"watch","n":100,"escaped":64,"median":58,"kills":2}
+{"difficulty":"standard","path":"weave","n":100,"escaped":73,"median":68,"kills":1}
+{"difficulty":"lockdown","path":"rush","n":100,"escaped":0,"median":0,"kills":1}
+{"difficulty":"lockdown","path":"medic","n":100,"escaped":0,"median":0,"kills":1}
+{"difficulty":"lockdown","path":"watch","n":100,"escaped":3,"median":0,"kills":1.86}
+{"difficulty":"lockdown","path":"weave","n":100,"escaped":2,"median":0,"kills":1}
+{"difficulty":"lockdown","path":"counter","n":100,"escaped":42,"median":0,"kills":1.83}

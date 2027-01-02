@@ -1,0 +1,81 @@
+{
+  "head": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "files": 62,
+  "room": {
+    "joined": [
+      0,
+      1
+    ],
+    "opened": [
+      2030,
+      720
+    ],
+    "dropped": true,
+    "joinMisses": 0,
+    "status": "escaped",
+    "kills": 2,
+    "hp": 42,
+    "value": 720,
+    "seconds": 13.5667
+  },
+  "states": [
+    9,
+    9
+  ],
+  "low": 25,
+  "high": 66,
+  "retry": 14978,
+  "listeners": 60,
+  "abort": 751,
+  "times": {
+    "normal-auto-page": [
+      2876,
+      641,
+      800,
+      604
+    ],
+    "late-auto-page": [
+      4340,
+      962,
+      563
+    ],
+    "warm-auto-page": [
+      1916,
+      570,
+      574,
+      541
+    ]
+  },
+  "entries": {
+    "core-retry-mini": {
+      "entry": 2064,
+      "cancel": null,
+      "notice": 9703,
+      "timeout": null
+    },
+    "field-error-desktop": {
+      "entry": 2046,
+      "cancel": null,
+      "notice": null,
+      "timeout": null
+    },
+    "field-timeout-touch": {
+      "entry": 2437,
+      "cancel": null,
+      "notice": 9645,
+      "timeout": 26577
+    },
+    "game-escape-desktop": {
+      "entry": 2684,
+      "cancel": 44,
+      "notice": 8333,
+      "timeout": null
+    },
+    "worker-quick-desktop-worker": {
+      "entry": 1317,
+      "cancel": 72,
+      "notice": null,
+      "timeout": null
+    }
+  }
+}

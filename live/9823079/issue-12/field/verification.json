@@ -1,0 +1,40 @@
+{
+  "active_ms": 1806500.3,
+  "rounds": 144,
+  "intervals": 108543,
+  "pooled_hz": 60.0847,
+  "p95": 17.6,
+  "max": 99.2,
+  "exceeds25": 7,
+  "over100": 0,
+  "pre_input": 1,
+  "first_interval": 1,
+  "results": {
+    "撤离成功": 59,
+    "行动阵亡": 85
+  },
+  "balance": 75860,
+  "cases": 31,
+  "largest_delta": 0.0603,
+  "markers": 34,
+  "new_assets": 14,
+  "sizes": {
+    "1600x900": 144
+  },
+  "resize": 0,
+  "action_inputs": 144,
+  "receipts": 144,
+  "seen_left": 43,
+  "swaps": 36,
+  "detached": {
+    "total": 0,
+    "groups": {}
+  },
+  "flags": [
+    [
+      142,
+      "margin",
+      null
+    ]
+  ]
+}

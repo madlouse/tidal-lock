@@ -1,0 +1,13 @@
+﻿batch,hz,bank,per_route,rail,old,cover,early
+original,60,east,100,73,15,87,91
+original,60,west,100,64,29,82,86
+original,60,both,200,137,44,169,177
+original,30,east,100,70,27,88,91
+original,30,west,100,67,36,86,88
+original,30,both,200,137,63,174,179
+reserve,60,east,100,59,14,84,88
+reserve,60,west,100,62,22,75,79
+reserve,60,both,200,121,36,159,167
+reserve,30,east,100,58,23,85,88
+reserve,30,west,100,63,16,77,77
+reserve,30,both,200,121,39,162,165

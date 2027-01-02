@@ -1,0 +1,6 @@
+﻿profile,round,quality,sample,ms,start_ms,end_ms,nearest_action,over100
+fixColdB,6,high,high-5.json,25.4,683.7,709.1,,False
+fixColdC,4,high,high-3.json,59.8,9735.1,9794.9,fire,False
+fixColdC,4,high,high-3.json,45,9794.9,9839.9,fire,False
+fixColdC,4,high,high-3.json,59.4,9839.9,9899.3,fire,False
+fixColdC,4,high,high-3.json,47.9,9899.3,9947.2,fire,False

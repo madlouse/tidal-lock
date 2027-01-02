@@ -1,0 +1,2 @@
+﻿round,mode,left_ms,right_ms,duration_ms,edge,date_skew_ms,frames,max_end_ms,max_overlap_ms,gt25,gt100,pressure,page_cpu_ms,page_sys_ms,page_pageins,page_csw,page_read,page_faults,page_footprint_mib,GPU_cpu_ms,GPU_sys_ms,GPU_pageins,GPU_csw,GPU_read,GPU_faults,GPU_footprint_mib,browser_cpu_ms,browser_sys_ms,browser_pageins,browser_csw,browser_read,browser_faults,browser_footprint_mib
+43,standard,10689.59,10788.225,98.635,0,-2.2,4,23.6,27.2,0,0,2,25.163,9.282,150.0,580.0,1531904.0,699.0,465.659,16.582,6.513,33.0,277.0,413696.0,391.0,717.142,0.138,0.057,0.0,6.0,0.0,2.0,55.517

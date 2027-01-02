@@ -1,0 +1,2 @@
+﻿group,trial,file,preset,weapon,at_ms,hud_ms,receipt_ms,drawn_ms,near_gaps_ms,near_loaf_ms
+fixColdC,4,high-3.json,high,smg,9839.9,8.9,47.7,99,"[[9794.9, 59.8], [9839.9, 45], [9899.3, 59.4], [9947.2, 47.9]]","[[9735.6, 88.8], [9867.4, 65.9]]"

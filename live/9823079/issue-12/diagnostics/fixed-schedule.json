@@ -1,0 +1,13 @@
+{
+  "file": "check.html",
+  "sha256": "ab7acee6feed5927257e28ee5941cc83681b5c22fb81f2ccca701a20dab7f0bc",
+  "delay_ms": 300,
+  "shot_ms": [
+    910,
+    2520,
+    6480,
+    9510,
+    12420,
+    16100
+  ]
+}

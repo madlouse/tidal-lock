@@ -1,0 +1,13 @@
+﻿method,profile,sample,start_ms,end_ms,gap_ms,nearest,nearest_minus_start_ms,within_200_ms,last_hp,last_cue
+fixed,fixColdB,6,683.7,709.1,25.4,ar fire,530.6,,,
+fixed,fixColdC,4,9735.1,9794.9,59.8,smg fire,104.8,smg fire @9839.9,,
+fixed,fixColdC,4,9794.9,9839.9,45,smg fire,45.0,smg fire @9839.9,,
+fixed,fixColdC,4,9839.9,9899.3,59.4,smg fire,0.0,smg fire @9839.9,,
+fixed,fixColdC,4,9899.3,9947.2,47.9,smg fire,-59.4,smg fire @9839.9,,
+field,ordinary30,39,3604.9,3638.5,33.6,Space keyup,695.6,,100,
+field,ordinary30,43,10761.3,10788.5,27.2,ShiftLeft keyup,451.4,,57,按 R 换弹
+field,ordinary30,43,11104.4,11131.7,27.3,ShiftLeft keyup,108.3,ShiftLeft keyup @11212.7,50,按 R 换弹
+field,ordinary30,68,11689.4,11716.3,26.9,KeyQ keyup,-1473.0,,14,撤离中 · 保持在圈内 2s
+field,ordinary30,68,11716.3,11815.5,99.2,KeyQ keyup,-1499.9,,14,撤离中 · 保持在圈内 2s
+field,ordinary30,76,616.7,645.8,29.1,KeyE keydown,-564.3,,100,正在搜索物资箱
+field,ordinary30,112,0.0,31.4,31.4,KeyE keydown,184.1,KeyE keydown @184.1,100,长按 E 搜索物资箱
