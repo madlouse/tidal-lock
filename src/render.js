@@ -13,8 +13,15 @@ import { combatCamera } from './camera.js'
 // connection all keep running if a WebGL call or a shader compile stalls.
 export async function createView(canvas,context,options,progress){
   const {low,software,buffers}=options
+  // Both the worker and the page have loaded their rendering code here.
+  // The room milestone filter ignores an already reported download.
+  progress?.('decode')
   const limit=options.fine&&!software?context.getParameter(context.MAX_RENDERBUFFER_SIZE):1600
   const [kits,sky]=await Promise.all([decodeModels(buffers),loadWeather()])
+  if(options.signal?.aborted){
+    sky?.close()
+    throw options.signal.reason
+  }
   progress?.('port')
   const gate=frameGate(context,software)
   const renderer=new T.WebGLRenderer({canvas,context})

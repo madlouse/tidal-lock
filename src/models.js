@@ -9,31 +9,35 @@ import armsFarUrl from './kit/armsFar.glb?url'
 // Only encoded bytes survive a match. A retry must also recover when a proxy
 // returns a truncated file with HTTP 200. Each renderer decodes its own meshes.
 const files=new Map()
-async function read(url) {
-  if(!files.has(url)){
-    files.set(url,fetch(url).then(async response=>{
-      if(!response.ok)throw new Error('Equipment failed to load ('+response.status+')')
-      const buffer=await response.arrayBuffer()
-      const view=new DataView(buffer)
-      if(buffer.byteLength<12 || view.getUint32(0,true)!==0x46546c67 ||
-        view.getUint32(4,true)!==2 || view.getUint32(8,true)!==buffer.byteLength)
-        throw new Error('Incomplete equipment download')
-      return buffer
-    }))
-  }
-  const request=files.get(url)
-  try {
-    return await request
-  } catch(error) {
-    if(files.get(url)===request)files.delete(url)
-    throw error
-  }
+async function read(url,signal) {
+  signal?.throwIfAborted()
+  // A pending download belongs to one attempt. A new attempt must never
+  // inherit an aborted promise or wait for the old one to settle.
+  if(files.has(url))return files.get(url)
+  const response=await fetch(url,{signal})
+  if(!response.ok)throw new Error('Equipment failed to load ('+response.status+')')
+  const buffer=await response.arrayBuffer()
+  signal?.throwIfAborted()
+  const view=new DataView(buffer)
+  if(buffer.byteLength<12 || view.getUint32(0,true)!==0x46546c67 ||
+    view.getUint32(4,true)!==2 || view.getUint32(8,true)!==buffer.byteLength)
+    throw new Error('Incomplete equipment download')
+  files.set(url,buffer)
+  return buffer
 }
 
 export function forgetModels(){files.clear()}
-export function encodedModels(low) {
-  return Promise.all([low?null:read(rigUrl),read(fieldUrl),read(farUrl),
-    low?null:read(armsUrl),read(armsFieldUrl),read(armsFarUrl)])
+export function encodedModels(low,{signal,download}={}) {
+  const urls=[low?null:rigUrl,fieldUrl,farUrl,low?null:armsUrl,armsFieldUrl,armsFarUrl]
+  let pending=urls.filter(url=>url&&!files.has(url)).length
+  if(pending)download?.(pending)
+  return Promise.all(urls.map(async url=>{
+    if(!url)return null
+    const missing=!files.has(url)
+    const bytes=await read(url,signal)
+    if(missing && --pending)download?.(pending)
+    return bytes
+  }))
 }
 
 export async function loadModels(low) {

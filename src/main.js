@@ -4,11 +4,14 @@ import { profile as p, save, record, worth, fmt, inventory, historyEntry, syncLe
 import { sound, unlock } from './audio.js'
 import { connect } from './network.js'
 import { roomLink,readInvite,WAIT_MS } from './invite.js'
-import { milestones,stages } from './loading.js'
+import { entryModule,milestones,stages,watchEntry } from './loading.js'
 import { SLOTS,weapon } from './weapons.js'
 import { results,debrief } from './results.js'
 import { LEVELS } from './challenge.js'
 import { silhouette } from './sights.js'
+// Keep the HUD in the main stylesheet. Dynamically preloaded stylesheets
+// can otherwise hold both the initial import and its retry open.
+import './hud.css'
 
 let online=false, busy=false, active
 const solo=$('solo'),multi=$('multi'),go=$('go')
@@ -314,6 +317,7 @@ function complete(game,index,net){
     go.click()
   }
 }
+const loadGame=entryModule(()=>import('./game.js'),()=>import('./game.js?retry'),'game')
 async function launch(net=null,trial=null){
   if(busy)return
   busy=true
@@ -328,37 +332,77 @@ async function launch(net=null,trial=null){
     (mouse?'靠近橙箱，按住 E 搜索。':'靠近橙箱，长按搜索键。')+
     (p.patrol?'留意箱堆两侧的巡逻哨，带物资到对岸绿圈。':'带物资到对岸绿圈。')
   const tip=mouse?'入场后按 F 锁定鼠标。'+hint:hint
+  function retry(){
+    if(!watch.cancel())return
+    resetField()
+    launch(null,trial)
+  }
+  function leave(){if(watch.cancel())home()}
+  function failed(reason){
+    home()
+    show('无法进入行动','<p>'+reason+'</p>'+
+      (net?action('understood','明白了'):'<div class="deployActions">'+
+        action('understood','返回大厅',true)+action('tryAgain','重新进入')+'</div>'))
+    if(!net)$('tryAgain').onclick=()=>{hide();launch(null,trial)}
+  }
+  const watch=net?null:watchEntry(()=>{
+    document.querySelector('.deployTip').textContent='准备时间较长，可以继续等待或重试。'
+    $('retryDeploy').hidden=false
+  },()=>failed('准备超时，行动尚未开始。请检查网络后重试。'))
   show('部署中','<div class="line"><p id="deployTask" role="status"></p>'+
     '<span id="deployCount"></span></div>'+
     '<div class="deployTrack" aria-hidden="true">'+'<i></i>'.repeat(total)+'</div>'+
-    '<p class="deployTip">'+tip+'</p>',null)
+    '<p class="deployTip" aria-live="polite">'+tip+'</p>'+
+    (net?'':'<div class="deployActions">'+action('cancelDeploy','返回大厅',true)+
+      action('retryDeploy','重试')+'</div>'),net?null:leave)
+  if(watch){
+    $('cancelDeploy').onclick=leave
+    $('retryDeploy').onclick=retry
+  }
   const parts=document.querySelectorAll('.deployTrack i')
   const update=(text,n)=>{
+    if(watch){
+      if(watch.signal.aborted)return
+      watch.advance()
+      $('retryDeploy').hidden=true
+      document.querySelector('.deployTip').textContent=tip
+    }
     $('deployTask').textContent=text
     $('deployCount').textContent=n+' / '+total
     parts.forEach((part,i)=>part.className=i+1<n?'complete':i+1===n?'working':'')
   }
-  update('装载港区与装备',1)
+  update(net?'装载港区与装备':'加载行动程序',1)
   const progress=milestones((stage,position)=>{
     net?.connection.preparing(stage)
     update(tasks[stage],position+1)
   })
   try{
-    const {run}=await import('./game.js')
-    active=await run(net,complete,trial,progress)
+    const {run}=await loadGame(watch?.signal)
+    // Module imports cannot be aborted. A late resolution must not touch a
+    // newer launch, even when it is still displaying the same dialog.
+    if(watch?.signal.aborted)return
+    if(watch)update('检查图形环境',1)
+    const entry=watch?{
+      signal:watch.signal,
+      download:left=>update('下载装备模型 · 还剩 '+left+' 项',1),
+      render:()=>update('加载场景程序',1)
+    }:undefined
+    active=await run(net,complete,trial,progress,entry)
+    watch?.finish()
     hide()
     $('field').hidden=false
     $('home').hidden=true
   } catch(e){
+    if(watch?.signal.aborted)return
+    watch?.cancel()
     net?.connection.close()
-    home()
     console.error(e)
-    show('无法进入行动','<p>请确认网络正常并启用 WebGL 2 硬件加速，然后重试。</p>'+action('understood','明白了'))
+    failed('请确认网络正常并启用 WebGL 2 硬件加速，然后重试。')
   }
 }
 go.onclick=()=>{
   unlock()
-  if(online){import('./game.js').catch(()=>{});room()}
+  if(online){loadGame().catch(()=>{});room()}
   else launch()
 }
 

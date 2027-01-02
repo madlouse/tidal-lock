@@ -11,9 +11,8 @@ import { silence, unlock, equipAudio } from './audio.js'
 import { fieldAudio } from './field-audio.js'
 import { sceneCadence } from './presentation.js'
 import { makeHud } from './hud.js'
-import './hud.css'
 
-export async function run(net,finish,trial,progress){
+export async function run(net,finish,trial,progress,entry){
   const index=net?.index??0
   let state=net?.game??createGame(1,Math.floor(Math.random()*4294967296),trial||profile)
   if(trial)setUpRange(state,trial)
@@ -22,7 +21,7 @@ export async function run(net,finish,trial,progress){
   equipAudio(fieldAudio,state.players[index].weapon)
   const display=await startDisplay(profile.quality,state,index,()=>end('lost'),{
     third:trial?.third??profile.third,side:profile.side,
-  },progress)
+  },progress,entry)
   const {canvas}=display
   const submit=submitter(display,index,!!net)
   const field=$('field')
