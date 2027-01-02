@@ -17,7 +17,15 @@ export async function createView(canvas,context,options,progress){
   // The room milestone filter ignores an already reported download.
   progress?.('decode')
   const limit=options.fine&&!software?context.getParameter(context.MAX_RENDERBUFFER_SIZE):1600
-  const [kits,sky]=await Promise.all([decodeModels(buffers),loadWeather()])
+  const weather=loadWeather(options.weather,options.signal)
+  const kits=await decodeModels(buffers).catch(error=>{
+    weather.then(image=>image?.close())
+    throw error
+  })
+  const sky=await weather
+  // Let the browser finish cancelling a timed-out fetch before synchronous
+  // WebGL setup monopolizes this thread. A successful sky needs no delay.
+  if(!sky && !options.signal?.aborted)await new Promise(resolve=>setTimeout(resolve,0))
   if(options.signal?.aborted){
     sky?.close()
     throw options.signal.reason

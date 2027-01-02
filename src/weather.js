@@ -3,14 +3,44 @@ import * as T from 'three'
 // A local panorama holds the light integrated through the distant bank.
 // ImageBitmap can be decoded in both the UI thread and an OffscreenCanvas
 // worker. Separate bitmaps let each view dispose its own backing storage.
-export async function loadWeather(){
+const local={}
+async function panorama(cache,signal){
+  const saved=cache.bank
   try{
-    const r=await fetch(new URL('./bank.webp',import.meta.url))
-    if(!r.ok)throw Error('Sky response '+r.status)
-    return await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})
+    let bytes=saved
+    if(!bytes){
+      const r=await fetch(new URL('./bank.webp',import.meta.url),{signal})
+      if(!r.ok)return null
+      bytes=await r.blob()
+    }
+    if(signal.aborted)return null
+    const image=await createImageBitmap(bytes,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
+    if(signal.aborted){
+      image.close()
+      return null
+    }
+    cache.bank=bytes
+    return image
   }catch{
-    // The analytic horizon is still available if WebP decoding is absent.
+    if(!signal.aborted && saved && cache.bank===saved)delete cache.bank
     return null
+  }
+}
+
+// The analytic horizon is always available. Bound the entire optional
+// request, including a slow body or a decode that cannot be interrupted.
+export async function loadWeather(cache=local,signal){
+  if(signal?.aborted)return null
+  const request=new AbortController()
+  const cancel=()=>request.abort()
+  const timeout=setTimeout(cancel,750)
+  signal?.addEventListener('abort',cancel,{once:true})
+  try{
+    const stopped=new Promise(resolve=>request.signal.addEventListener('abort',()=>resolve(null),{once:true}))
+    return await Promise.race([panorama(cache,request.signal),stopped])
+  }finally{
+    clearTimeout(timeout)
+    signal?.removeEventListener('abort',cancel)
   }
 }
 

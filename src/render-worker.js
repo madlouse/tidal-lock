@@ -17,7 +17,9 @@ self.onmessage=async({data})=>{
       data.canvas.addEventListener('webglcontextlost',()=>{
         if(!closed)self.postMessage({error:'WebGL context lost'})
       },{once:true})
+      const bank=data.weather.bank
       view=await createView(data.canvas,context,data,progress)
+      if(bank!==data.weather.bank)self.postMessage({bank:data.weather.bank})
       progress('frame')
     }
     const rendered=view.draw(data.frame)
