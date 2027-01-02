@@ -126,3 +126,42 @@ export function entryModule(primary,alternate,name){
     }
   }
 }
+
+// Repeated early cancellations on a cold connection can discard six
+// transfers per click. Only pace a prompt solo retry with no prior progress.
+// Start real work immediately and never share a pending transfer across raids.
+export function modelBatch(){
+  let retryUntil=0
+  return async (keys,signal,load)=>{
+    signal?.throwIfAborted()
+    if(!signal || keys.length<2)return Promise.all(keys.map(load))
+    const start=performance.now()
+    const paced=start<retryUntil
+    retryUntil=0
+    let received=false,release,timer
+    const request=async key=>{
+      const value=await load(key)
+      received=true
+      return value
+    }
+    const cancelled=()=>{
+      const now=performance.now()
+      if(!received && now-start<1000)retryUntil=now+3000
+      release?.()
+    }
+    signal.addEventListener('abort',cancelled,{once:true})
+    try{
+      const first=request(keys[0])
+      if(paced){
+        // A slow first model must not block all the other files.
+        const limit=new Promise(resolve=>{release=resolve;timer=setTimeout(resolve,700)})
+        await Promise.race([first,limit])
+        signal.throwIfAborted()
+      }
+      return await Promise.all([first,...keys.slice(1).map(request)])
+    }finally{
+      clearTimeout(timer)
+      signal.removeEventListener('abort',cancelled)
+    }
+  }
+}

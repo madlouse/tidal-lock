@@ -168,3 +168,48 @@ test('渲染线程脚本未到时取消，重进避开未完成的下载，后�
   }finally{release()}
   expect(await page.pageErrors()).toEqual([])
 })
+
+for(const [mode,count] of [['high',6],['low',4]]){
+  test('连续取消未完成的装备下载，重试不重复拉取整组模型 · '+mode,async({page})=>{
+    const downloads=[]
+    let release,block=true
+    const gate=new Promise(resolve=>{release=resolve})
+    await page.route(/\.glb(?:\?.*)?$/,async route=>{
+      const req=route.request()
+      if(req.resourceType()!=='fetch')return route.continue()
+      downloads.push(req.url())
+      if(block)await gate
+      await route.continue()
+    })
+    await page.goto('/')
+    await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true')
+    await page.locator('#settings').click()
+    await page.locator('#'+mode).check()
+    await page.locator('#done').click()
+    try{
+      await page.locator('#go').click()
+      await expect.poll(()=>downloads.length).toBe(count)
+      await page.keyboard.press('Escape')
+      await expect(page.locator('#go')).toBeVisible()
+      await page.locator('#go').click()
+      await expect.poll(()=>downloads.length).toBeGreaterThan(count)
+      await expect(page.locator('#deployTask')).toContainText('下载装备模型')
+      // Interrupt again while the network is stalled, before the bounded
+      // delay can release the rest of the models.
+      await page.waitForTimeout(180)
+      expect(downloads.length).toBe(count+1)
+      await page.locator('#cancelDeploy').click()
+      await expect(page.locator('#go')).toBeVisible()
+      await expect(page.locator('#world')).toHaveCount(0)
+      block=false
+      await page.locator('#go').click()
+      await expect(page.locator('#hp')).toHaveText('100',{timeout:25000})
+      expect(downloads.length).toBe(count*2+1)
+      expect(new Set(downloads.slice(count+1)).size).toBe(count)
+    }finally{
+      release()
+    }
+    await expect(page.locator('#field #world')).toHaveCount(1)
+    expect(await page.pageErrors()).toEqual([])
+  })
+}
