@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { caseCoat, coatMaterial, shadeCoat } from './coat.js'
 
 // Shared grain at several *world* scales. A single road-sized texture alone
 // cannot retain detail next to the player's feet. The directional response
@@ -89,18 +90,30 @@ const road=`
   diffuseColor.rgb*=1.-.505*gap;
   diffuseColor.rgb*=mix(vec3(1.),vec3(.263,.324,.39),wet);
   diffuseColor.rgb*=.78+.401*basin-.073*sweep;
-  diffuseColor.rgb*=1.-dot(bumps,vec2(.22,.52))*(1.-.78*wet);
+  #ifndef QUAY_LIGHT
+    diffuseColor.rgb*=1.-dot(bumps,vec2(.22,.52))*(1.-.78*wet);
+  #endif
   vec2 slope=bumps*mix(.196,.01,wet)+(vec2(rough,grain)-.5)*mix(.104,.013,wet)
      +(vec2(basin,drift)-.5)*mix(.21,.038,depth);
   vec3 R=reflect(-V,normalize(vec3(slope.x,1.,slope.y)));
   vec3 light=dampLight(harborPos,R,slope,mix(3.45,.79,depth));
-  float f=pow(1.-clamp(V.y,.0,1.),4.);
-  float stain=(.018+.075*f)*(.78+.5*rough);
-  float pool=(.136+.696*f)*(.8+.232*depth);
-  float key=max(.0,dot(R,normalize(vec3(-37.,21.,-53.))));
-  float broadHighlight=pow(key,26.);
-  light+=vec3(.881,.619,.331)*broadHighlight*(.17+.31*wet)*clamp(light.r*4.,.0,1.);
-  totalEmissiveRadiance+=light*mix(stain,pool,wet)*(.41+.59*contact)*(1.-.62*gap);
+  #ifdef QUAY_LIGHT
+    // Use the local reflected buildings and moving silhouettes in place
+    // of the static probe in deep puddles. The BRDF supplies Fresnel.
+    vec3 poolLight=light;
+    normal=normalize(mat3(viewMatrix)*vec3(slope.x,1.,slope.y));
+    roughnessFactor=mix(clamp(.7+rough*.24-.14*painted,.54,.94),.36-.14*depth,wet);
+    metalnessFactor=0.;
+    float cavity=(.61+.39*contact)*(1.-.7*gap)*(1.-.15*fleck);
+  #else
+    float f=pow(1.-clamp(V.y,.0,1.),4.);
+    float stain=(.018+.075*f)*(.78+.5*rough);
+    float pool=(.136+.696*f)*(.8+.232*depth);
+    float key=max(.0,dot(R,normalize(vec3(-37.,21.,-53.))));
+    float broadHighlight=pow(key,26.);
+    light+=vec3(.881,.619,.331)*broadHighlight*(.17+.31*wet)*clamp(light.r*4.,.0,1.);
+    totalEmissiveRadiance+=light*mix(stain,pool,wet)*(.41+.59*contact)*(1.-.62*gap);
+  #endif
 `
 const metal=`
   vec2 local=coating.xy;
@@ -190,6 +203,28 @@ const enamel=`
     diffuseColor.rgb=mix(stone,vec3(.28,.248,.201)*(.6+grains*.8),lip*pits);
     diffuseColor.rgb*=1.-.42*cones;
   }
+  #ifdef QUAY_LIGHT
+  // Metric axes on a corrugated face or a door. Distinguish scoured
+  // shafts from primer, painted rails, door rubber and porous barriers.
+  vec2 face=abs(N.y)>.75?harborPos.xz:vec2(abs(N.x)>abs(N.z)?harborPos.z:harborPos.x,harborPos.y);
+  vec2 st=face*1.064+.31*vec2(panel.x,0.);
+  vec4 layer=texture2D(coatingMap,st);
+  vec2 relief=2.*texture2D(coatingNormal,st).rg-1.;
+  float zinc=steel*(1.-forged);
+  float lip=smoothstep(.018,.084,abs(N.y))*(1.-smoothstep(.83,.985,abs(N.y)));
+  float abrasion=clamp(scab+.29*casting+.21*post+.31*lip+.18*rim,0.,1.);
+  float nick=layer.b*mix(.036,.73,abrasion);
+  float oxide=max(run,max(gouge,spots));
+  float barrier=max(seal,cement);
+  metalnessFactor=(1.-barrier)*(1.-oxide)*max(.91*zinc+.18*hardware,smoothstep(.23,.79,nick));
+  roughnessFactor=mix(clamp(.284+.58*layer.g+.14*oxide-.27*zinc-.116*nick+.08*splash,.29,.868),
+    .781+.11*cement,barrier);
+  vec3 pigment=diffuseColor.rgb*(.71+.347*layer.a);
+  vec3 worn=mix(pigment,vec3(.45,.47,.46),max(nick,metalnessFactor*.77));
+  diffuseColor.rgb=mix(worn,pigment,barrier);
+  float cavity=layer.r*(.6+.4*ao)*(1.-.25*casting-.2*hardware-.14*splash);
+  normal=bentNormal(normal,-vViewPosition,face,relief*(.87+.56*cement-.45*zinc));
+  #else
   vec3 R=reflect(-V,N);
   float shine=pow(max(0.,dot(R,normalize(vec3(-37.,21.,-53.)))),29.);
   float high=smoothstep(-.04,.51,R.y+.13*(micro-.5));
@@ -202,6 +237,7 @@ const enamel=`
   sheen+=vec3(1.,.63,.37)*shine*(.13+.5*steel)*lead;
   sheen+=vec3(.063,.054,.031)*steel*(1.-forged)*pow(max(0.,1.-abs(dot(N,V))),1.32);
   totalEmissiveRadiance+=sheen*(1.-run)*(.47+micro*.37+beds*.45)*(1.-seal)*(1.-.82*cement);
+  #endif
 `
 function stamps(shader,surface) {
   if(surface==='road')return
@@ -217,23 +253,37 @@ function stamps(shader,surface) {
   `)
 }
 
-export function dockMaterial(surface,noise,config,lights,wet,software) {
+export function dockMaterial(surface,noise,config,lights,wet,software,finish) {
   if (lights) return lightDock(surface,noise,config,lights,wet,software)
-  const mat=new T.MeshLambertMaterial(config)
-  const code={road,metal,enamel}[surface]
-  mat.customProgramCacheKey=()=>surface
+  const mat=finish?new T.MeshStandardMaterial(config):new T.MeshLambertMaterial(config)
+  if(finish)coatMaterial(mat,finish)
+  const code={road,metal:finish?caseCoat:metal,enamel}[surface]
+  mat.customProgramCacheKey=()=>surface+(finish?'-brdf':'')
   mat.onBeforeCompile=s=>{
+    stamps(s,surface)
+    if(finish && surface==='metal'){
+      const face='varying vec4 panel;\n'
+      s.vertexShader=face+'attribute vec4 panelData;\n'+s.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\n panel=panelData;'
+      )
+      s.fragmentShader=face+s.fragmentShader
+    }
     s.uniforms.grainField={value:noise}
     if(surface==='road')Object.assign(s.uniforms,wet)
-    stamps(s,surface)
     s.vertexShader=inputs+s.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       harborPos=(modelMatrix*vec4(position,1.)).xyz;
       harborNormal=mat3(modelMatrix)*normal;
     `)
-    s.fragmentShader=inputs+fetchNoise+(surface==='road'?rain:'')+s.fragmentShader.replace(
-      '#include <color_fragment>','#include <color_fragment>\n'+code
-    )
+    const slot=finish?'#include <normal_fragment_maps>':'#include <color_fragment>'
+    s.fragmentShader=inputs+fetchNoise+(surface==='road'?rain:'')+s.fragmentShader.replace(slot,slot+'\n'+code)
+    if(!finish)return
+    shadeCoat(s,finish)
+    if(surface==='road')s.fragmentShader=s.fragmentShader.replace(
+      '#include <lights_fragment_end>',`
+        radiance=mix(radiance,poolLight*1.44,wet*.95);
+        #include <lights_fragment_end>
+      `)
   }
   return mat
 }

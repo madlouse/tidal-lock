@@ -9,7 +9,7 @@ import { ocean } from './ocean.js'
 import { skyTexture, skySample } from './weather.js'
 import { visibleTriangles, launchFaces, sunFaces, sunView, portView } from './static-faces.js'
 import { headlands, launch, shoreMaterial } from './shore.js'
-import { caseAtlas, caseUV } from './supply.js'
+import { caseAtlas, caseUV, caseFinish } from './supply.js'
 import { angleAt, drawCase, PIN_Y, PIN_Z, releaseAt } from './cases.js'
 import { dockMaterial } from './dock-surface.js'
 import * as T from 'three'
@@ -67,6 +67,7 @@ class Batch {
     const stone = material.userData.coast ? attr('stone',1) : null
     const tex = material.map ? attr('uv',2) : null
     const finish = tex ? attr('finish',3) : null
+    const panel = material.userData.supply && material.isMeshStandardMaterial ? attr('panelData',4) : null
     const idx = count>65535 ? new Uint32Array(indices) : new Uint16Array(indices)
     const normalMatrix = new T.Matrix3(), v = new T.Vector3()
     let base = 0, next = 0
@@ -74,6 +75,7 @@ class Batch {
       const {position,normal,uv,color:tones} = shape.attributes
       for (const {transform,color,surface,section} of pieces) {
         normalMatrix.getNormalMatrix(transform)
+        if(panel)size.setFromMatrixScale(transform)
         tint.set(color)
         for (let i=0; i<position.count; i++) {
           v.fromBufferAttribute(position,i).applyMatrix4(transform)
@@ -87,6 +89,10 @@ class Batch {
             const a=uv.getX(i),b=uv.getY(i)
             const patch=caseUV(color,normal.getX(i),normal.getY(i),normal.getZ(i))
             finish.setXYZ(base+i,a*2-1,b*2-1,color===0x91958c||color===0x777b76?1:0)
+            if(panel){
+              const w=normal.getX(i)?size.z:size.x,h=normal.getY(i)?size.z:size.y
+              panel.setXYZW(base+i,w,h,caseFinish(color,normal.getY(i)),Math.min(.012,.3*Math.min(size.x,size.y,size.z)))
+            }
             if(patch){
               const [x,y,w,h]=patch
               tex.setXY(base+i,(x+a*w)/1536,1-(y+(1-b)*h)/1536)
@@ -255,7 +261,7 @@ function pavement(c, size, rand, low) {
 }
 
 // The lighting volume is fixed in direction, even when the observer moves.
-function sky(image) {
+function sky(image,finish) {
   const bank=skyTexture(image)
   const random = randomStream(644)
   const bytes = Uint8Array.from({ length: 256*256 }, () => random()*256)
@@ -267,7 +273,7 @@ function sky(image) {
   noise.needsUpdate = true
   const material = new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false,
-    uniforms: { overcast:{value:bank}, hasBank:{value:!!image} },
+    uniforms: { overcast:{value:bank}, hasBank:{value:!!image}, cloudBloom:{value:finish?.glow} },
     vertexShader: `
       varying vec3 dir;
       void main() {
@@ -278,13 +284,23 @@ function sky(image) {
     fragmentShader: `
       varying vec3 dir;
       ${skySample}
+      uniform sampler2D cloudBloom;
       void main() {
-        gl_FragColor=vec4(skyColor(normalize(dir)),1.);
+        vec3 ray=normalize(dir);
+        vec3 color=skyColor(ray);
+        ${finish && image?`
+          vec2 uv=vec2(atan(ray.x,-ray.z)*.15915494309+.5,
+            (1.5707963268-asin(clamp(ray.y,-1.,1.)))/1.6757963268);
+          float glow=texture2D(cloudBloom,uv).r;
+          color+=vec3(.186,.118,.067)*glow;
+        `:''}
+        gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
       }
     `
   })
   const dome = new T.Mesh(new T.SphereGeometry(1,16,8), material)
+  dome.name='Cloud bank'
   dome.frustumCulled = false
   dome.renderOrder = 5
   return { dome, noise, bank }
@@ -357,10 +373,10 @@ function exitBeacon({x,z}) {
   return { signal, arrow, ring }
 }
 
-export function createLevel(scene, low=false, software=false, image=null, crisp=false) {
+export function createLevel(scene, low=false, software=false, image=null, crisp=false, finish=null) {
   const root = new T.Group()
   const previousFog = scene.fog
-  const {dome,noise,bank} = sky(image)
+  const {dome,noise,bank} = sky(image,finish)
   root.add(dome)
   scene.add(root)
   scene.fog = new T.Fog(0x789396,17,139)
@@ -382,7 +398,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
   // The static light rig lets the light renderer shade flat dock panels at
   // their vertices. High quality also accounts for the static shadow map.
   const wet=puddles(bank,low,software)
-  const dock=(surface,config)=>dockMaterial(surface,noise,config,low?[hemi,sun,bounce]:null,wet.uniforms,software)
+  const dock=(surface,config)=>dockMaterial(surface,noise,config,low?[hemi,sun,bounce]:null,wet.uniforms,software,finish)
   const sheet=low?(crisp?1536:1024):2048
   const floor = new T.Mesh(new T.PlaneGeometry(2*BOUNDS,2*BOUNDS),
     dock('road',{map:painted(sheet,pavement,low)}))
@@ -510,7 +526,14 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
         if(openedAt?.[i]!=null)opens[i]=openedAt[i]
         else if(opened.has(i))opens[i] ??= seconds
         else opens[i]=null
-        lid.rotation.x=angleAt(seconds,opens[i])
+        const angle=angleAt(seconds,opens[i])
+        // Most of a closed lid's footprint is already in the fixed case
+        // shadow. Add a moving caster once the tray is uncovered.
+        if(finish && angle!==lid.rotation.x){
+          lid.castShadow=angle!==0
+          sun.shadow.needsUpdate=true
+        }
+        lid.rotation.x=angle
         clasps.rotation.x=releaseAt(seconds,opens[i])
       })
       exits.forEach(({signal,arrow,ring},i)=>{
@@ -540,6 +563,7 @@ export function createLevel(scene, low=false, software=false, image=null, crisp=
         material.dispose()
       }
       noise.dispose()
+      finish?.dispose()
       water.dispose()
       wet.dispose()
       bank.dispose()

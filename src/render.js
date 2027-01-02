@@ -2,6 +2,7 @@ import * as T from 'three'
 import { softwareLayer } from './software/index.js'
 import { backdrop, edgeShade } from './backdrop.js'
 import { loadWeather } from './weather.js'
+import { loadFinish, portFinish } from './finish.js'
 import { createLevel } from './level.js'
 import { createActors } from './actors.js'
 import { decodeModels } from './kit/tiers.js'
@@ -18,11 +19,12 @@ export async function createView(canvas,context,options,progress){
   progress?.('decode')
   const limit=options.fine&&!software?context.getParameter(context.MAX_RENDERBUFFER_SIZE):1600
   const weather=loadWeather(options.weather,options.signal)
+  const lighting=low||software?null:loadFinish(options.signal)
   const kits=await decodeModels(buffers).catch(error=>{
     weather.then(image=>image?.close())
     throw error
   })
-  const sky=await weather
+  const [sky,pack]=await Promise.all([weather,lighting])
   // Let the browser finish cancelling a timed-out fetch before synchronous
   // WebGL setup monopolizes this thread. A successful sky needs no delay.
   if(!sky && !options.signal?.aborted)await new Promise(resolve=>setTimeout(resolve,0))
@@ -41,7 +43,8 @@ export async function createView(canvas,context,options,progress){
   scene.add(camera)
   const compose=combatCamera(camera)
   const shade=options.shade?edgeShade(renderer,camera):null
-  const level=createLevel(scene,light,software,sky,!low)
+  const finish=portFinish(pack,context)
+  const level=createLevel(scene,light,software,sky,!low,finish)
   progress?.('actors')
   let fast=null
   if(software && sky)try{
@@ -55,7 +58,7 @@ export async function createView(canvas,context,options,progress){
       level.prepareWater(renderer)
     }
   }
-  const actors=createActors(scene,camera,{low,renderer,kits,software,port:fast?.probe})
+  const actors=createActors(scene,camera,{low,renderer,kits,software,port:fast?.probe,finish})
   level.reflectActors(actors.instances)
   level.animateShadows()
   let warm=!!software

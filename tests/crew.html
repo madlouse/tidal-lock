@@ -2,6 +2,7 @@
 <title>Tidal Lock · squad motion study</title><canvas></canvas><output></output>
 <script type="module">
 import { loadWeather } from '/src/weather.js'
+import { checkedFinish } from './surface.js'
 // Use ?signal to compare the two AR roles on the same stage and timing.
 // This is an animation study. There are no navigation or damage decisions.
 import * as T from 'three'
@@ -31,9 +32,10 @@ async function record(){
   camera.position.set(0,1.34,24.10)
   camera.lookAt(0,.92,19.36)
   camera.updateMatrixWorld()
-  const level=createLevel(scene,low,software,await loadWeather())
+  const finish=await checkedFinish(renderer,low||software)
+  const level=createLevel(scene,low,software,await loadWeather(),false,finish)
   const kits=await loadModels(low)
-  const actors=createActors(scene,camera,{low,software,renderer,kits})
+  const actors=createActors(scene,camera,{low,software,renderer,kits,finish})
   level.reflectActors(actors.instances)
   level.animateShadows()
   const cache=software?backdrop(renderer,level,scene,camera):null

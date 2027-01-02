@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>body{margin:0;background:#131d26}canvas{display:block}</style><body><button>Next</button><output></output>
 <script type="module">
 import { loadWeather } from '/src/weather.js'
+import { checkedFinish } from './surface.js'
 import * as T from 'three'
 import { footfall } from '/src/kit/shadow.js'
 import { radialMap } from '/src/kit/effects.js'
@@ -26,7 +27,8 @@ try {
   const level=createLevel(harbor,low,false,await loadWeather())
   const probe=capturePort(renderer,harbor,low)
   level.dispose()
-  const mat=finishMaterial(fabricMap(),{human,probe,low})
+  const finish=await checkedFinish(renderer,low)
+  const mat=finishMaterial(fabricMap(),{human,probe,finish})
   for (const name of head?['Head',human?'Optics':'Watch']:['Carbine','Slide','Magazine','Trigger','TriggerIndex','TriggerThumb','Cradle']) {
     if (args.has('bare') && (name.startsWith('Trigger') || name==='Cradle'))continue
     if (parts[name]) group.add(new T.Mesh(parts[name],mat))
@@ -55,7 +57,7 @@ try {
     camera.aspect=16/9
     camera.near=.025
     camera.far=480
-    const field=createLevel(scene,low,false,await loadWeather())
+    const field=createLevel(scene,low,false,await loadWeather(),false,finish)
     field.update(0,new Set(),0)
     field.animateShadows()
     shade=footfall(person,radialMap(),low)
@@ -63,7 +65,7 @@ try {
     group.clear()
     group.add(person.root)
     scene.add(group)
-    weapon=viewWeapon(camera,parts,finishMaterial(fabricMap(),{human:true,probe,view:true,low}))
+    weapon=viewWeapon(camera,parts,finishMaterial(fabricMap(),{human:true,probe,view:true,finish}))
   }
   const shots=view?[
     ['hip',17,0,0],

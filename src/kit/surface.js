@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { coatMaterial,shadeCoat } from '../coat.js'
 
 // Tileable thread, salt bloom, broad mottling and fine scratches. The shader
 // samples in the local space of each part so the grain follows moving hands.
@@ -184,7 +185,13 @@ const finish = `
   if(alloy || kind==2.) {
     // Long shallow machining grooves run along the receiver. Vary
     // by face so a flat top doesn't inherit the side panel's pitch.
-    vec2 travel=vec2(.113*p.z+.043*p.x+.028*p.y,1.56*p.y-1.44*p.x+.012*p.z);
+    #ifdef QUAY_LIGHT
+      // Lay the tool marks across individual faces. Avoid diagonal
+      // stripes across the back of the sight and every rail tooth.
+      vec2 travel=vec2(.15*p.z+.24*p.x,.78*max(abs(localNormal.y),.24)*p.x+3.1*p.y+.42*p.z);
+    #else
+      vec2 travel=vec2(.113*p.z+.043*p.x+.028*p.y,1.56*p.y-1.44*p.x+.012*p.z);
+    #endif
     vec4 score=texture2D(fibres,travel);
     float ridge=smoothstep(.106,.64,fabric.y);
     float rub=smoothstep(.37,.69,.51*tex.r+.22*tex.a+.27*score.r);
@@ -199,7 +206,11 @@ const finish = `
     // broad panels keep their dye and the cloudy residue from the grip.
     diffuseColor.rgb*=.928+.145*rub+.218*tooling;
     vec3 substrate=kind==2.?vec3(.068,.065,.053):vec3(.31,.319,.294);
+    #ifdef QUAY_LIGHT
+    diffuseColor.rgb=mix(diffuseColor.rgb,substrate,clamp(edgeLoss*.155+scratch*.27,0.,.6)*nearPanel);
+    #else
     diffuseColor.rgb=mix(diffuseColor.rgb,substrate,clamp(edgeLoss*.306+scratch*.72,0.,.82)*nearPanel);
+    #endif
   }
   if(kind==10.) totalEmissiveRadiance+=diffuseColor.rgb*1.1;
   if(kind==5.) diffuseColor.rgb*=visorColor;
@@ -235,14 +246,42 @@ const relief = `
     if(woven || leather)relief*=inversesqrt(1.+6.75*dot(relief,relief));
     normal=normalize(normal-relief);
   }
+  #ifdef QUAY_LIGHT
+    // The grip, handguard, slide and sight have different local frames.
+    // Follow the part, never the camera. Compute gradients before material
+    // selection so even very thin milled rails have a defined footprint.
+    vec3 axis=abs(localNormal);
+    vec2 plane=axis.x>axis.y&&axis.x>axis.z?localSurface.zy:
+        axis.y>axis.z?localSurface.xz:localSurface.xy;
+    vec2 st=plane*6.28;
+    vec4 coat=texture2D(coatingMap,st);
+    vec2 slope=texture2D(coatingNormal,st).rg*2.-1.;
+    vec3 cutNormal=bentNormal(normal,-vViewPosition,plane,slope*.39);
+    float cavity=1.;
+    if(alloy||kind==2.){
+      // Helmet shell and rubber never turn metallic. Burnished oxide
+      // exposes steel on the high points, not across the whole stock.
+      float shoulder=clamp(.046+edgeLoss*1.29,0.,1.);
+      float chip=nearPanel*clamp(coat.b*shoulder+.21*edgeLoss+.086*nick,0.,1.);
+      bool steel=kind==4.;
+      bool paint=kind==3.;
+      float exposed=steel?.9:paint?smoothstep(.21,.72,chip):0.;
+      metalnessFactor=exposed;
+      roughnessFactor=clamp((steel?.361:paint?.491:.664)+.28*(coat.g-.537)
+        -.118*chip+.042*tooling-.049*threadWear,steel?.26:.33,.87);
+      vec3 cleaned=mix(diffuseColor.rgb,vec3(.485,.51,.524),chip*(paint||steel?.61:.035));
+      if(steel)cleaned+=vec3(.067,.081,.084)*smoothstep(.014,.195,cleaned.g);
+      diffuseColor.rgb=cleaned*mix(1.,.7+.38*coat.a,nearPanel);
+      normal=normalize(mix(normal,cutNormal,nearPanel));
+      cavity=coat.r;
+    }
+  #endif
 `
 
 const reflection = `
   vec3 eye=normalize(vViewPosition);
   vec3 r=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
   float rim=pow(max(0.,1.-clamp(dot(eye,normal),0.,1.)),3.);
-  vec3 horizon=mix(vec3(.082,.062,.049),vec3(.52,.72,.9),smoothstep(-.31,.43,r.y));
-  vec3 env=horizon+vec3(1.,.66,.41)*pow(max(dot(r,normalize(vec3(-37.,21.,-53.))),0.),21.)*1.6*(1.-sunShade);
   if(lens) {
     // A single environment probe taken at the pier, reused by every visor.
     // This is scene radiance, not a texture painted on the eyes.
@@ -274,6 +313,23 @@ const reflection = `
       outgoingLight+=vec3(.78,.854,1.)*rim*.036;
     }
   } else {
+    #ifdef QUAY_LIGHT
+    // The prefiltered harbour supplies both the broad reflection and
+    // the grazing roll-off. Retain the fabric sheen and the role cues.
+    if(kind==6.)outgoingLight+=diffuseColor.rgb*.092;
+    #if !defined(VIEW_GUN) && !defined(STUDIO_RIG)
+      // The woven pack and sleeves scatter light from the same diffuse
+      // environment as the docks. Keep metal out of the diffuse lobe.
+      if(woven||leather)outgoingLight+=diffuseColor.rgb*iblIrradiance*RECIPROCAL_PI*.82;
+    #endif
+    if(woven||leather){
+      vec3 worldNormal=inverseTransformDirection(normal,viewMatrix);
+      float grazing=max(0.,dot(worldNormal,normalize(vec3(-37.,21.,-53.))))*(1.-sunShade);
+      outgoingLight+=vec3(.144,.071,.032)*rim*grazing;
+    }
+    #else
+    vec3 horizon=mix(vec3(.082,.062,.049),vec3(.52,.72,.9),smoothstep(-.31,.43,r.y));
+    vec3 env=horizon+vec3(1.,.66,.41)*pow(max(dot(r,normalize(vec3(-37.,21.,-53.))),0.),21.)*1.6*(1.-sunShade);
     vec3 soft=textureLod(harbor,r,3.35).rgb;
     outgoingLight+=env*((alloy?.008:.003)+rim*(woven?.055:.096));
     outgoingLight+=soft*(alloy?.074:.006)*(.47+wear+rim);
@@ -344,6 +400,7 @@ const reflection = `
       }
     #endif
 
+    #endif
   }
   if(pixelAngle>0.)outgoingLight=fieldDye(outgoingLight,kind,vViewPosition.z*pixelAngle,visorColor);
 `
@@ -441,8 +498,17 @@ function lightSurface(shader){
   `)
 }
 
-export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,flash,pixelAngle}={}) {
+export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,flash,pixelAngle,finish:port,studio=false}={}) {
   const mat=cpu?new T.MeshBasicMaterial({vertexColors:true,fog:!view}):new T.MeshStandardMaterial({vertexColors:true,fog:!view})
+  if(port && !cpu){
+    coatMaterial(mat,port)
+    // The studio has a dedicated fill and rim. Don't add the broad
+    // outdoor fabric lobe on top of the softboxes.
+    if(studio){
+      mat.defines.STUDIO_RIG=1
+      mat.envMapIntensity=.96
+    }
+  }
   mat.userData.view=view
   if(pixelAngle)mat.defines={...mat.defines,FIELD_DYE:1}
   if(cpu){
@@ -541,6 +607,7 @@ export function finishMaterial(map,{human=false,view=false,probe,role,cpu=false,
         }
       `)
       .replace('#include <opaque_fragment>',reflection+'\n#include <opaque_fragment>')
+    if(port)shadeCoat(shader,port,{gear:true,studio,view})
   }
   return mat
 }

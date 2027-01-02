@@ -29,7 +29,7 @@ async function panorama(cache,signal){
 
 // The analytic horizon is always available. Bound the entire optional
 // request, including a slow body or a decode that cannot be interrupted.
-export async function loadWeather(cache=local,signal){
+export async function optionalWeather(load,signal){
   if(signal?.aborted)return null
   const request=new AbortController()
   const cancel=()=>request.abort()
@@ -37,11 +37,15 @@ export async function loadWeather(cache=local,signal){
   signal?.addEventListener('abort',cancel,{once:true})
   try{
     const stopped=new Promise(resolve=>request.signal.addEventListener('abort',()=>resolve(null),{once:true}))
-    return await Promise.race([panorama(cache,request.signal),stopped])
+    return await Promise.race([load(request.signal),stopped])
   }finally{
     clearTimeout(timeout)
     signal?.removeEventListener('abort',cancel)
   }
+}
+
+export function loadWeather(cache=local,signal){
+  return optionalWeather(s=>panorama(cache,s),signal)
 }
 
 export const skySample=`

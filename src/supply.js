@@ -6,6 +6,21 @@ const guard=[783,787,189,331],rail=[785,1138,146,385],ticket=[990,792,509,96]
 const grip=[993,903,506,130],side=[994,1045,498,119]
 const latch=[991,1174,196,271],boot=[1211,1172,155,340],rib=[1394,1181,121,303]
 
+// The same swatches identify the painted panels, zinc latch hardware,
+// rubber skids and foam, including faces without a printed atlas patch.
+export function caseFinish(tone,y){
+  switch(tone){
+    case 0x91958c:case 0x777b76:case 0xe3b879:case 0x697170:return 1
+    case 0x283035:case 0x192226:case 0x222a30:case 0x151a1e:return 2
+    case 0x384043:case 0x0d1114:case 0x192124:return 3
+    // The grey steel frame carries a padded lining on its underside.
+    // Its exterior and the ribs above it still use the iron finish.
+    case 0x273944:return y<0?4:0
+    case 0xfff89a:case 0xc6bda8:case 0x86643a:case 0xba8443:case 0xdca960:return 5
+    default:return 0
+  }
+}
+
 export function caseUV(tone,x,y,z){
   switch(tone){
     case 0xffae16:return y>0&&top

@@ -6,6 +6,7 @@
 <div><button>Next</button> <output></output></div>
 <script type="module">
 import { loadWeather } from '/src/weather.js'
+import { checkedFinish } from './surface.js'
 import * as T from 'three'
 import { createLevel } from '../src/level.js'
 import { createActors } from '../src/actors.js'
@@ -31,7 +32,8 @@ async function* frames() {
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.setSize(low?640:832,low?360:468)
   scene.add(eye)
-  const level=createLevel(scene,low,false,await loadWeather())
+  const finish=await checkedFinish(renderer,low)
+  const level=createLevel(scene,low,false,await loadWeather(),false,finish)
   level.update(0,new Set(),0)
   // A nested water or puddle render resets Three's built-in counter. Count
   // the complete player frame and also split it by where the work went.
@@ -186,7 +188,7 @@ async function* frames() {
     game=createGame(players,seed)
     last=0
     kit=await loadModels(low)
-    actors=createActors(scene,eye,{low,kits:kit,renderer})
+    actors=createActors(scene,eye,{low,kits:kit,renderer,finish})
     level.reflectActors(actors.instances)
     level.animateShadows()
     animate(0,0)

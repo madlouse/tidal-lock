@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { coatMaterial, film } from '../coat.js'
 
 // A fired case is small in the world but can cross a large part of the
 // view at the instant the action opens. Colour and occlusion follow the
@@ -69,9 +70,20 @@ function burnish(){
   return map
 }
 
-export function spentCases(){
+export function spentCases(finish){
   const shapes={ar:caseMesh(1.15,true),sr:caseMesh(1.64,true),smg:caseMesh(.79,false)}
   const material=new T.MeshStandardMaterial({map:burnish(),vertexColors:true,roughness:.31,metalness:.64})
+  if(finish){
+    // Curved walls of cartridge brass reflect the same dock as the slide.
+    // Their own turned profile carries the bore and the head-stamp occlusion.
+    coatMaterial(material,finish)
+    material.metalness=.88
+    material.roughness=.383
+    material.onBeforeCompile=s=>{
+      s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',film+'\n#include <opaque_fragment>')
+    }
+    return {shapes,material}
+  }
   // Two broad bands of sky and pavement. Keep the centre of the
   // cavity dark and roll off the tiny, fast-moving solar highlights.
   material.onBeforeCompile=shader=>{

@@ -132,6 +132,12 @@ test('design lookup pairs existing gear with motion and reads this checkout from
     assert.doesNotMatch(text,/\]\(\.\.\//)
     assert.match(text,new RegExp('单人默认.* '+createGame(1).bots.length+' 名守卫 · 双人 '+createGame(2).bots.length+' 名守卫'))
   }
+  for(const q of ['PBR 锁扣闪白','去塑料感','HDR environment lighting']){
+    const note=get(q)
+    assert.match(note,/场景与材质 · 命中/)
+    assert.match(note,/固定机位开盖/)
+    assert.match(note,/tests\/finish\.test\.js/)
+  }
   const cross=get('守卫呼援和狙击提示同时出现')
   assert.match(cross,/\n预警与声音 · 命中/)
   assert.match(cross,/tests\/dispatch\.test\.js/)

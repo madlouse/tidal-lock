@@ -141,13 +141,17 @@ uint8_t encode(float x,float dith){
   return uint8_t(std::clamp(v*255.f+dith,0.f,255.f));
 }
 int main(int argc,char **argv){
-  if(argc!=5)return 2;
+  const bool linear=argc==6 && !std::strcmp(argv[5],"--linear");
+  if(!linear && argc!=5)return 2;
   int w=std::atoi(argv[1]),samples=std::atoi(argv[2]);
   int h=9*w/32;
   for(int i=0;i<L*L*L;i++)basis[i]=2*hash(i+1204)-1;
   int seed=std::atoi(argv[3]);
   origin=origin+V{hash(seed*3),hash(seed*3+1),hash(seed*3+2)}*14.f;
   std::vector<uint8_t> out(w*h*3);
+  // A smaller, unclipped sky for the offline reflection probe. Keep
+  // the original, display-referred panorama byte-for-byte independent.
+  std::vector<V> lamp(linear?w*h:0);
   #pragma omp parallel for schedule(dynamic,4)
   for(int j=0;j<h;j++)for(int i=0;i<w;i++){
     int k=j*w+i;
@@ -157,8 +161,15 @@ int main(int argc,char **argv){
     V c={};
     for(int n=0;n<samples;n++)c=c+sample(d,(hash(31*k+n)+n)/samples);
     c=c*(1.f/samples);
+    if(linear){lamp[k]=c;continue;}
     float dith=hash(17*k+3);
     out[k*3]=encode(c.x,dith);out[k*3+1]=encode(c.y,dith);out[k*3+2]=encode(c.z,dith);
+  }
+  if(linear){
+    static_assert(sizeof(V)==3*sizeof(float));
+    FILE *file=std::fopen(argv[4],"wb");
+    if(!file || std::fwrite(lamp.data(),sizeof(V),lamp.size(),file)!=lamp.size())return 4;
+    return std::fclose(file);
   }
   uint8_t *encoded=nullptr;
   size_t bytes=WebPEncodeRGB(out.data(),w,h,w*3,94.f,&encoded);
