@@ -1,0 +1,7 @@
+﻿attempt,case,collector_pass,wall_from_driver_ms,strict_wall_gate,page_from_click_ms,last_progress_ms,no_progress_ms,timeout_from_progress_ms,recovery_ms,raw
+new,core-retry-mini,0,10148,0,9849,1848,8001,,2737,earlier/new/core-retry-mini/log.json
+new,field-timeout-touch,0,,,,,,,,earlier/new/field-timeout-touch/log.json
+new,game-escape-desktop,1,8307,1,8005,6,7999,,3212,earlier/new/game-escape-desktop/log.json
+new_2,core-retry-mini,1,9052,1,8767,765,8002,,3016,new/core-retry-mini/log.json
+new_2,field-timeout-touch,1,9734,1,9126,1122,8004,25012,3111,new/field-timeout-touch/log.json
+new_2,game-escape-desktop,1,8289,1,8006,6,8000,,1514,new/game-escape-desktop/log.json

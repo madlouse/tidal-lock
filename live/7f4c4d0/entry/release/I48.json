@@ -1,0 +1,117 @@
+{
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I48",
+  "head_sha": "0e34f945e08eb279ee7111e0e3431e0237cee164",
+  "branch": "orca/I48",
+  "passed": true,
+  "verified_at": "2027-01-02T13:45:24.110790+00:00",
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "src/loading.js",
+    "src/models.js",
+    "tests/loading.test.js",
+    "tests/recovery.spec.js"
+  ],
+  "scope_expanded": false,
+  "tree": "99462e62b04a5af8fd887520c7dfc1e3a67eae09",
+  "parent": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "briefSHA": "aa4b47f722c533bc0038aa0ed654e563c868be853fbfc95c231aac4f860be074",
+  "receiptSHA": "e615616f225f6f6b6662a857f185ba71b8bef2f71d490c9ae33b5966e5b7efc2",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "origin/main..HEAD",
+      "exit_code": 0
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "artwork/rig/SHA256SUMS,src/loading.js,src/models.js,tests/loading.test.js,tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/sim.js,src/controls.js,src/quality.js,public/**,scripts/**,playwright.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "src/models.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/loading.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/loading.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/models.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/loading.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/loading.test.js tests/quality.test.js tests/rooms.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-reticle.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-kit.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm test",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0
+    }
+  ]
+}

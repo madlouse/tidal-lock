@@ -1,0 +1,32 @@
+{
+  "head": "7f4c4d019ccdf286de06aed36f82035ad7f9aa95",
+  "tree": "99462e62b04a5af8fd887520c7dfc1e3a67eae09",
+  "files": 62,
+  "notes": "原检查脚本、阈值和部署均未改动。首次自然样本未满足每局都上传天空的附加断言。四局都能操作，备用天空和次局恢复均保留。随后两组独立配置均通过单次下载断言，正文选取先完成的 now_2，与其余两组并列展示。首次的两条横屏附加检查分别中断和超过脚本点击起算上限。相同四项完整重跑 new_2 通过，前一组的失败及两项成功样本在 [首次记录](earlier/new/) 中保留。独立脚本的 10 秒墙钟检查与工单要求的无进展时间分开报告。\n\n公网双人组没有主动延迟，五项准备与倒计时直接来自房间状态。固定延迟 9.5 秒的客人由合并前同版的本地房间验证。模拟触摸无法代替实体设备，进入耗时也不等于物理鼠标到屏幕的输入延迟。",
+  "plan": {
+    "verify": "verify",
+    "now": "now_2",
+    "sky": "sky",
+    "pair": "pair",
+    "cycle": "cycle",
+    "new": "new_2",
+    "worker": "worker",
+    "check": "check"
+  },
+  "output": "packets/site-entry",
+  "tested44": "b34df5ba542e2f10ef176e4881f3a50945588af1",
+  "head44": "c0007264805f967ff74e8cf897a3298818968460",
+  "key44": "I44-b34df5ba",
+  "pr44": 46,
+  "url44": "https://github.com/madlouse/tidal-lock/blob/c65289ebb6f9fcecfe4e41b863dbb4c989fab077/orca/I44-b34df5ba/",
+  "tested45": "4b0e393d70337a032483927f5716fd944ef615e9",
+  "head45": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "key45": "I45-4b0e393d",
+  "pr45": 47,
+  "url45": "https://github.com/madlouse/tidal-lock/blob/8ae932e135414c3e996d99f96a23022ebd8f77ce/orca/I45-4b0e393d/",
+  "tested48": "0e34f945e08eb279ee7111e0e3431e0237cee164",
+  "head48": "7f4c4d019ccdf286de06aed36f82035ad7f9aa95",
+  "key48": "I48-0e34f945",
+  "pr48": 49,
+  "url48": "https://github.com/madlouse/tidal-lock/blob/26439435ca9b056172ac8113a492460ed487cbad/orca/I48-0e34f945/"
+}

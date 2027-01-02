@@ -1,0 +1,138 @@
+{
+  "tag": "field-timeout-touch",
+  "start": {
+    "utc": "2027-01-02T13:56:36.237Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "f660970ab9f645bb84f33491e95a1cef5a6fa646355204d0d140e572a72022cf",
+  "width": 640,
+  "height": 360,
+  "touch": true,
+  "engine": "chrome",
+  "headless": true,
+  "live": true,
+  "worker": false,
+  "events": [
+    {
+      "key": "game",
+      "n": 1,
+      "path": "/assets/game-ChisVHxF.js",
+      "t": 1882,
+      "retry": false,
+      "status": 200,
+      "at": 2250,
+      "bytes": 5333,
+      "sha": "1e1cd7cb3bf40096c2fa52cf34e13803f9035624b0e8a1f6ba199850812d1b60",
+      "completed": 2251,
+      "matched": true
+    },
+    {
+      "key": "hud",
+      "n": 1,
+      "path": "/assets/hud-U9HAM7e3.js",
+      "t": 1883,
+      "retry": false,
+      "status": 200,
+      "at": 2382,
+      "bytes": 440217,
+      "sha": "6b506f72a45b5fa7f4d940fddf003d706c011823ccff72a62b019148edf52763",
+      "completed": 2428,
+      "matched": true
+    },
+    {
+      "key": "models",
+      "n": 1,
+      "path": "/assets/models-DyjZOffH.js",
+      "t": 1884,
+      "retry": false,
+      "status": 200,
+      "at": 2151,
+      "bytes": 17201,
+      "sha": "c7bc84394c8f41500158cfc91e86fd050801ea12b8d354f37f2242cb3146c4fe",
+      "completed": 2152,
+      "matched": true
+    },
+    {
+      "key": "field",
+      "n": 1,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "t": 2429,
+      "retry": false,
+      "delay": 35000
+    },
+    {
+      "key": "rig",
+      "n": 1,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "t": 2429,
+      "retry": false,
+      "status": 200,
+      "at": 3090,
+      "bytes": 962668,
+      "sha": "a81db7c5665924cc5f2e61f606d4f1fc0c65f818adad037606953da2219a600d",
+      "completed": 4086,
+      "matched": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "preparing",
+      "t": 2687,
+      "ms": 1006,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 6 项\n\n1 / 6\n\n靠近橙箱，长按搜索键。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 6 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 508,
+          "y": 81.046875,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 448,
+          "x": 96,
+          "y": 227.9375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": false,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "mode": "page interception",
+  "click": 1681,
+  "click0": 1681,
+  "workers": 1,
+  "workerEnds": 1,
+  "failure": "locator.waitFor: Timeout 9700ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#retryDeploy') to be visible\u001b[22m\n\u001b[2m    23 × locator resolved to hidden <button hidden=\"\" class=\"cta\" id=\"retryDeploy\">重试</button>\u001b[22m\n",
+  "actions": [
+    {
+      "at": 1249,
+      "name": "click",
+      "id": ""
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T13:56:48.867Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

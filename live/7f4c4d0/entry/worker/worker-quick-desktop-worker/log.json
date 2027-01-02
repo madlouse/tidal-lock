@@ -1,0 +1,521 @@
+{
+  "tag": "worker-quick-desktop-worker",
+  "start": {
+    "utc": "2027-01-02T13:57:37.314Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "f660970ab9f645bb84f33491e95a1cef5a6fa646355204d0d140e572a72022cf",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": true,
+  "worker": true,
+  "events": [
+    {
+      "key": "game",
+      "n": 1,
+      "path": "/assets/game-ChisVHxF.js",
+      "t": 1353,
+      "retry": false,
+      "status": 200,
+      "at": 1516,
+      "bytes": 5333,
+      "sha": "1e1cd7cb3bf40096c2fa52cf34e13803f9035624b0e8a1f6ba199850812d1b60",
+      "completed": 1522,
+      "matched": true
+    },
+    {
+      "key": "hud",
+      "n": 1,
+      "path": "/assets/hud-U9HAM7e3.js",
+      "t": 1354,
+      "retry": false,
+      "status": 200,
+      "at": 1814,
+      "bytes": 440217,
+      "sha": "6b506f72a45b5fa7f4d940fddf003d706c011823ccff72a62b019148edf52763",
+      "completed": 1854,
+      "matched": true
+    },
+    {
+      "key": "models",
+      "n": 1,
+      "path": "/assets/models-DyjZOffH.js",
+      "t": 1354,
+      "retry": false,
+      "status": 200,
+      "at": 1516,
+      "bytes": 17201,
+      "sha": "c7bc84394c8f41500158cfc91e86fd050801ea12b8d354f37f2242cb3146c4fe",
+      "completed": 1522,
+      "matched": true
+    },
+    {
+      "key": "field",
+      "n": 1,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "t": 1841,
+      "retry": false,
+      "status": 200,
+      "at": 2220,
+      "bytes": 253432,
+      "sha": "d04251888cd070ece6be8b27033d1b7f8911d5f7f8b677a51bc4ad56d0906a2e",
+      "completed": 2317,
+      "matched": true
+    },
+    {
+      "key": "worker",
+      "n": 1,
+      "path": "/assets/render-worker-CWDKWli0.js",
+      "t": 2335,
+      "retry": false,
+      "delay": 35000,
+      "released": 37337
+    },
+    {
+      "key": "worker",
+      "n": 2,
+      "path": "/assets/render-worker-CWDKWli0.js",
+      "t": 2752,
+      "retry": true,
+      "status": 200,
+      "at": 3040,
+      "bytes": 936545,
+      "sha": "cc2c8d670d5582edcfc0fc4e8fb5588385d754848be69250578501648c153c1e",
+      "completed": 3259,
+      "matched": true
+    },
+    {
+      "key": "bank",
+      "n": 1,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "t": 3259,
+      "retry": false,
+      "status": 200,
+      "at": 3344,
+      "bytes": 137252,
+      "sha": "b5346898578f0d4555ed0bb332633cb0168d8fb9c60881afb073dbfd646b7e76",
+      "completed": 3455,
+      "matched": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "preparing",
+      "t": 2584,
+      "ms": 1403,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载场景程序\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载场景程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "empty",
+      "t": 2703,
+      "ms": 1522,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n0\n撤离率\n—\n累计击倒\n0\n\n还没有行动记录。完成第一局后，在这里查看带出价值和战斗表现。",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 269.40625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "arrived",
+      "t": 4043,
+      "ms": 1319,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "worker",
+      "quality": "low",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "late",
+      "t": 37742,
+      "ms": 35018,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动暂停\n\n已暂停计时。携货在绿圈内停留 3 秒。点地图或按 G 找紫箱，开箱会报警。\n\nWASD 移动　Shift 冲刺　F 锁定鼠标\n左键开火　右键瞄准　1 / 2 / 3 换枪\nV 切换视角　X 换肩　R 换弹　长按 E 搜索　Q 治疗　Tab 背包\n\n自动 · 节能 / 软件绘制　640 × 360\n场景更新样本不足\n游戏声音\n继续行动\n放弃行动",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 44,
+          "width": 44,
+          "x": 812,
+          "y": 178.265625,
+          "exposed": true
+        },
+        {
+          "id": "resume",
+          "text": "继续行动",
+          "height": 54,
+          "width": 226.4375,
+          "x": 424,
+          "y": 486.71875,
+          "exposed": true
+        },
+        {
+          "id": "abandon",
+          "text": "放弃行动",
+          "height": 54,
+          "width": 193.546875,
+          "x": 662.4375,
+          "y": 486.71875,
+          "exposed": true
+        }
+      ],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "worker",
+      "quality": "low",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 37999,
+      "ms": 35275,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 236.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "mode": "page interception",
+  "click": 2724,
+  "click0": 1181,
+  "workers": 2,
+  "workerEnds": 2,
+  "cancelMs": 76,
+  "arrivedMs": 1319,
+  "progress": [
+    {
+      "at": 953,
+      "step": "加载行动程序",
+      "visible": false,
+      "failed": false,
+      "ms": 6
+    },
+    {
+      "at": 1445,
+      "step": "检查图形环境",
+      "visible": false,
+      "failed": false,
+      "ms": 498
+    },
+    {
+      "at": 1446,
+      "step": "下载装备模型 · 还剩 4 项",
+      "visible": false,
+      "failed": false,
+      "ms": 499
+    },
+    {
+      "at": 1822,
+      "step": "下载装备模型 · 还剩 3 项",
+      "visible": false,
+      "failed": false,
+      "ms": 875
+    },
+    {
+      "at": 1920,
+      "step": "下载装备模型 · 还剩 2 项",
+      "visible": false,
+      "failed": false,
+      "ms": 973
+    },
+    {
+      "at": 1921,
+      "step": "下载装备模型 · 还剩 1 项",
+      "visible": false,
+      "failed": false,
+      "ms": 974
+    },
+    {
+      "at": 1941,
+      "step": "加载场景程序",
+      "visible": false,
+      "failed": false,
+      "ms": 994
+    },
+    {
+      "at": 2305,
+      "step": "",
+      "visible": false,
+      "failed": false,
+      "ms": 1358
+    },
+    {
+      "at": 2353,
+      "step": "加载行动程序",
+      "visible": false,
+      "failed": false,
+      "ms": 1406
+    },
+    {
+      "at": 2357,
+      "step": "检查图形环境",
+      "visible": false,
+      "failed": false,
+      "ms": 1410
+    },
+    {
+      "at": 2357,
+      "step": "加载场景程序",
+      "visible": false,
+      "failed": false,
+      "ms": 1410
+    },
+    {
+      "at": 2853,
+      "step": "解析装备模型与天光",
+      "visible": false,
+      "failed": false,
+      "ms": 1906
+    },
+    {
+      "at": 3075,
+      "step": "搭建封锁港",
+      "visible": false,
+      "failed": false,
+      "ms": 2128
+    },
+    {
+      "at": 3237,
+      "step": "配置角色与光照",
+      "visible": false,
+      "failed": false,
+      "ms": 2290
+    },
+    {
+      "at": 3408,
+      "step": "绘制进场画面",
+      "visible": false,
+      "failed": false,
+      "ms": 2461
+    },
+    {
+      "at": 3496,
+      "step": "等待画面就绪",
+      "visible": false,
+      "failed": false,
+      "ms": 2549
+    },
+    {
+      "at": 3681,
+      "step": "",
+      "visible": false,
+      "failed": false,
+      "ms": 2734
+    }
+  ],
+  "actions": [
+    {
+      "at": 820,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2271,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 2283,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2304,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2329,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2329,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2334,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2352,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 3523,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 3679,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 37434,
+      "name": "click",
+      "id": "resume"
+    },
+    {
+      "at": 37447,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 37448,
+      "name": "pointerlockchange",
+      "id": ""
+    },
+    {
+      "at": 37454,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 37465,
+      "name": "pointerlockchange",
+      "id": ""
+    },
+    {
+      "at": 37504,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 37534,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 37548,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 37566,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 37580,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 37599,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 37627,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 37627,
+      "name": "cancel",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T13:58:15.563Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

@@ -1,0 +1,4 @@
+﻿case,strict_original,first_ms,second_ms,third_ms,fourth_ms,sky_calls,first_abort_ms,bitmap_uploads,bitmap_closes,raw
+now,0,3438,899,561,552,2,751,3,3,earlier/now/normal-auto-page/log.json
+now_2,1,5913,574,555,533,1,,4,4,now/normal-auto-page/log.json
+now_3,1,2129,595,561,549,1,,4,4,earlier/now_3/normal-auto-page/log.json
