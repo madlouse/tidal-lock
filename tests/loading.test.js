@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { entryModule,retryScopes,milestones,stages,watchEntry } from '../src/loading.js'
+import { entryModule,retryScopes,milestones,stages,watchEntry,modelBatch } from '../src/loading.js'
 import { loadWindow } from '../server/rooms.js'
 
 test('TL-07: a worker restart does not duplicate completed stages or reset the watchdog',()=>{
@@ -315,4 +315,134 @@ test('cancelling a raid stops the sky request without discarding good bytes',asy
   assert.equal(await load(abort.signal),null)
   assert.equal(cache.bank,sky.blob)
   assert.equal(calls.length,2)
+})
+
+function equipment(t){
+  let time=1000
+  t.mock.timers.enable({apis:['setTimeout']})
+  t.mock.method(performance,'now',()=>time)
+  const tick=ms=>{time+=ms;t.mock.timers.tick(ms)}
+  const run=modelBatch()
+  const keys=['field','rig','arms']
+  const calls=[]
+  function start(online=false,items=keys){
+    const ctrl=new AbortController()
+    const signal=online?undefined:ctrl.signal
+    const loaded=run(items,signal,key=>new Promise((resolve,reject)=>{
+      calls.push({key,resolve:()=>resolve(key),reject,signal})
+      signal?.addEventListener('abort',()=>reject(signal.reason),{once:true})
+    }))
+    return {loaded,cancel:async()=>{
+      ctrl.abort()
+      await assert.rejects(loaded,{name:'AbortError'})
+    }}
+  }
+  return {tick,start,calls,keys}
+}
+
+test('a quick equipment cancellation limits only this page’s next cold retry',async t=>{
+  const {tick,start,calls,keys}=equipment(t)
+  const first=start()
+  assert.deepEqual(calls.map(x=>x.key),keys)
+  tick(200)
+  await first.cancel()
+  const retry=start()
+  assert.equal(calls.length,4)
+  assert.notEqual(calls[0].signal,calls[3].signal)
+  calls[3].resolve()
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(calls.length,6)
+  calls[5].resolve()
+  calls[4].resolve()
+  assert.deepEqual(await retry.loaded,keys)
+  const later=start()
+  assert.equal(calls.length,9)
+  await later.cancel()
+})
+
+test('a second cancellation cannot release queued models or leave a live timer',async t=>{
+  const {tick,start,calls}=equipment(t)
+  await start().cancel()
+  const retry=start()
+  tick(510)
+  assert.equal(calls.length,4)
+  await retry.cancel()
+  tick(1500)
+  assert.equal(calls.length,4)
+  assert.ok(calls.every(v=>v.signal.aborted))
+  const third=start()
+  assert.equal(calls.length,5)
+  tick(850)
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(calls.length,7)
+  await third.cancel()
+})
+
+test('late retries, rooms, and a single missing model never queue behind a cancelled batch',async t=>{
+  const {tick,start,calls,keys}=equipment(t)
+  await start().cancel()
+  const room=start(true)
+  assert.equal(calls.length,6)
+  for(const x of calls.slice(3))x.resolve()
+  assert.deepEqual(await room.loaded,keys)
+  const one=start(false,['arms'])
+  assert.equal(calls.length,7)
+  calls[6].resolve()
+  assert.deepEqual(await one.loaded,['arms'])
+  tick(5000)
+  const late=start()
+  assert.equal(calls.length,10)
+  tick(8100)
+  await late.cancel()
+  const retry=start()
+  assert.equal(calls.length,13)
+  await retry.cancel()
+})
+
+test('an equipment failure rejects immediately and the next batch can start clean',async t=>{
+  const {tick,start,calls}=equipment(t)
+  await start().cancel()
+  const retry=start()
+  calls[3].reject(Error('503'))
+  await assert.rejects(retry.loaded,/503/)
+  tick(1500)
+  assert.equal(calls.length,4)
+  const again=start()
+  assert.equal(calls.length,7)
+  await again.cancel()
+})
+
+test('partial progress and a pre-aborted signal cannot hold up uncached equipment',async t=>{
+  const {tick,start,calls}=equipment(t)
+  const first=start()
+  calls[2].resolve()
+  await new Promise(resolve=>setImmediate(resolve))
+  tick(250)
+  await first.cancel()
+  const retry=start(false,['field','rig'])
+  assert.deepEqual(calls.slice(3).map(c=>c.key),['field','rig'])
+  await retry.cancel()
+  const stopped=AbortSignal.abort()
+  await assert.rejects(modelBatch()(['rig','field'],stopped,assert.fail),{name:'AbortError'})
+})
+
+test('cancelling a paced retry does not depend on the first transfer settling',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']})
+  const run=modelBatch()
+  const first=new AbortController()
+  const pending=run(['field','arms'],first.signal,()=>new Promise((_,reject)=>{
+    first.signal.addEventListener('abort',()=>reject(first.signal.reason),{once:true})
+  }))
+  first.abort()
+  await assert.rejects(pending,{name:'AbortError'})
+  const second=new AbortController(),seen=[]
+  let finish
+  const late=new Promise(resolve=>{finish=resolve})
+  const retry=run(['field','arms'],second.signal,key=>{seen.push(key);return late})
+  second.abort()
+  await assert.rejects(retry,{name:'AbortError'})
+  t.mock.timers.tick(5000)
+  finish()
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.deepEqual(seen,['field'])
 })

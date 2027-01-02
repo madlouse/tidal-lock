@@ -1,3 +1,4 @@
+import { modelBatch } from './loading.js'
 import rigUrl from './kit/rig.glb?url'
 import fieldUrl from './kit/field.glb?url'
 import farUrl from './kit/far.glb?url'
@@ -9,6 +10,7 @@ import armsFarUrl from './kit/armsFar.glb?url'
 // Only encoded bytes survive a match. A retry must also recover when a proxy
 // returns a truncated file with HTTP 200. Each renderer decodes its own meshes.
 const files=new Map()
+const downloadBatch=modelBatch()
 async function read(url,signal) {
   signal?.throwIfAborted()
   // A pending download belongs to one attempt. A new attempt must never
@@ -27,17 +29,20 @@ async function read(url,signal) {
 }
 
 export function forgetModels(){files.clear()}
-export function encodedModels(low,{signal,download}={}) {
+export async function encodedModels(low,{signal,download}={}) {
   const urls=[low?null:rigUrl,fieldUrl,farUrl,low?null:armsUrl,armsFieldUrl,armsFarUrl]
-  let pending=urls.filter(url=>url&&!files.has(url)).length
+  const buffers=urls.map(url=>url?files.get(url):null)
+  // Start with the mid-distance mesh used by every quality preset.
+  // Keep the decoder's slot order independent of the request order.
+  const order=[fieldUrl,...urls.filter(url=>url && url!==fieldUrl)]
+  const missing=order.filter(url=>!files.has(url))
+  let pending=missing.length
   if(pending)download?.(pending)
-  return Promise.all(urls.map(async url=>{
-    if(!url)return null
-    const missing=!files.has(url)
-    const bytes=await read(url,signal)
-    if(missing && --pending)download?.(pending)
-    return bytes
-  }))
+  await downloadBatch(missing,signal,async url=>{
+    buffers[urls.indexOf(url)]=await read(url,signal)
+    if(--pending)download?.(pending)
+  })
+  return buffers
 }
 
 export async function loadModels(low) {
