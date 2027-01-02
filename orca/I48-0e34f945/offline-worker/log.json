@@ -1,0 +1,78 @@
+{
+  "at": {
+    "utc": "2027-01-02T13:29:24.435Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "browser": "159.0.8154.113",
+  "html": "caf770c1ca47e289b9057847ee80bdbd4eefb2a6fcdd3b9eab6b2b16754d252f",
+  "urls": [],
+  "errors": [],
+  "workers": 4,
+  "ends": 4,
+  "raids": [
+    {
+      "ms": 1012,
+      "focused": true,
+      "worlds": 1,
+      "thread": "worker",
+      "health": "100"
+    },
+    {
+      "ms": 821,
+      "focused": true,
+      "worlds": 1,
+      "thread": "worker",
+      "health": "100"
+    },
+    {
+      "ms": 822,
+      "focused": true,
+      "worlds": 1,
+      "thread": "worker",
+      "health": "100"
+    }
+  ],
+  "passed": true,
+  "roles": [
+    [
+      "rate",
+      "tasks"
+    ],
+    [
+      "auto",
+      "buffers",
+      "canvas",
+      "compat",
+      "fine",
+      "frame",
+      "low",
+      "software",
+      "weather"
+    ],
+    [
+      "auto",
+      "buffers",
+      "canvas",
+      "compat",
+      "fine",
+      "frame",
+      "low",
+      "software",
+      "weather"
+    ],
+    [
+      "auto",
+      "buffers",
+      "canvas",
+      "compat",
+      "fine",
+      "frame",
+      "low",
+      "software",
+      "weather"
+    ]
+  ],
+  "renderers": 3,
+  "audio": 1
+}

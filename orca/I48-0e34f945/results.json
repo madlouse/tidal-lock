@@ -1,0 +1,128 @@
+{
+  "unit": 311,
+  "e2e": 58,
+  "recovery": 7,
+  "files": 62,
+  "issue": 48,
+  "tag": "48v2",
+  "head": "0e34f945e08eb279ee7111e0e3431e0237cee164",
+  "tree": "99462e62b04a5af8fd887520c7dfc1e3a67eae09",
+  "base": "98230797f72a0320bd2c622410c77a2fc239c540",
+  "steps": 19,
+  "commands": 11,
+  "hold": 9502,
+  "freeze": [
+    21,
+    21
+  ],
+  "quick": [
+    728,
+    1209,
+    759,
+    900,
+    739,
+    851,
+    794,
+    1059,
+    782,
+    902,
+    799,
+    920,
+    742,
+    935
+  ],
+  "slow": [
+    8361,
+    8382,
+    8365,
+    8306,
+    8356,
+    8331
+  ],
+  "workerRestart": 817,
+  "cancel": [
+    52,
+    64,
+    45,
+    63,
+    31,
+    63,
+    31,
+    63,
+    32,
+    63,
+    48,
+    63
+  ],
+  "timeout": [
+    25315,
+    25213
+  ],
+  "workerControl": 979,
+  "workerRetries": [
+    817,
+    816
+  ],
+  "total": 92,
+  "peakExtra": 48,
+  "cuts": [
+    754,
+    753,
+    755,
+    758,
+    755
+  ],
+  "entries": 72,
+  "listeners": 43,
+  "shots": 54,
+  "hz": 60.089,
+  "p95": 18.2,
+  "maxGap": 51.4,
+  "ack": 19,
+  "drawn": 35.3,
+  "maxSwap": 18.5,
+  "bursts": {
+    "cold": {
+      "issued": 6,
+      "before": 6,
+      "ms": 1894,
+      "extra": 0
+    },
+    "once": {
+      "issued": 12,
+      "before": 12,
+      "ms": 2378,
+      "extra": 484
+    },
+    "fast": {
+      "issued": 23,
+      "before": 78,
+      "ms": 2392,
+      "extra": 498
+    },
+    "short": {
+      "issued": 17,
+      "before": 42,
+      "ms": 2350,
+      "extra": 456
+    },
+    "slow": {
+      "issued": 15,
+      "before": 30,
+      "ms": 2985,
+      "extra": 496
+    },
+    "away": {
+      "issued": 13,
+      "before": 18,
+      "ms": 1674,
+      "extra": -220
+    },
+    "slowcold": {
+      "issued": 6,
+      "before": null,
+      "ms": 2489,
+      "extra": 0
+    }
+  }
+}

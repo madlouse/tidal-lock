@@ -1,0 +1,2 @@
+﻿profile,trial,file,start,stop,gap_ms,prev,since_ms,following,ahead_ms,skew_ms,independent_max_ms,long_frames
+fixColdA,1,auto-0.json,16138.1,16189.5,51.4,aim,833.3,fire,215.4,0.8,32.7,16138.6/51.5

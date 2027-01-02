@@ -1,0 +1,8 @@
+not ok 16 - a quick equipment cancellation limits only this page’s next cold retry
+6 !== 4
+not ok 17 - a second cancellation cannot release queued models or leave a live timer
+6 !== 4
+not ok 19 - an equipment failure rejects immediately and the next batch can start clean
+6 !== 4
+# pass 16
+# fail 3

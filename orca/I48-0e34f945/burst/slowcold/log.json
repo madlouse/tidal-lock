@@ -1,0 +1,843 @@
+{
+  "tag": "slowcold",
+  "start": {
+    "utc": "2027-01-02T13:21:31.177Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "f660970ab9f645bb84f33491e95a1cef5a6fa646355204d0d140e572a72022cf",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 407,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 407,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 414,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 414,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 416,
+      "path": "/assets/index-DGAOSoNW.js",
+      "key": "/assets/index-DGAOSoNW.js",
+      "n": 1,
+      "retry": false,
+      "at": 416,
+      "status": 200,
+      "bytes": 59876
+    },
+    {
+      "t": 417,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 417,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 417,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 417,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 418,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 418,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 446,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 2,
+      "retry": false,
+      "at": 446,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 649,
+      "path": "/assets/game-ChisVHxF.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 649,
+      "status": 200,
+      "bytes": 5333
+    },
+    {
+      "t": 650,
+      "path": "/assets/hud-U9HAM7e3.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 650,
+      "status": 200,
+      "bytes": 440217
+    },
+    {
+      "t": 652,
+      "path": "/assets/models-DyjZOffH.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 652,
+      "status": 200,
+      "bytes": 17201
+    },
+    {
+      "t": 690,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 690,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 700,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 3,
+      "retry": false,
+      "at": 700,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 707,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "delay": 1500,
+      "at": 2207,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 707,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "delay": 1500,
+      "at": 2208,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 707,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 1500,
+      "at": 2210,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 707,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 1500,
+      "at": 2211,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 709,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 1500,
+      "at": 2212,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 709,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "delay": 1500,
+      "at": 2212,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 2227,
+      "path": "/assets/render-DVwRMu3X.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 2227,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 2228,
+      "path": "/assets/effects-C1sNJDbw.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 2228,
+      "status": 200,
+      "bytes": 503875
+    },
+    {
+      "t": 2229,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 2229,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 2230,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 2230,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 2230,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 2230,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 2231,
+      "path": "/assets/camera-BT_7YrRM.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 2231,
+      "status": 200,
+      "bytes": 115526
+    },
+    {
+      "t": 2231,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 2231,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 2243,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "at": 2243,
+      "status": 200,
+      "bytes": 137252
+    },
+    {
+      "t": 3092,
+      "path": "/mooring.webp",
+      "key": "/mooring.webp",
+      "n": 1,
+      "retry": false,
+      "at": 3092,
+      "status": 200,
+      "bytes": 133376
+    }
+  ],
+  "checks": [
+    {
+      "label": "match",
+      "t": 2976,
+      "ms": 2493,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 3157,
+      "ms": 2674,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 236.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "net": [
+    {
+      "path": "/assets/game-ChisVHxF.js",
+      "start": 655,
+      "ts": 2589165.514795,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 674,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 674,
+      "size": 5521
+    },
+    {
+      "path": "/assets/hud-U9HAM7e3.js",
+      "start": 656,
+      "ts": 2589165.515061,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 675,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 2,
+      "proxyEnd": -1,
+      "end": 675,
+      "size": 440407
+    },
+    {
+      "path": "/assets/models-DyjZOffH.js",
+      "start": 656,
+      "ts": 2589165.515096,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 675,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 3,
+      "proxyEnd": -1,
+      "end": 675,
+      "size": 17390
+    },
+    {
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "start": 700,
+      "ts": 2589165.555878,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 703,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 705,
+      "size": 241076
+    },
+    {
+      "path": "/mark.svg",
+      "start": 700,
+      "ts": 2589165.565684,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 705,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 705,
+      "size": 397
+    },
+    {
+      "path": "/assets/field-VzjH4BKn.glb",
+      "start": 707,
+      "ts": 2589165.572575,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2213,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1502,
+      "proxyEnd": -1,
+      "end": 2213,
+      "size": 253617
+    },
+    {
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "start": 708,
+      "ts": 2589165.572644,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2213,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1502,
+      "proxyEnd": -1,
+      "end": 2215,
+      "size": 962853
+    },
+    {
+      "path": "/assets/far-BfnqKLln.glb",
+      "start": 708,
+      "ts": 2589165.572674,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2213,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1503,
+      "proxyEnd": -1,
+      "end": 2216,
+      "size": 93912
+    },
+    {
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "start": 708,
+      "ts": 2589165.572701,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2216,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1504,
+      "proxyEnd": -1,
+      "end": 2222,
+      "size": 837113
+    },
+    {
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "start": 708,
+      "ts": 2589165.572725,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2216,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1505,
+      "proxyEnd": -1,
+      "end": 2231,
+      "size": 324305
+    },
+    {
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "start": 708,
+      "ts": 2589165.572751,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2220,
+      "reuse": false,
+      "connectStart": 0,
+      "connectEnd": 0,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1506,
+      "proxyEnd": -1,
+      "end": 2231,
+      "size": 83272
+    },
+    {
+      "path": "/assets/render-DVwRMu3X.js",
+      "start": 2233,
+      "ts": 2589167.091624,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2233,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 2,
+      "proxyEnd": -1,
+      "end": 2233,
+      "size": 2589
+    },
+    {
+      "path": "/assets/effects-C1sNJDbw.js",
+      "start": 2233,
+      "ts": 2589167.091786,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2236,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 3,
+      "proxyEnd": -1,
+      "end": 2237,
+      "size": 504065
+    },
+    {
+      "path": "/assets/three.core-CWszy6yG.js",
+      "start": 2233,
+      "ts": 2589167.091863,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2235,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 4,
+      "proxyEnd": -1,
+      "end": 2235,
+      "size": 227712
+    },
+    {
+      "path": "/assets/signal-ClS97jfI.js",
+      "start": 2233,
+      "ts": 2589167.091943,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2233,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 4,
+      "proxyEnd": -1,
+      "end": 2233,
+      "size": 3408
+    },
+    {
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "start": 2233,
+      "ts": 2589167.092,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2233,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 4,
+      "proxyEnd": -1,
+      "end": 2233,
+      "size": 407
+    },
+    {
+      "path": "/assets/camera-BT_7YrRM.js",
+      "start": 2233,
+      "ts": 2589167.092062,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2233,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 4,
+      "proxyEnd": -1,
+      "end": 2233,
+      "size": 115716
+    },
+    {
+      "path": "/assets/read--OwH-OvC.js",
+      "start": 2233,
+      "ts": 2589167.092149,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2233,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 1,
+      "receiveHeadersEnd": 4,
+      "proxyEnd": -1,
+      "end": 2233,
+      "size": 67548
+    },
+    {
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "start": 2248,
+      "ts": 2589167.109061,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 2303,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 2303,
+      "size": 137430
+    },
+    {
+      "path": "/mooring.webp",
+      "start": 3093,
+      "ts": 2589167.957755,
+      "cache": false,
+      "protocol": "http/1.1",
+      "status": 200,
+      "headers": 3102,
+      "reuse": true,
+      "connectStart": -1,
+      "connectEnd": -1,
+      "sendStart": 0,
+      "receiveHeadersEnd": 1,
+      "proxyEnd": -1,
+      "end": 3102,
+      "size": 133554
+    }
+  ],
+  "stages": [
+    [
+      477,
+      "home"
+    ],
+    [
+      653,
+      "加载行动程序"
+    ],
+    [
+      699,
+      "检查图形环境"
+    ],
+    [
+      706,
+      "下载装备模型 · 还剩 6 项"
+    ],
+    [
+      2211,
+      "下载装备模型 · 还剩 5 项"
+    ],
+    [
+      2216,
+      "下载装备模型 · 还剩 4 项"
+    ],
+    [
+      2221,
+      "下载装备模型 · 还剩 3 项"
+    ],
+    [
+      2224,
+      "下载装备模型 · 还剩 2 项"
+    ],
+    [
+      2224,
+      "下载装备模型 · 还剩 1 项"
+    ],
+    [
+      2226,
+      "加载场景程序"
+    ],
+    [
+      2244,
+      "解析装备模型与天光"
+    ],
+    [
+      2862,
+      "配置角色与光照"
+    ],
+    [
+      2939,
+      "等待画面就绪"
+    ]
+  ],
+  "tries": 0,
+  "lag": 1500,
+  "patience": 0,
+  "rest": 0,
+  "runs": [],
+  "detached": {
+    "total": 0,
+    "groups": {}
+  },
+  "click": 483,
+  "workers": 1,
+  "workerEnds": 1,
+  "enterMs": 2489,
+  "final": {
+    "documents": 2,
+    "nodes": 274,
+    "jsEventListeners": 60,
+    "usedSize": 9455628,
+    "backing": 7804481
+  },
+  "last": {
+    "total": 0,
+    "groups": {}
+  },
+  "totals": {
+    "issued": 6,
+    "completed": 6,
+    "aborted": 0,
+    "oldAfterCancel": 0
+  },
+  "actions": [
+    {
+      "at": 116,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 2557,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2615,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 2649,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 2681,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 2696,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2714,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 2729,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 2747,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 2773,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 2773,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 2779,
+      "name": "close",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T13:21:35.966Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

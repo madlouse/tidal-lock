@@ -1,0 +1,7 @@
+{
+  "firstFailure": "ENOENT Tidal-Lock-test.html",
+  "build": "node scripts/field-probe.mjs <solo directory>",
+  "soloSHA256": "caf770c1ca47e289b9057847ee80bdbd4eefb2a6fcdd3b9eab6b2b16754d252f",
+  "testSHA256": "d5bbcb7e5e401e4fe16d6db49e669d78f31d562645a0ae9d3b189ceda6739562",
+  "verified": true
+}

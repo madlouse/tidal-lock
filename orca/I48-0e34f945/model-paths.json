@@ -1,0 +1,147 @@
+{
+  "node": "v22.23.1",
+  "hashes": {
+    "rig": "a81db7c5665924cc5f2e61f606d4f1fc0c65f818adad037606953da2219a600d",
+    "field": "d04251888cd070ece6be8b27033d1b7f8911d5f7f8b677a51bc4ad56d0906a2e",
+    "far": "06a5e014a08b7bb6b4b87777240b043321be5c2261b09f01c18572baa03cfa5d",
+    "arms": "fe323a809f2fff081ba4ed67b800ee78badd68b3cabd7fff8f9f07941a9fb938",
+    "armsField": "5114974ab8d036cc5bdd845ea46d4619a857ab006c03d1e0e3d02810ba812992",
+    "armsFar": "4f798966939b90738b5793af6d8bddb98829654d268bd8bf4ca6955c623bd901"
+  },
+  "steps": [
+    {
+      "mode": "high",
+      "state": "cancelled",
+      "requests": [
+        "field",
+        "rig",
+        "far",
+        "arms",
+        "armsField",
+        "armsFar"
+      ],
+      "progress": [
+        6
+      ]
+    },
+    {
+      "mode": "low",
+      "state": "complete",
+      "requests": [
+        "field",
+        "far",
+        "armsField",
+        "armsFar"
+      ],
+      "progress": [
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "high",
+      "state": "cancelled",
+      "requests": [
+        "rig",
+        "arms"
+      ],
+      "progress": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "high",
+      "state": "complete",
+      "requests": [
+        "arms"
+      ],
+      "progress": [
+        1
+      ]
+    },
+    {
+      "mode": "high",
+      "state": "complete",
+      "requests": [],
+      "progress": []
+    },
+    {
+      "mode": "low",
+      "state": "complete",
+      "requests": [],
+      "progress": []
+    },
+    {
+      "mode": "high",
+      "state": "cancelled",
+      "requests": [
+        "field",
+        "rig",
+        "far",
+        "arms",
+        "armsField",
+        "armsFar"
+      ],
+      "progress": [
+        6,
+        5,
+        4
+      ]
+    },
+    {
+      "mode": "high",
+      "state": "complete",
+      "requests": [
+        "rig",
+        "arms",
+        "armsField",
+        "armsFar"
+      ],
+      "progress": [
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "high",
+      "state": "invalid",
+      "requests": [
+        "field",
+        "rig",
+        "far",
+        "arms",
+        "armsField",
+        "armsFar"
+      ],
+      "progress": [
+        6
+      ]
+    },
+    {
+      "mode": "high",
+      "state": "complete",
+      "requests": [
+        "field",
+        "rig",
+        "far",
+        "arms",
+        "armsField",
+        "armsFar"
+      ],
+      "progress": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,10 @@
+﻿profile,trial,file,preset,applied,buffer,entry_ms,active_ms,intervals,hz,p95_ms,max_ms,gt25,gt50,gt100,first_ack_ms,first_drawn_ms,ack_peak_ms,drawn_peak_ms
+fixColdA,1,auto-0.json,auto,high,1600x900,634.8,18305.6,1098,59.982,17.9,51.4,2,1,0,18,30.5,18,30.5
+fixColdA,2,auto-1.json,auto,high,1600x900,579.5,18304.8,1100,60.094,18.4,20.1,0,0,0,16.8,25.1,16.9,26.1
+fixColdA,3,auto-2.json,auto,high,1600x900,559.3,18310.8,1101,60.128,18.6,20,0,0,0,16.4,25.2,17.7,26.5
+fixColdA,4,high-3.json,high,high,1920x1080,535.5,18303.5,1100,60.098,18,20.6,0,0,0,16.6,26,17.3,28.1
+fixColdA,5,high-4.json,high,high,1920x1080,517,18304.7,1100,60.094,17.9,19.7,0,0,0,17.8,27.7,17.8,28.5
+fixColdA,6,high-5.json,high,high,1920x1080,566.1,18307.7,1100,60.084,18.4,21.3,0,0,0,16.8,26.2,19,35.3
+fixColdA,7,low-6.json,low,low,640x360,424.7,18310.9,1101,60.128,18.6,19.9,0,0,0,16.8,21.9,18.4,24.6
+fixColdA,8,low-7.json,low,low,640x360,389.3,18303,1100,60.099,17.8,18.4,0,0,0,16.1,21.1,16.6,21.4
+fixColdA,9,low-8.json,low,low,640x360,402,18305.6,1100,60.091,17.8,18.6,0,0,0,17.1,21.8,18.4,23.6

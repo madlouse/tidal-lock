@@ -1,0 +1,19 @@
+{
+  "start": {
+    "utc": "2027-01-02T13:29:04.015Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "errors": [],
+  "sha": "7f39a2476263faae5e551c1cdf034a843c2c0240909bc7944539b1c0b71be815",
+  "active": 18308.7,
+  "shots": 6,
+  "passed": true,
+  "finish": {
+    "utc": "2027-01-02T13:29:23.816Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

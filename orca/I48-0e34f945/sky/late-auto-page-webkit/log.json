@@ -1,0 +1,704 @@
+{
+  "tag": "late-auto-page-webkit",
+  "start": {
+    "utc": "2027-01-02T13:37:10.522Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "f660970ab9f645bb84f33491e95a1cef5a6fa646355204d0d140e572a72022cf",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "webkit",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 619,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 619,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 651,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 651,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 652,
+      "path": "/assets/index-DGAOSoNW.js",
+      "key": "/assets/index-DGAOSoNW.js",
+      "n": 1,
+      "retry": false,
+      "at": 652,
+      "status": 200,
+      "bytes": 59876
+    },
+    {
+      "t": 653,
+      "path": "/manifest.webmanifest",
+      "key": "/manifest.webmanifest",
+      "n": 1,
+      "retry": false,
+      "at": 653,
+      "status": 200,
+      "bytes": 270
+    },
+    {
+      "t": 653,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 653,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 655,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 655,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 656,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 656,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 778,
+      "path": "/assets/game-ChisVHxF.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 778,
+      "status": 200,
+      "bytes": 5333
+    },
+    {
+      "t": 778,
+      "path": "/assets/hud-U9HAM7e3.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 778,
+      "status": 200,
+      "bytes": 440217
+    },
+    {
+      "t": 779,
+      "path": "/assets/models-DyjZOffH.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 779,
+      "status": 200,
+      "bytes": 17201
+    },
+    {
+      "t": 815,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 815,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 857,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "at": 857,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 857,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "at": 857,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 858,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "at": 858,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 861,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "at": 861,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 862,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "at": 862,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 862,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "at": 862,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 867,
+      "path": "/assets/render-DVwRMu3X.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 867,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 868,
+      "path": "/assets/effects-C1sNJDbw.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 868,
+      "status": 200,
+      "bytes": 503875
+    },
+    {
+      "t": 868,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 868,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 869,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 869,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 869,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 869,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 869,
+      "path": "/assets/camera-BT_7YrRM.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 869,
+      "status": 200,
+      "bytes": 115526
+    },
+    {
+      "t": 870,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 870,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 873,
+      "path": "/assets/index-DGAOSoNW.js",
+      "key": "/assets/index-DGAOSoNW.js",
+      "n": 2,
+      "retry": false,
+      "at": 873,
+      "status": 200,
+      "bytes": 59876
+    },
+    {
+      "t": 891,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "delay": 13000,
+      "aborted": 1649,
+      "at": 13892,
+      "status": 200,
+      "bytes": 137252
+    },
+    {
+      "t": 2486,
+      "path": "/mooring.webp",
+      "key": "/mooring.webp",
+      "n": 1,
+      "retry": false,
+      "at": 2486,
+      "status": 200,
+      "bytes": 133376
+    },
+    {
+      "t": 2561,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 2,
+      "retry": false,
+      "at": 2561,
+      "status": 200,
+      "bytes": 137252
+    }
+  ],
+  "checks": [
+    {
+      "label": "raid-1",
+      "t": 2300,
+      "ms": 1574,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "returned-1",
+      "t": 2519,
+      "ms": 1793,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "raid-2",
+      "t": 3232,
+      "ms": 713,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "returned-2",
+      "t": 3403,
+      "ms": 884,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "raid-3",
+      "t": 4062,
+      "ms": 658,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "returned-3",
+      "t": 4234,
+      "ms": 830,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "after-late",
+      "t": 14394,
+      "ms": 10990,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "The resource [base]/assets/index-DGAOSoNW.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't p"
+  ],
+  "passed": true,
+  "chrome": "27.2",
+  "raids": [
+    {
+      "round": 1,
+      "ms": 1573,
+      "quality": "high",
+      "thread": "page",
+      "bank": 1,
+      "active": {
+        "entries": [],
+        "closes": [],
+        "uploads": [],
+        "requests": [
+          {
+            "start": 274,
+            "abort": 1030,
+            "failed": 1030,
+            "reason": "AbortError"
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      },
+      "disposed": {
+        "entries": [],
+        "closes": [],
+        "uploads": [],
+        "requests": [
+          {
+            "start": 274,
+            "abort": 1030,
+            "failed": 1030,
+            "reason": "AbortError"
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      }
+    },
+    {
+      "round": 2,
+      "ms": 712,
+      "quality": "high",
+      "thread": "page",
+      "bank": 2,
+      "active": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2031,
+            "end": 2052
+          }
+        ],
+        "closes": [],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2377
+          }
+        ],
+        "requests": [
+          {
+            "start": 274,
+            "abort": 1030,
+            "failed": 1030,
+            "reason": "AbortError"
+          },
+          {
+            "start": 1945,
+            "headers": 2031,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      },
+      "disposed": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2031,
+            "end": 2052
+          }
+        ],
+        "closes": [
+          {
+            "id": 1,
+            "t": 2750
+          }
+        ],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2377
+          }
+        ],
+        "requests": [
+          {
+            "start": 274,
+            "abort": 1030,
+            "failed": 1030,
+            "reason": "AbortError"
+          },
+          {
+            "start": 1945,
+            "headers": 2031,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      }
+    },
+    {
+      "round": 3,
+      "ms": 657,
+      "quality": "high",
+      "thread": "page",
+      "bank": 2,
+      "active": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2031,
+            "end": 2052
+          },
+          {
+            "index": 2,
+            "begin": 2827,
+            "end": 2923
+          }
+        ],
+        "closes": [
+          {
+            "id": 1,
+            "t": 2750
+          }
+        ],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2377
+          },
+          {
+            "id": 2,
+            "t": 3217
+          }
+        ],
+        "requests": [
+          {
+            "start": 274,
+            "abort": 1030,
+            "failed": 1030,
+            "reason": "AbortError"
+          },
+          {
+            "start": 1945,
+            "headers": 2031,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      },
+      "disposed": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2031,
+            "end": 2052
+          },
+          {
+            "index": 2,
+            "begin": 2827,
+            "end": 2923
+          }
+        ],
+        "closes": [
+          {
+            "id": 1,
+            "t": 2750
+          },
+          {
+            "id": 2,
+            "t": 3583
+          }
+        ],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2377
+          },
+          {
+            "id": 2,
+            "t": 3217
+          }
+        ],
+        "requests": [
+          {
+            "start": 274,
+            "abort": 1030,
+            "failed": 1030,
+            "reason": "AbortError"
+          },
+          {
+            "start": 1945,
+            "headers": 2031,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      }
+    }
+  ],
+  "click": 3404,
+  "workers": 1,
+  "workerEnds": 1,
+  "final": {
+    "entries": [
+      {
+        "index": 1,
+        "begin": 2031,
+        "end": 2052
+      },
+      {
+        "index": 2,
+        "begin": 2827,
+        "end": 2923
+      }
+    ],
+    "closes": [
+      {
+        "id": 1,
+        "t": 2750
+      },
+      {
+        "id": 2,
+        "t": 3583
+      }
+    ],
+    "uploads": [
+      {
+        "id": 1,
+        "t": 2377
+      },
+      {
+        "id": 2,
+        "t": 3217
+      }
+    ],
+    "requests": [
+      {
+        "start": 274,
+        "abort": 1030,
+        "failed": 1030,
+        "reason": "AbortError"
+      },
+      {
+        "start": 1945,
+        "headers": 2031,
+        "status": 200
+      }
+    ],
+    "bytes": 137252,
+    "slow": false
+  },
+  "finish": {
+    "utc": "2027-01-02T13:37:24.968Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}
