@@ -1,0 +1,6 @@
+  ✓  1 tests/recovery.spec.js:5:1 › J5 · 模型下载损坏后在同一标签页重试，不留旧画布或失败战绩 (1.8s)
+  ✓  2 tests/recovery.spec.js:54:3 › 单人进场 · 取消等待中的行动程序后可立即重进 (1.5s)
+  ✓  3 tests/recovery.spec.js:54:3 › 单人进场 · 取消等待中的装备下载后可立即重进 (1.6s)
+  ✓  4 tests/recovery.spec.js:102:1 › 可选天光响应一直未到时继续行动，下局重新下载，此后复用 (3.5s)
+  ✓  5 tests/recovery.spec.js:129:1 › 渲染线程脚本未到时取消，重进避开未完成的下载，后续沿用可用地址 (2.3s)
+  5 passed (11.2s)

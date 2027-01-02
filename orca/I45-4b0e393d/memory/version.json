@@ -1,0 +1,12 @@
+{
+  "time": "2027-01-02T12:03:22.373Z",
+  "sha": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "url": "http://127.0.0.1:46145/",
+  "inspect": "nodes",
+  "headless": true,
+  "version": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "webgl": "enabled",
+  "mode": "plan",
+  "n": 72
+}

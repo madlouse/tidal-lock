@@ -1,0 +1,129 @@
+{
+  "repo": "madlouse/tidal-lock",
+  "issue_id": "I45",
+  "head_sha": "4b0e393d70337a032483927f5716fd944ef615e9",
+  "branch": "orca/I45",
+  "passed": true,
+  "verified_at": "2027-01-02T12:09:36.845428+00:00",
+  "changed_files": [
+    "artwork/rig/SHA256SUMS",
+    "src/display.js",
+    "src/render-worker.js",
+    "src/render.js",
+    "src/weather.js",
+    "tests/loading.test.js",
+    "tests/recovery.spec.js"
+  ],
+  "scope_expanded": false,
+  "tree": "5be6077630ae13f50b59609a302e8a0940697fda",
+  "parent": "c0007264805f967ff74e8cf897a3298818968460",
+  "briefSHA": "98cd348a220bc3eaf76fc18ddb944ad710bba3186d8e3d50cb01cb81c22529a2",
+  "receiptSHA": "26d7937d2920ee66f25246a2c3c46d9e5661d1a524b6ef1c0ff234a5f1f40924",
+  "checks": [
+    {
+      "kind": "git_clean",
+      "target": "git status --porcelain",
+      "exit_code": 0
+    },
+    {
+      "kind": "diff_nonempty",
+      "target": "origin/main..HEAD",
+      "exit_code": 0
+    },
+    {
+      "kind": "allowed_paths",
+      "target": "artwork/rig/SHA256SUMS,src/display.js,src/loading.js,src/render-worker.js,src/render.js,src/weather.js,tests/loading.test.js,tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "forbidden_paths",
+      "target": ".github/**,.gitlab-ci.yml,hooks/**,.githooks/**,api/**,server/**,package*.json,.env*,vercel.json,src/sim.js,src/controls.js,src/quality.js,public/**,scripts/**,playwright.config.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "src/weather.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "required_file",
+      "target": "tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/display.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/loading.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/render-worker.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/render.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check src/weather.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/loading.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --check tests/recovery.spec.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node --test tests/loading.test.js tests/quality.test.js tests/rooms.test.js",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-reticle.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/check-kit.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "node scripts/checksums.mjs",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "shasum -a 256 -c artwork/rig/SHA256SUMS",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm test",
+      "exit_code": 0
+    },
+    {
+      "kind": "command",
+      "target": "npm run build",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "at": {
+    "utc": "2027-01-02T11:47:14.264Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "browser": "159.0.8154.113",
+  "html": "aa3fc123b7d1b0d8dfbb37079d4207e2decad8e62cd8c538cbac36db37cc5847",
+  "urls": [],
+  "errors": [],
+  "workers": 4,
+  "ends": 4,
+  "raids": [
+    {
+      "ms": 1536,
+      "focused": true,
+      "worlds": 1,
+      "thread": "worker",
+      "health": "100"
+    },
+    {
+      "ms": 822,
+      "focused": true,
+      "worlds": 1,
+      "thread": "worker",
+      "health": "100"
+    },
+    {
+      "ms": 912,
+      "focused": true,
+      "worlds": 1,
+      "thread": "worker",
+      "health": "100"
+    }
+  ],
+  "passed": false
+}

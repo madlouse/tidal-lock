@@ -1,0 +1,40 @@
+{
+  "version": "159.0.8154.113",
+  "gateMs": 35000,
+  "outcomes": [
+    {
+      "retry": false,
+      "ms": 20029,
+      "firstPending": true,
+      "timeline": [
+        {
+          "url": "/w.js",
+          "t": 45,
+          "at": 20400
+        },
+        {
+          "url": "/w.js",
+          "t": 20386,
+          "at": 20386
+        }
+      ]
+    },
+    {
+      "retry": true,
+      "ms": 5,
+      "firstPending": true,
+      "timeline": [
+        {
+          "url": "/w.js",
+          "t": 39,
+          "at": 367
+        },
+        {
+          "url": "/w.js?retry",
+          "t": 364,
+          "at": 364
+        }
+      ]
+    }
+  ]
+}

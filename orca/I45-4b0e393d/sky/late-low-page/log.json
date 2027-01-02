@@ -1,0 +1,683 @@
+{
+  "tag": "late-low-page",
+  "start": {
+    "utc": "2027-01-02T12:00:43.293Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "chrome",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 376,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 376,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 381,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 381,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 384,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 384,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 384,
+      "path": "/assets/index-Ci2D4Wdy.js",
+      "key": "/assets/index-Ci2D4Wdy.js",
+      "n": 1,
+      "retry": false,
+      "at": 384,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 385,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 385,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 385,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 385,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 411,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 2,
+      "retry": false,
+      "at": 411,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 627,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 3,
+      "retry": false,
+      "at": 627,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 747,
+      "path": "/assets/game-B3bYwAsn.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 747,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 748,
+      "path": "/assets/hud-TrYhifkL.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 748,
+      "status": 200,
+      "bytes": 440209
+    },
+    {
+      "t": 748,
+      "path": "/assets/models-D4KH0s0g.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 748,
+      "status": 200,
+      "bytes": 17158
+    },
+    {
+      "t": 777,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 777,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 798,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "at": 798,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 799,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "at": 799,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 799,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "at": 799,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 799,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "at": 799,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 800,
+      "path": "/assets/render-BkSVyaj7.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 800,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 801,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 801,
+      "status": 200,
+      "bytes": 503873
+    },
+    {
+      "t": 801,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 801,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 801,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 801,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 802,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 802,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 803,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 803,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 803,
+      "path": "/assets/camera-psvo56tm.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 803,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 813,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "delay": 13000,
+      "aborted": 1567,
+      "at": 13814,
+      "status": 200,
+      "bytes": 137252
+    },
+    {
+      "t": 2318,
+      "path": "/mooring.webp",
+      "key": "/mooring.webp",
+      "n": 1,
+      "retry": false,
+      "at": 2318,
+      "status": 200,
+      "bytes": 133376
+    },
+    {
+      "t": 2399,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 2,
+      "retry": false,
+      "at": 2399,
+      "status": 200,
+      "bytes": 137252
+    }
+  ],
+  "checks": [
+    {
+      "label": "raid-1",
+      "t": 2090,
+      "ms": 1371,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "low",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "returned-1",
+      "t": 2347,
+      "ms": 1628,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "raid-2",
+      "t": 2777,
+      "ms": 430,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "low",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "returned-2",
+      "t": 3067,
+      "ms": 720,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "raid-3",
+      "t": 3495,
+      "ms": 425,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "low",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "returned-3",
+      "t": 3780,
+      "ms": 710,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "after-late",
+      "t": 14316,
+      "ms": 11246,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "buttons": [],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "raids": [
+    {
+      "round": 1,
+      "ms": 1370,
+      "quality": "low",
+      "thread": "page",
+      "bank": 1,
+      "active": {
+        "entries": [],
+        "closes": [],
+        "uploads": [],
+        "requests": [
+          {
+            "start": 438,
+            "abort": 1190,
+            "failed": 1190,
+            "reason": "AbortError"
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      },
+      "disposed": {
+        "entries": [],
+        "closes": [],
+        "uploads": [],
+        "requests": [
+          {
+            "start": 438,
+            "abort": 1190,
+            "failed": 1190,
+            "reason": "AbortError"
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      }
+    },
+    {
+      "round": 2,
+      "ms": 430,
+      "quality": "low",
+      "thread": "page",
+      "bank": 2,
+      "active": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2041,
+            "end": 2057
+          }
+        ],
+        "closes": [],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2221
+          }
+        ],
+        "requests": [
+          {
+            "start": 438,
+            "abort": 1190,
+            "failed": 1190,
+            "reason": "AbortError"
+          },
+          {
+            "start": 2024,
+            "headers": 2041,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      },
+      "disposed": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2041,
+            "end": 2057
+          }
+        ],
+        "closes": [
+          {
+            "id": 1,
+            "t": 2656
+          }
+        ],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2221
+          }
+        ],
+        "requests": [
+          {
+            "start": 438,
+            "abort": 1190,
+            "failed": 1190,
+            "reason": "AbortError"
+          },
+          {
+            "start": 2024,
+            "headers": 2041,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      }
+    },
+    {
+      "round": 3,
+      "ms": 422,
+      "quality": "low",
+      "thread": "page",
+      "bank": 2,
+      "active": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2041,
+            "end": 2057
+          },
+          {
+            "index": 2,
+            "begin": 2742,
+            "end": 2774
+          }
+        ],
+        "closes": [
+          {
+            "id": 1,
+            "t": 2656
+          }
+        ],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2221
+          },
+          {
+            "id": 2,
+            "t": 2937
+          }
+        ],
+        "requests": [
+          {
+            "start": 438,
+            "abort": 1190,
+            "failed": 1190,
+            "reason": "AbortError"
+          },
+          {
+            "start": 2024,
+            "headers": 2041,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      },
+      "disposed": {
+        "entries": [
+          {
+            "index": 1,
+            "begin": 2041,
+            "end": 2057
+          },
+          {
+            "index": 2,
+            "begin": 2742,
+            "end": 2774
+          }
+        ],
+        "closes": [
+          {
+            "id": 1,
+            "t": 2656
+          },
+          {
+            "id": 2,
+            "t": 3371
+          }
+        ],
+        "uploads": [
+          {
+            "id": 1,
+            "t": 2221
+          },
+          {
+            "id": 2,
+            "t": 2937
+          }
+        ],
+        "requests": [
+          {
+            "start": 438,
+            "abort": 1190,
+            "failed": 1190,
+            "reason": "AbortError"
+          },
+          {
+            "start": 2024,
+            "headers": 2041,
+            "status": 200
+          }
+        ],
+        "bytes": 137252,
+        "slow": false
+      }
+    }
+  ],
+  "click": 3070,
+  "workers": 1,
+  "workerEnds": 1,
+  "final": {
+    "entries": [
+      {
+        "index": 1,
+        "begin": 2041,
+        "end": 2057
+      },
+      {
+        "index": 2,
+        "begin": 2742,
+        "end": 2774
+      }
+    ],
+    "closes": [
+      {
+        "id": 1,
+        "t": 2656
+      },
+      {
+        "id": 2,
+        "t": 3371
+      }
+    ],
+    "uploads": [
+      {
+        "id": 1,
+        "t": 2221
+      },
+      {
+        "id": 2,
+        "t": 2937
+      }
+    ],
+    "requests": [
+      {
+        "start": 438,
+        "abort": 1190,
+        "failed": 1190,
+        "reason": "AbortError"
+      },
+      {
+        "start": 2024,
+        "headers": 2041,
+        "status": 200
+      }
+    ],
+    "bytes": 137252,
+    "slow": false
+  },
+  "finish": {
+    "utc": "2027-01-02T12:00:57.834Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

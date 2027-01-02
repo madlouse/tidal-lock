@@ -1,0 +1,379 @@
+{
+  "tag": "effect-webkit-2",
+  "start": {
+    "utc": "2027-01-02T12:00:24.329Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 1280,
+  "height": 720,
+  "touch": false,
+  "engine": "webkit",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 409,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 409,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 420,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 420,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 420,
+      "path": "/assets/index-Ci2D4Wdy.js",
+      "key": "/assets/index-Ci2D4Wdy.js",
+      "n": 1,
+      "retry": false,
+      "at": 420,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 421,
+      "path": "/manifest.webmanifest",
+      "key": "/manifest.webmanifest",
+      "n": 1,
+      "retry": false,
+      "at": 421,
+      "status": 200,
+      "bytes": 270
+    },
+    {
+      "t": 421,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 421,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 423,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 423,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 423,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 423,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 539,
+      "path": "/assets/game-B3bYwAsn.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 539,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 540,
+      "path": "/assets/hud-TrYhifkL.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 540,
+      "status": 200,
+      "bytes": 440209
+    },
+    {
+      "t": 542,
+      "path": "/assets/models-D4KH0s0g.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 542,
+      "status": 200,
+      "bytes": 17158
+    },
+    {
+      "t": 565,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 565,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 594,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "at": 594,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 595,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "at": 595,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 595,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "at": 595,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 598,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "at": 598,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 599,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "at": 599,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 599,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "at": 599,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 603,
+      "path": "/assets/render-BkSVyaj7.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 603,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 604,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "delay": 18000,
+      "aborted": 1794
+    },
+    {
+      "t": 604,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 604,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 605,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 605,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 605,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 605,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 606,
+      "path": "/assets/camera-psvo56tm.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 606,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 606,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 606,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 932,
+      "path": "/assets/render-Cygda_20.js",
+      "key": "render",
+      "n": 2,
+      "retry": false,
+      "at": 932,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 932,
+      "path": "/assets/index-Ci2D4Wdy.js",
+      "key": "/assets/index-Ci2D4Wdy.js",
+      "n": 2,
+      "retry": false,
+      "at": 932,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 934,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "key": "effect",
+      "n": 2,
+      "retry": true,
+      "at": 934,
+      "status": 200,
+      "bytes": 503873
+    },
+    {
+      "t": 935,
+      "path": "/assets/camera-psvo56tm.js",
+      "key": "camera",
+      "n": 2,
+      "retry": true,
+      "at": 935,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 949,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "at": 949,
+      "status": 200,
+      "bytes": 137252
+    }
+  ],
+  "checks": [
+    {
+      "label": "before",
+      "t": 851,
+      "ms": 377,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n加载场景程序\n\n1 / 6\n\n入场后按 F 锁定鼠标。靠近橙箱，按住 E 搜索。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "加载场景程序",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 820,
+          "y": 221.15625,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 432,
+          "x": 424,
+          "y": 443.828125,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "restart",
+      "t": 1754,
+      "ms": 865,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "27.2",
+  "click": 889,
+  "workers": 1,
+  "workerEnds": 1,
+  "finish": {
+    "utc": "2027-01-02T12:00:26.135Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

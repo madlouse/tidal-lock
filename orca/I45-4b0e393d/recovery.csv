@@ -1,0 +1,31 @@
+﻿group,case,version,locked,width,height,step,slowMs,timeoutMs,exitMs,restartMs,thread,lateWorlds,retrySharedBytes,warnings,errors
+safe,core-quick-desktop,159.0.8154.113,False,1280,720,加载场景程序,,,61,783,page,1,917503,0,0
+safe,field-bad-mini,159.0.8154.113,False,568,320,,,,,789,page,,0,1,0
+safe,field-error-touch,159.0.8154.113,False,640,360,,,,,777,page,,0,2,0
+safe,field-escape-touch,159.0.8154.113,False,640,360,下载装备模型 · 还剩 1 项,8322,,98,772,page,1,0,0,0
+safe,field-offline-desktop,159.0.8154.113,False,1280,720,,,,,915,page,,0,0,0
+safe,field-timeout-desktop,159.0.8154.113,False,1280,720,下载装备模型 · 还剩 1 项,8420,25349,,836,page,1,0,0,0
+safe,game-error-desktop,159.0.8154.113,False,1280,720,,,,,814,page,,1076769,2,0
+safe,game-escape-desktop,159.0.8154.113,False,1280,720,加载行动程序,8320,,27,795,page,1,0,0,0
+safe,game-timeout-desktop,159.0.8154.113,False,1280,720,加载行动程序,8303,25209,,782,page,1,0,0,0
+safe,hud-quick-desktop,159.0.8154.113,False,1280,720,加载行动程序,,,63,833,page,1,555738,0,0
+safe,render-retry-mini,159.0.8154.113,False,568,320,加载场景程序,8348,,,769,page,1,0,0,0
+safe,rig-escape-mini,159.0.8154.113,False,568,320,下载装备模型 · 还剩 1 项,8342,,98,779,page,1,0,0,0
+safe,worker-quick-desktop-worker,159.0.8154.113,False,1280,720,加载场景程序,,,66,815,worker,1,936545,0,0
+quick,camera-chrome,159.0.8154.113,False,1280,720,加载场景程序,,,,781,page,,115529,0,0
+quick,camera-webkit,27.2,False,1280,720,加载场景程序,,,,876,page,,115529,0,0
+quick,core-chrome,159.0.8154.113,False,1280,720,加载场景程序,,,,780,page,,917503,0,0
+quick,core-webkit,27.2,False,1280,720,加载场景程序,,,,936,page,,917503,0,0
+quick,effect-chrome,159.0.8154.113,False,1280,720,加载场景程序,,,,808,page,,619402,0,0
+quick,effect-webkit,27.2,False,1280,720,加载场景程序,,,,889,page,,619402,0,0
+quick,game-chrome,159.0.8154.113,False,1280,720,加载行动程序,,,,825,page,,0,0,0
+quick,game-webkit,27.2,False,1280,720,加载行动程序,,,,1715,page,,0,0,0
+quick,hud-chrome,159.0.8154.113,False,1280,720,加载行动程序,,,,831,page,,555738,0,0
+quick,hud-webkit,27.2,False,1280,720,加载行动程序,,,,1002,page,,555738,0,0
+quick,models-chrome,159.0.8154.113,False,1280,720,加载行动程序,,,,832,page,,1076769,0,0
+quick,models-webkit,27.2,False,1280,720,加载行动程序,,,,964,page,,1076769,0,0
+quick,render-chrome,159.0.8154.113,False,1280,720,加载场景程序,,,,791,page,,0,0,0
+quick,render-webkit,27.2,False,1280,720,加载场景程序,,,,961,page,,0,0,0
+serial,effect-webkit-1,27.2,False,1280,720,加载场景程序,,,,891,page,,619402,0,0
+serial,effect-webkit-2,27.2,False,1280,720,加载场景程序,,,,865,page,,619402,0,0
+serial,effect-webkit-3,27.2,False,1280,720,加载场景程序,,,,827,page,,619402,0,0

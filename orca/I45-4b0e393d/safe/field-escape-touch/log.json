@@ -1,0 +1,628 @@
+{
+  "tag": "field-escape-touch",
+  "start": {
+    "utc": "2027-01-02T11:56:31.125Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 640,
+  "height": 360,
+  "touch": true,
+  "engine": "chrome",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 522,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 522,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 528,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 528,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 531,
+      "path": "/assets/index-Ci2D4Wdy.js",
+      "key": "/assets/index-Ci2D4Wdy.js",
+      "n": 1,
+      "retry": false,
+      "at": 531,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 531,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 531,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 532,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 532,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 532,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 532,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 565,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 2,
+      "retry": false,
+      "at": 565,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 754,
+      "path": "/assets/game-B3bYwAsn.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 754,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 755,
+      "path": "/assets/hud-TrYhifkL.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 755,
+      "status": 200,
+      "bytes": 440209
+    },
+    {
+      "t": 755,
+      "path": "/assets/models-D4KH0s0g.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 755,
+      "status": 200,
+      "bytes": 17158
+    },
+    {
+      "t": 778,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 778,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 786,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 3,
+      "retry": false,
+      "at": 786,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 800,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "at": 800,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 801,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "delay": 35000,
+      "aborted": 8990,
+      "at": 35802,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 801,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "at": 801,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 802,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "at": 802,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 804,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "at": 804,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 805,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "at": 805,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 9115,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 2,
+      "retry": false,
+      "at": 9115,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 9116,
+      "path": "/assets/render-BkSVyaj7.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 9116,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 9117,
+      "path": "/assets/camera-psvo56tm.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 9117,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 9117,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 9117,
+      "status": 200,
+      "bytes": 503873
+    },
+    {
+      "t": 9117,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 9117,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 9118,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 9118,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 9119,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 9119,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 9119,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 9119,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 9127,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "at": 9127,
+      "status": 200,
+      "bytes": 137252
+    },
+    {
+      "t": 36388,
+      "path": "/mooring.webp",
+      "key": "/mooring.webp",
+      "n": 1,
+      "retry": false,
+      "at": 36388,
+      "status": 200,
+      "bytes": 133376
+    }
+  ],
+  "checks": [
+    {
+      "label": "preparing",
+      "t": 1049,
+      "ms": 462,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 1 项\n\n1 / 6\n\n靠近橙箱，长按搜索键。留意箱堆两侧的巡逻哨，带物资到对岸绿圈。\n\n返回大厅",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 1 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 508,
+          "y": 81.046875,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 448,
+          "x": 96,
+          "y": 227.9375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "slow",
+      "t": 8909,
+      "ms": 8322,
+      "visible": true,
+      "focus": true,
+      "dialog": "部署中\n\n下载装备模型 · 还剩 1 项\n\n1 / 6\n\n准备时间较长，可以继续等待或重试。\n\n返回大厅\n重试",
+      "open": true,
+      "scrollable": 0,
+      "stage": "下载装备模型 · 还剩 1 项",
+      "step": "1 / 6",
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 508,
+          "y": 81.046875,
+          "exposed": true
+        },
+        {
+          "id": "cancelDeploy",
+          "text": "返回大厅",
+          "height": 54,
+          "width": 219,
+          "x": 96,
+          "y": 227.9375,
+          "exposed": true
+        },
+        {
+          "id": "retryDeploy",
+          "text": "重试",
+          "height": 54,
+          "width": 217,
+          "x": 327,
+          "y": 227.9375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "empty",
+      "t": 9029,
+      "ms": 8442,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n0\n撤离率\n—\n累计击倒\n0\n\n还没有行动记录。完成第一局后，在这里查看带出价值和战斗表现。",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 511,
+          "y": 96.40625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "arrived",
+      "t": 9824,
+      "ms": 773,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "late",
+      "t": 36205,
+      "ms": 27154,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动暂停\n\n已暂停计时。携货在绿圈内停留 3 秒。点地图或按 G 找紫箱，开箱会报警。\n\n左侧摇杆推满冲刺，右侧滑动转向。拖动开火键跟枪，点弹量区换枪。\n\n按住开火\n点按瞄准\n换弹\n切换视角\n越肩换边\n长按搜索\n治疗\n背包\n自动 · 精细 / WebGL 2　640 × 360\n场景更新样本不足\n游戏声音\n继续行动\n放弃行动",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 44,
+          "width": 44,
+          "x": 561,
+          "y": 43.703125,
+          "exposed": true
+        },
+        {
+          "id": "resume",
+          "text": "继续行动",
+          "height": 44,
+          "width": 300.84375,
+          "x": 35,
+          "y": 268.296875,
+          "exposed": true
+        },
+        {
+          "id": "abandon",
+          "text": "放弃行动",
+          "height": 44,
+          "width": 257.140625,
+          "x": 347.84375,
+          "y": 268.296875,
+          "exposed": true
+        }
+      ],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 36492,
+      "ms": 27441,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 511,
+          "y": 63.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "click": 9051,
+  "click0": 587,
+  "workers": 1,
+  "workerEnds": 1,
+  "cancelMs": 98,
+  "arrivedMs": 772,
+  "actions": [
+    {
+      "at": 104,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 8453,
+      "name": "click",
+      "id": "cancelDeploy"
+    },
+    {
+      "at": 8468,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 8503,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 8530,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 8530,
+      "name": "cancel",
+      "id": "modal"
+    },
+    {
+      "at": 8535,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 8570,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 9269,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 9343,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 35750,
+      "name": "click",
+      "id": "resume"
+    },
+    {
+      "at": 35753,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 35767,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 35801,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 35851,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 35868,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 35917,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 35933,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 35966,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 35992,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 35992,
+      "name": "cancel",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T11:57:07.909Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

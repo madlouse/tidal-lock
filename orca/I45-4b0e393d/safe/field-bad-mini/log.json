@@ -1,0 +1,530 @@
+{
+  "tag": "field-bad-mini",
+  "start": {
+    "utc": "2027-01-02T11:59:40.101Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "index": "ca4f9fc53ad2ac852165a60e183c0c9f0d5666922f0960006f179ff53252cd10",
+  "width": 568,
+  "height": 320,
+  "touch": true,
+  "engine": "chrome",
+  "headless": true,
+  "live": false,
+  "worker": false,
+  "events": [
+    {
+      "t": 364,
+      "path": "/index.html",
+      "key": "/index.html",
+      "n": 1,
+      "retry": false,
+      "at": 364,
+      "status": 200,
+      "bytes": 4537
+    },
+    {
+      "t": 371,
+      "path": "/title.ttf",
+      "key": "/title.ttf",
+      "n": 1,
+      "retry": false,
+      "at": 371,
+      "status": 200,
+      "bytes": 2840
+    },
+    {
+      "t": 374,
+      "path": "/assets/index-Ci2D4Wdy.js",
+      "key": "/assets/index-Ci2D4Wdy.js",
+      "n": 1,
+      "retry": false,
+      "at": 374,
+      "status": 200,
+      "bytes": 59338
+    },
+    {
+      "t": 374,
+      "path": "/assets/index-BLkiwsyL.css",
+      "key": "/assets/index-BLkiwsyL.css",
+      "n": 1,
+      "retry": false,
+      "at": 374,
+      "status": 200,
+      "bytes": 52011
+    },
+    {
+      "t": 375,
+      "path": "/port.webp",
+      "key": "/port.webp",
+      "n": 1,
+      "retry": false,
+      "at": 375,
+      "status": 200,
+      "bytes": 232384
+    },
+    {
+      "t": 375,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 1,
+      "retry": false,
+      "at": 375,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 404,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 2,
+      "retry": false,
+      "at": 404,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 610,
+      "path": "/assets/game-B3bYwAsn.js",
+      "key": "game",
+      "n": 1,
+      "retry": false,
+      "at": 610,
+      "status": 200,
+      "bytes": 5323
+    },
+    {
+      "t": 610,
+      "path": "/assets/hud-TrYhifkL.js",
+      "key": "hud",
+      "n": 1,
+      "retry": false,
+      "at": 610,
+      "status": 200,
+      "bytes": 440209
+    },
+    {
+      "t": 611,
+      "path": "/assets/models-D4KH0s0g.js",
+      "key": "models",
+      "n": 1,
+      "retry": false,
+      "at": 611,
+      "status": 200,
+      "bytes": 17158
+    },
+    {
+      "t": 631,
+      "path": "/assets/lap-Ku8eWW4y.mp3",
+      "key": "/assets/lap-Ku8eWW4y.mp3",
+      "n": 1,
+      "retry": false,
+      "at": 631,
+      "status": 200,
+      "bytes": 240884
+    },
+    {
+      "t": 641,
+      "path": "/mark.svg",
+      "key": "/mark.svg",
+      "n": 3,
+      "retry": false,
+      "at": 641,
+      "status": 200,
+      "bytes": 219
+    },
+    {
+      "t": 655,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 1,
+      "retry": false,
+      "at": 655,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 657,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 1,
+      "retry": false,
+      "at": 657,
+      "status": 200,
+      "bytes": 4
+    },
+    {
+      "t": 657,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 1,
+      "retry": false,
+      "at": 657,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 661,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 1,
+      "retry": false,
+      "at": 661,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 663,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 1,
+      "retry": false,
+      "at": 663,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 664,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 1,
+      "retry": false,
+      "at": 664,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 778,
+      "path": "/assets/rig-DnNT4czJ.glb",
+      "key": "rig",
+      "n": 2,
+      "retry": false,
+      "at": 778,
+      "status": 200,
+      "bytes": 962668
+    },
+    {
+      "t": 779,
+      "path": "/assets/field-VzjH4BKn.glb",
+      "key": "field",
+      "n": 2,
+      "retry": false,
+      "at": 779,
+      "status": 200,
+      "bytes": 253432
+    },
+    {
+      "t": 779,
+      "path": "/assets/far-BfnqKLln.glb",
+      "key": "/assets/far-BfnqKLln.glb",
+      "n": 2,
+      "retry": false,
+      "at": 779,
+      "status": 200,
+      "bytes": 93728
+    },
+    {
+      "t": 779,
+      "path": "/assets/arms-DcFucqWQ.glb",
+      "key": "/assets/arms-DcFucqWQ.glb",
+      "n": 2,
+      "retry": false,
+      "at": 779,
+      "status": 200,
+      "bytes": 836928
+    },
+    {
+      "t": 780,
+      "path": "/assets/armsField-tKJSv4Ur.glb",
+      "key": "/assets/armsField-tKJSv4Ur.glb",
+      "n": 2,
+      "retry": false,
+      "at": 780,
+      "status": 200,
+      "bytes": 324120
+    },
+    {
+      "t": 780,
+      "path": "/assets/armsFar-BoZhes6W.glb",
+      "key": "/assets/armsFar-BoZhes6W.glb",
+      "n": 2,
+      "retry": false,
+      "at": 780,
+      "status": 200,
+      "bytes": 83088
+    },
+    {
+      "t": 781,
+      "path": "/assets/render-BkSVyaj7.js",
+      "key": "render",
+      "n": 1,
+      "retry": false,
+      "at": 781,
+      "status": 200,
+      "bytes": 2401
+    },
+    {
+      "t": 781,
+      "path": "/assets/effects-DvbBoc6g.js",
+      "key": "effect",
+      "n": 1,
+      "retry": false,
+      "at": 781,
+      "status": 200,
+      "bytes": 503873
+    },
+    {
+      "t": 782,
+      "path": "/assets/camera-psvo56tm.js",
+      "key": "camera",
+      "n": 1,
+      "retry": false,
+      "at": 782,
+      "status": 200,
+      "bytes": 115529
+    },
+    {
+      "t": 782,
+      "path": "/assets/three.core-CWszy6yG.js",
+      "key": "core",
+      "n": 1,
+      "retry": false,
+      "at": 782,
+      "status": 200,
+      "bytes": 227522
+    },
+    {
+      "t": 782,
+      "path": "/assets/signal-ClS97jfI.js",
+      "key": "/assets/signal-ClS97jfI.js",
+      "n": 1,
+      "retry": false,
+      "at": 782,
+      "status": 200,
+      "bytes": 3220
+    },
+    {
+      "t": 782,
+      "path": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "key": "/assets/rolldown-runtime-P3Pd_6ND.js",
+      "n": 1,
+      "retry": false,
+      "at": 782,
+      "status": 200,
+      "bytes": 220
+    },
+    {
+      "t": 783,
+      "path": "/assets/read--OwH-OvC.js",
+      "key": "/assets/read--OwH-OvC.js",
+      "n": 1,
+      "retry": false,
+      "at": 783,
+      "status": 200,
+      "bytes": 67359
+    },
+    {
+      "t": 792,
+      "path": "/assets/bank-Cyw1R_yQ.webp",
+      "key": "bank",
+      "n": 1,
+      "retry": false,
+      "at": 792,
+      "status": 200,
+      "bytes": 137252
+    },
+    {
+      "t": 1643,
+      "path": "/mooring.webp",
+      "key": "/mooring.webp",
+      "n": 1,
+      "retry": false,
+      "at": 1643,
+      "status": 200,
+      "bytes": 133376
+    }
+  ],
+  "checks": [
+    {
+      "label": "error",
+      "t": 670,
+      "ms": 243,
+      "visible": true,
+      "focus": true,
+      "dialog": "无法进入行动\n\n请确认网络正常并启用 WebGL 2 硬件加速，然后重试。\n\n返回大厅\n重新进入",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 472,
+          "y": 89.046875,
+          "exposed": true
+        },
+        {
+          "id": "understood",
+          "text": "返回大厅",
+          "height": 44,
+          "width": 219,
+          "x": 60,
+          "y": 179.9375,
+          "exposed": true
+        },
+        {
+          "id": "tryAgain",
+          "text": "重新进入",
+          "height": 54,
+          "width": 217,
+          "x": 291,
+          "y": 179.9375,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    },
+    {
+      "label": "arrived",
+      "t": 1496,
+      "ms": 790,
+      "visible": true,
+      "focus": true,
+      "dialog": "",
+      "open": false,
+      "scrollable": 0,
+      "stage": "等待画面就绪",
+      "step": "6 / 6",
+      "buttons": [],
+      "worlds": 1,
+      "canvases": [
+        "radar",
+        "scope",
+        "world"
+      ],
+      "thread": "page",
+      "quality": "high",
+      "balance": "0",
+      "hp": "100"
+    },
+    {
+      "label": "ledger",
+      "t": 1741,
+      "ms": 1035,
+      "visible": true,
+      "focus": true,
+      "dialog": "行动战绩\n行动次数\n1\n撤离率\n0%\n累计击倒\n0\n\n最近 30 次行动 · 展开查看物资与命中\n\n放弃行动\n2027/1/2 · 单人\n00:00\n0 击倒\n未入库",
+      "open": true,
+      "scrollable": 0,
+      "buttons": [
+        {
+          "id": "close",
+          "text": "",
+          "height": 36,
+          "width": 36,
+          "x": 475,
+          "y": 43.65625,
+          "exposed": true
+        }
+      ],
+      "worlds": 0,
+      "canvases": [],
+      "balance": "0"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Error: Incomplete equipment download\n    at sn ([base]/assets/models-D4KH0s0g.js:20:3008)\n    at async [base]/assets/models-D4KH0s0g.js:20:3286\n    at async Promise.all ("
+  ],
+  "passed": true,
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.0.1 (Build 26A434))",
+  "click": 706,
+  "click0": 427,
+  "workers": 1,
+  "workerEnds": 1,
+  "arrivedMs": 789,
+  "actions": [
+    {
+      "at": 108,
+      "name": "click",
+      "id": ""
+    },
+    {
+      "at": 305,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 390,
+      "name": "click",
+      "id": "tryAgain"
+    },
+    {
+      "at": 405,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1096,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1179,
+      "name": "keydown",
+      "id": "",
+      "key": "Esc"
+    },
+    {
+      "at": 1222,
+      "name": "click",
+      "id": "abandon"
+    },
+    {
+      "at": 1274,
+      "name": "click",
+      "id": "confirmLeave"
+    },
+    {
+      "at": 1290,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1324,
+      "name": "click",
+      "id": "back"
+    },
+    {
+      "at": 1340,
+      "name": "close",
+      "id": "modal"
+    },
+    {
+      "at": 1372,
+      "name": "click",
+      "id": "history"
+    },
+    {
+      "at": 1399,
+      "name": "keydown",
+      "id": "close",
+      "key": "Esc"
+    },
+    {
+      "at": 1399,
+      "name": "cancel",
+      "id": "modal"
+    }
+  ],
+  "finish": {
+    "utc": "2027-01-02T11:59:42.055Z",
+    "lock": false,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}
